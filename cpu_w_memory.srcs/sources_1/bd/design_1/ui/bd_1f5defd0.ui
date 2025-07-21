@@ -1,0 +1,35 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"1.0",
+   "Default View_TopLeft":"-164,-48",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.5.8 2022-09-21 7111 VDI=41 GEI=38 GUI=JA:10.0 TLS
+#  -string -flagsOSRD
+preplace port ddr3_sdram -pg 1 -lvl 4 -x 750 -y 260 -defaultsOSRD
+preplace port port-id_reset_0 -pg 1 -lvl 0 -x 0 -y 220 -defaultsOSRD
+preplace port port-id_rx_0 -pg 1 -lvl 0 -x 0 -y 20 -defaultsOSRD
+preplace port port-id_tx_0 -pg 1 -lvl 4 -x 750 -y 120 -defaultsOSRD
+preplace port port-id_clk_0 -pg 1 -lvl 0 -x 0 -y 290 -defaultsOSRD
+preplace inst axi_core_mig_0 -pg 1 -lvl 2 -x 340 -y 110 -defaultsOSRD
+preplace inst mig_7series_0 -pg 1 -lvl 3 -x 590 -y 310 -defaultsOSRD
+preplace inst axi_uartlite_0 -pg 1 -lvl 3 -x 590 -y 110 -defaultsOSRD
+preplace inst clk_wiz_0 -pg 1 -lvl 2 -x 340 -y 360 -defaultsOSRD
+preplace inst buffer_0 -pg 1 -lvl 1 -x 120 -y 290 -defaultsOSRD
+preplace netloc axi_core_mig_0_reset_n 1 2 1 N 130
+preplace netloc reset_0_1 1 0 3 NJ 220 230 290 N
+preplace netloc rx_0_1 1 0 4 NJ 20 NJ 20 NJ 20 720
+preplace netloc axi_uartlite_0_tx 1 3 1 NJ 120
+preplace netloc mig_7series_0_ui_clk 1 1 3 240 190 460 200 720
+preplace netloc mig_7series_0_ui_clk_sync_rst 1 1 3 230 10 NJ 10 730
+preplace netloc clk_wiz_0_clk_out1 1 2 1 460 310n
+preplace netloc buffer_0_buf_clk2 1 1 1 220 300n
+preplace netloc buffer_0_buf_clk1 1 1 2 NJ 280 440
+preplace netloc clk_0_1 1 0 1 N 290
+preplace netloc axi_core_mig_0_uart 1 2 1 450 90n
+preplace netloc mig_7series_0_DDR3 1 3 1 NJ 260
+preplace netloc axi_core_mig_0_mig 1 2 1 440 90n
+levelinfo -pg 1 0 120 340 590 750
+pagesize -pg 1 -db -bbox -sgen -120 0 890 430
+"
+}
+
