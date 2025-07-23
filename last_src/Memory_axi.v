@@ -66,8 +66,17 @@ module Memory_axi (input clk,
               input [127:0] rdata,             
               input [1:0] rresp,
               input rlast, 
-              input rvalid
-
+              input rvalid,
+              
+              output [15:0] p_x_num_q,
+              output [2:0] p_state,
+              output p_buffer_decrease,
+              output p_append,
+              output [63:0] p_mem_data,
+              output [15:0] p_fill,
+              output pp_w_mem_data_valid,
+              output [1:0] p_four_word,
+              output [1:0] p_rburst_num
               );	
 	reg [`WORD_SIZE-1:0] memory [0:`MEMORY_SIZE-1];
 	reg [4*`WORD_SIZE-1:0] i_outputData;
@@ -91,9 +100,11 @@ module Memory_axi (input clk,
 	assign d_data_valid = r_d_data_valid;
 	assign i_data_valid = r_i_data_valid;
 	assign mem_ready = r_mem_ready;
+    assign p_fill = fill;
+    
 	
-    reg [3:0] state;
-    reg [3:0] next_state;
+    reg [2:0] state;
+    reg [2:0] next_state;
        
     reg cpu_rx_valid;
     reg [7:0] data_to_xmit; // treat it as output for core
@@ -134,7 +145,6 @@ module Memory_axi (input clk,
     reg [127:0] r_wdata;
     reg [15:0] r_wstrb;
     reg r_wlast;
-    reg next_r_wlast;
     reg r_wvalid;
 
               
@@ -161,8 +171,8 @@ module Memory_axi (input clk,
     reg [1:0] next_four_word;
     reg [4*`WORD_SIZE-1:0] mem_data;
     reg [4*`WORD_SIZE-1:0] next_mem_data;
-    reg [4*`WORD_SIZE-1:0] mem_addr;
-    reg [4*`WORD_SIZE-1:0] next_mem_addr;
+    reg [`WORD_SIZE-1:0] mem_addr;
+    reg [`WORD_SIZE-1:0] next_mem_addr;
     reg i_read_cont; 
     reg next_i_read_cont;
     reg d_read_cont;
@@ -170,14 +180,14 @@ module Memory_axi (input clk,
     
     
     
-    parameter IDLE = 4'd0;  
+    parameter IDLE = 3'd0;  
 
-    parameter INPUT_ADDR = 4'd3;
-    parameter INPUT_DATA = 4'd4;
+    parameter INPUT_ADDR = 3'd1;
+    parameter INPUT_DATA = 3'd2;
 
-    parameter OUTPUT_ADDR= 4'd7;
-    parameter OUTPUT_DATA= 4'd8;
-    parameter OUTPUT_WAIT_RESP = 4'd9;
+    parameter OUTPUT_ADDR= 3'd3;
+    parameter OUTPUT_DATA= 3'd4;
+    parameter OUTPUT_RESP = 3'd5;
     
     
     parameter BASE_ADDR = 28'h0; 
@@ -218,6 +228,14 @@ module Memory_axi (input clk,
     assign rready = r_rready;
     
     // todo: which_one_first?
+    assign p_x_num_q = x_num_q;
+    assign p_state = state;
+    assign p_buffer_decrease = buffer_decrease;
+    assign p_append = append;
+    assign p_mem_data = mem_data;
+    assign pp_w_mem_data_valid = w_mem_data_valid;
+    assign p_four_word = four_word;
+    assign p_rburst_num = rburst_num;
     
     always @(*) begin // next_state and buffer for next edge
         buffer_decrease = 0;
@@ -228,9 +246,9 @@ module Memory_axi (input clk,
         next_d_outputData = d_outputData;
         next_r_d_data_valid = 0;
         next_r_i_data_valid = 0;
-        next_r_wlast = 0;
         next_wburst_num = wburst_num;
         next_rburst_num = rburst_num;
+        
         
         case(state) 
         IDLE: begin // split from here
@@ -238,12 +256,12 @@ module Memory_axi (input clk,
                 next_state = OUTPUT_ADDR;   
             end
             else begin // then Read
-                if (i_readM) begin 
-                   next_i_read_cont = 1;
+                if (d_readM) begin 
+                   next_d_read_cont = 1;
                    next_state = INPUT_ADDR; 
                 end
-                else if(d_readM) begin 
-                   next_d_read_cont = 1;
+                else if(i_readM) begin 
+                   next_i_read_cont = 1;
                    next_state = INPUT_ADDR;
                 end              
             end
@@ -255,64 +273,51 @@ module Memory_axi (input clk,
         end
         INPUT_DATA: begin 
             if(rvalid) begin 
-                if(rresp == 2'b00) begin 
-                    case(rburst_num)
-                            2'b00: begin 
-                                next_rburst_num = 2'b01;
-                                if(i_read_cont) begin 
-                                    next_i_outputData = {112'b0, rdata[`WORD_SIZE - 1: 0]};
-                                end
-                                else if (d_read_cont) begin
-                                    next_d_outputData = {112'b0, rdata[`WORD_SIZE - 1: 0]};
-                                end
+                if(rresp == 2'b00) begin
+                    case(rburst_num) 
+                        2'b00: begin 
+                            next_rburst_num = rburst_num + 1;
+                            if(i_read_cont) begin 
+                                next_i_outputData[`WORD_SIZE - 1: 0] = rdata[`WORD_SIZE - 1: 0];
                             end
-                            2'b01: begin 
-                                next_rburst_num = 2'b10;
-                                if(i_read_cont) begin 
-                                    next_i_outputData= {96'b0, rdata[`WORD_SIZE - 1: 0],i_outputData[`WORD_SIZE - 1: 0]};
-                                end
-                                else if (d_read_cont) begin
-                                    next_d_outputData = {96'b0, rdata[`WORD_SIZE - 1: 0],d_outputData[`WORD_SIZE - 1: 0]};
-                                end
+                            else if(d_read_cont) begin
+                                next_d_outputData[`WORD_SIZE - 1: 0] = rdata[`WORD_SIZE - 1: 0];
                             end
-                            2'b10: begin 
-                                next_rburst_num = 2'b11;
-                                if(i_read_cont) begin 
-                                    next_i_outputData= {80'b0, rdata[`WORD_SIZE - 1: 0],i_outputData[2*`WORD_SIZE - 1: 0]};
-                                end
-                                else if (d_read_cont) begin
-                                    next_d_outputData = {80'b0, rdata[`WORD_SIZE - 1: 0],d_outputData[2*`WORD_SIZE - 1: 0]};
-                                end
+                        end
+                        2'b01: begin 
+                            next_rburst_num = rburst_num + 1;
+                            if(i_read_cont) begin 
+                                next_i_outputData[2*`WORD_SIZE - 1: `WORD_SIZE] = rdata[`WORD_SIZE - 1: 0];
                             end
-                            2'b11: begin
-                                next_state = IDLE;   
-                                next_rburst_num = 2'b00;
-                                if(i_read_cont) begin 
-                                    next_i_read_cont = 0;
-                                    next_r_i_data_valid = 1;
-                                    next_i_outputData= {64'b0, rdata[`WORD_SIZE - 1: 0],i_outputData[3*`WORD_SIZE - 1: 0]};
-                                end
-                                else if (d_read_cont) begin
-                                    next_d_read_cont = 0;
-                                    next_r_d_data_valid = 1;
-                                    next_d_outputData= {64'b0, rdata[`WORD_SIZE - 1: 0],d_outputData[3*`WORD_SIZE - 1: 0]};
-                                end
-                               next_rburst_num = 2'b00;
-                               if(i_read_cont) begin 
-                                  next_i_read_cont = 0;
-                                  next_r_i_data_valid = 1;
-                                  next_i_outputData = rdata[15:0];
-                               end
-                               else if (d_read_cont) begin
-                                  next_d_read_cont = 0;
-                                  next_r_d_data_valid = 1;
-                               end
-                       end
+                            else if(d_read_cont) begin
+                                next_d_outputData[2*`WORD_SIZE - 1: `WORD_SIZE] = rdata[`WORD_SIZE - 1: 0];
+                            end
+                        end
+                        2'b10: begin
+                            next_rburst_num = rburst_num + 1;
+                            if(i_read_cont) begin 
+                                next_i_outputData[3*`WORD_SIZE - 1: 2*`WORD_SIZE] = rdata[`WORD_SIZE - 1: 0];
+                            end
+                            else if(d_read_cont) begin
+                                next_d_outputData[3*`WORD_SIZE - 1: 2*`WORD_SIZE] = rdata[`WORD_SIZE - 1: 0];
+                            end
+                        end
+                        2'b11: begin 
+                            if(i_read_cont) begin 
+                                next_i_read_cont = 0;
+                                next_r_i_data_valid = 1;
+                                next_i_outputData[4*`WORD_SIZE - 1: 3*`WORD_SIZE]= rdata[`WORD_SIZE - 1] ;
+                            end
+                            else if (d_read_cont) begin
+                                next_d_read_cont = 0;
+                                next_r_d_data_valid = 1;
+                                next_d_outputData[4*`WORD_SIZE - 1: 3*`WORD_SIZE] = rdata[`WORD_SIZE - 1];
+                            end
+                            next_state = IDLE;  
+                            next_rburst_num = 2'b00;
+                        end
                     endcase
                 end
-                else begin 
-                    next_state = INPUT_ADDR;
-                end 
             end
         end
         OUTPUT_ADDR: begin 
@@ -322,20 +327,9 @@ module Memory_axi (input clk,
         end
         OUTPUT_DATA: begin 
             if(wready) begin
-                if(wburst_num == 2'b11) begin 
-                    next_r_wlast = 1;
-                    if(bvalid) begin // ended well
-                        if(bresp == 2'b00 ) begin
-                            next_wburst_num = 2'b00;
-                            next_state = OUTPUT_WAIT_RESP;
-                            buffer_decrease = 1;
-                        end       
-                        else begin 
-                            next_wburst_num = 2'b00;
-                            next_state = IDLE;
-                            buffer_decrease = 0;     
-                        end
-                    end             
+                if(wburst_num == 2'b11) begin                    
+                    next_wburst_num = 2'b00;
+                    next_state = OUTPUT_RESP;        
                 end     
                 else begin 
                     next_wburst_num = wburst_num + 1;
@@ -343,7 +337,16 @@ module Memory_axi (input clk,
                 end   
             end     
         end
+        OUTPUT_RESP: begin 
+           if(bvalid) begin // ended well
+              if(bresp == 2'b00 ) begin
+                 next_state = IDLE;
+                 buffer_decrease = 1;
+              end       
+           end     
+        end
         endcase
+        
         // buffer decrease edit
        next_r_mem_ready = r_mem_ready;
        next_mem_data = mem_data;
@@ -371,19 +374,14 @@ module Memory_axi (input clk,
                 next_mem_data[4*`WORD_SIZE - 1: 3*`WORD_SIZE] = w_mem_data;
                 next_four_word = 2'b00;
                 next_append = 1;
-                if (fill < 16'hd5) begin 
+                if (fill < 16'd53) begin 
                     next_fill = fill + 1;                  
                 end
                 else begin 
                     next_r_mem_ready = 1;
                     next_fill = 16'h0;
-                end
-                
-                next_mem_addr = fill;
-             end
-             default: begin // meaningless 
-                next_four_word = 2'b00;
-                next_append = 0;
+                end                
+                next_mem_addr = 4*fill;
              end
           endcase
        end
@@ -433,20 +431,13 @@ module Memory_axi (input clk,
 
    // output decode
    always @(*) begin 
-      case(wburst_num)  // burst control
-          2'b00: begin 
-             r_wdata = {64'b0, x_data_reg[0][`WORD_SIZE -1:0]};
-          end   
-          2'b01: begin 
-             r_wdata = {64'b0, x_data_reg[0][2*`WORD_SIZE - 1: `WORD_SIZE]};
-          end
-          2'b10: begin
-             r_wdata = {64'b0, x_data_reg[0][3*`WORD_SIZE - 1: 2*`WORD_SIZE]};
-          end
-          2'b11: begin
-             r_wdata = {64'b0, x_data_reg[0][4*`WORD_SIZE - 1: 3*`WORD_SIZE]};
-          end       
+      case(wburst_num)
+          2'b00: r_wdata = {116'b0, x_data_reg[0][`WORD_SIZE - 1: 0]};
+          2'b01: r_wdata = {116'b0, x_data_reg[0][2*`WORD_SIZE - 1: `WORD_SIZE]};
+          2'b10: r_wdata = {116'b0, x_data_reg[0][3*`WORD_SIZE - 1: 2*`WORD_SIZE]};
+          2'b11: r_wdata = {116'b0, x_data_reg[0][4*`WORD_SIZE - 1: 3*`WORD_SIZE]};
       endcase
+      
       r_awaddr = BASE_ADDR + 2*x_addr_reg[0]; // in cpu, address granuality 1, while in memory 2;
       if(i_read_cont) begin
           r_araddr = BASE_ADDR + 2*i_address;  
@@ -456,18 +447,19 @@ module Memory_axi (input clk,
       end  
       r_wstrb = 4'b1111;   
       r_awid = 2'h0; 
-      r_awlen = 3'h4;
+      r_awlen = 8'h3;
       r_awsize = 3'h01; // 2bytes (16bit data_width)
       r_awburst = 2'h01; // incrementing burst
       r_awlock = 0; //-> will not use
       r_awprot = 2'h0;//-> will not use
       r_awqos = 4'h0;
+      r_awcache = 4'b1111;
       
-      r_wstrb = 16'hffff;
+      r_wstrb = 16'b11;
       
       r_arid =  2'b00;
       
-      r_arlen = 3'h4;
+      r_arlen = 8'h3;
       r_arsize = 3'h01;
       r_arburst = 2'h01;
       r_arlock = 0;
@@ -481,7 +473,8 @@ module Memory_axi (input clk,
               r_arvalid = 0;  
               r_awvalid = 0;    
               r_rready = 0;   
-              r_wvalid = 0;   
+              r_wvalid = 0;  
+              r_wlast = 0; 
               
           end
           INPUT_ADDR: begin 
@@ -490,6 +483,7 @@ module Memory_axi (input clk,
               r_awvalid = 0;  
               r_rready = 0; 
               r_wvalid = 0;
+              r_wlast = 0; 
 
           end
           INPUT_DATA: begin 
@@ -497,24 +491,38 @@ module Memory_axi (input clk,
               r_arvalid = 0; 
               r_awvalid = 0;  
               r_rready = 1; 
-              r_wvalid = 0;       
+              r_wvalid = 0;    
+              r_wlast = 0;    
           end
           // write transactions
           OUTPUT_ADDR: begin 
-              r_bready = 1;
+              r_bready = 0;
               r_arvalid = 0;  
               r_awvalid = 1;    
               r_rready = 0;   
-              r_wvalid = 1;
-
+              r_wvalid = 0;
+              r_wlast = 0; 
           end        
           OUTPUT_DATA: begin       
-              r_bready = 1;  
+              r_bready = 0;  
               r_arvalid = 0; 
-              r_awvalid = 1;         
+              r_awvalid = 0;         
               r_rready = 0; 
               r_wvalid = 1;  
-
+              if (wburst_num == 2'b11) begin 
+                 r_wlast = 1;
+              end
+              else begin 
+                 r_wlast = 0; 
+              end            
+          end
+          OUTPUT_RESP: begin 
+             r_bready = 1;
+             r_arvalid = 0;
+             r_awvalid = 0;
+             r_rready = 0;
+             r_wvalid = 0;
+             r_wlast = 0;
           end
       endcase
    end
@@ -528,26 +536,34 @@ module Memory_axi (input clk,
             x_num_q <= 8'd0; 
             append <= 0;
             fill <= 16'b0;
-            r_wlast <= 0;
             wburst_num <= 2'b00;
+            rburst_num <= 2'b00;
             r_mem_ready <= 0;
+            four_word <= 2'b00; 
         end
         else begin 
             state <= next_state;
             x_num_q <= next_x_num_q;
             append <= next_append;
             mem_data <= next_mem_data;
+            four_word <= next_four_word;
             for (i = 0; i < `NUM_TEST; i = i + 1) begin 
                 x_data_reg[i] <= next_x_data_reg[i];
+            end
+            for (i = 0; i < `NUM_TEST; i = i + 1) begin 
+                x_addr_reg[i] <= next_x_addr_reg[i];
             end
             i_outputData <= next_i_outputData;
             d_outputData <= next_d_outputData;
             r_i_data_valid <= next_r_i_data_valid;
             r_d_data_valid <= next_r_d_data_valid;
             fill <= next_fill;
-            r_wlast <= next_r_wlast;
             wburst_num <= next_wburst_num;
+            rburst_num <= next_rburst_num;
             r_mem_ready <= next_r_mem_ready;
+            i_read_cont <= next_i_read_cont;
+            d_read_cont <= next_d_read_cont;
+            mem_addr <= next_mem_addr;
         end  
     end
 endmodule

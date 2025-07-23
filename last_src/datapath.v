@@ -379,12 +379,14 @@ module datapath #(parameter WORD_SIZE = 16)(
             EX_valid <= 2'b00;
             MEM_valid <= 2'b00;
             
-            r_i_ReadM <= 1;
+            //r_i_ReadM <= 1;
+            r_i_ReadM <= 0;
             r_i_WriteM <= 0;
             inc <= 16'b0;
        end     
        else begin 
            // IF
+           r_i_ReadM <= 1;
            if(!is_halted) begin
                if((d_ReadM != 1 )|| (d_data_valid)) begin               
                    if(!dataStall) begin

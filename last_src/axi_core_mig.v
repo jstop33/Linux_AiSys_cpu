@@ -89,7 +89,25 @@ module axi_core_mig (
     input [127:0] mig_rdata,             
     input [1:0] mig_rresp,
     input mig_rlast, 
-    input mig_rvalid
+    input mig_rvalid,
+    
+    output [15:0] p_w_mem_data,
+    output p_w_mem_data_valid,
+    output [15:0] p_x_num_q,
+    output [2:0] p_state,
+    output p_buffer_decrease,
+    output p_append,
+    output [63:0] p_mem_data,
+    output p_mem_ready,
+    output p_i_readM,
+    output [15:0] p_fill,
+    output pp_w_mem_data_valid,
+    output [1:0] p_four_word,
+    output [1:0] p_rburst_num,
+    output [63:0] p_i_data,
+    output [63:0] p_d_data,
+    output p_i_data_valid,
+    output p_d_data_valid
         );
     
     
@@ -177,8 +195,9 @@ module axi_core_mig (
 	mig_wdata,mig_wstrb, mig_wlast,mig_wvalid,mig_wready,
     mig_bready,mig_bid,mig_bresp,mig_bvalid,
     mig_arid,mig_araddr,mig_arlen,mig_arsize,mig_arburst,mig_arlock,mig_arcache,mig_arprot,mig_arvalid,
-    mig_rready,mig_arready,mig_rid,mig_rdata, mig_rresp,mig_rlast,mig_rvalid);	
+    mig_rready,mig_arready,mig_rid,mig_rdata, mig_rresp,mig_rlast,mig_rvalid,p_x_num_q,p_state,p_buffer_decrease,p_append,p_mem_data, p_fill, pp_w_mem_data_valid, p_four_word, p_rburst_num);	
 
+    
     
     parameter READ_STAT_ADDR_Rx = 3'b000;
     parameter READ_STAT_DATA_Rx = 3'b001;
@@ -196,13 +215,19 @@ module axi_core_mig (
     assign uart_awaddr = r_awaddr;
     assign uart_bready = r_bready;
     assign uart_arvalid = r_arvalid;
-    assign uart_reset_n = ~ reset;
+    assign reset_n = ~ reset;
     assign uart_wstrb = r_wstrb;
     assign uart_araddr = r_araddr;
     assign uart_rready = r_rready;
     
-    assign probe_w_mem_data = w_mem_data;
-    assign probe_w_mem_data_valid = w_mem_data_valid;
+    assign p_w_mem_data = w_mem_data;
+    assign p_w_mem_data_valid = w_mem_data_valid;
+    assign p_mem_ready = mem_ready;
+    assign p_i_readM = i_readM;
+    assign p_i_data = t_cpu_i_data;
+    assign p_d_data = t_cpu_d_data;
+    assign p_i_data_valid = i_data_valid;
+    assign p_d_data_valid = d_data_valid;
     
     always @(*) begin // next_state and buffer for next edge
         buffer_decrease = 0;
@@ -239,7 +264,7 @@ module axi_core_mig (
                     if(concat) begin 
                         next_w_mem_data_valid = 1;
                         next_w_mem_data = { uart_rdata[7:0],w_mem_data[7:0]};
-                        if(num_of_read == 16'hd5) begin 
+                        if(num_of_read == 16'hd7) begin 
                             next_state = IDLE;
                             next_num_of_read = 16'h0;
                         end
