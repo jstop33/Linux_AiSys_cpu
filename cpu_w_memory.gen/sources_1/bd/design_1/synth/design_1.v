@@ -2,7 +2,7 @@
 //Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-//Date        : Thu Jul 24 16:23:11 2025
+//Date        : Thu Jul 24 17:55:36 2025
 //Host        : fpgatest running 64-bit Ubuntu 20.04.6 LTS
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -88,14 +88,21 @@ module design_1
   wire [7:0]axi_core_mig_0_mig_WSTRB;
   wire axi_core_mig_0_mig_WVALID;
   wire axi_core_mig_0_p_append;
+  wire axi_core_mig_0_p_block;
   wire axi_core_mig_0_p_buffer_decrease;
+  wire [15:0]axi_core_mig_0_p_c_i_address;
+  wire axi_core_mig_0_p_c_i_data_valid;
+  wire [15:0]axi_core_mig_0_p_c_t_cpu_i_data;
   wire [63:0]axi_core_mig_0_p_d_data;
   wire axi_core_mig_0_p_d_data_valid;
+  wire [255:0]axi_core_mig_0_p_data_bank;
   wire [15:0]axi_core_mig_0_p_fill;
   wire [1:0]axi_core_mig_0_p_four_word;
+  wire axi_core_mig_0_p_hit;
   wire [63:0]axi_core_mig_0_p_i_data;
   wire axi_core_mig_0_p_i_data_valid;
   wire axi_core_mig_0_p_i_readM;
+  wire [1:0]axi_core_mig_0_p_ls;
   wire [63:0]axi_core_mig_0_p_mem_data;
   wire axi_core_mig_0_p_mem_ready;
   wire [1:0]axi_core_mig_0_p_rburst_num;
@@ -202,14 +209,21 @@ module design_1
         .mig_wstrb(axi_core_mig_0_mig_WSTRB),
         .mig_wvalid(axi_core_mig_0_mig_WVALID),
         .p_append(axi_core_mig_0_p_append),
+        .p_block(axi_core_mig_0_p_block),
         .p_buffer_decrease(axi_core_mig_0_p_buffer_decrease),
+        .p_c_i_address(axi_core_mig_0_p_c_i_address),
+        .p_c_i_data_valid(axi_core_mig_0_p_c_i_data_valid),
+        .p_c_t_cpu_i_data(axi_core_mig_0_p_c_t_cpu_i_data),
         .p_d_data(axi_core_mig_0_p_d_data),
         .p_d_data_valid(axi_core_mig_0_p_d_data_valid),
+        .p_data_bank(axi_core_mig_0_p_data_bank),
         .p_fill(axi_core_mig_0_p_fill),
         .p_four_word(axi_core_mig_0_p_four_word),
+        .p_hit(axi_core_mig_0_p_hit),
         .p_i_data(axi_core_mig_0_p_i_data),
         .p_i_data_valid(axi_core_mig_0_p_i_data_valid),
         .p_i_readM(axi_core_mig_0_p_i_readM),
+        .p_ls(axi_core_mig_0_p_ls),
         .p_mem_data(axi_core_mig_0_p_mem_data),
         .p_mem_ready(axi_core_mig_0_p_mem_ready),
         .p_rburst_num(axi_core_mig_0_p_rburst_num),
@@ -345,7 +359,14 @@ module design_1
         .probe14(axi_core_mig_0_p_d_data),
         .probe15(axi_core_mig_0_p_i_data_valid),
         .probe16(axi_core_mig_0_p_d_data_valid),
+        .probe17(axi_core_mig_0_p_ls),
+        .probe18(axi_core_mig_0_p_hit),
+        .probe19(axi_core_mig_0_p_data_bank),
         .probe2(axi_core_mig_0_p_x_num_q),
+        .probe20(axi_core_mig_0_p_block),
+        .probe21(axi_core_mig_0_p_c_i_address),
+        .probe22(axi_core_mig_0_p_c_t_cpu_i_data),
+        .probe23(axi_core_mig_0_p_c_i_data_valid),
         .probe3(axi_core_mig_0_p_state),
         .probe4(axi_core_mig_0_p_buffer_decrease),
         .probe5(axi_core_mig_0_p_append),

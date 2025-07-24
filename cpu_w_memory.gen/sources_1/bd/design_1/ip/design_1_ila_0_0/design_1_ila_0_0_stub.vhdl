@@ -2,10 +2,10 @@
 -- Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
--- Date        : Thu Jul 24 16:24:22 2025
+-- Date        : Thu Jul 24 16:24:21 2025
 -- Host        : fpgatest running 64-bit Ubuntu 20.04.6 LTS
--- Command     : write_vhdl -force -mode synth_stub
---               /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/design_1_ila_0_0_stub.vhdl
+-- Command     : write_vhdl -force -mode synth_stub -rename_top design_1_ila_0_0 -prefix
+--               design_1_ila_0_0_ design_1_ila_0_0_stub.vhdl
 -- Design      : design_1_ila_0_0
 -- Purpose     : Stub declaration of top-level module interface
 -- Device      : xc7a100tcsg324-1

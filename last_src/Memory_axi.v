@@ -185,10 +185,11 @@ module Memory_axi (input clk,
 
     parameter INPUT_ADDR = 3'd1;
     parameter INPUT_DATA = 3'd2;
+    parameter INPUT_VALID = 3'd3;
 
-    parameter OUTPUT_ADDR= 3'd3;
-    parameter OUTPUT_DATA= 3'd4;
-    parameter OUTPUT_RESP = 3'd5;
+    parameter OUTPUT_ADDR= 3'd4;
+    parameter OUTPUT_DATA= 3'd5;
+    parameter OUTPUT_RESP = 3'd6;
     
     
     parameter BASE_ADDR = 28'h0; 
@@ -285,9 +286,12 @@ module Memory_axi (input clk,
                        next_r_d_data_valid = 1;
                        next_d_outputData = rdata;
                     end
-                    next_state = IDLE;  
+                    next_state = INPUT_VALID;  
                 end
             end
+        end
+        INPUT_VALID: begin 
+            next_state = IDLE;
         end
         OUTPUT_ADDR: begin 
             if(awready) begin
@@ -451,6 +455,14 @@ module Memory_axi (input clk,
               r_rready = 1; 
               r_wvalid = 0;    
               r_wlast = 0;    
+          end
+          INPUT_VALID: begin 
+              r_bready = 0;  
+              r_arvalid = 0; 
+              r_awvalid = 0;  
+              r_rready = 0; 
+              r_wvalid = 0;    
+              r_wlast = 0;   
           end
           // write transactions
           OUTPUT_ADDR: begin 

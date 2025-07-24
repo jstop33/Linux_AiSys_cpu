@@ -5,7 +5,7 @@
 <!-- Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.        -->
 
 <hwsession version="1" minor="2">
-  <device name="xc7a100t_0" gui_info="dashboard1=hw_ila_2[xc7a100t_0/hw_ila_2/Waveform=ILA_WAVE_1;xc7a100t_0/hw_ila_3/Settings=ILA_SETTINGS_2;xc7a100t_0/hw_ila_3/Capture Setup=ILA_CAPTURE_2;xc7a100t_0/hw_ila_2/Capture Setup=ILA_CAPTURE_1;xc7a100t_0/hw_ila_2/Trigger Setup=ILA_TRIGGER_1;xc7a100t_0/hw_ila_2/Status=ILA_STATUS_1;xc7a100t_0/hw_ila_3/Status=ILA_STATUS_2;xc7a100t_0/hw_ila_2/Settings=ILA_SETTINGS_1;xc7a100t_0/hw_ila_3/Trigger Setup=ILA_TRIGGER_2;],dashboard2=hw_ila_3[xc7a100t_0/hw_ila_3/Waveform=ILA_WAVE_1;xc7a100t_0/hw_ila_3/Settings=ILA_SETTINGS_1;xc7a100t_0/hw_ila_3/Capture Setup=ILA_CAPTURE_1;xc7a100t_0/hw_ila_3/Status=ILA_STATUS_1;xc7a100t_0/hw_ila_3/Trigger Setup=ILA_TRIGGER_1;],dashboard3=dashboard_1[xc7a100t_0/hw_ila_1/Settings=ILA_SETTINGS_1;xc7a100t_0/hw_ila_1/Trigger Setup=ILA_TRIGGER_1;xc7a100t_0/hw_ila_1/Capture Setup=ILA_CAPTURE_1;xc7a100t_0/hw_ila_1/Status=ILA_STATUS_1;xc7a100t_0/hw_ila_1/Waveform=ILA_WAVE_1;],dashboard4=hw_ila_1[xc7a100t_0/hw_ila_1/Settings=ILA_SETTINGS_1;xc7a100t_0/hw_ila_1/Trigger Setup=ILA_TRIGGER_1;xc7a100t_0/hw_ila_1/Capture Setup=ILA_CAPTURE_1;xc7a100t_0/hw_ila_1/Status=ILA_STATUS_1;]"/>
+  <device name="xc7a100t_0" gui_info="dashboard1=hw_ila_2[xc7a100t_0/hw_ila_2/Waveform=ILA_WAVE_1;xc7a100t_0/hw_ila_2/Capture Setup=ILA_CAPTURE_1;xc7a100t_0/hw_ila_2/Trigger Setup=ILA_TRIGGER_1;xc7a100t_0/hw_ila_2/Status=ILA_STATUS_1;xc7a100t_0/hw_ila_2/Settings=ILA_SETTINGS_1;],dashboard2=hw_ila_1[xc7a100t_0/hw_ila_1/Settings=ILA_SETTINGS_1;xc7a100t_0/hw_ila_1/Trigger Setup=ILA_TRIGGER_1;xc7a100t_0/hw_ila_1/Capture Setup=ILA_CAPTURE_1;xc7a100t_0/hw_ila_1/Status=ILA_STATUS_1;xc7a100t_0/hw_ila_1/Waveform=ILA_WAVE_1;],dashboard3=hw_ila_3[xc7a100t_0/hw_ila_3/Waveform=ILA_WAVE_1;xc7a100t_0/hw_ila_3/Settings=ILA_SETTINGS_1;xc7a100t_0/hw_ila_3/Capture Setup=ILA_CAPTURE_1;xc7a100t_0/hw_ila_3/Status=ILA_STATUS_1;xc7a100t_0/hw_ila_3/Trigger Setup=ILA_TRIGGER_1;]"/>
   <ObjectList object_type="hw_device" gui_info="">
     <Object name="xc7a100t_0" gui_info="">
       <Properties Property="FULL_PROBES.FILE" value="$_project_name_.runs/impl_1/design_1_wrapper.ltx"/>
@@ -20,10 +20,10 @@
       <Properties Property="CORE_REFRESH_RATE_MS" value="500"/>
     </Object>
     <Object name="design_1_i/ila_0" gui_info="">
-      <Properties Property="CONTROL.DATA_DEPTH" value="512"/>
+      <Properties Property="CONTROL.DATA_DEPTH" value="16"/>
       <Properties Property="CONTROL.TRIGGER_CONDITION" value="AND"/>
-      <Properties Property="CONTROL.TRIGGER_POSITION" value="250"/>
-      <Properties Property="CONTROL.WINDOW_COUNT" value="2"/>
+      <Properties Property="CONTROL.TRIGGER_POSITION" value="7"/>
+      <Properties Property="CONTROL.WINDOW_COUNT" value="64"/>
       <Properties Property="CORE_REFRESH_RATE_MS" value="500"/>
     </Object>
     <Object name="design_1_i/ila_1" gui_info="">
@@ -47,9 +47,9 @@
     <Object name="design_1_i/axi_core_mig_0_mig_AWVALID" gui_info=""/>
     <Object name="design_1_i/axi_core_mig_0_mig_RLAST" gui_info=""/>
     <Object name="design_1_i/axi_core_mig_0_mig_RREADY" gui_info=""/>
-    <Object name="design_1_i/axi_core_mig_0_mig_RVALID" gui_info=""/>
+    <Object name="design_1_i/axi_core_mig_0_mig_RVALID" gui_info="Trigger Setup=0"/>
     <Object name="design_1_i/axi_core_mig_0_mig_WLAST" gui_info=""/>
-    <Object name="design_1_i/axi_core_mig_0_mig_WVALID" gui_info="Trigger Setup=0"/>
+    <Object name="design_1_i/axi_core_mig_0_mig_WVALID" gui_info=""/>
     <Object name="design_1_i/axi_core_mig_0_p_append" gui_info=""/>
     <Object name="design_1_i/axi_core_mig_0_p_i_data_valid" gui_info="Trigger Setup=0"/>
     <Object name="design_1_i/axi_core_mig_0_p_i_readM" gui_info=""/>
@@ -1488,7 +1488,7 @@
     <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
       <probeOptions Id="DebugProbeParams">
         <Option Id="CAPTURE_COMPARE_VALUE" value="eq1&apos;bX"/>
-        <Option Id="COMPARE_VALUE.0" value="eq1&apos;bX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq1&apos;b1"/>
         <Option Id="DISPLAY_AS_ENUM" value="1"/>
         <Option Id="DISPLAY_HINT" value=""/>
         <Option Id="DISPLAY_RADIX" value="HEX"/>
@@ -1499,7 +1499,7 @@
         <Option Id="NAME.CUSTOM" value=""/>
         <Option Id="NAME.SELECT" value="Long"/>
         <Option Id="SOURCE" value="netlist"/>
-        <Option Id="TRIGGER_COMPARE_VALUE" value="eq1&apos;bX"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq1&apos;b1"/>
         <Option Id="WAVEFORM_STYLE" value="Digital"/>
       </probeOptions>
       <nets>
@@ -1847,7 +1847,7 @@
     <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
       <probeOptions Id="DebugProbeParams">
         <Option Id="CAPTURE_COMPARE_VALUE" value="eq1&apos;bX"/>
-        <Option Id="COMPARE_VALUE.0" value="eq1&apos;b1"/>
+        <Option Id="COMPARE_VALUE.0" value="eq1&apos;bX"/>
         <Option Id="DISPLAY_AS_ENUM" value="1"/>
         <Option Id="DISPLAY_HINT" value=""/>
         <Option Id="DISPLAY_RADIX" value="HEX"/>
@@ -1858,7 +1858,7 @@
         <Option Id="NAME.CUSTOM" value=""/>
         <Option Id="NAME.SELECT" value="Long"/>
         <Option Id="SOURCE" value="netlist"/>
-        <Option Id="TRIGGER_COMPARE_VALUE" value="eq1&apos;b1"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq1&apos;bX"/>
         <Option Id="WAVEFORM_STYLE" value="Digital"/>
       </probeOptions>
       <nets>
@@ -1896,6 +1896,27 @@
         <Option Id="DISPLAY_VISIBILITY" value=""/>
         <Option Id="HW_ILA" value="hw_ila_3"/>
         <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe20[0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq1&apos;bX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_mig_0_p_block"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq1&apos;bX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq1&apos;bX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_3"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
         <Option Id="MAP" value="probe4[0]"/>
         <Option Id="NAME.CUSTOM" value=""/>
         <Option Id="NAME.SELECT" value="Long"/>
@@ -1905,6 +1926,99 @@
       </probeOptions>
       <nets>
         <net name="design_1_i/axi_core_mig_0_p_buffer_decrease"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq16&apos;hXXXX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq16&apos;hXXXX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_3"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe21[15:0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq16&apos;hXXXX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_mig_0_p_c_i_address[15]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_i_address[14]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_i_address[13]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_i_address[12]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_i_address[11]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_i_address[10]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_i_address[9]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_i_address[8]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_i_address[7]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_i_address[6]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_i_address[5]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_i_address[4]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_i_address[3]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_i_address[2]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_i_address[1]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_i_address[0]"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq1&apos;bX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq1&apos;bX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_3"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe23[0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq1&apos;bX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_mig_0_p_c_i_data_valid"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq16&apos;hXXXX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq16&apos;hXXXX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_3"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe22[15:0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq16&apos;hXXXX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_mig_0_p_c_t_cpu_i_data[15]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_t_cpu_i_data[14]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_t_cpu_i_data[13]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_t_cpu_i_data[12]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_t_cpu_i_data[11]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_t_cpu_i_data[10]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_t_cpu_i_data[9]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_t_cpu_i_data[8]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_t_cpu_i_data[7]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_t_cpu_i_data[6]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_t_cpu_i_data[5]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_t_cpu_i_data[4]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_t_cpu_i_data[3]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_t_cpu_i_data[2]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_t_cpu_i_data[1]"/>
+        <net name="design_1_i/axi_core_mig_0_p_c_t_cpu_i_data[0]"/>
       </nets>
     </probe>
     <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
@@ -2014,6 +2128,282 @@
     </probe>
     <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
       <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq256&apos;hXXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq256&apos;hXXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_3"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe19[255:0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq256&apos;hXXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX_XXXX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[255]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[254]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[253]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[252]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[251]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[250]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[249]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[248]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[247]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[246]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[245]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[244]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[243]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[242]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[241]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[240]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[239]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[238]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[237]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[236]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[235]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[234]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[233]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[232]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[231]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[230]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[229]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[228]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[227]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[226]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[225]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[224]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[223]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[222]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[221]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[220]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[219]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[218]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[217]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[216]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[215]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[214]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[213]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[212]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[211]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[210]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[209]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[208]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[207]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[206]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[205]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[204]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[203]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[202]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[201]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[200]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[199]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[198]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[197]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[196]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[195]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[194]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[193]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[192]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[191]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[190]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[189]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[188]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[187]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[186]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[185]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[184]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[183]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[182]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[181]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[180]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[179]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[178]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[177]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[176]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[175]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[174]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[173]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[172]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[171]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[170]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[169]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[168]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[167]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[166]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[165]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[164]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[163]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[162]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[161]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[160]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[159]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[158]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[157]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[156]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[155]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[154]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[153]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[152]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[151]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[150]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[149]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[148]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[147]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[146]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[145]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[144]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[143]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[142]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[141]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[140]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[139]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[138]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[137]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[136]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[135]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[134]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[133]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[132]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[131]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[130]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[129]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[128]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[127]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[126]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[125]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[124]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[123]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[122]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[121]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[120]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[119]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[118]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[117]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[116]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[115]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[114]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[113]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[112]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[111]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[110]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[109]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[108]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[107]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[106]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[105]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[104]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[103]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[102]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[101]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[100]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[99]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[98]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[97]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[96]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[95]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[94]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[93]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[92]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[91]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[90]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[89]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[88]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[87]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[86]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[85]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[84]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[83]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[82]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[81]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[80]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[79]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[78]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[77]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[76]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[75]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[74]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[73]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[72]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[71]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[70]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[69]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[68]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[67]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[66]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[65]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[64]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[63]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[62]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[61]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[60]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[59]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[58]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[57]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[56]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[55]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[54]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[53]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[52]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[51]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[50]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[49]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[48]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[47]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[46]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[45]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[44]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[43]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[42]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[41]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[40]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[39]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[38]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[37]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[36]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[35]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[34]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[33]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[32]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[31]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[30]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[29]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[28]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[27]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[26]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[25]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[24]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[23]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[22]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[21]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[20]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[19]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[18]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[17]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[16]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[15]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[14]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[13]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[12]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[11]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[10]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[9]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[8]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[7]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[6]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[5]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[4]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[3]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[2]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[1]"/>
+        <net name="design_1_i/axi_core_mig_0_p_data_bank[0]"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
         <Option Id="CAPTURE_COMPARE_VALUE" value="eq16&apos;hXXXX"/>
         <Option Id="COMPARE_VALUE.0" value="eq16&apos;hXXXX"/>
         <Option Id="DISPLAY_AS_ENUM" value="1"/>
@@ -2072,6 +2462,27 @@
       <nets>
         <net name="design_1_i/axi_core_mig_0_p_four_word[1]"/>
         <net name="design_1_i/axi_core_mig_0_p_four_word[0]"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq1&apos;bX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq1&apos;bX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_3"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe18[0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq1&apos;bX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_mig_0_p_hit"/>
       </nets>
     </probe>
     <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
@@ -2198,6 +2609,28 @@
       </probeOptions>
       <nets>
         <net name="design_1_i/axi_core_mig_0_p_i_readM"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq2&apos;hX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq2&apos;hX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_3"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe17[1:0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq2&apos;hX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_mig_0_p_ls[1]"/>
+        <net name="design_1_i/axi_core_mig_0_p_ls[0]"/>
       </nets>
     </probe>
     <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">

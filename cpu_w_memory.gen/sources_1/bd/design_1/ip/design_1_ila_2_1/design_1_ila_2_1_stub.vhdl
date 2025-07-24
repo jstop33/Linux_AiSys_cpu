@@ -2,7 +2,7 @@
 -- Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
--- Date        : Thu Jul 24 15:57:17 2025
+-- Date        : Thu Jul 24 17:03:27 2025
 -- Host        : fpgatest running 64-bit Ubuntu 20.04.6 LTS
 -- Command     : write_vhdl -force -mode synth_stub -rename_top design_1_ila_2_1 -prefix
 --               design_1_ila_2_1_ design_1_ila_2_1_stub.vhdl
@@ -32,7 +32,14 @@ entity design_1_ila_2_1 is
     probe13 : in STD_LOGIC_VECTOR ( 63 downto 0 );
     probe14 : in STD_LOGIC_VECTOR ( 63 downto 0 );
     probe15 : in STD_LOGIC_VECTOR ( 0 to 0 );
-    probe16 : in STD_LOGIC_VECTOR ( 0 to 0 )
+    probe16 : in STD_LOGIC_VECTOR ( 0 to 0 );
+    probe17 : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    probe18 : in STD_LOGIC_VECTOR ( 0 to 0 );
+    probe19 : in STD_LOGIC_VECTOR ( 255 downto 0 );
+    probe20 : in STD_LOGIC_VECTOR ( 0 to 0 );
+    probe21 : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    probe22 : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    probe23 : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
 
 end design_1_ila_2_1;
@@ -41,7 +48,7 @@ architecture stub of design_1_ila_2_1 is
 attribute syn_black_box : boolean;
 attribute black_box_pad_pin : string;
 attribute syn_black_box of stub : architecture is true;
-attribute black_box_pad_pin of stub : architecture is "clk,probe0[15:0],probe1[0:0],probe2[15:0],probe3[2:0],probe4[0:0],probe5[0:0],probe6[63:0],probe7[0:0],probe8[0:0],probe9[15:0],probe10[0:0],probe11[1:0],probe12[1:0],probe13[63:0],probe14[63:0],probe15[0:0],probe16[0:0]";
+attribute black_box_pad_pin of stub : architecture is "clk,probe0[15:0],probe1[0:0],probe2[15:0],probe3[2:0],probe4[0:0],probe5[0:0],probe6[63:0],probe7[0:0],probe8[0:0],probe9[15:0],probe10[0:0],probe11[1:0],probe12[1:0],probe13[63:0],probe14[63:0],probe15[0:0],probe16[0:0],probe17[1:0],probe18[0:0],probe19[255:0],probe20[0:0],probe21[15:0],probe22[15:0],probe23[0:0]";
 attribute X_CORE_INFO : string;
 attribute X_CORE_INFO of stub : architecture is "ila,Vivado 2023.2";
 begin

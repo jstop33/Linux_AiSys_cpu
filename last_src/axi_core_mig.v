@@ -108,7 +108,14 @@ module axi_core_mig (
     output [63:0] p_i_data,
     output [63:0] p_d_data,
     output p_i_data_valid,
-    output p_d_data_valid
+    output p_d_data_valid,
+    output [1:0] p_ls,
+    output p_hit,
+    output [16*`WORD_SIZE - 1:0] p_data_bank,
+    output p_block, 
+    output [`WORD_SIZE-1:0] p_c_i_address,
+    output [`WORD_SIZE-1:0] p_c_t_cpu_i_data,
+    output p_c_i_data_valid
         );
     
     
@@ -187,7 +194,7 @@ module axi_core_mig (
 
 	// instantiate the unit under test
 	cpu UUT (clk, mem_ready, i_readM, i_writeM, i_address, t_cpu_i_data, f_cpu_i_data, i_data_valid, d_readM, d_writeM, d_address, t_cpu_d_data,f_cpu_d_data, 
-	d_data_valid, num_inst, output_port,output_valid, is_halted,  p_next_inc);
+	d_data_valid, num_inst, output_port,output_valid, is_halted,  p_next_inc, p_ls,p_hit,p_data_bank,p_block,p_c_i_address,p_c_t_cpu_i_data,p_c_i_data_valid);
 	
 	
 	Memory_axi NUUT(clk, reset_n, i_readM, i_writeM, i_address, f_cpu_i_data, t_cpu_i_data, i_data_valid, d_readM, d_writeM, d_address, 
@@ -224,7 +231,7 @@ module axi_core_mig (
     assign p_w_mem_data = w_mem_data;
     assign p_w_mem_data_valid = w_mem_data_valid;
     assign p_mem_ready = mem_ready;
-    assign p_i_readM = i_readM;
+    assign p_i_readM = i_readM; 
     assign p_i_data = t_cpu_i_data;
     assign p_d_data = t_cpu_d_data;
     assign p_i_data_valid = i_data_valid;
