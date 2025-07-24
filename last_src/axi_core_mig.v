@@ -20,6 +20,7 @@
 //////////////////////////////////////////////////////////////////////////////////
 `define NUM_TEST 58
 `define WORD_SIZE 16
+`define READ_MAX 4
 
     
 module axi_core_mig (
@@ -264,7 +265,7 @@ module axi_core_mig (
                     if(concat) begin 
                         next_w_mem_data_valid = 1;
                         next_w_mem_data = { uart_rdata[7:0],w_mem_data[7:0]};
-                        if(num_of_read == 16'hd7) begin 
+                        if(num_of_read == `READ_MAX - 1) begin 
                             next_state = IDLE;
                             next_num_of_read = 16'h0;
                         end

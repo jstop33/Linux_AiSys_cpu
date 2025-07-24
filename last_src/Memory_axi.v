@@ -3,6 +3,7 @@
 `define MEMORY_SIZE 256	//	size of memory is 2^8 words (reduced size)
 `define WORD_SIZE 16	//	instead of 2^16 words to reduce memory
 `define NUM_TEST 58
+`define FILL_MAX 1
 			//	requirements in the Active-HDL simulator 
 
 module Memory_axi (input clk, 
@@ -336,7 +337,7 @@ module Memory_axi (input clk,
                 next_mem_data[4*`WORD_SIZE - 1: 3*`WORD_SIZE] = w_mem_data;
                 next_four_word = 2'b00;
                 next_append = 1;
-                if (fill < 16'd53) begin 
+                if (fill < `FILL_MAX - 1) begin 
                     next_fill = fill + 1;                  
                 end
                 else begin 
@@ -403,7 +404,7 @@ module Memory_axi (input clk,
           r_araddr = BASE_ADDR + 2*d_address;
       end  
 
-      r_awid = 2'h0; 
+      r_awid = 4'b0000; 
       r_awlen = 8'h0;
       r_awsize = 3'h03; // 8bytes (64bit data_width)
       r_awburst = 2'h01; // incrementing burst
@@ -414,7 +415,7 @@ module Memory_axi (input clk,
       
 
       
-      r_arid =  2'b00;
+      r_arid =  4'b0000;
       
       r_arlen = 8'h0;
       r_arsize = 3'h03;

@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-| Date         : Wed Jul 23 17:16:40 2025
+| Date         : Thu Jul 24 10:11:50 2025
 | Host         : fpgatest running 64-bit Ubuntu 20.04.6 LTS
 | Command      : report_utilization -file design_1_axi_core_mig_0_0_utilization_synth.rpt -pb design_1_axi_core_mig_0_0_utilization_synth.pb
 | Design       : design_1_axi_core_mig_0_0
@@ -31,14 +31,14 @@ Table of Contents
 +----------------------------+------+-------+------------+-----------+-------+
 |          Site Type         | Used | Fixed | Prohibited | Available | Util% |
 +----------------------------+------+-------+------------+-----------+-------+
-| Slice LUTs*                | 6290 |     0 |          0 |     63400 |  9.92 |
-|   LUT as Logic             | 6186 |     0 |          0 |     63400 |  9.76 |
+| Slice LUTs*                | 5927 |     0 |          0 |     63400 |  9.35 |
+|   LUT as Logic             | 5823 |     0 |          0 |     63400 |  9.18 |
 |   LUT as Memory            |  104 |     0 |          0 |     19000 |  0.55 |
 |     LUT as Distributed RAM |  104 |     0 |            |           |       |
 |     LUT as Shift Register  |    0 |     0 |            |           |       |
-| Slice Registers            | 6213 |     0 |          0 |    126800 |  4.90 |
-|   Register as Flip Flop    | 5894 |     0 |          0 |    126800 |  4.65 |
-|   Register as Latch        |  319 |     0 |          0 |    126800 |  0.25 |
+| Slice Registers            | 5834 |     0 |          0 |    126800 |  4.60 |
+|   Register as Flip Flop    | 5527 |     0 |          0 |    126800 |  4.36 |
+|   Register as Latch        |  307 |     0 |          0 |    126800 |  0.24 |
 | F7 Muxes                   |    2 |     0 |          0 |     31700 | <0.01 |
 | F8 Muxes                   |    0 |     0 |          0 |     15850 |  0.00 |
 +----------------------------+------+-------+------------+-----------+-------+
@@ -59,9 +59,9 @@ Warning! LUT value is adjusted to account for LUT combining.
 | 0     |            _ |       Reset |            - |
 | 0     |          Yes |           - |            - |
 | 0     |          Yes |           - |          Set |
-| 319   |          Yes |           - |        Reset |
+| 307   |          Yes |           - |        Reset |
 | 1     |          Yes |         Set |            - |
-| 5893  |          Yes |       Reset |            - |
+| 5526  |          Yes |       Reset |            - |
 +-------+--------------+-------------+--------------+
 
 
@@ -150,13 +150,13 @@ Warning! LUT value is adjusted to account for LUT combining.
 +----------+------+---------------------+
 | Ref Name | Used | Functional Category |
 +----------+------+---------------------+
-| FDRE     | 5893 |        Flop & Latch |
-| LUT5     | 4249 |                 LUT |
-| LUT6     | 1319 |                 LUT |
-| LUT4     |  476 |                 LUT |
-| LDCE     |  319 |        Flop & Latch |
-| LUT3     |  178 |                 LUT |
-| LUT2     |  106 |                 LUT |
+| FDRE     | 5526 |        Flop & Latch |
+| LUT5     | 3892 |                 LUT |
+| LUT6     | 1331 |                 LUT |
+| LUT4     |  451 |                 LUT |
+| LDCE     |  307 |        Flop & Latch |
+| LUT3     |  182 |                 LUT |
+| LUT2     |  114 |                 LUT |
 | RAMS32   |  104 |  Distributed Memory |
 | CARRY4   |   36 |          CarryLogic |
 | LUT1     |   20 |                 LUT |

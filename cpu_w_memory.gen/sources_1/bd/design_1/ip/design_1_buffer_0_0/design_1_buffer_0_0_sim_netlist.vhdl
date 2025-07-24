@@ -2,10 +2,10 @@
 -- Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
--- Date        : Wed Jul 23 17:16:00 2025
+-- Date        : Wed Jul 23 17:15:59 2025
 -- Host        : fpgatest running 64-bit Ubuntu 20.04.6 LTS
--- Command     : write_vhdl -force -mode funcsim
---               /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_buffer_0_0/design_1_buffer_0_0_sim_netlist.vhdl
+-- Command     : write_vhdl -force -mode funcsim -rename_top design_1_buffer_0_0 -prefix
+--               design_1_buffer_0_0_ design_1_buffer_0_0_sim_netlist.vhdl
 -- Design      : design_1_buffer_0_0
 -- Purpose     : This VHDL netlist is a functional simulation representation of the design and should not be modified or
 --               synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -20,8 +20,6 @@ entity design_1_buffer_0_0_buffer is
     buf_clk2 : out STD_LOGIC;
     clk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_buffer_0_0_buffer : entity is "buffer";
 end design_1_buffer_0_0_buffer;
 
 architecture STRUCTURE of design_1_buffer_0_0_buffer is
