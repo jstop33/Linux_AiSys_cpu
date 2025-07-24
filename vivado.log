@@ -1,0 +1,524 @@
+#-----------------------------------------------------------
+# Vivado v2023.2 (64-bit)
+# SW Build 4029153 on Fri Oct 13 20:13:54 MDT 2023
+# IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+# SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+# Start of session at: Wed Jul 23 16:16:30 2025
+# Process ID: 206268
+# Current directory: /home/jstop33/Desktop/cpu_w_memory
+# Command line: vivado
+# Log file: /home/jstop33/Desktop/cpu_w_memory/vivado.log
+# Journal file: /home/jstop33/Desktop/cpu_w_memory/vivado.jou
+# Running On: fpgatest, OS: Linux, CPU Frequency: 2500.000 MHz, CPU Physical cores: 14, Host memory: 16435 MB
+#-----------------------------------------------------------
+start_gui
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vek280_es:part0:1.0 available at /tools/Xilinx/Vivado/2023.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vek280/es/rev_a/1.0/board.xml as part xcve2802-vsvh1760-2lp-e-s-es1 specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vek280_es:part0:1.1 available at /tools/Xilinx/Vivado/2023.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vek280/es/rev_a/1.1/board.xml as part xcve2802-vsvh1760-2lp-e-s-es1 specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vek280_es_revb:part0:1.0 available at /tools/Xilinx/Vivado/2023.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vek280/es/rev_b/1.0/board.xml as part xcve2802-vsvh1760-2mp-e-s-es1 specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vek280_es_revb:part0:1.1 available at /tools/Xilinx/Vivado/2023.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vek280/es/rev_b/1.1/board.xml as part xcve2802-vsvh1760-2mp-e-s-es1 specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vhk158_es:part0:1.0 available at /tools/Xilinx/Vivado/2023.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vhk158/es/1.0/board.xml as part xcvh1582-vsva3697-2mp-e-s-es1 specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vhk158_es:part0:1.1 available at /tools/Xilinx/Vivado/2023.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vhk158/es/1.1/board.xml as part xcvh1582-vsva3697-2mp-e-s-es1 specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu208ld:part0:2.0 available at /tools/Xilinx/Vivado/2023.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu208ld/production/2.0/board.xml as part xczu58dr-fsvg1517-2-i specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu216ld:part0:2.0 available at /tools/Xilinx/Vivado/2023.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu216ld/production/2.0/board.xml as part xczu59dr-ffvf1760-2-i specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu670:part0:2.0 available at /tools/Xilinx/Vivado/2023.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu670/2.0/board.xml as part xczu67dr-fsve1156-2-i specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu670ld:part0:1.0 available at /tools/Xilinx/Vivado/2023.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu670ld/1.0/board.xml as part xczu57dr-fsve1156-2-i specified in board_part file is either invalid or not available
+open_project /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.xpr
+Scanning sources...
+Finished scanning sources
+WARNING: [Project 1-509] GeneratedRun file for 'design_1_axi_core_mig_0_0_synth_1' not found
+WARNING: [Project 1-509] GeneratedRun file for 'design_1_ila_2_1_synth_1' not found
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/tools/Xilinx/Vivado/2023.2/data/ip'.
+update_compile_order -fileset sources_1
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:]
+reset_target all [get_files  /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/bd/design_1/design_1.bd]
+export_ip_user_files -of_objects  [get_files  /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/bd/design_1/design_1.bd] -sync -no_script -force -quiet
+delete_ip_run [get_files -of_objects [get_fileset sources_1] /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/bd/design_1/design_1.bd]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:]
+generate_target all [get_files  /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/bd/design_1/design_1.bd]
+INFO: [xilinx.com:ip:ila:6.2-6] /ila_0: AMD recommends using the System ILA IP in IP Integrator. The System ILA IP is functionally equivalent to an ILA and offers additional benefits in debugging interfaces both within IP Integrator and the Hardware Manager. Consult the Programming and Debug User Guide UG908 for further details.
+INFO: [xilinx.com:ip:ila:6.2-6] /ila_1: AMD recommends using the System ILA IP in IP Integrator. The System ILA IP is functionally equivalent to an ILA and offers additional benefits in debugging interfaces both within IP Integrator and the Hardware Manager. Consult the Programming and Debug User Guide UG908 for further details.
+INFO: [xilinx.com:ip:ila:6.2-6] /ila_2: AMD recommends using the System ILA IP in IP Integrator. The System ILA IP is functionally equivalent to an ILA and offers additional benefits in debugging interfaces both within IP Integrator and the Hardware Manager. Consult the Programming and Debug User Guide UG908 for further details.
+INFO: [BD 41-1662] The design 'design_1.bd' is already validated. Therefore parameter propagation will not be re-run.
+Verilog Output written to : /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v
+Verilog Output written to : /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/sim/design_1.v
+Verilog Output written to : /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v
+INFO: [BD 41-1029] Generation completed for the IP Integrator block axi_core_mig_0 .
+INFO: [Device 21-403] Loading part xc7a100tcsg324-1
+INFO: [BD 41-1029] Generation completed for the IP Integrator block mig_7series_0 .
+WARNING: [IP_Flow 19-4994] Overwriting existing constraint file '/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0_ooc.xdc'
+INFO: [BD 41-1029] Generation completed for the IP Integrator block axi_uartlite_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block clk_wiz_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block buffer_0 .
+WARNING: [IP_Flow 19-4994] Overwriting existing constraint file '/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/design_1_ila_0_0_ooc.xdc'
+INFO: [BD 41-1029] Generation completed for the IP Integrator block ila_0 .
+WARNING: [IP_Flow 19-4994] Overwriting existing constraint file '/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_1_1/design_1_ila_1_1_ooc.xdc'
+INFO: [BD 41-1029] Generation completed for the IP Integrator block ila_1 .
+WARNING: [IP_Flow 19-4994] Overwriting existing constraint file '/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_2_1/design_1_ila_2_1_ooc.xdc'
+INFO: [BD 41-1029] Generation completed for the IP Integrator block ila_2 .
+Exporting to file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/hw_handoff/design_1.hwh
+Generated Hardware Definition File /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.hwdef
+generate_target: Time (s): cpu = 00:00:19 ; elapsed = 00:00:17 . Memory (MB): peak = 8889.930 ; gain = 363.520 ; free physical = 7737 ; free virtual = 13142
+catch { config_ip_cache -export [get_ips -all design_1_axi_core_mig_0_0] }
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: design_1_axi_core_mig_0_0
+INFO: [IP_Flow 19-6922] IPCACHE: Exporting cached entry aec15e941d2c0bc5 to dir: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_core_mig_0_0
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/e/aec15e941d2c0bc5/design_1_axi_core_mig_0_0_sim_netlist.vhdl to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_core_mig_0_0/design_1_axi_core_mig_0_0_sim_netlist.vhdl.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_core_mig_0_0/design_1_axi_core_mig_0_0_sim_netlist.vhdl
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/e/aec15e941d2c0bc5/design_1_axi_core_mig_0_0_sim_netlist.v to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_core_mig_0_0/design_1_axi_core_mig_0_0_sim_netlist.v.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_core_mig_0_0/design_1_axi_core_mig_0_0_sim_netlist.v
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/e/aec15e941d2c0bc5/design_1_axi_core_mig_0_0.dcp to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_core_mig_0_0/design_1_axi_core_mig_0_0.dcp.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_core_mig_0_0/design_1_axi_core_mig_0_0.dcp
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/e/aec15e941d2c0bc5/design_1_axi_core_mig_0_0_stub.v to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_core_mig_0_0/design_1_axi_core_mig_0_0_stub.v.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_core_mig_0_0/design_1_axi_core_mig_0_0_stub.v
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/e/aec15e941d2c0bc5/design_1_axi_core_mig_0_0_stub.vhdl to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_core_mig_0_0/design_1_axi_core_mig_0_0_stub.vhdl.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_core_mig_0_0/design_1_axi_core_mig_0_0_stub.vhdl
+INFO: [IP_Flow 19-4993] Using cached IP synthesis design for IP design_1_axi_core_mig_0_0, cache-ID = aec15e941d2c0bc5; cache size = 62.796 MB.
+catch { config_ip_cache -export [get_ips -all design_1_axi_uartlite_0_0] }
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: design_1_axi_uartlite_0_0
+INFO: [IP_Flow 19-6922] IPCACHE: Exporting cached entry 7ac9ed92138128a1 to dir: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/7/a/7ac9ed92138128a1/design_1_axi_uartlite_0_0_stub.v to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0_stub.v.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0_stub.v
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/7/a/7ac9ed92138128a1/design_1_axi_uartlite_0_0_sim_netlist.vhdl to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0_sim_netlist.vhdl.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0_sim_netlist.vhdl
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/7/a/7ac9ed92138128a1/design_1_axi_uartlite_0_0.dcp to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0.dcp.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0.dcp
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/7/a/7ac9ed92138128a1/design_1_axi_uartlite_0_0_sim_netlist.v to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0_sim_netlist.v.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0_sim_netlist.v
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/7/a/7ac9ed92138128a1/design_1_axi_uartlite_0_0_stub.vhdl to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0_stub.vhdl.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0_stub.vhdl
+INFO: [IP_Flow 19-4993] Using cached IP synthesis design for IP design_1_axi_uartlite_0_0, cache-ID = 7ac9ed92138128a1; cache size = 62.796 MB.
+catch { config_ip_cache -export [get_ips -all design_1_clk_wiz_0_1] }
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: design_1_clk_wiz_0_1
+INFO: [IP_Flow 19-6922] IPCACHE: Exporting cached entry 29994dee2e4fa04f to dir: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_1
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/2/9/29994dee2e4fa04f/design_1_clk_wiz_0_1_stub.vhdl to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1_stub.vhdl.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1_stub.vhdl
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/2/9/29994dee2e4fa04f/design_1_clk_wiz_0_1_stub.v to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1_stub.v.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1_stub.v
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/2/9/29994dee2e4fa04f/design_1_clk_wiz_0_1.dcp to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1.dcp.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1.dcp
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/2/9/29994dee2e4fa04f/design_1_clk_wiz_0_1_sim_netlist.vhdl to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1_sim_netlist.vhdl.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1_sim_netlist.vhdl
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/2/9/29994dee2e4fa04f/design_1_clk_wiz_0_1_sim_netlist.v to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1_sim_netlist.v.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1_sim_netlist.v
+INFO: [IP_Flow 19-4993] Using cached IP synthesis design for IP design_1_clk_wiz_0_1, cache-ID = 29994dee2e4fa04f; cache size = 62.796 MB.
+catch { config_ip_cache -export [get_ips -all design_1_buffer_0_0] }
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: design_1_buffer_0_0
+INFO: [IP_Flow 19-6922] IPCACHE: Exporting cached entry 8d1929b71de0d173 to dir: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_buffer_0_0
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/8/d/8d1929b71de0d173/design_1_buffer_0_0_stub.vhdl to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_buffer_0_0/design_1_buffer_0_0_stub.vhdl.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_buffer_0_0/design_1_buffer_0_0_stub.vhdl
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/8/d/8d1929b71de0d173/design_1_buffer_0_0_stub.v to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_buffer_0_0/design_1_buffer_0_0_stub.v.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_buffer_0_0/design_1_buffer_0_0_stub.v
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/8/d/8d1929b71de0d173/design_1_buffer_0_0_sim_netlist.v to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_buffer_0_0/design_1_buffer_0_0_sim_netlist.v.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_buffer_0_0/design_1_buffer_0_0_sim_netlist.v
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/8/d/8d1929b71de0d173/design_1_buffer_0_0_sim_netlist.vhdl to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_buffer_0_0/design_1_buffer_0_0_sim_netlist.vhdl.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_buffer_0_0/design_1_buffer_0_0_sim_netlist.vhdl
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/8/d/8d1929b71de0d173/design_1_buffer_0_0.dcp to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_buffer_0_0/design_1_buffer_0_0.dcp.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_buffer_0_0/design_1_buffer_0_0.dcp
+INFO: [IP_Flow 19-4993] Using cached IP synthesis design for IP design_1_buffer_0_0, cache-ID = 8d1929b71de0d173; cache size = 62.796 MB.
+catch { config_ip_cache -export [get_ips -all design_1_ila_0_0] }
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: design_1_ila_0_0
+INFO: [IP_Flow 19-6922] IPCACHE: Exporting cached entry a5e9d2d0d98aa493 to dir: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/5/a5e9d2d0d98aa493/design_1_ila_0_0_sim_netlist.vhdl to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/design_1_ila_0_0_sim_netlist.vhdl.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/design_1_ila_0_0_sim_netlist.vhdl
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/5/a5e9d2d0d98aa493/design_1_ila_0_0_sim_netlist.v to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/design_1_ila_0_0_sim_netlist.v.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/design_1_ila_0_0_sim_netlist.v
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/5/a5e9d2d0d98aa493/design_1_ila_0_0.dcp to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/design_1_ila_0_0.dcp.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/design_1_ila_0_0.dcp
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/5/a5e9d2d0d98aa493/design_1_ila_0_0_stub.vhdl to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/design_1_ila_0_0_stub.vhdl.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/design_1_ila_0_0_stub.vhdl
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/5/a5e9d2d0d98aa493/design_1_ila_0_0_stub.v to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/design_1_ila_0_0_stub.v.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/design_1_ila_0_0_stub.v
+INFO: [IP_Flow 19-4993] Using cached IP synthesis design for IP design_1_ila_0_0, cache-ID = a5e9d2d0d98aa493; cache size = 62.796 MB.
+catch { config_ip_cache -export [get_ips -all design_1_ila_1_1] }
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: design_1_ila_1_1
+INFO: [IP_Flow 19-6922] IPCACHE: Exporting cached entry a2565283470493f9 to dir: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_1_1
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/2/a2565283470493f9/design_1_ila_1_1_sim_netlist.vhdl to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_1_1/design_1_ila_1_1_sim_netlist.vhdl.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_1_1/design_1_ila_1_1_sim_netlist.vhdl
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/2/a2565283470493f9/design_1_ila_1_1.dcp to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_1_1/design_1_ila_1_1.dcp.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_1_1/design_1_ila_1_1.dcp
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/2/a2565283470493f9/design_1_ila_1_1_sim_netlist.v to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_1_1/design_1_ila_1_1_sim_netlist.v.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_1_1/design_1_ila_1_1_sim_netlist.v
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/2/a2565283470493f9/design_1_ila_1_1_stub.v to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_1_1/design_1_ila_1_1_stub.v.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_1_1/design_1_ila_1_1_stub.v
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/2/a2565283470493f9/design_1_ila_1_1_stub.vhdl to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_1_1/design_1_ila_1_1_stub.vhdl.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_1_1/design_1_ila_1_1_stub.vhdl
+INFO: [IP_Flow 19-4993] Using cached IP synthesis design for IP design_1_ila_1_1, cache-ID = a2565283470493f9; cache size = 62.796 MB.
+catch { config_ip_cache -export [get_ips -all design_1_ila_2_1] }
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: design_1_ila_2_1
+INFO: [IP_Flow 19-6922] IPCACHE: Exporting cached entry e7c7d4a45888b797 to dir: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_2_1
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/e/7/e7c7d4a45888b797/design_1_ila_2_1_stub.vhdl to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_2_1/design_1_ila_2_1_stub.vhdl.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_2_1/design_1_ila_2_1_stub.vhdl
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/e/7/e7c7d4a45888b797/design_1_ila_2_1_sim_netlist.vhdl to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_2_1/design_1_ila_2_1_sim_netlist.vhdl.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_2_1/design_1_ila_2_1_sim_netlist.vhdl
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/e/7/e7c7d4a45888b797/design_1_ila_2_1_stub.v to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_2_1/design_1_ila_2_1_stub.v.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_2_1/design_1_ila_2_1_stub.v
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/e/7/e7c7d4a45888b797/design_1_ila_2_1.dcp to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_2_1/design_1_ila_2_1.dcp.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_2_1/design_1_ila_2_1.dcp
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/e/7/e7c7d4a45888b797/design_1_ila_2_1_sim_netlist.v to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_2_1/design_1_ila_2_1_sim_netlist.v.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_2_1/design_1_ila_2_1_sim_netlist.v
+INFO: [IP_Flow 19-4993] Using cached IP synthesis design for IP design_1_ila_2_1, cache-ID = e7c7d4a45888b797; cache size = 62.796 MB.
+export_ip_user_files -of_objects [get_files /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/bd/design_1/design_1.bd] -no_script -sync -force -quiet
+create_ip_run [get_files -of_objects [get_fileset sources_1] /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/bd/design_1/design_1.bd]
+launch_runs design_1_mig_7series_0_0_synth_1 -jobs 20
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:]
+[Wed Jul 23 16:27:34 2025] Launched design_1_mig_7series_0_0_synth_1...
+Run output will be captured here: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/design_1_mig_7series_0_0_synth_1/runme.log
+export_simulation -of_objects [get_files /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/bd/design_1/design_1.bd] -directory /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.ip_user_files/sim_scripts -ip_user_files_dir /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.ip_user_files -ipstatic_source_dir /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.ip_user_files/ipstatic -lib_map_path [list {modelsim=/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/compile_simlib/modelsim} {questa=/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/compile_simlib/questa} {xcelium=/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/compile_simlib/xcelium} {vcs=/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/compile_simlib/vcs} {riviera=/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/compile_simlib/riviera}] -use_ip_compiled_libs -force -quiet
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:]
+reset_run synth_1
+INFO: [Project 1-1161] Replacing file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/utils_1/imports/synth_1/design_1_wrapper.dcp with file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/synth_1/design_1_wrapper.dcp
+launch_runs synth_1 -jobs 20
+[Wed Jul 23 16:29:36 2025] Launched synth_1...
+Run output will be captured here: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/synth_1/runme.log
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:]
+launch_runs impl_1 -jobs 20
+[Wed Jul 23 16:30:19 2025] Launched impl_1...
+Run output will be captured here: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/impl_1/runme.log
+reset_run impl_1
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:]
+reset_target all [get_files  /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/bd/design_1/design_1.bd]
+export_ip_user_files -of_objects  [get_files  /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/bd/design_1/design_1.bd] -sync -no_script -force -quiet
+delete_ip_run [get_files -of_objects [get_fileset sources_1] /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/bd/design_1/design_1.bd]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:]
+reset_target all [get_files  /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/bd/design_1/design_1.bd]
+export_ip_user_files -of_objects  [get_files  /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/bd/design_1/design_1.bd] -sync -no_script -force -quiet
+generate_target all [get_files  /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/bd/design_1/design_1.bd]
+INFO: [xilinx.com:ip:ila:6.2-6] /ila_0: AMD recommends using the System ILA IP in IP Integrator. The System ILA IP is functionally equivalent to an ILA and offers additional benefits in debugging interfaces both within IP Integrator and the Hardware Manager. Consult the Programming and Debug User Guide UG908 for further details.
+INFO: [xilinx.com:ip:ila:6.2-6] /ila_1: AMD recommends using the System ILA IP in IP Integrator. The System ILA IP is functionally equivalent to an ILA and offers additional benefits in debugging interfaces both within IP Integrator and the Hardware Manager. Consult the Programming and Debug User Guide UG908 for further details.
+INFO: [xilinx.com:ip:ila:6.2-6] /ila_2: AMD recommends using the System ILA IP in IP Integrator. The System ILA IP is functionally equivalent to an ILA and offers additional benefits in debugging interfaces both within IP Integrator and the Hardware Manager. Consult the Programming and Debug User Guide UG908 for further details.
+INFO: [BD 41-1662] The design 'design_1.bd' is already validated. Therefore parameter propagation will not be re-run.
+Verilog Output written to : /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v
+Verilog Output written to : /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/sim/design_1.v
+Verilog Output written to : /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v
+INFO: [BD 41-1029] Generation completed for the IP Integrator block axi_core_mig_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block mig_7series_0 .
+WARNING: [IP_Flow 19-4994] Overwriting existing constraint file '/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0_ooc.xdc'
+INFO: [BD 41-1029] Generation completed for the IP Integrator block axi_uartlite_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block clk_wiz_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block buffer_0 .
+WARNING: [IP_Flow 19-4994] Overwriting existing constraint file '/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/design_1_ila_0_0_ooc.xdc'
+INFO: [BD 41-1029] Generation completed for the IP Integrator block ila_0 .
+WARNING: [IP_Flow 19-4994] Overwriting existing constraint file '/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_1_1/design_1_ila_1_1_ooc.xdc'
+INFO: [BD 41-1029] Generation completed for the IP Integrator block ila_1 .
+WARNING: [IP_Flow 19-4994] Overwriting existing constraint file '/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_2_1/design_1_ila_2_1_ooc.xdc'
+INFO: [BD 41-1029] Generation completed for the IP Integrator block ila_2 .
+Exporting to file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/hw_handoff/design_1.hwh
+Generated Hardware Definition File /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.hwdef
+generate_target: Time (s): cpu = 00:00:16 ; elapsed = 00:00:15 . Memory (MB): peak = 9336.301 ; gain = 63.738 ; free physical = 7393 ; free virtual = 12728
+catch { config_ip_cache -export [get_ips -all design_1_axi_core_mig_0_0] }
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: design_1_axi_core_mig_0_0
+INFO: [IP_Flow 19-6922] IPCACHE: Exporting cached entry aec15e941d2c0bc5 to dir: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_core_mig_0_0
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/e/aec15e941d2c0bc5/design_1_axi_core_mig_0_0_sim_netlist.vhdl to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_core_mig_0_0/design_1_axi_core_mig_0_0_sim_netlist.vhdl.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_core_mig_0_0/design_1_axi_core_mig_0_0_sim_netlist.vhdl
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/e/aec15e941d2c0bc5/design_1_axi_core_mig_0_0_sim_netlist.v to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_core_mig_0_0/design_1_axi_core_mig_0_0_sim_netlist.v.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_core_mig_0_0/design_1_axi_core_mig_0_0_sim_netlist.v
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/e/aec15e941d2c0bc5/design_1_axi_core_mig_0_0.dcp to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_core_mig_0_0/design_1_axi_core_mig_0_0.dcp.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_core_mig_0_0/design_1_axi_core_mig_0_0.dcp
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/e/aec15e941d2c0bc5/design_1_axi_core_mig_0_0_stub.v to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_core_mig_0_0/design_1_axi_core_mig_0_0_stub.v.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_core_mig_0_0/design_1_axi_core_mig_0_0_stub.v
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/e/aec15e941d2c0bc5/design_1_axi_core_mig_0_0_stub.vhdl to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_core_mig_0_0/design_1_axi_core_mig_0_0_stub.vhdl.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_core_mig_0_0/design_1_axi_core_mig_0_0_stub.vhdl
+INFO: [IP_Flow 19-4993] Using cached IP synthesis design for IP design_1_axi_core_mig_0_0, cache-ID = aec15e941d2c0bc5; cache size = 62.796 MB.
+catch { config_ip_cache -export [get_ips -all design_1_axi_uartlite_0_0] }
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: design_1_axi_uartlite_0_0
+INFO: [IP_Flow 19-6922] IPCACHE: Exporting cached entry 7ac9ed92138128a1 to dir: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/7/a/7ac9ed92138128a1/design_1_axi_uartlite_0_0_stub.v to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0_stub.v.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0_stub.v
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/7/a/7ac9ed92138128a1/design_1_axi_uartlite_0_0_sim_netlist.vhdl to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0_sim_netlist.vhdl.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0_sim_netlist.vhdl
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/7/a/7ac9ed92138128a1/design_1_axi_uartlite_0_0.dcp to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0.dcp.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0.dcp
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/7/a/7ac9ed92138128a1/design_1_axi_uartlite_0_0_sim_netlist.v to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0_sim_netlist.v.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0_sim_netlist.v
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/7/a/7ac9ed92138128a1/design_1_axi_uartlite_0_0_stub.vhdl to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0_stub.vhdl.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0_stub.vhdl
+INFO: [IP_Flow 19-4993] Using cached IP synthesis design for IP design_1_axi_uartlite_0_0, cache-ID = 7ac9ed92138128a1; cache size = 62.796 MB.
+catch { config_ip_cache -export [get_ips -all design_1_clk_wiz_0_1] }
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: design_1_clk_wiz_0_1
+INFO: [IP_Flow 19-6922] IPCACHE: Exporting cached entry 29994dee2e4fa04f to dir: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_1
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/2/9/29994dee2e4fa04f/design_1_clk_wiz_0_1_stub.vhdl to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1_stub.vhdl.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1_stub.vhdl
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/2/9/29994dee2e4fa04f/design_1_clk_wiz_0_1_stub.v to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1_stub.v.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1_stub.v
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/2/9/29994dee2e4fa04f/design_1_clk_wiz_0_1.dcp to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1.dcp.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1.dcp
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/2/9/29994dee2e4fa04f/design_1_clk_wiz_0_1_sim_netlist.vhdl to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1_sim_netlist.vhdl.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1_sim_netlist.vhdl
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/2/9/29994dee2e4fa04f/design_1_clk_wiz_0_1_sim_netlist.v to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1_sim_netlist.v.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1_sim_netlist.v
+INFO: [IP_Flow 19-4993] Using cached IP synthesis design for IP design_1_clk_wiz_0_1, cache-ID = 29994dee2e4fa04f; cache size = 62.796 MB.
+catch { config_ip_cache -export [get_ips -all design_1_buffer_0_0] }
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: design_1_buffer_0_0
+INFO: [IP_Flow 19-6922] IPCACHE: Exporting cached entry 8d1929b71de0d173 to dir: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_buffer_0_0
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/8/d/8d1929b71de0d173/design_1_buffer_0_0_stub.vhdl to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_buffer_0_0/design_1_buffer_0_0_stub.vhdl.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_buffer_0_0/design_1_buffer_0_0_stub.vhdl
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/8/d/8d1929b71de0d173/design_1_buffer_0_0_stub.v to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_buffer_0_0/design_1_buffer_0_0_stub.v.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_buffer_0_0/design_1_buffer_0_0_stub.v
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/8/d/8d1929b71de0d173/design_1_buffer_0_0_sim_netlist.v to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_buffer_0_0/design_1_buffer_0_0_sim_netlist.v.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_buffer_0_0/design_1_buffer_0_0_sim_netlist.v
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/8/d/8d1929b71de0d173/design_1_buffer_0_0_sim_netlist.vhdl to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_buffer_0_0/design_1_buffer_0_0_sim_netlist.vhdl.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_buffer_0_0/design_1_buffer_0_0_sim_netlist.vhdl
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/8/d/8d1929b71de0d173/design_1_buffer_0_0.dcp to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_buffer_0_0/design_1_buffer_0_0.dcp.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_buffer_0_0/design_1_buffer_0_0.dcp
+INFO: [IP_Flow 19-4993] Using cached IP synthesis design for IP design_1_buffer_0_0, cache-ID = 8d1929b71de0d173; cache size = 62.796 MB.
+catch { config_ip_cache -export [get_ips -all design_1_ila_0_0] }
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: design_1_ila_0_0
+INFO: [IP_Flow 19-6922] IPCACHE: Exporting cached entry a5e9d2d0d98aa493 to dir: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/5/a5e9d2d0d98aa493/design_1_ila_0_0_sim_netlist.vhdl to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/design_1_ila_0_0_sim_netlist.vhdl.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/design_1_ila_0_0_sim_netlist.vhdl
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/5/a5e9d2d0d98aa493/design_1_ila_0_0_sim_netlist.v to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/design_1_ila_0_0_sim_netlist.v.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/design_1_ila_0_0_sim_netlist.v
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/5/a5e9d2d0d98aa493/design_1_ila_0_0.dcp to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/design_1_ila_0_0.dcp.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/design_1_ila_0_0.dcp
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/5/a5e9d2d0d98aa493/design_1_ila_0_0_stub.vhdl to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/design_1_ila_0_0_stub.vhdl.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/design_1_ila_0_0_stub.vhdl
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/5/a5e9d2d0d98aa493/design_1_ila_0_0_stub.v to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/design_1_ila_0_0_stub.v.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/design_1_ila_0_0_stub.v
+INFO: [IP_Flow 19-4993] Using cached IP synthesis design for IP design_1_ila_0_0, cache-ID = a5e9d2d0d98aa493; cache size = 62.796 MB.
+catch { config_ip_cache -export [get_ips -all design_1_ila_1_1] }
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: design_1_ila_1_1
+INFO: [IP_Flow 19-6922] IPCACHE: Exporting cached entry a2565283470493f9 to dir: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_1_1
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/2/a2565283470493f9/design_1_ila_1_1_sim_netlist.vhdl to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_1_1/design_1_ila_1_1_sim_netlist.vhdl.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_1_1/design_1_ila_1_1_sim_netlist.vhdl
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/2/a2565283470493f9/design_1_ila_1_1.dcp to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_1_1/design_1_ila_1_1.dcp.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_1_1/design_1_ila_1_1.dcp
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/2/a2565283470493f9/design_1_ila_1_1_sim_netlist.v to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_1_1/design_1_ila_1_1_sim_netlist.v.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_1_1/design_1_ila_1_1_sim_netlist.v
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/2/a2565283470493f9/design_1_ila_1_1_stub.v to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_1_1/design_1_ila_1_1_stub.v.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_1_1/design_1_ila_1_1_stub.v
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/a/2/a2565283470493f9/design_1_ila_1_1_stub.vhdl to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_1_1/design_1_ila_1_1_stub.vhdl.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_1_1/design_1_ila_1_1_stub.vhdl
+INFO: [IP_Flow 19-4993] Using cached IP synthesis design for IP design_1_ila_1_1, cache-ID = a2565283470493f9; cache size = 62.796 MB.
+catch { config_ip_cache -export [get_ips -all design_1_ila_2_1] }
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: design_1_ila_2_1
+INFO: [IP_Flow 19-6922] IPCACHE: Exporting cached entry e7c7d4a45888b797 to dir: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_2_1
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/e/7/e7c7d4a45888b797/design_1_ila_2_1_stub.vhdl to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_2_1/design_1_ila_2_1_stub.vhdl.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_2_1/design_1_ila_2_1_stub.vhdl
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/e/7/e7c7d4a45888b797/design_1_ila_2_1_sim_netlist.vhdl to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_2_1/design_1_ila_2_1_sim_netlist.vhdl.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_2_1/design_1_ila_2_1_sim_netlist.vhdl
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/e/7/e7c7d4a45888b797/design_1_ila_2_1_stub.v to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_2_1/design_1_ila_2_1_stub.v.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_2_1/design_1_ila_2_1_stub.v
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/e/7/e7c7d4a45888b797/design_1_ila_2_1.dcp to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_2_1/design_1_ila_2_1.dcp.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_2_1/design_1_ila_2_1.dcp
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/ip/2023.2/e/7/e7c7d4a45888b797/design_1_ila_2_1_sim_netlist.v to /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_2_1/design_1_ila_2_1_sim_netlist.v.
+INFO: [IP_Flow 19-6926] IPCACHE: added file to list for BOM: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_2_1/design_1_ila_2_1_sim_netlist.v
+INFO: [IP_Flow 19-4993] Using cached IP synthesis design for IP design_1_ila_2_1, cache-ID = e7c7d4a45888b797; cache size = 62.796 MB.
+export_ip_user_files -of_objects [get_files /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/bd/design_1/design_1.bd] -no_script -sync -force -quiet
+create_ip_run [get_files -of_objects [get_fileset sources_1] /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/bd/design_1/design_1.bd]
+launch_runs design_1_mig_7series_0_0_synth_1 -jobs 20
+[Wed Jul 23 16:32:32 2025] Launched design_1_mig_7series_0_0_synth_1...
+Run output will be captured here: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/design_1_mig_7series_0_0_synth_1/runme.log
+export_simulation -of_objects [get_files /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/bd/design_1/design_1.bd] -directory /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.ip_user_files/sim_scripts -ip_user_files_dir /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.ip_user_files -ipstatic_source_dir /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.ip_user_files/ipstatic -lib_map_path [list {modelsim=/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/compile_simlib/modelsim} {questa=/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/compile_simlib/questa} {xcelium=/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/compile_simlib/xcelium} {vcs=/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/compile_simlib/vcs} {riviera=/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/compile_simlib/riviera}] -use_ip_compiled_libs -force -quiet
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:]
+reset_run synth_1
+INFO: [Project 1-1161] Replacing file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/utils_1/imports/synth_1/design_1_wrapper.dcp with file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/synth_1/design_1_wrapper.dcp
+launch_runs synth_1 -jobs 20
+[Wed Jul 23 16:34:03 2025] Launched synth_1...
+Run output will be captured here: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/synth_1/runme.log
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:]
+launch_runs impl_1 -jobs 20
+[Wed Jul 23 16:34:34 2025] Launched impl_1...
+Run output will be captured here: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/impl_1/runme.log
+open_run synth_1 -name synth_1
+Design is defaulting to impl run constrset: constrs_1
+Design is defaulting to synth run part: xc7a100tcsg324-1
+INFO: [Project 1-454] Reading design checkpoint '/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_core_mig_0_0/design_1_axi_core_mig_0_0.dcp' for cell 'design_1_i/axi_core_mig_0'
+INFO: [Project 1-454] Reading design checkpoint '/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0.dcp' for cell 'design_1_i/axi_uartlite_0'
+INFO: [Project 1-454] Reading design checkpoint '/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_buffer_0_0/design_1_buffer_0_0.dcp' for cell 'design_1_i/buffer_0'
+INFO: [Project 1-454] Reading design checkpoint '/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1.dcp' for cell 'design_1_i/clk_wiz_0'
+INFO: [Project 1-454] Reading design checkpoint '/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/design_1_ila_0_0.dcp' for cell 'design_1_i/ila_0'
+INFO: [Project 1-454] Reading design checkpoint '/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_1_1/design_1_ila_1_1.dcp' for cell 'design_1_i/ila_1'
+INFO: [Project 1-454] Reading design checkpoint '/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_2_1/design_1_ila_2_1.dcp' for cell 'design_1_i/ila_2'
+INFO: [Project 1-454] Reading design checkpoint '/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_mig_7series_0_0/design_1_mig_7series_0_0.dcp' for cell 'design_1_i/mig_7series_0'
+Netlist sorting complete. Time (s): cpu = 00:00:00.2 ; elapsed = 00:00:00.18 . Memory (MB): peak = 9583.422 ; gain = 0.000 ; free physical = 4848 ; free virtual = 10339
+INFO: [Netlist 29-17] Analyzing 1885 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2023.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+WARNING: [Opt 31-32] Removing redundant IBUF since it is not being driven by a top-level port. design_1_i/clk_wiz_0/inst/clkin1_ibufg 
+Resolution: The tool has removed redundant IBUF. To resolve this warning, check for redundant IBUF in the input design.
+WARNING: [Constraints 18-550] Could not create 'IBUF_LOW_PWR' constraint because net 'design_1_i/clk_wiz_0/clk_in1' is not directly connected to top level port. 'IBUF_LOW_PWR' is ignored for synthesis but preserved for implementation.
+INFO: [Chipscope 16-324] Core: design_1_i/ila_0 UUID: be177176-557e-59fe-ace2-fe04795a2b22 
+INFO: [Chipscope 16-324] Core: design_1_i/ila_1 UUID: b0ff74a9-f11a-54c5-b2aa-3d087c7ab7be 
+INFO: [Chipscope 16-324] Core: design_1_i/ila_2 UUID: b2aafb94-3f44-5e49-8b2b-ff4a09823ed7 
+Parsing XDC File [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_mig_7series_0_0/design_1_mig_7series_0_0/user_design/constraints/design_1_mig_7series_0_0.xdc] for cell 'design_1_i/mig_7series_0'
+Finished Parsing XDC File [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_mig_7series_0_0/design_1_mig_7series_0_0/user_design/constraints/design_1_mig_7series_0_0.xdc] for cell 'design_1_i/mig_7series_0'
+Parsing XDC File [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0_board.xdc] for cell 'design_1_i/axi_uartlite_0/U0'
+Finished Parsing XDC File [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0_board.xdc] for cell 'design_1_i/axi_uartlite_0/U0'
+Parsing XDC File [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0.xdc] for cell 'design_1_i/axi_uartlite_0/U0'
+Finished Parsing XDC File [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0.xdc] for cell 'design_1_i/axi_uartlite_0/U0'
+Parsing XDC File [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1_board.xdc] for cell 'design_1_i/clk_wiz_0/inst'
+Finished Parsing XDC File [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1_board.xdc] for cell 'design_1_i/clk_wiz_0/inst'
+Parsing XDC File [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1.xdc] for cell 'design_1_i/clk_wiz_0/inst'
+INFO: [Timing 38-35] Done setting XDC timing constraints. [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1.xdc:54]
+INFO: [Timing 38-2] Deriving generated clocks [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1.xdc:54]
+Finished Parsing XDC File [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1.xdc] for cell 'design_1_i/clk_wiz_0/inst'
+Parsing XDC File [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/ila_v6_2/constraints/ila_impl.xdc] for cell 'design_1_i/ila_0/inst'
+Finished Parsing XDC File [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/ila_v6_2/constraints/ila_impl.xdc] for cell 'design_1_i/ila_0/inst'
+Parsing XDC File [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/ila_v6_2/constraints/ila.xdc] for cell 'design_1_i/ila_0/inst'
+Finished Parsing XDC File [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/ila_v6_2/constraints/ila.xdc] for cell 'design_1_i/ila_0/inst'
+Parsing XDC File [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_1_1/ila_v6_2/constraints/ila_impl.xdc] for cell 'design_1_i/ila_1/inst'
+Finished Parsing XDC File [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_1_1/ila_v6_2/constraints/ila_impl.xdc] for cell 'design_1_i/ila_1/inst'
+Parsing XDC File [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_1_1/ila_v6_2/constraints/ila.xdc] for cell 'design_1_i/ila_1/inst'
+Finished Parsing XDC File [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_1_1/ila_v6_2/constraints/ila.xdc] for cell 'design_1_i/ila_1/inst'
+Parsing XDC File [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_2_1/ila_v6_2/constraints/ila_impl.xdc] for cell 'design_1_i/ila_2/inst'
+Finished Parsing XDC File [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_2_1/ila_v6_2/constraints/ila_impl.xdc] for cell 'design_1_i/ila_2/inst'
+Parsing XDC File [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_2_1/ila_v6_2/constraints/ila.xdc] for cell 'design_1_i/ila_2/inst'
+Finished Parsing XDC File [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_2_1/ila_v6_2/constraints/ila.xdc] for cell 'design_1_i/ila_2/inst'
+Parsing XDC File [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/constrs_1/new/cpu.xdc]
+Finished Parsing XDC File [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/constrs_1/new/cpu.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 10352.398 ; gain = 0.000 ; free physical = 4272 ; free virtual = 9761
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 1026 instances were transformed.
+  CFGLUT5 => CFGLUT5 (SRL16E, SRLC32E): 732 instances
+  IOBUFDS_INTERMDISABLE => IOBUFDS_INTERMDISABLE (IBUFDS_INTERMDISABLE_INT(x2), INV, OBUFTDS(x2)): 2 instances
+  IOBUF_INTERMDISABLE => IOBUF_INTERMDISABLE (IBUF_INTERMDISABLE, OBUFT): 16 instances
+  LUT6_2 => LUT6_2 (LUT5, LUT6): 24 instances
+  OBUFDS => OBUFDS_DUAL_BUF (INV, OBUFDS(x2)): 1 instance 
+  RAM16X1S => RAM32X1S (RAMS32): 137 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 112 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 2 instances
+
+open_run: Time (s): cpu = 00:00:19 ; elapsed = 00:00:12 . Memory (MB): peak = 10559.477 ; gain = 976.055 ; free physical = 4112 ; free virtual = 9601
+launch_runs impl_1 -to_step write_bitstream -jobs 20
+[Wed Jul 23 16:36:22 2025] Launched impl_1...
+Run output will be captured here: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/impl_1/runme.log
+close_design
+open_run impl_1
+Netlist sorting complete. Time (s): cpu = 00:00:00.17 ; elapsed = 00:00:00.17 . Memory (MB): peak = 10559.477 ; gain = 0.000 ; free physical = 5941 ; free virtual = 11456
+INFO: [Netlist 29-17] Analyzing 1889 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2023.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+WARNING: [Constraints 18-550] Could not create 'IBUF_LOW_PWR' constraint because net 'design_1_i/clk_wiz_0/clk_in1' is not directly connected to top level port. 'IBUF_LOW_PWR' is ignored for synthesis but preserved for implementation.
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.06 . Memory (MB): peak = 10559.477 ; gain = 0.000 ; free physical = 5941 ; free virtual = 11455
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.02 . Memory (MB): peak = 10559.477 ; gain = 0.000 ; free physical = 5790 ; free virtual = 11305
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 10559.477 ; gain = 0.000 ; free physical = 5790 ; free virtual = 11305
+Read PlaceDB: Time (s): cpu = 00:00:00.68 ; elapsed = 00:00:00.63 . Memory (MB): peak = 10559.477 ; gain = 0.000 ; free physical = 5603 ; free virtual = 11118
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 10559.477 ; gain = 0.000 ; free physical = 5603 ; free virtual = 11118
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:00.28 ; elapsed = 00:00:00.27 . Memory (MB): peak = 10559.477 ; gain = 0.000 ; free physical = 5542 ; free virtual = 11057
+Read Physdb Files: Time (s): cpu = 00:00:00.99 ; elapsed = 00:00:00.94 . Memory (MB): peak = 10559.477 ; gain = 0.000 ; free physical = 5542 ; free virtual = 11057
+Restored from archive | CPU: 1.010000 secs | Memory: 46.386086 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:00.99 ; elapsed = 00:00:00.94 . Memory (MB): peak = 10559.477 ; gain = 0.000 ; free physical = 5542 ; free virtual = 11057
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 10559.477 ; gain = 0.000 ; free physical = 5535 ; free virtual = 11049
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 1024 instances were transformed.
+  CFGLUT5 => CFGLUT5 (SRL16E, SRLC32E): 732 instances
+  IOBUFDS_INTERMDISABLE => IOBUFDS_INTERMDISABLE (IBUFDS_INTERMDISABLE_INT(x2), INV, OBUFTDS(x2)): 2 instances
+  IOBUF_INTERMDISABLE => IOBUF_INTERMDISABLE (IBUF_INTERMDISABLE, OBUFT): 16 instances
+  LUT6_2 => LUT6_2 (LUT5, LUT6): 15 instances
+  OBUFDS => OBUFDS_DUAL_BUF (INV, OBUFDS(x2)): 1 instance 
+  RAM16X1S => RAM32X1S (RAMS32): 137 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 118 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 2 instances
+  SRLC32E => SRL16E: 1 instance 
+
+open_run: Time (s): cpu = 00:00:07 ; elapsed = 00:00:05 . Memory (MB): peak = 10593.305 ; gain = 33.828 ; free physical = 5378 ; free virtual = 10893
+open_hw_manager
+connect_hw_server -allow_non_jtag
+INFO: [Labtools 27-2285] Connecting to hw_server url TCP:localhost:3121
+INFO: [Labtools 27-2222] Launching hw_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+****** Xilinx hw_server v2023.2
+  **** Build date : Oct 13 2023 at 20:26:23
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+
+INFO: [Labtools 27-3415] Connecting to cs_server url TCP:localhost:0
+INFO: [Labtools 27-3417] Launching cs_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+
+******** Xilinx cs_server v2023.2.0
+  ****** Build date   : Oct 10 2023-13:01:56
+    **** Build number : 2023.2.1696910516
+      ** Copyright 2017-2022 Xilinx, Inc. All Rights Reserved.
+      ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+
+
+open_hw_target
+INFO: [Labtoolstcl 44-466] Opening hw_target localhost:3121/xilinx_tcf/Digilent/210319B7C75EA
+set_property PROGRAM.FILE {/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/impl_1/design_1_wrapper.bit} [get_hw_devices xc7a100t_0]
+set_property PROBES.FILE {/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/impl_1/design_1_wrapper.ltx} [get_hw_devices xc7a100t_0]
+set_property FULL_PROBES.FILE {/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/impl_1/design_1_wrapper.ltx} [get_hw_devices xc7a100t_0]
+current_hw_device [get_hw_devices xc7a100t_0]
+refresh_hw_device [lindex [get_hw_devices xc7a100t_0] 0]
+INFO: [Labtools 27-2302] Device xc7a100t (JTAG device index = 0) is programmed with a design that has 3 ILA core(s).
+display_hw_ila_data [ get_hw_ila_data hw_ila_data_1 -of_objects [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]]
+display_hw_ila_data [ get_hw_ila_data hw_ila_data_2 -of_objects [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_1"}]]
+display_hw_ila_data [ get_hw_ila_data hw_ila_data_3 -of_objects [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_2"}]]
+set_property PROBES.FILE {/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/impl_1/design_1_wrapper.ltx} [get_hw_devices xc7a100t_0]
+set_property FULL_PROBES.FILE {/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/impl_1/design_1_wrapper.ltx} [get_hw_devices xc7a100t_0]
+set_property PROGRAM.FILE {/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/impl_1/design_1_wrapper.bit} [get_hw_devices xc7a100t_0]
+program_hw_devices [get_hw_devices xc7a100t_0]
+INFO: [Labtools 27-3164] End of startup status: HIGH
+refresh_hw_device [lindex [get_hw_devices xc7a100t_0] 0]
+INFO: [Labtools 27-2302] Device xc7a100t (JTAG device index = 0) is programmed with a design that has 3 ILA core(s).
+run_hw_ila [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]
+INFO: [Labtools 27-1964] The ILA core 'hw_ila_1' trigger was armed at 2025-Jul-23 16:37:16
+wait_on_hw_ila -timeout 0 [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]
+display_hw_ila_data [upload_hw_ila_data [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]]
+INFO: [Labtools 27-1965] The ILA core 'hw_ila_1' trigger was stopped by user at 2025-Jul-23 16:37:30
+INFO: [Labtools 27-2266] The ILA core 'hw_ila_1' captured '14' windows with '64' samples each.
+INFO: [Labtools 27-3304] ILA Waveform data saved to file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.hw/backup/hw_ila_data_1.ila. Use Tcl command 'read_hw_ila_data' or Vivado File->Import->Import ILA Data menu item to import the previously saved data.
+set_property PROBES.FILE {/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/impl_1/design_1_wrapper.ltx} [get_hw_devices xc7a100t_0]
+set_property FULL_PROBES.FILE {/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/impl_1/design_1_wrapper.ltx} [get_hw_devices xc7a100t_0]
+set_property PROGRAM.FILE {/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/impl_1/design_1_wrapper.bit} [get_hw_devices xc7a100t_0]
+program_hw_devices [get_hw_devices xc7a100t_0]
+INFO: [Labtools 27-3164] End of startup status: HIGH
+refresh_hw_device [lindex [get_hw_devices xc7a100t_0] 0]
+INFO: [Labtools 27-2302] Device xc7a100t (JTAG device index = 0) is programmed with a design that has 3 ILA core(s).
+run_hw_ila [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_2"}]
+INFO: [Labtools 27-1964] The ILA core 'hw_ila_3' trigger was armed at 2025-Jul-23 16:38:30
+wait_on_hw_ila [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_2"}]
+display_hw_ila_data [upload_hw_ila_data [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_2"}]]
+INFO: [Labtools 27-1966] The ILA core 'hw_ila_3' triggered at 2025-Jul-23 16:38:36
+INFO: [Labtools 27-3304] ILA Waveform data saved to file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.hw/backup/hw_ila_data_3.ila. Use Tcl command 'read_hw_ila_data' or Vivado File->Import->Import ILA Data menu item to import the previously saved data.
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:]
+run_hw_ila [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]
+INFO: [Labtools 27-1964] The ILA core 'hw_ila_1' trigger was armed at 2025-Jul-23 16:40:17
+wait_on_hw_ila -timeout 0 [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]
+display_hw_ila_data [upload_hw_ila_data [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]]
+INFO: [Labtools 27-1965] The ILA core 'hw_ila_1' trigger was stopped by user at 2025-Jul-23 16:40:21
+INFO: [Labtools 27-2266] The ILA core 'hw_ila_1' captured '15' windows with '64' samples each.
+INFO: [Labtools 27-3304] ILA Waveform data saved to file /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.hw/backup/hw_ila_data_1.ila. Use Tcl command 'read_hw_ila_data' or Vivado File->Import->Import ILA Data menu item to import the previously saved data.
+save_wave_config {/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.hw/hw_1/wave/hw_ila_data_2/hw_ila_data_2.wcfg}
+save_wave_config {/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.hw/hw_1/wave/hw_ila_data_3/hw_ila_data_3.wcfg}
+save_wave_config {/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.hw/hw_1/wave/hw_ila_data_1/hw_ila_data_1.wcfg}
+exit
+INFO: [Common 17-206] Exiting Vivado at Wed Jul 23 16:40:54 2025...

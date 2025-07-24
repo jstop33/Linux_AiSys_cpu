@@ -274,49 +274,17 @@ module Memory_axi (input clk,
         INPUT_DATA: begin 
             if(rvalid) begin 
                 if(rresp == 2'b00) begin
-                    case(rburst_num) 
-                        2'b00: begin 
-                            next_rburst_num = rburst_num + 1;
-                            if(i_read_cont) begin 
-                                next_i_outputData[`WORD_SIZE - 1: 0] = rdata[`WORD_SIZE - 1: 0];
-                            end
-                            else if(d_read_cont) begin
-                                next_d_outputData[`WORD_SIZE - 1: 0] = rdata[`WORD_SIZE - 1: 0];
-                            end
-                        end
-                        2'b01: begin 
-                            next_rburst_num = rburst_num + 1;
-                            if(i_read_cont) begin 
-                                next_i_outputData[2*`WORD_SIZE - 1: `WORD_SIZE] = rdata[`WORD_SIZE - 1: 0];
-                            end
-                            else if(d_read_cont) begin
-                                next_d_outputData[2*`WORD_SIZE - 1: `WORD_SIZE] = rdata[`WORD_SIZE - 1: 0];
-                            end
-                        end
-                        2'b10: begin
-                            next_rburst_num = rburst_num + 1;
-                            if(i_read_cont) begin 
-                                next_i_outputData[3*`WORD_SIZE - 1: 2*`WORD_SIZE] = rdata[`WORD_SIZE - 1: 0];
-                            end
-                            else if(d_read_cont) begin
-                                next_d_outputData[3*`WORD_SIZE - 1: 2*`WORD_SIZE] = rdata[`WORD_SIZE - 1: 0];
-                            end
-                        end
-                        2'b11: begin 
-                            if(i_read_cont) begin 
-                                next_i_read_cont = 0;
-                                next_r_i_data_valid = 1;
-                                next_i_outputData[4*`WORD_SIZE - 1: 3*`WORD_SIZE]= rdata[`WORD_SIZE - 1] ;
-                            end
-                            else if (d_read_cont) begin
-                                next_d_read_cont = 0;
-                                next_r_d_data_valid = 1;
-                                next_d_outputData[4*`WORD_SIZE - 1: 3*`WORD_SIZE] = rdata[`WORD_SIZE - 1];
-                            end
-                            next_state = IDLE;  
-                            next_rburst_num = 2'b00;
-                        end
-                    endcase
+                    if(i_read_cont) begin 
+                       next_i_read_cont = 0;
+                       next_r_i_data_valid = 1;
+                       next_i_outputData[4*`WORD_SIZE - 1: 3*`WORD_SIZE]= rdata[`WORD_SIZE - 1: 0 ] ;
+                    end
+                    else if (d_read_cont) begin
+                       next_d_read_cont = 0;
+                       next_r_d_data_valid = 1;
+                       next_d_outputData[4*`WORD_SIZE - 1: 3*`WORD_SIZE] = rdata[`WORD_SIZE - 1: 0];
+                    end
+                    next_state = IDLE;  
                 end
             end
         end
@@ -326,15 +294,9 @@ module Memory_axi (input clk,
             end
         end
         OUTPUT_DATA: begin 
-            if(wready) begin
-                if(wburst_num == 2'b11) begin                    
+            if(wready) begin         
                     next_wburst_num = 2'b00;
-                    next_state = OUTPUT_RESP;        
-                end     
-                else begin 
-                    next_wburst_num = wburst_num + 1;
-                    next_state = OUTPUT_DATA;
-                end   
+                    next_state = OUTPUT_RESP;  
             end     
         end
         OUTPUT_RESP: begin 
@@ -431,13 +393,8 @@ module Memory_axi (input clk,
 
    // output decode
    always @(*) begin 
-      case(wburst_num)
-          2'b00: r_wdata = {116'b0, x_data_reg[0][`WORD_SIZE - 1: 0]};
-          2'b01: r_wdata = {116'b0, x_data_reg[0][2*`WORD_SIZE - 1: `WORD_SIZE]};
-          2'b10: r_wdata = {116'b0, x_data_reg[0][3*`WORD_SIZE - 1: 2*`WORD_SIZE]};
-          2'b11: r_wdata = {116'b0, x_data_reg[0][4*`WORD_SIZE - 1: 3*`WORD_SIZE]};
-      endcase
-      
+      r_wstrb = 16'b11111111;
+      r_wdata = {64'b0, x_data_reg[0]};
       r_awaddr = BASE_ADDR + 2*x_addr_reg[0]; // in cpu, address granuality 1, while in memory 2;
       if(i_read_cont) begin
           r_araddr = BASE_ADDR + 2*i_address;  
@@ -445,22 +402,22 @@ module Memory_axi (input clk,
       else if(d_read_cont) begin
           r_araddr = BASE_ADDR + 2*d_address;
       end  
-      r_wstrb = 4'b1111;   
+
       r_awid = 2'h0; 
-      r_awlen = 8'h3;
-      r_awsize = 3'h01; // 2bytes (16bit data_width)
+      r_awlen = 8'h0;
+      r_awsize = 3'h03; // 8bytes (64bit data_width)
       r_awburst = 2'h01; // incrementing burst
       r_awlock = 0; //-> will not use
       r_awprot = 2'h0;//-> will not use
       r_awqos = 4'h0;
       r_awcache = 4'b1111;
       
-      r_wstrb = 16'b11;
+
       
       r_arid =  2'b00;
       
-      r_arlen = 8'h3;
-      r_arsize = 3'h01;
+      r_arlen = 8'h0;
+      r_arsize = 3'h03;
       r_arburst = 2'h01;
       r_arlock = 0;
       r_arcache = 4'b1111;
@@ -509,12 +466,7 @@ module Memory_axi (input clk,
               r_awvalid = 0;         
               r_rready = 0; 
               r_wvalid = 1;  
-              if (wburst_num == 2'b11) begin 
-                 r_wlast = 1;
-              end
-              else begin 
-                 r_wlast = 0; 
-              end            
+              r_wlast = 1;      
           end
           OUTPUT_RESP: begin 
              r_bready = 1;

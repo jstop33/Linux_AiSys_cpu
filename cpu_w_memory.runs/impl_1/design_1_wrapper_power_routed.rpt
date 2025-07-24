@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-| Date             : Wed Jul 23 15:47:01 2025
+| Date             : Wed Jul 23 17:20:09 2025
 | Host             : fpgatest running 64-bit Ubuntu 20.04.6 LTS
 | Command          : report_power -file design_1_wrapper_power_routed.rpt -pb design_1_wrapper_power_summary_routed.pb -rpx design_1_wrapper_power_routed.rpx
 | Design           : design_1_wrapper
@@ -30,14 +30,14 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 0.690        |
+| Total On-Chip Power (W)  | 0.692        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 0.598        |
+| Dynamic (W)              | 0.599        |
 | Device Static (W)        | 0.092        |
 | Effective TJA (C/W)      | 4.6          |
-| Max Ambient (C)          | 81.9         |
-| Junction Temperature (C) | 28.1         |
+| Max Ambient (C)          | 81.8         |
+| Junction Temperature (C) | 28.2         |
 | Confidence Level         | Low          |
 | Setting File             | ---          |
 | Simulation Activity File | ---          |
@@ -52,18 +52,18 @@ Table of Contents
 +--------------------------+-----------+----------+-----------+-----------------+
 | On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
 +--------------------------+-----------+----------+-----------+-----------------+
-| Clocks                   |     0.005 |        6 |       --- |             --- |
-| Slice Logic              |     0.031 |    47680 |       --- |             --- |
-|   LUT as Logic           |     0.028 |    16535 |     63400 |           26.08 |
-|   Register               |     0.001 |    22076 |    126800 |           17.41 |
-|   LUT as Distributed RAM |    <0.001 |      611 |     19000 |            3.22 |
-|   CARRY4                 |    <0.001 |      482 |     15850 |            3.04 |
-|   LUT as Shift Register  |    <0.001 |     1502 |     19000 |            7.91 |
+| Clocks                   |     0.006 |        6 |       --- |             --- |
+| Slice Logic              |     0.032 |    47443 |       --- |             --- |
+|   LUT as Logic           |     0.029 |    16447 |     63400 |           25.94 |
+|   Register               |     0.002 |    22002 |    126800 |           17.35 |
+|   LUT as Distributed RAM |    <0.001 |      578 |     19000 |            3.04 |
+|   CARRY4                 |    <0.001 |      476 |     15850 |            3.00 |
+|   LUT as Shift Register  |    <0.001 |     1504 |     19000 |            7.92 |
 |   F7/F8 Muxes            |    <0.001 |      318 |     63400 |            0.50 |
 |   BUFG                   |    <0.001 |        3 |        32 |            9.38 |
-|   Others                 |    <0.001 |     1751 |       --- |             --- |
+|   Others                 |    <0.001 |     1747 |       --- |             --- |
 |   BUFR                   |     0.000 |        1 |       120 |            0.83 |
-| Signals                  |     0.037 |    31979 |       --- |             --- |
+| Signals                  |     0.038 |    31773 |       --- |             --- |
 | Block RAM                |     0.002 |       24 |       135 |           17.78 |
 | MMCM                     |     0.165 |        2 |         6 |           33.33 |
 | PLL                      |     0.109 |        1 |         6 |           16.67 |
@@ -71,7 +71,7 @@ Table of Contents
 | PHASER                   |     0.010 |       14 |       --- |             --- |
 | XADC                     |     0.004 |        1 |       --- |             --- |
 | Static Power             |     0.092 |          |           |                 |
-| Total                    |     0.690 |          |           |                 |
+| Total                    |     0.692 |          |           |                 |
 +--------------------------+-----------+----------+-----------+-----------------+
 
 
@@ -81,7 +81,7 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.104 |       0.087 |      0.017 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     0.105 |       0.088 |      0.017 |       NA    | Unspecified | NA         |
 | Vccaux    |       1.800 |     0.216 |       0.197 |      0.018 |       NA    | Unspecified | NA         |
 | Vcco33    |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -153,13 +153,13 @@ Table of Contents
 +--------------------------------------+-----------+
 | Name                                 | Power (W) |
 +--------------------------------------+-----------+
-| design_1_wrapper                     |     0.598 |
+| design_1_wrapper                     |     0.599 |
 |   dbg_hub                            |     0.002 |
 |     inst                             |     0.002 |
 |       BSCANID.u_xsdbm_id             |     0.002 |
-|   design_1_i                         |     0.595 |
-|     axi_core_mig_0                   |     0.017 |
-|       inst                           |     0.017 |
+|   design_1_i                         |     0.597 |
+|     axi_core_mig_0                   |     0.019 |
+|       inst                           |     0.019 |
 |     clk_wiz_0                        |     0.107 |
 |       inst                           |     0.107 |
 |     ila_0                            |     0.006 |

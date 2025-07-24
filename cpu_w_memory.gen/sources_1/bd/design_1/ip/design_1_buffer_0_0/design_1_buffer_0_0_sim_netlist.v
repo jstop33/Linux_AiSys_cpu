@@ -2,31 +2,16 @@
 // Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-// Date        : Wed Jul 23 14:36:16 2025
+// Date        : Wed Jul 23 17:16:00 2025
 // Host        : fpgatest running 64-bit Ubuntu 20.04.6 LTS
-// Command     : write_verilog -force -mode funcsim -rename_top design_1_buffer_0_0 -prefix
-//               design_1_buffer_0_0_ design_1_buffer_0_0_sim_netlist.v
+// Command     : write_verilog -force -mode funcsim
+//               /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_buffer_0_0/design_1_buffer_0_0_sim_netlist.v
 // Design      : design_1_buffer_0_0
 // Purpose     : This verilog netlist is a functional simulation representation of the design and should not be modified
 //               or synthesized. This netlist cannot be used for SDF annotated simulation.
 // Device      : xc7a100tcsg324-1
 // --------------------------------------------------------------------------------
 `timescale 1 ps / 1 ps
-
-module design_1_buffer_0_0_buffer
-   (buf_clk2,
-    clk);
-  output buf_clk2;
-  input clk;
-
-  wire buf_clk2;
-  wire clk;
-
-  (* BOX_TYPE = "PRIMITIVE" *) 
-  BUFG bufg_inst
-       (.I(clk),
-        .O(buf_clk2));
-endmodule
 
 (* CHECK_LICENSE_TYPE = "design_1_buffer_0_0,buffer,{}" *) (* DowngradeIPIdentifiedWarnings = "yes" *) (* IP_DEFINITION_SOURCE = "module_ref" *) 
 (* X_CORE_INFO = "buffer,Vivado 2023.2" *) 
@@ -46,6 +31,22 @@ module design_1_buffer_0_0
   design_1_buffer_0_0_buffer inst
        (.buf_clk2(buf_clk2),
         .clk(clk));
+endmodule
+
+(* ORIG_REF_NAME = "buffer" *) 
+module design_1_buffer_0_0_buffer
+   (buf_clk2,
+    clk);
+  output buf_clk2;
+  input clk;
+
+  wire buf_clk2;
+  wire clk;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  BUFG bufg_inst
+       (.I(clk),
+        .O(buf_clk2));
 endmodule
 `ifndef GLBL
 `define GLBL
