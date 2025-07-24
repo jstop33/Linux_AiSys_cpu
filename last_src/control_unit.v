@@ -50,8 +50,6 @@ module control_unit(
     assign isWWD = r_isWWD;  
     assign d_MemRead = r_d_MemRead;
     assign d_MemWrite = r_d_MemWrite;
-    assign i_ReadM = r_i_ReadM;
-    assign i_WriteM = r_i_WriteM; 
     assign IFflush = r_IFflush;
 
 always @(*) begin // next stage�� �ʿ��� control signal 

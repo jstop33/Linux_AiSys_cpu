@@ -227,7 +227,7 @@
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
             "parameters": {
               "DATA_WIDTH": {
-                "value": "128",
+                "value": "64",
                 "value_src": "constant"
               },
               "PROTOCOL": {
@@ -401,13 +401,13 @@
               "WDATA": {
                 "physical_name": "mig_wdata",
                 "direction": "O",
-                "left": "127",
+                "left": "63",
                 "right": "0"
               },
               "WSTRB": {
                 "physical_name": "mig_wstrb",
                 "direction": "O",
-                "left": "15",
+                "left": "7",
                 "right": "0"
               },
               "WLAST": {
@@ -505,7 +505,7 @@
               "RDATA": {
                 "physical_name": "mig_rdata",
                 "direction": "I",
-                "left": "127",
+                "left": "63",
                 "right": "0"
               },
               "RRESP": {
@@ -871,7 +871,7 @@
             "value": "Custom"
           },
           "XML_INPUT_FILE": {
-            "value": "mig_a.prj"
+            "value": "mig_b.prj"
           }
         }
       },

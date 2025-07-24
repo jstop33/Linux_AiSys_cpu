@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Thu Jul 24 10:10:50 2025" VIVADOVERSION="2023.2">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Thu Jul 24 16:23:26 2025" VIVADOVERSION="2023.2">
 
   <SYSTEMINFO ARCH="artix7" BOARD="digilentinc.com:arty-a7-100:part0:1.1" DEVICE="7a100t" NAME="design_1" PACKAGE="csg324" SPEEDGRADE="-1"/>
 
@@ -284,7 +284,7 @@
             <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_bvalid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="127" NAME="mig_rdata" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_rdata">
+        <PORT DIR="I" LEFT="63" NAME="mig_rdata" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_rdata">
           <CONNECTIONS>
             <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_rdata"/>
           </CONNECTIONS>
@@ -314,7 +314,7 @@
             <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_rvalid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="127" NAME="mig_wdata" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_wdata">
+        <PORT DIR="O" LEFT="63" NAME="mig_wdata" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_wdata">
           <CONNECTIONS>
             <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_wdata"/>
           </CONNECTIONS>
@@ -329,7 +329,7 @@
             <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_wready"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="15" NAME="mig_wstrb" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_wstrb">
+        <PORT DIR="O" LEFT="7" NAME="mig_wstrb" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_wstrb">
           <CONNECTIONS>
             <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_wstrb"/>
           </CONNECTIONS>
@@ -522,13 +522,13 @@
         </PORT>
       </PORTS>
       <BUSINTERFACES>
-        <BUSINTERFACE BUSNAME="axi_core_mig_0_mig" DATAWIDTH="128" NAME="mig" TYPE="MASTER" VLNV="xilinx.com:interface:aximm:1.0">
+        <BUSINTERFACE BUSNAME="axi_core_mig_0_mig" DATAWIDTH="64" NAME="mig" TYPE="MASTER" VLNV="xilinx.com:interface:aximm:1.0">
           <PARAMETER NAME="ADDR_WIDTH" VALUE="28"/>
           <PARAMETER NAME="ARUSER_WIDTH" VALUE="0"/>
           <PARAMETER NAME="AWUSER_WIDTH" VALUE="0"/>
           <PARAMETER NAME="BUSER_WIDTH" VALUE="0"/>
           <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_mig_7series_0_0_ui_clk"/>
-          <PARAMETER NAME="DATA_WIDTH" VALUE="128"/>
+          <PARAMETER NAME="DATA_WIDTH" VALUE="64"/>
           <PARAMETER NAME="FREQ_HZ" VALUE="81247969"/>
           <PARAMETER NAME="HAS_BRESP" VALUE="1"/>
           <PARAMETER NAME="HAS_BURST" VALUE="1"/>
@@ -1611,7 +1611,7 @@
         <PARAMETER NAME="C_PROBE109_WIDTH" VALUE="1"/>
         <PARAMETER NAME="C_PROBE10_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE10_TYPE" VALUE="0"/>
-        <PARAMETER NAME="C_PROBE10_WIDTH" VALUE="128"/>
+        <PARAMETER NAME="C_PROBE10_WIDTH" VALUE="64"/>
         <PARAMETER NAME="C_PROBE110_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE110_TYPE" VALUE="0"/>
         <PARAMETER NAME="C_PROBE110_WIDTH" VALUE="1"/>
@@ -1743,7 +1743,7 @@
         <PARAMETER NAME="C_PROBE149_WIDTH" VALUE="1"/>
         <PARAMETER NAME="C_PROBE14_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE14_TYPE" VALUE="0"/>
-        <PARAMETER NAME="C_PROBE14_WIDTH" VALUE="128"/>
+        <PARAMETER NAME="C_PROBE14_WIDTH" VALUE="64"/>
         <PARAMETER NAME="C_PROBE150_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE150_TYPE" VALUE="0"/>
         <PARAMETER NAME="C_PROBE150_WIDTH" VALUE="1"/>
@@ -1776,7 +1776,7 @@
         <PARAMETER NAME="C_PROBE159_WIDTH" VALUE="1"/>
         <PARAMETER NAME="C_PROBE15_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE15_TYPE" VALUE="0"/>
-        <PARAMETER NAME="C_PROBE15_WIDTH" VALUE="16"/>
+        <PARAMETER NAME="C_PROBE15_WIDTH" VALUE="8"/>
         <PARAMETER NAME="C_PROBE160_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE160_TYPE" VALUE="0"/>
         <PARAMETER NAME="C_PROBE160_WIDTH" VALUE="1"/>
@@ -4604,7 +4604,7 @@
         <PARAMETER NAME="C_MONITOR_TYPE" VALUE="AXI"/>
         <PARAMETER NAME="C_SLOT_0_AXIS_TDATA_WIDTH" VALUE="32"/>
         <PARAMETER NAME="C_SLOT_0_AXI_ADDR_WIDTH" VALUE="28"/>
-        <PARAMETER NAME="C_SLOT_0_AXI_DATA_WIDTH" VALUE="128"/>
+        <PARAMETER NAME="C_SLOT_0_AXI_DATA_WIDTH" VALUE="64"/>
         <PARAMETER NAME="Component_Name" VALUE="design_1_ila_0_0"/>
         <PARAMETER NAME="EN_BRAM_DRC" VALUE="TRUE"/>
         <PARAMETER NAME="EDK_IPTYPE" VALUE="MONITOR"/>
@@ -4626,12 +4626,12 @@
         <PORT DIR="I" LEFT="0" NAME="probe7" RIGHT="0" SIGIS="undef"/>
         <PORT DIR="I" LEFT="0" NAME="probe8" RIGHT="0" SIGIS="undef"/>
         <PORT DIR="I" LEFT="0" NAME="probe9" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="I" LEFT="127" NAME="probe10" RIGHT="0" SIGIS="undef"/>
+        <PORT DIR="I" LEFT="63" NAME="probe10" RIGHT="0" SIGIS="undef"/>
         <PORT DIR="I" LEFT="0" NAME="probe11" RIGHT="0" SIGIS="undef"/>
         <PORT DIR="I" LEFT="0" NAME="probe12" RIGHT="0" SIGIS="undef"/>
         <PORT DIR="I" LEFT="1" NAME="probe13" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="I" LEFT="127" NAME="probe14" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="I" LEFT="15" NAME="probe15" RIGHT="0" SIGIS="undef"/>
+        <PORT DIR="I" LEFT="63" NAME="probe14" RIGHT="0" SIGIS="undef"/>
+        <PORT DIR="I" LEFT="7" NAME="probe15" RIGHT="0" SIGIS="undef"/>
         <PORT DIR="I" LEFT="0" NAME="probe16" RIGHT="0" SIGIS="undef"/>
         <PORT DIR="I" LEFT="2" NAME="probe17" RIGHT="0" SIGIS="undef"/>
         <PORT DIR="I" LEFT="2" NAME="probe18" RIGHT="0" SIGIS="undef"/>
@@ -4654,13 +4654,13 @@
         <PORT DIR="I" LEFT="0" NAME="probe42" RIGHT="0" SIGIS="undef"/>
       </PORTS>
       <BUSINTERFACES>
-        <BUSINTERFACE BUSNAME="axi_core_mig_0_mig" DATAWIDTH="128" NAME="SLOT_0_AXI" TYPE="MONITOR" VLNV="xilinx.com:interface:aximm:1.0">
+        <BUSINTERFACE BUSNAME="axi_core_mig_0_mig" DATAWIDTH="64" NAME="SLOT_0_AXI" TYPE="MONITOR" VLNV="xilinx.com:interface:aximm:1.0">
           <PARAMETER NAME="ADDR_WIDTH" VALUE="28"/>
           <PARAMETER NAME="ARUSER_WIDTH" VALUE="1"/>
           <PARAMETER NAME="AWUSER_WIDTH" VALUE="1"/>
           <PARAMETER NAME="BUSER_WIDTH" VALUE="1"/>
           <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_mig_7series_0_0_ui_clk"/>
-          <PARAMETER NAME="DATA_WIDTH" VALUE="128"/>
+          <PARAMETER NAME="DATA_WIDTH" VALUE="64"/>
           <PARAMETER NAME="FREQ_HZ" VALUE="81247969"/>
           <PARAMETER NAME="HAS_BRESP" VALUE="1"/>
           <PARAMETER NAME="HAS_BURST" VALUE="1"/>
@@ -12207,7 +12207,7 @@
         <PARAMETER NAME="C_S_AXI_CTRL_DATA_WIDTH" VALUE="32"/>
         <PARAMETER NAME="C_S_AXI_CTRL_ID_WIDTH" VALUE="4"/>
         <PARAMETER NAME="C_S_AXI_CTRL_MEM_SIZE" VALUE="1048576"/>
-        <PARAMETER NAME="C_S_AXI_DATA_WIDTH" VALUE="128"/>
+        <PARAMETER NAME="C_S_AXI_DATA_WIDTH" VALUE="64"/>
         <PARAMETER NAME="C_S_AXI_ID_WIDTH" VALUE="4"/>
         <PARAMETER NAME="C_S_AXI_MEM_SIZE" VALUE="268435456"/>
         <PARAMETER NAME="DDR2_ADDR_WIDTH" VALUE="8"/>
@@ -12336,7 +12336,7 @@
         <PARAMETER NAME="Component_Name" VALUE="design_1_mig_7series_0_0"/>
         <PARAMETER NAME="MIG_DONT_TOUCH_PARAM" VALUE="Custom"/>
         <PARAMETER NAME="RESET_BOARD_INTERFACE" VALUE="Custom"/>
-        <PARAMETER NAME="XML_INPUT_FILE" VALUE="mig_a.prj"/>
+        <PARAMETER NAME="XML_INPUT_FILE" VALUE="mig_b.prj"/>
         <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
         <PARAMETER NAME="EDK_SPECIAL" VALUE="MEMORY_CTRL"/>
         <PARAMETER NAME="C_BASEADDR" VALUE="0x00000000"/>
@@ -12555,7 +12555,7 @@
             <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_bvalid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="127" NAME="s_axi_rdata" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_rdata">
+        <PORT DIR="O" LEFT="63" NAME="s_axi_rdata" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_rdata">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_rdata"/>
           </CONNECTIONS>
@@ -12585,7 +12585,7 @@
             <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_rvalid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="127" NAME="s_axi_wdata" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_wdata">
+        <PORT DIR="I" LEFT="63" NAME="s_axi_wdata" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_wdata">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_wdata"/>
           </CONNECTIONS>
@@ -12600,7 +12600,7 @@
             <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_wready"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="15" NAME="s_axi_wstrb" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_wstrb">
+        <PORT DIR="I" LEFT="7" NAME="s_axi_wstrb" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_wstrb">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_wstrb"/>
           </CONNECTIONS>
@@ -12670,13 +12670,13 @@
             <PORTMAP LOGICAL="WE_N" PHYSICAL="ddr3_we_n"/>
           </PORTMAPS>
         </BUSINTERFACE>
-        <BUSINTERFACE BUSNAME="axi_core_mig_0_mig" DATAWIDTH="128" NAME="S_AXI" TYPE="SLAVE" VLNV="xilinx.com:interface:aximm:1.0">
+        <BUSINTERFACE BUSNAME="axi_core_mig_0_mig" DATAWIDTH="64" NAME="S_AXI" TYPE="SLAVE" VLNV="xilinx.com:interface:aximm:1.0">
           <PARAMETER NAME="ADDR_WIDTH" VALUE="28"/>
           <PARAMETER NAME="ARUSER_WIDTH" VALUE="0"/>
           <PARAMETER NAME="AWUSER_WIDTH" VALUE="0"/>
           <PARAMETER NAME="BUSER_WIDTH" VALUE="0"/>
           <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_mig_7series_0_0_ui_clk"/>
-          <PARAMETER NAME="DATA_WIDTH" VALUE="128"/>
+          <PARAMETER NAME="DATA_WIDTH" VALUE="64"/>
           <PARAMETER NAME="FREQ_HZ" VALUE="81247969"/>
           <PARAMETER NAME="HAS_BRESP" VALUE="1"/>
           <PARAMETER NAME="HAS_BURST" VALUE="1"/>

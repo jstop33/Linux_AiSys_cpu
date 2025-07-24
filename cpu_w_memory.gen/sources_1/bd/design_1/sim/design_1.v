@@ -2,7 +2,7 @@
 //Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-//Date        : Thu Jul 24 10:10:34 2025
+//Date        : Thu Jul 24 16:23:12 2025
 //Host        : fpgatest running 64-bit Ubuntu 20.04.6 LTS
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -76,16 +76,16 @@ module design_1
   wire axi_core_mig_0_mig_BREADY;
   wire [1:0]axi_core_mig_0_mig_BRESP;
   wire axi_core_mig_0_mig_BVALID;
-  wire [127:0]axi_core_mig_0_mig_RDATA;
+  wire [63:0]axi_core_mig_0_mig_RDATA;
   wire [3:0]axi_core_mig_0_mig_RID;
   wire axi_core_mig_0_mig_RLAST;
   wire axi_core_mig_0_mig_RREADY;
   wire [1:0]axi_core_mig_0_mig_RRESP;
   wire axi_core_mig_0_mig_RVALID;
-  wire [127:0]axi_core_mig_0_mig_WDATA;
+  wire [63:0]axi_core_mig_0_mig_WDATA;
   wire axi_core_mig_0_mig_WLAST;
   wire axi_core_mig_0_mig_WREADY;
-  wire [15:0]axi_core_mig_0_mig_WSTRB;
+  wire [7:0]axi_core_mig_0_mig_WSTRB;
   wire axi_core_mig_0_mig_WVALID;
   wire axi_core_mig_0_p_append;
   wire axi_core_mig_0_p_buffer_decrease;

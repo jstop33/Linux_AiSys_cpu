@@ -3,7 +3,7 @@
 `define MEMORY_SIZE 256	//	size of memory is 2^8 words (reduced size)
 `define WORD_SIZE 16	//	instead of 2^16 words to reduce memory
 `define NUM_TEST 58
-`define FILL_MAX 1
+`define FILL_MAX 54
 			//	requirements in the Active-HDL simulator 
 
 module Memory_axi (input clk, 
@@ -37,8 +37,8 @@ module Memory_axi (input clk,
               output awvalid,
               input awready,
               // write 
-              output [127:0] wdata,
-              output [15:0] wstrb, 
+              output [63:0] wdata,
+              output [7:0] wstrb, 
               output wlast,
               output wvalid,
               input wready,
@@ -64,7 +64,7 @@ module Memory_axi (input clk,
               output rready,
               input arready,
               input [3:0] rid,
-              input [127:0] rdata,             
+              input [63:0] rdata,             
               input [1:0] rresp,
               input rlast, 
               input rvalid,
@@ -143,7 +143,7 @@ module Memory_axi (input clk,
     reg [3:0] r_awqos;
     reg r_awvalid;
               // write 
-    reg [127:0] r_wdata;
+    reg [63:0] r_wdata;
     reg [15:0] r_wstrb;
     reg r_wlast;
     reg r_wvalid;
@@ -278,12 +278,12 @@ module Memory_axi (input clk,
                     if(i_read_cont) begin 
                        next_i_read_cont = 0;
                        next_r_i_data_valid = 1;
-                       next_i_outputData[4*`WORD_SIZE - 1: 3*`WORD_SIZE]= rdata[`WORD_SIZE - 1: 0 ] ;
+                       next_i_outputData= rdata;
                     end
                     else if (d_read_cont) begin
                        next_d_read_cont = 0;
                        next_r_d_data_valid = 1;
-                       next_d_outputData[4*`WORD_SIZE - 1: 3*`WORD_SIZE] = rdata[`WORD_SIZE - 1: 0];
+                       next_d_outputData = rdata;
                     end
                     next_state = IDLE;  
                 end
@@ -394,8 +394,8 @@ module Memory_axi (input clk,
 
    // output decode
    always @(*) begin 
-      r_wstrb = 16'b11111111;
-      r_wdata = {64'b0, x_data_reg[0]};
+      r_wstrb = 8'b11111111;
+      r_wdata = x_data_reg[0];
       r_awaddr = BASE_ADDR + 2*x_addr_reg[0]; // in cpu, address granuality 1, while in memory 2;
       if(i_read_cont) begin
           r_araddr = BASE_ADDR + 2*i_address;  
@@ -406,7 +406,7 @@ module Memory_axi (input clk,
 
       r_awid = 4'b0000; 
       r_awlen = 8'h0;
-      r_awsize = 3'h03; // 8bytes (64bit data_width)
+      r_awsize = 3'h03; // 16bytes (128bit data_width)
       r_awburst = 2'h01; // incrementing burst
       r_awlock = 0; //-> will not use
       r_awprot = 2'h0;//-> will not use

@@ -2,7 +2,7 @@
 // Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-// Date        : Thu Jul 24 10:11:50 2025
+// Date        : Thu Jul 24 16:24:27 2025
 // Host        : fpgatest running 64-bit Ubuntu 20.04.6 LTS
 // Command     : write_verilog -force -mode synth_stub
 //               /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_core_mig_0_0/design_1_axi_core_mig_0_0_stub.v
@@ -26,7 +26,7 @@ module design_1_axi_core_mig_0_0(uart_araddr, uart_arready, uart_arvalid,
   p_w_mem_data_valid, p_x_num_q, p_state, p_buffer_decrease, p_append, p_mem_data, p_mem_ready, 
   p_i_readM, p_fill, pp_w_mem_data_valid, p_four_word, p_rburst_num, p_i_data, p_d_data, 
   p_i_data_valid, p_d_data_valid)
-/* synthesis syn_black_box black_box_pad_pin="uart_araddr[31:0],uart_arready,uart_arvalid,uart_awaddr[31:0],uart_awready,uart_awvalid,uart_bready,uart_bresp[1:0],uart_bvalid,uart_rdata[31:0],uart_rready,uart_rresp[1:0],uart_rvalid,uart_wdata[31:0],uart_wready,uart_wstrb[3:0],uart_wvalid,reset,reset_n,mig_awid[3:0],mig_awaddr[27:0],mig_awlen[7:0],mig_awsize[2:0],mig_awburst[1:0],mig_awlock,mig_awcache[3:0],mig_awprot[2:0],mig_awqos[3:0],mig_awvalid,mig_awready,mig_wdata[127:0],mig_wstrb[15:0],mig_wlast,mig_wvalid,mig_wready,mig_bready,mig_bid[3:0],mig_bresp[1:0],mig_bvalid,mig_arid[3:0],mig_araddr[27:0],mig_arlen[7:0],mig_arsize[2:0],mig_arburst[1:0],mig_arlock,mig_arcache[3:0],mig_arprot[2:0],mig_arvalid,mig_rready,mig_arready,mig_rid[3:0],mig_rdata[127:0],mig_rresp[1:0],mig_rlast,mig_rvalid,p_w_mem_data[15:0],p_w_mem_data_valid,p_x_num_q[15:0],p_state[2:0],p_buffer_decrease,p_append,p_mem_data[63:0],p_mem_ready,p_i_readM,p_fill[15:0],pp_w_mem_data_valid,p_four_word[1:0],p_rburst_num[1:0],p_i_data[63:0],p_d_data[63:0],p_i_data_valid,p_d_data_valid" */
+/* synthesis syn_black_box black_box_pad_pin="uart_araddr[31:0],uart_arready,uart_arvalid,uart_awaddr[31:0],uart_awready,uart_awvalid,uart_bready,uart_bresp[1:0],uart_bvalid,uart_rdata[31:0],uart_rready,uart_rresp[1:0],uart_rvalid,uart_wdata[31:0],uart_wready,uart_wstrb[3:0],uart_wvalid,reset,reset_n,mig_awid[3:0],mig_awaddr[27:0],mig_awlen[7:0],mig_awsize[2:0],mig_awburst[1:0],mig_awlock,mig_awcache[3:0],mig_awprot[2:0],mig_awqos[3:0],mig_awvalid,mig_awready,mig_wdata[63:0],mig_wstrb[7:0],mig_wlast,mig_wvalid,mig_wready,mig_bready,mig_bid[3:0],mig_bresp[1:0],mig_bvalid,mig_arid[3:0],mig_araddr[27:0],mig_arlen[7:0],mig_arsize[2:0],mig_arburst[1:0],mig_arlock,mig_arcache[3:0],mig_arprot[2:0],mig_arvalid,mig_rready,mig_arready,mig_rid[3:0],mig_rdata[63:0],mig_rresp[1:0],mig_rlast,mig_rvalid,p_w_mem_data[15:0],p_w_mem_data_valid,p_x_num_q[15:0],p_state[2:0],p_buffer_decrease,p_append,p_mem_data[63:0],p_mem_ready,p_i_readM,p_fill[15:0],pp_w_mem_data_valid,p_four_word[1:0],p_rburst_num[1:0],p_i_data[63:0],p_d_data[63:0],p_i_data_valid,p_d_data_valid" */
 /* synthesis syn_force_seq_prim="clk" */;
   output [31:0]uart_araddr;
   input uart_arready;
@@ -59,8 +59,8 @@ module design_1_axi_core_mig_0_0(uart_araddr, uart_arready, uart_arvalid,
   output [3:0]mig_awqos;
   output mig_awvalid;
   input mig_awready;
-  output [127:0]mig_wdata;
-  output [15:0]mig_wstrb;
+  output [63:0]mig_wdata;
+  output [7:0]mig_wstrb;
   output mig_wlast;
   output mig_wvalid;
   input mig_wready;
@@ -80,7 +80,7 @@ module design_1_axi_core_mig_0_0(uart_araddr, uart_arready, uart_arvalid,
   output mig_rready;
   input mig_arready;
   input [3:0]mig_rid;
-  input [127:0]mig_rdata;
+  input [63:0]mig_rdata;
   input [1:0]mig_rresp;
   input mig_rlast;
   input mig_rvalid;

@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-| Date         : Thu Jul 24 10:12:21 2025
+| Date         : Thu Jul 24 16:24:55 2025
 | Host         : fpgatest running 64-bit Ubuntu 20.04.6 LTS
 | Command      : report_utilization -file design_1_mig_7series_0_0_utilization_synth.rpt -pb design_1_mig_7series_0_0_utilization_synth.pb
 | Design       : design_1_mig_7series_0_0
@@ -31,13 +31,13 @@ Table of Contents
 +----------------------------+------+-------+------------+-----------+-------+
 |          Site Type         | Used | Fixed | Prohibited | Available | Util% |
 +----------------------------+------+-------+------------+-----------+-------+
-| Slice LUTs*                | 5950 |     0 |          0 |     63400 |  9.38 |
-|   LUT as Logic             | 5281 |     0 |          0 |     63400 |  8.33 |
-|   LUT as Memory            |  669 |     0 |          0 |     19000 |  3.52 |
+| Slice LUTs*                | 5949 |     0 |          0 |     63400 |  9.38 |
+|   LUT as Logic             | 5278 |     0 |          0 |     63400 |  8.32 |
+|   LUT as Memory            |  671 |     0 |          0 |     19000 |  3.53 |
 |     LUT as Distributed RAM |  452 |     0 |            |           |       |
-|     LUT as Shift Register  |  217 |     0 |            |           |       |
-| Slice Registers            | 5224 |     2 |          0 |    126800 |  4.12 |
-|   Register as Flip Flop    | 5212 |     2 |          0 |    126800 |  4.11 |
+|     LUT as Shift Register  |  219 |     0 |            |           |       |
+| Slice Registers            | 5226 |     2 |          0 |    126800 |  4.12 |
+|   Register as Flip Flop    | 5214 |     2 |          0 |    126800 |  4.11 |
 |   Register as Latch        |    0 |     0 |          0 |    126800 |  0.00 |
 |   Register as AND/OR       |   12 |     0 |          0 |    126800 | <0.01 |
 | F7 Muxes                   |   29 |     0 |          0 |     31700 |  0.09 |
@@ -62,7 +62,7 @@ Warning! LUT value is adjusted to account for LUT combining.
 | 73    |          Yes |           - |          Set |
 | 2     |          Yes |           - |        Reset |
 | 126   |          Yes |         Set |            - |
-| 5011  |          Yes |       Reset |            - |
+| 5013  |          Yes |       Reset |            - |
 +-------+--------------+-------------+--------------+
 
 
@@ -157,16 +157,16 @@ Warning! LUT value is adjusted to account for LUT combining.
 +--------------------------+------+---------------------+
 |         Ref Name         | Used | Functional Category |
 +--------------------------+------+---------------------+
-| FDRE                     | 5011 |        Flop & Latch |
-| LUT6                     | 1681 |                 LUT |
-| LUT5                     | 1619 |                 LUT |
-| LUT4                     | 1108 |                 LUT |
-| LUT3                     | 1074 |                 LUT |
+| FDRE                     | 5013 |        Flop & Latch |
+| LUT6                     | 1597 |                 LUT |
+| LUT5                     | 1584 |                 LUT |
+| LUT4                     | 1291 |                 LUT |
+| LUT3                     |  977 |                 LUT |
 | RAMD32                   |  676 |  Distributed Memory |
-| LUT2                     |  505 |                 LUT |
-| LUT1                     |  379 |                 LUT |
+| LUT2                     |  493 |                 LUT |
+| LUT1                     |  381 |                 LUT |
 | RAMS32                   |  224 |  Distributed Memory |
-| SRLC32E                  |  197 |  Distributed Memory |
+| SRLC32E                  |  199 |  Distributed Memory |
 | CARRY4                   |  165 |          CarryLogic |
 | FDSE                     |  126 |        Flop & Latch |
 | FDPE                     |   73 |        Flop & Latch |

@@ -3,8 +3,8 @@
 # SW Build 4029153 on Fri Oct 13 20:13:54 MDT 2023
 # IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
 # SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
-# Start of session at: Thu Jul 24 10:10:58 2025
-# Process ID: 25097
+# Start of session at: Thu Jul 24 16:23:32 2025
+# Process ID: 126586
 # Current directory: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/design_1_mig_7series_0_0_synth_1
 # Command line: vivado -log design_1_mig_7series_0_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_mig_7series_0_0.tcl
 # Log file: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/design_1_mig_7series_0_0_synth_1/design_1_mig_7series_0_0.vds
@@ -19,9 +19,9 @@ INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a100
 INFO: [Device 21-403] Loading part xc7a100tcsg324-1
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 25226
+INFO: [Synth 8-7075] Helper process launched with PID 126753
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2127.664 ; gain = 411.684 ; free physical = 3717 ; free virtual = 9594
+Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2119.914 ; gain = 404.715 ; free physical = 3730 ; free virtual = 7805
 ---------------------------------------------------------------------------------
 WARNING: [Synth 8-10515] begin/end is required for generate-for in this mode of Verilog [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_mig_7series_0_0/design_1_mig_7series_0_0/user_design/rtl/controller/mig_7series_v4_2_arb_row_col.v:253]
 INFO: [Synth 8-11241] undeclared symbol 'dbg_sel_po_incdec', assumed default net type 'wire' [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_mig_7series_0_0/design_1_mig_7series_0_0/user_design/rtl/design_1_mig_7series_0_0_mig.v:1262]
@@ -320,7 +320,7 @@ INFO: [Synth 8-6157] synthesizing module 'mig_7series_v4_2_memc_ui_top_axi' [/ho
 	Parameter TAPSPERKCLK bound to: 112 - type: integer 
 	Parameter C_S_AXI_ID_WIDTH bound to: 4 - type: integer 
 	Parameter C_S_AXI_ADDR_WIDTH bound to: 28 - type: integer 
-	Parameter C_S_AXI_DATA_WIDTH bound to: 128 - type: integer 
+	Parameter C_S_AXI_DATA_WIDTH bound to: 64 - type: integer 
 	Parameter C_S_AXI_SUPPORTS_NARROW_BURST bound to: 1 - type: integer 
 	Parameter C_RD_WR_ARB_ALGORITHM bound to: RD_PRI_REG - type: string 
 	Parameter C_S_AXI_REG_EN0 bound to: 20'b00000000000000000000 
@@ -764,14 +764,23 @@ WARNING: [Synth 8-7129] Port awprot[2] in module mig_7series_v4_2_axi_mc_aw_chan
 WARNING: [Synth 8-7129] Port awprot[1] in module mig_7series_v4_2_axi_mc_aw_channel is either unconnected or has no load
 WARNING: [Synth 8-7129] Port awprot[0] in module mig_7series_v4_2_axi_mc_aw_channel is either unconnected or has no load
 WARNING: [Synth 8-7129] Port cmd_wr_bytes in module mig_7series_v4_2_axi_mc_aw_channel is either unconnected or has no load
-WARNING: [Synth 8-7129] Port ACLK in module mig_7series_v4_2_ddr_axic_register_slice__parameterized8 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port ARESET in module mig_7series_v4_2_ddr_axic_register_slice__parameterized8 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port ACLK in module mig_7series_v4_2_ddr_axic_register_slice__parameterized5 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port ARESET in module mig_7series_v4_2_ddr_axic_register_slice__parameterized5 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port ACLK in module mig_7series_v4_2_ddr_axic_register_slice__parameterized7 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port ARESET in module mig_7series_v4_2_ddr_axic_register_slice__parameterized7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ACLK in module mig_7series_v4_2_ddr_axic_register_slice__parameterized11 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ARESET in module mig_7series_v4_2_ddr_axic_register_slice__parameterized11 is either unconnected or has no load
 WARNING: [Synth 8-7129] Port ACLK in module mig_7series_v4_2_ddr_axic_register_slice__parameterized6 is either unconnected or has no load
 WARNING: [Synth 8-7129] Port ARESET in module mig_7series_v4_2_ddr_axic_register_slice__parameterized6 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ACLK in module mig_7series_v4_2_ddr_axic_register_slice__parameterized8 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ARESET in module mig_7series_v4_2_ddr_axic_register_slice__parameterized8 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ACLK in module mig_7series_v4_2_ddr_axic_register_slice__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ARESET in module mig_7series_v4_2_ddr_axic_register_slice__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI_AWUSER[0] in module mig_7series_v4_2_ddr_axi_register_slice__parameterized2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI_WUSER[0] in module mig_7series_v4_2_ddr_axi_register_slice__parameterized2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI_ARUSER[0] in module mig_7series_v4_2_ddr_axi_register_slice__parameterized2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port M_AXI_BUSER[0] in module mig_7series_v4_2_ddr_axi_register_slice__parameterized2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port M_AXI_RUSER[0] in module mig_7series_v4_2_ddr_axi_register_slice__parameterized2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ACLK in module mig_7series_v4_2_ddr_axic_register_slice__parameterized9 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ARESET in module mig_7series_v4_2_ddr_axic_register_slice__parameterized9 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ACLK in module mig_7series_v4_2_ddr_axic_register_slice__parameterized7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ARESET in module mig_7series_v4_2_ddr_axic_register_slice__parameterized7 is either unconnected or has no load
 WARNING: [Synth 8-7129] Port S_AXI_AWUSER[0] in module mig_7series_v4_2_ddr_axi_register_slice__parameterized1 is either unconnected or has no load
 WARNING: [Synth 8-7129] Port S_AXI_WUSER[0] in module mig_7series_v4_2_ddr_axi_register_slice__parameterized1 is either unconnected or has no load
 WARNING: [Synth 8-7129] Port S_AXI_ARUSER[0] in module mig_7series_v4_2_ddr_axi_register_slice__parameterized1 is either unconnected or has no load
@@ -781,8 +790,8 @@ WARNING: [Synth 8-7129] Port ACLK in module mig_7series_v4_2_ddr_axic_register_s
 WARNING: [Synth 8-7129] Port ARESET in module mig_7series_v4_2_ddr_axic_register_slice__parameterized3 is either unconnected or has no load
 WARNING: [Synth 8-7129] Port ACLK in module mig_7series_v4_2_ddr_axic_register_slice__parameterized1 is either unconnected or has no load
 WARNING: [Synth 8-7129] Port ARESET in module mig_7series_v4_2_ddr_axic_register_slice__parameterized1 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port ACLK in module mig_7series_v4_2_ddr_axic_register_slice__parameterized0 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port ARESET in module mig_7series_v4_2_ddr_axic_register_slice__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ACLK in module mig_7series_v4_2_ddr_axic_register_slice__parameterized4 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ARESET in module mig_7series_v4_2_ddr_axic_register_slice__parameterized4 is either unconnected or has no load
 WARNING: [Synth 8-7129] Port S_AXI_AWUSER[0] in module mig_7series_v4_2_ddr_axi_register_slice__parameterized0 is either unconnected or has no load
 WARNING: [Synth 8-7129] Port S_AXI_WUSER[0] in module mig_7series_v4_2_ddr_axi_register_slice__parameterized0 is either unconnected or has no load
 WARNING: [Synth 8-7129] Port S_AXI_ARUSER[0] in module mig_7series_v4_2_ddr_axi_register_slice__parameterized0 is either unconnected or has no load
@@ -790,24 +799,16 @@ WARNING: [Synth 8-7129] Port M_AXI_BUSER[0] in module mig_7series_v4_2_ddr_axi_r
 WARNING: [Synth 8-7129] Port M_AXI_RUSER[0] in module mig_7series_v4_2_ddr_axi_register_slice__parameterized0 is either unconnected or has no load
 WARNING: [Synth 8-7129] Port ACLK in module mig_7series_v4_2_ddr_axic_register_slice__parameterized2 is either unconnected or has no load
 WARNING: [Synth 8-7129] Port ARESET in module mig_7series_v4_2_ddr_axic_register_slice__parameterized2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ACLK in module mig_7series_v4_2_ddr_axic_register_slice__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ARESET in module mig_7series_v4_2_ddr_axic_register_slice__parameterized0 is either unconnected or has no load
 WARNING: [Synth 8-7129] Port S_AXI_AWUSER[0] in module mig_7series_v4_2_ddr_axi_register_slice is either unconnected or has no load
 WARNING: [Synth 8-7129] Port S_AXI_WUSER[0] in module mig_7series_v4_2_ddr_axi_register_slice is either unconnected or has no load
 WARNING: [Synth 8-7129] Port S_AXI_ARUSER[0] in module mig_7series_v4_2_ddr_axi_register_slice is either unconnected or has no load
 WARNING: [Synth 8-7129] Port M_AXI_BUSER[0] in module mig_7series_v4_2_ddr_axi_register_slice is either unconnected or has no load
 WARNING: [Synth 8-7129] Port M_AXI_RUSER[0] in module mig_7series_v4_2_ddr_axi_register_slice is either unconnected or has no load
 WARNING: [Synth 8-7129] Port cmd_modified in module mig_7series_v4_2_ddr_r_upsizer is either unconnected or has no load
-WARNING: [Synth 8-7129] Port cmd_offset[3] in module mig_7series_v4_2_ddr_r_upsizer is either unconnected or has no load
-WARNING: [Synth 8-7129] Port cmd_offset[2] in module mig_7series_v4_2_ddr_r_upsizer is either unconnected or has no load
-WARNING: [Synth 8-7129] Port cmd_offset[1] in module mig_7series_v4_2_ddr_r_upsizer is either unconnected or has no load
-WARNING: [Synth 8-7129] Port cmd_offset[0] in module mig_7series_v4_2_ddr_r_upsizer is either unconnected or has no load
-WARNING: [Synth 8-7129] Port cmd_step[4] in module mig_7series_v4_2_ddr_r_upsizer is either unconnected or has no load
 WARNING: [Synth 8-7129] Port M_AXI_RUSER[0] in module mig_7series_v4_2_ddr_r_upsizer is either unconnected or has no load
 WARNING: [Synth 8-7129] Port S_AXI_AUSER[0] in module mig_7series_v4_2_ddr_a_upsizer__parameterized0 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port cmd_offset[3] in module mig_7series_v4_2_ddr_w_upsizer is either unconnected or has no load
-WARNING: [Synth 8-7129] Port cmd_offset[2] in module mig_7series_v4_2_ddr_w_upsizer is either unconnected or has no load
-WARNING: [Synth 8-7129] Port cmd_offset[1] in module mig_7series_v4_2_ddr_w_upsizer is either unconnected or has no load
-WARNING: [Synth 8-7129] Port cmd_offset[0] in module mig_7series_v4_2_ddr_w_upsizer is either unconnected or has no load
-WARNING: [Synth 8-7129] Port cmd_step[4] in module mig_7series_v4_2_ddr_w_upsizer is either unconnected or has no load
 WARNING: [Synth 8-7129] Port S_AXI_WUSER[0] in module mig_7series_v4_2_ddr_w_upsizer is either unconnected or has no load
 WARNING: [Synth 8-7129] Port S_AXI_AUSER[0] in module mig_7series_v4_2_ddr_a_upsizer is either unconnected or has no load
 WARNING: [Synth 8-7129] Port ecc_multiple[7] in module mig_7series_v4_2_ui_rd_data is either unconnected or has no load
@@ -816,21 +817,20 @@ WARNING: [Synth 8-7129] Port ecc_multiple[5] in module mig_7series_v4_2_ui_rd_da
 WARNING: [Synth 8-7129] Port ecc_multiple[4] in module mig_7series_v4_2_ui_rd_data is either unconnected or has no load
 WARNING: [Synth 8-7129] Port ecc_multiple[3] in module mig_7series_v4_2_ui_rd_data is either unconnected or has no load
 WARNING: [Synth 8-7129] Port ecc_multiple[2] in module mig_7series_v4_2_ui_rd_data is either unconnected or has no load
-WARNING: [Synth 8-7129] Port ecc_multiple[1] in module mig_7series_v4_2_ui_rd_data is either unconnected or has no load
 INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2400.172 ; gain = 684.191 ; free physical = 3274 ; free virtual = 9180
+Finished RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2400.422 ; gain = 685.223 ; free physical = 3128 ; free virtual = 7210
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2400.172 ; gain = 684.191 ; free physical = 3274 ; free virtual = 9180
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2400.422 ; gain = 685.223 ; free physical = 3101 ; free virtual = 7183
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2400.172 ; gain = 684.191 ; free physical = 3274 ; free virtual = 9180
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2400.422 ; gain = 685.223 ; free physical = 3101 ; free virtual = 7183
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00.13 ; elapsed = 00:00:00.12 . Memory (MB): peak = 2400.172 ; gain = 0.000 ; free physical = 3262 ; free virtual = 9178
+Netlist sorting complete. Time (s): cpu = 00:00:00.13 ; elapsed = 00:00:00.13 . Memory (MB): peak = 2400.422 ; gain = 0.000 ; free physical = 3057 ; free virtual = 7142
 INFO: [Netlist 29-17] Analyzing 345 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
@@ -848,7 +848,7 @@ Resolution: To avoid this warning, move constraints listed in [.Xil/design_1_mig
 INFO: [Timing 38-2] Deriving generated clocks
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2521.016 ; gain = 0.000 ; free physical = 3271 ; free virtual = 9169
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2521.266 ; gain = 0.000 ; free physical = 2983 ; free virtual = 7067
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 94 instances were transformed.
   IOBUFDS_INTERMDISABLE => IOBUFDS_INTERMDISABLE (IBUFDS_INTERMDISABLE_INT(x2), INV, OBUFTDS(x2)): 2 instances
@@ -857,17 +857,17 @@ INFO: [Project 1-111] Unisim Transformation Summary:
   OBUFDS => OBUFDS_DUAL_BUF (INV, OBUFDS(x2)): 1 instance 
   RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 51 instances
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00.17 ; elapsed = 00:00:00.07 . Memory (MB): peak = 2521.051 ; gain = 0.000 ; free physical = 3271 ; free virtual = 9168
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.18 ; elapsed = 00:00:00.07 . Memory (MB): peak = 2521.301 ; gain = 0.000 ; free physical = 2982 ; free virtual = 7066
 INFO: [Designutils 20-5008] Incremental synthesis strategy off
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 2521.051 ; gain = 805.070 ; free physical = 3268 ; free virtual = 9166
+Finished Constraint Validation : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 2521.301 ; gain = 806.102 ; free physical = 2857 ; free virtual = 6940
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7a100tcsg324-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 2521.051 ; gain = 805.070 ; free physical = 3268 ; free virtual = 9166
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 2521.301 ; gain = 806.102 ; free physical = 2857 ; free virtual = 6940
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
@@ -875,7 +875,7 @@ Start Applying 'set_property' XDC Constraints
 Applied set_property IO_BUFFER_TYPE = NONE for ddr3_ck_n[0]. (constraint file  /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_mig_7series_0_0/design_1_mig_7series_0_0/user_design/constraints/design_1_mig_7series_0_0.xdc, line 27).
 Applied set_property IO_BUFFER_TYPE = NONE for ddr3_ck_p[0]. (constraint file  /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_mig_7series_0_0/design_1_mig_7series_0_0/user_design/constraints/design_1_mig_7series_0_0.xdc, line 28).
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:13 ; elapsed = 00:00:12 . Memory (MB): peak = 2521.051 ; gain = 805.070 ; free physical = 3268 ; free virtual = 9166
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 2521.301 ; gain = 806.102 ; free physical = 2857 ; free virtual = 6940
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-802] inferred FSM for state register 'xadc_supplied_temperature.tempmon_state_reg' in module 'mig_7series_v4_2_tempmon'
 INFO: [Synth 8-802] inferred FSM for state register 'wl_state_r_reg' in module 'mig_7series_v4_2_ddr_phy_wrlvl'
@@ -1001,7 +1001,7 @@ INFO: [Synth 8-3898] No Re-encoding of one hot register 'tempmon_state_reg' in m
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'mig_7series_v4_2_axi_mc_r_channel'
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:17 ; elapsed = 00:00:17 . Memory (MB): peak = 2521.051 ; gain = 805.070 ; free physical = 3262 ; free virtual = 9166
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:17 ; elapsed = 00:00:17 . Memory (MB): peak = 2521.301 ; gain = 806.102 ; free physical = 2837 ; free virtual = 6927
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
@@ -1015,8 +1015,8 @@ Detailed RTL Component Info :
 	   2 Input   11 Bit       Adders := 1     
 	   2 Input   10 Bit       Adders := 6     
 	   2 Input    9 Bit       Adders := 4     
-	   2 Input    8 Bit       Adders := 9     
-	   2 Input    7 Bit       Adders := 3     
+	   2 Input    8 Bit       Adders := 8     
+	   2 Input    7 Bit       Adders := 4     
 	   2 Input    6 Bit       Adders := 30    
 	   3 Input    6 Bit       Adders := 3     
 	   2 Input    5 Bit       Adders := 37    
@@ -1067,12 +1067,13 @@ Detailed RTL Component Info :
 	                1 Bit    Registers := 1566  
 +---Muxes : 
 	   2 Input  135 Bit        Muxes := 1     
-	   2 Input  128 Bit        Muxes := 11    
+	   2 Input  128 Bit        Muxes := 10    
 	   4 Input  128 Bit        Muxes := 1     
 	   2 Input  127 Bit        Muxes := 1     
 	   2 Input   80 Bit        Muxes := 6     
+	   2 Input   64 Bit        Muxes := 3     
 	   2 Input   56 Bit        Muxes := 1     
-	   2 Input   37 Bit        Muxes := 2     
+	   2 Input   36 Bit        Muxes := 2     
 	  24 Input   35 Bit        Muxes := 1     
 	   2 Input   35 Bit        Muxes := 22    
 	   2 Input   32 Bit        Muxes := 1     
@@ -1113,7 +1114,7 @@ Detailed RTL Component Info :
 	  24 Input    5 Bit        Muxes := 1     
 	   4 Input    5 Bit        Muxes := 2     
 	   3 Input    5 Bit        Muxes := 8     
-	   2 Input    4 Bit        Muxes := 76    
+	   2 Input    4 Bit        Muxes := 78    
 	  32 Input    4 Bit        Muxes := 1     
 	   3 Input    4 Bit        Muxes := 2     
 	   8 Input    4 Bit        Muxes := 5     
@@ -1163,19 +1164,15 @@ WARNING: [Synth 8-3936] Found unconnected internal register 'byte_sel_data_map_r
 WARNING: [Synth 8-3936] Found unconnected internal register 'oclkdelay_start_dly_r_reg' and it is trimmed from '15' to '14' bits. [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_mig_7series_0_0/design_1_mig_7series_0_0/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_init.v:1232]
 WARNING: [Synth 8-3936] Found unconnected internal register 'wrcal_start_dly_r_reg' and it is trimmed from '15' to '14' bits. [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_mig_7series_0_0/design_1_mig_7series_0_0/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_init.v:1230]
 WARNING: [Synth 8-3332] Sequential element (FSM_onehot_cal1_state_r_reg[33]) is unused and will be removed from module mig_7series_v4_2_ddr_phy_rdlvl.
-WARNING: [Synth 8-3332] Sequential element (USE_UPSIZER.upsizer_d2/USE_WRITE.write_addr_inst/USE_BURSTS.cmd_queue/USE_FF_OUT.USE_FPGA_OUTPUT_PIPELINE.DATA_GEN[12].FDRE_inst) is unused and will be removed from module mig_7series_v4_2_axi_mc.
+WARNING: [Synth 8-3332] Sequential element (USE_UPSIZER.upsizer_d2/USE_WRITE.write_addr_inst/USE_BURSTS.cmd_queue/USE_FF_OUT.USE_FPGA_OUTPUT_PIPELINE.DATA_GEN[16].FDRE_inst) is unused and will be removed from module mig_7series_v4_2_axi_mc.
 WARNING: [Synth 8-3332] Sequential element (USE_UPSIZER.upsizer_d2/USE_WRITE.write_addr_inst/USE_BURSTS.cmd_queue/USE_FF_OUT.USE_FPGA_OUTPUT_PIPELINE.DATA_GEN[17].FDRE_inst) is unused and will be removed from module mig_7series_v4_2_axi_mc.
 WARNING: [Synth 8-3332] Sequential element (USE_UPSIZER.upsizer_d2/USE_WRITE.write_addr_inst/USE_BURSTS.cmd_queue/USE_FF_OUT.USE_FPGA_OUTPUT_PIPELINE.DATA_GEN[18].FDRE_inst) is unused and will be removed from module mig_7series_v4_2_axi_mc.
-WARNING: [Synth 8-3332] Sequential element (USE_UPSIZER.upsizer_d2/USE_WRITE.write_addr_inst/USE_BURSTS.cmd_queue/USE_FF_OUT.USE_FPGA_OUTPUT_PIPELINE.DATA_GEN[19].FDRE_inst) is unused and will be removed from module mig_7series_v4_2_axi_mc.
-WARNING: [Synth 8-3332] Sequential element (USE_UPSIZER.upsizer_d2/USE_WRITE.write_addr_inst/USE_BURSTS.cmd_queue/USE_FF_OUT.USE_FPGA_OUTPUT_PIPELINE.DATA_GEN[20].FDRE_inst) is unused and will be removed from module mig_7series_v4_2_axi_mc.
-WARNING: [Synth 8-3332] Sequential element (USE_UPSIZER.upsizer_d2/USE_READ.read_addr_inst/USE_BURSTS.cmd_queue/USE_FF_OUT.USE_FPGA_OUTPUT_PIPELINE.DATA_GEN[12].FDRE_inst) is unused and will be removed from module mig_7series_v4_2_axi_mc.
+WARNING: [Synth 8-3332] Sequential element (USE_UPSIZER.upsizer_d2/USE_READ.read_addr_inst/USE_BURSTS.cmd_queue/USE_FF_OUT.USE_FPGA_OUTPUT_PIPELINE.DATA_GEN[16].FDRE_inst) is unused and will be removed from module mig_7series_v4_2_axi_mc.
 WARNING: [Synth 8-3332] Sequential element (USE_UPSIZER.upsizer_d2/USE_READ.read_addr_inst/USE_BURSTS.cmd_queue/USE_FF_OUT.USE_FPGA_OUTPUT_PIPELINE.DATA_GEN[17].FDRE_inst) is unused and will be removed from module mig_7series_v4_2_axi_mc.
 WARNING: [Synth 8-3332] Sequential element (USE_UPSIZER.upsizer_d2/USE_READ.read_addr_inst/USE_BURSTS.cmd_queue/USE_FF_OUT.USE_FPGA_OUTPUT_PIPELINE.DATA_GEN[18].FDRE_inst) is unused and will be removed from module mig_7series_v4_2_axi_mc.
-WARNING: [Synth 8-3332] Sequential element (USE_UPSIZER.upsizer_d2/USE_READ.read_addr_inst/USE_BURSTS.cmd_queue/USE_FF_OUT.USE_FPGA_OUTPUT_PIPELINE.DATA_GEN[19].FDRE_inst) is unused and will be removed from module mig_7series_v4_2_axi_mc.
-WARNING: [Synth 8-3332] Sequential element (USE_UPSIZER.upsizer_d2/USE_READ.read_addr_inst/USE_BURSTS.cmd_queue/USE_FF_OUT.USE_FPGA_OUTPUT_PIPELINE.DATA_GEN[20].FDRE_inst) is unused and will be removed from module mig_7series_v4_2_axi_mc.
-WARNING: [Synth 8-3332] Sequential element (USE_UPSIZER.upsizer_d2/USE_READ.read_addr_inst/USE_BURSTS.cmd_queue/USE_FF_OUT.USE_FPGA_OUTPUT_PIPELINE.DATA_GEN[35].FDRE_inst) is unused and will be removed from module mig_7series_v4_2_axi_mc.
+WARNING: [Synth 8-3332] Sequential element (USE_UPSIZER.upsizer_d2/USE_READ.read_addr_inst/USE_BURSTS.cmd_queue/USE_FF_OUT.USE_FPGA_OUTPUT_PIPELINE.DATA_GEN[34].FDRE_inst) is unused and will be removed from module mig_7series_v4_2_axi_mc.
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:01:06 ; elapsed = 00:01:06 . Memory (MB): peak = 2770.039 ; gain = 1054.059 ; free physical = 4650 ; free virtual = 10578
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:01:06 ; elapsed = 00:01:06 . Memory (MB): peak = 2771.297 ; gain = 1056.098 ; free physical = 6054 ; free virtual = 10192
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -1211,13 +1208,13 @@ Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 WARNING: [Synth 8-3321] set_false_path : Empty through list for constraint at line 359 of /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_mig_7series_0_0/design_1_mig_7series_0_0/user_design/constraints/design_1_mig_7series_0_0.xdc. [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_mig_7series_0_0/design_1_mig_7series_0_0/user_design/constraints/design_1_mig_7series_0_0.xdc:359]
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:01:08 ; elapsed = 00:01:08 . Memory (MB): peak = 2770.039 ; gain = 1054.059 ; free physical = 4653 ; free virtual = 10582
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:01:09 ; elapsed = 00:01:08 . Memory (MB): peak = 2771.297 ; gain = 1056.098 ; free physical = 6066 ; free virtual = 10204
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:01:08 ; elapsed = 00:01:09 . Memory (MB): peak = 2770.039 ; gain = 1054.059 ; free physical = 4653 ; free virtual = 10582
+Finished Timing Optimization : Time (s): cpu = 00:01:09 ; elapsed = 00:01:09 . Memory (MB): peak = 2771.297 ; gain = 1056.098 ; free physical = 6065 ; free virtual = 10203
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -1242,7 +1239,7 @@ Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:01:11 ; elapsed = 00:01:11 . Memory (MB): peak = 2770.039 ; gain = 1054.059 ; free physical = 4653 ; free virtual = 10582
+Finished Technology Mapping : Time (s): cpu = 00:01:11 ; elapsed = 00:01:11 . Memory (MB): peak = 2771.297 ; gain = 1056.098 ; free physical = 6065 ; free virtual = 10203
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -1260,37 +1257,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:01:13 ; elapsed = 00:01:13 . Memory (MB): peak = 2770.039 ; gain = 1054.059 ; free physical = 4653 ; free virtual = 10582
+Finished IO Insertion : Time (s): cpu = 00:01:13 ; elapsed = 00:01:13 . Memory (MB): peak = 2771.297 ; gain = 1056.098 ; free physical = 6058 ; free virtual = 10196
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:01:13 ; elapsed = 00:01:13 . Memory (MB): peak = 2770.039 ; gain = 1054.059 ; free physical = 4653 ; free virtual = 10582
+Finished Renaming Generated Instances : Time (s): cpu = 00:01:13 ; elapsed = 00:01:13 . Memory (MB): peak = 2771.297 ; gain = 1056.098 ; free physical = 6058 ; free virtual = 10196
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:13 ; elapsed = 00:01:14 . Memory (MB): peak = 2770.039 ; gain = 1054.059 ; free physical = 4653 ; free virtual = 10582
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:14 ; elapsed = 00:01:14 . Memory (MB): peak = 2771.297 ; gain = 1056.098 ; free physical = 6058 ; free virtual = 10196
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:01:13 ; elapsed = 00:01:14 . Memory (MB): peak = 2770.039 ; gain = 1054.059 ; free physical = 4653 ; free virtual = 10582
+Finished Renaming Generated Ports : Time (s): cpu = 00:01:14 ; elapsed = 00:01:14 . Memory (MB): peak = 2771.297 ; gain = 1056.098 ; free physical = 6058 ; free virtual = 10196
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:01:14 ; elapsed = 00:01:14 . Memory (MB): peak = 2770.039 ; gain = 1054.059 ; free physical = 4653 ; free virtual = 10582
+Finished Handling Custom Attributes : Time (s): cpu = 00:01:14 ; elapsed = 00:01:14 . Memory (MB): peak = 2771.297 ; gain = 1056.098 ; free physical = 6058 ; free virtual = 10196
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:01:14 ; elapsed = 00:01:14 . Memory (MB): peak = 2770.039 ; gain = 1054.059 ; free physical = 4653 ; free virtual = 10582
+Finished Renaming Generated Nets : Time (s): cpu = 00:01:14 ; elapsed = 00:01:14 . Memory (MB): peak = 2771.297 ; gain = 1056.098 ; free physical = 6058 ; free virtual = 10196
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -1351,12 +1348,12 @@ Report Cell Usage:
 |7     |IDELAYE2              |    16|
 |8     |IN_FIFO               |     2|
 |9     |ISERDESE2             |    16|
-|10    |LUT1                  |   381|
-|11    |LUT2                  |   505|
-|12    |LUT3                  |  1074|
-|13    |LUT4                  |  1108|
-|14    |LUT5                  |  1595|
-|15    |LUT6                  |  1681|
+|10    |LUT1                  |   383|
+|11    |LUT2                  |   493|
+|12    |LUT3                  |   977|
+|13    |LUT4                  |  1291|
+|14    |LUT5                  |  1560|
+|15    |LUT6                  |  1597|
 |17    |MMCME2_ADV            |     1|
 |18    |MUXCY                 |   131|
 |19    |MUXF7                 |    29|
@@ -1372,12 +1369,12 @@ Report Cell Usage:
 |33    |RAM32M                |   112|
 |34    |RAM32X1D              |     2|
 |35    |SRL16E                |    20|
-|36    |SRLC32E               |   197|
+|36    |SRLC32E               |   199|
 |37    |XADC                  |     1|
 |38    |XORCY                 |    58|
 |39    |FDCE                  |     2|
 |40    |FDPE                  |    73|
-|41    |FDRE                  |  5011|
+|41    |FDRE                  |  5013|
 |42    |FDSE                  |   126|
 |43    |IOBUFDS_INTERMDISABLE |     2|
 |44    |IOBUF_INTERMDISABLE   |    16|
@@ -1386,18 +1383,18 @@ Report Cell Usage:
 |47    |OBUFT                 |     2|
 +------+----------------------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:01:14 ; elapsed = 00:01:14 . Memory (MB): peak = 2770.039 ; gain = 1054.059 ; free physical = 4653 ; free virtual = 10582
+Finished Writing Synthesis Report : Time (s): cpu = 00:01:14 ; elapsed = 00:01:14 . Memory (MB): peak = 2771.297 ; gain = 1056.098 ; free physical = 6058 ; free virtual = 10196
 ---------------------------------------------------------------------------------
-Synthesis finished with 0 errors, 0 critical warnings and 17 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:01:10 ; elapsed = 00:01:11 . Memory (MB): peak = 2770.039 ; gain = 933.180 ; free physical = 4653 ; free virtual = 10582
-Synthesis Optimization Complete : Time (s): cpu = 00:01:14 ; elapsed = 00:01:14 . Memory (MB): peak = 2770.047 ; gain = 1054.059 ; free physical = 4653 ; free virtual = 10582
+Synthesis finished with 0 errors, 0 critical warnings and 13 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:01:11 ; elapsed = 00:01:11 . Memory (MB): peak = 2771.297 ; gain = 935.219 ; free physical = 6058 ; free virtual = 10196
+Synthesis Optimization Complete : Time (s): cpu = 00:01:14 ; elapsed = 00:01:14 . Memory (MB): peak = 2771.305 ; gain = 1056.098 ; free physical = 6058 ; free virtual = 10196
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00.09 ; elapsed = 00:00:00.09 . Memory (MB): peak = 2770.047 ; gain = 0.000 ; free physical = 4940 ; free virtual = 10868
+Netlist sorting complete. Time (s): cpu = 00:00:00.08 ; elapsed = 00:00:00.08 . Memory (MB): peak = 2771.305 ; gain = 0.000 ; free physical = 6314 ; free virtual = 10452
 INFO: [Netlist 29-17] Analyzing 539 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 2 inverter(s) to 16 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2802.055 ; gain = 0.000 ; free physical = 4940 ; free virtual = 10869
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 2803.312 ; gain = 0.000 ; free physical = 6312 ; free virtual = 10450
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 198 instances were transformed.
   (MUXCY,XORCY) => CARRY4: 41 instances
@@ -1408,15 +1405,15 @@ INFO: [Project 1-111] Unisim Transformation Summary:
   RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 112 instances
   RAM32X1D => RAM32X1D (RAMD32(x2)): 2 instances
 
-Synth Design complete | Checksum: 4fb24e3
+Synth Design complete | Checksum: 7814731e
 INFO: [Common 17-83] Releasing license: Synthesis
-250 Infos, 315 Warnings, 0 Critical Warnings and 0 Errors encountered.
+250 Infos, 311 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:01:18 ; elapsed = 00:01:17 . Memory (MB): peak = 2802.090 ; gain = 1425.086 ; free physical = 4939 ; free virtual = 10868
-INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2443.004; main = 2105.158; forked = 385.646
-INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3762.637; main = 2802.059; forked = 992.594
+synth_design: Time (s): cpu = 00:01:19 ; elapsed = 00:01:17 . Memory (MB): peak = 2803.348 ; gain = 1425.156 ; free physical = 6312 ; free virtual = 10450
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2551.513; main = 2242.041; forked = 418.769
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3766.520; main = 2803.316; forked = 995.219
 INFO: [Coretcl 2-1174] Renamed 175 cell refs.
-Write ShapeDB Complete: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2826.066 ; gain = 0.000 ; free physical = 4939 ; free virtual = 10869
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2827.324 ; gain = 0.000 ; free physical = 6312 ; free virtual = 10451
 INFO: [Common 17-1381] The checkpoint '/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/design_1_mig_7series_0_0_synth_1/design_1_mig_7series_0_0.dcp' has been generated.
 INFO: [runtcl-4] Executing : report_utilization -file design_1_mig_7series_0_0_utilization_synth.rpt -pb design_1_mig_7series_0_0_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Thu Jul 24 10:12:22 2025...
+INFO: [Common 17-206] Exiting Vivado at Thu Jul 24 16:24:56 2025...

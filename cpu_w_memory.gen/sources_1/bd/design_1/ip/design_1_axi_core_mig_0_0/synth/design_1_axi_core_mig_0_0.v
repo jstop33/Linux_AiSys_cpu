@@ -199,9 +199,9 @@ output wire mig_awvalid;
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 mig AWREADY" *)
 input wire mig_awready;
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 mig WDATA" *)
-output wire [127 : 0] mig_wdata;
+output wire [63 : 0] mig_wdata;
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 mig WSTRB" *)
-output wire [15 : 0] mig_wstrb;
+output wire [7 : 0] mig_wstrb;
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 mig WLAST" *)
 output wire mig_wlast;
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 mig WVALID" *)
@@ -241,13 +241,13 @@ input wire mig_arready;
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 mig RID" *)
 input wire [3 : 0] mig_rid;
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 mig RDATA" *)
-input wire [127 : 0] mig_rdata;
+input wire [63 : 0] mig_rdata;
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 mig RRESP" *)
 input wire [1 : 0] mig_rresp;
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 mig RLAST" *)
 input wire mig_rlast;
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME mig, DATA_WIDTH 128, PROTOCOL AXI4, FREQ_HZ 81247969, ID_WIDTH 4, ADDR_WIDTH 28, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 1, HAS_LOCK 1, HAS_PROT 1, HAS_CACHE 1, HAS_QOS 1, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 1, NUM_READ_OUTSTANDING 2, NUM_WRITE_OUTSTANDING 2, MAX_BURST_LENGTH 256, PHASE 0, CLK_DOMAIN design_1_mig_7series_0_0_ui_clk, NUM_READ_THREADS 1, NUM_WRITE_THR\
-EADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0" *)
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME mig, DATA_WIDTH 64, PROTOCOL AXI4, FREQ_HZ 81247969, ID_WIDTH 4, ADDR_WIDTH 28, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 1, HAS_LOCK 1, HAS_PROT 1, HAS_CACHE 1, HAS_QOS 1, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 1, NUM_READ_OUTSTANDING 2, NUM_WRITE_OUTSTANDING 2, MAX_BURST_LENGTH 256, PHASE 0, CLK_DOMAIN design_1_mig_7series_0_0_ui_clk, NUM_READ_THREADS 1, NUM_WRITE_THRE\
+ADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 mig RVALID" *)
 input wire mig_rvalid;
 output wire [15 : 0] p_w_mem_data;

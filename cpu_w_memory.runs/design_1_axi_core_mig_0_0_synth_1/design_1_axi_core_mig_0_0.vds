@@ -3,13 +3,13 @@
 # SW Build 4029153 on Fri Oct 13 20:13:54 MDT 2023
 # IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
 # SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
-# Start of session at: Thu Jul 24 10:10:58 2025
-# Process ID: 25098
+# Start of session at: Thu Jul 24 16:23:32 2025
+# Process ID: 126585
 # Current directory: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/design_1_axi_core_mig_0_0_synth_1
 # Command line: vivado -log design_1_axi_core_mig_0_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_axi_core_mig_0_0.tcl
 # Log file: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/design_1_axi_core_mig_0_0_synth_1/design_1_axi_core_mig_0_0.vds
 # Journal file: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/design_1_axi_core_mig_0_0_synth_1/vivado.jou
-# Running On: fpgatest, OS: Linux, CPU Frequency: 2500.000 MHz, CPU Physical cores: 14, Host memory: 16435 MB
+# Running On: fpgatest, OS: Linux, CPU Frequency: 4491.198 MHz, CPU Physical cores: 14, Host memory: 16435 MB
 #-----------------------------------------------------------
 source design_1_axi_core_mig_0_0.tcl -notrace
 INFO: [IP_Flow 19-234] Refreshing IP repositories
@@ -23,9 +23,9 @@ INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a100
 INFO: [Device 21-403] Loading part xc7a100tcsg324-1
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 25175
+INFO: [Synth 8-7075] Helper process launched with PID 126714
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2102.902 ; gain = 404.715 ; free physical = 3845 ; free virtual = 9721
+Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2103.156 ; gain = 403.715 ; free physical = 3976 ; free virtual = 8049
 ---------------------------------------------------------------------------------
 WARNING: [Synth 8-10940] macro 'WORD_SIZE' is redefined [/home/jstop33/Desktop/cpu_w_memory/last_src/cache.v:2]
 INFO: [Synth 8-11241] undeclared symbol 'i_ReadM', assumed default net type 'wire' [/home/jstop33/Desktop/cpu_w_memory/last_src/control_unit.v:53]
@@ -149,74 +149,71 @@ WARNING: [Synth 8-7129] Port rid[3] in module Memory_axi is either unconnected o
 WARNING: [Synth 8-7129] Port rid[2] in module Memory_axi is either unconnected or has no load
 WARNING: [Synth 8-7129] Port rid[1] in module Memory_axi is either unconnected or has no load
 WARNING: [Synth 8-7129] Port rid[0] in module Memory_axi is either unconnected or has no load
-WARNING: [Synth 8-7129] Port rdata[127] in module Memory_axi is either unconnected or has no load
-WARNING: [Synth 8-7129] Port rdata[126] in module Memory_axi is either unconnected or has no load
-WARNING: [Synth 8-7129] Port rdata[125] in module Memory_axi is either unconnected or has no load
-WARNING: [Synth 8-7129] Port rdata[124] in module Memory_axi is either unconnected or has no load
-WARNING: [Synth 8-7129] Port rdata[123] in module Memory_axi is either unconnected or has no load
-WARNING: [Synth 8-7129] Port rdata[122] in module Memory_axi is either unconnected or has no load
-WARNING: [Synth 8-7129] Port rdata[121] in module Memory_axi is either unconnected or has no load
-WARNING: [Synth 8-7129] Port rdata[120] in module Memory_axi is either unconnected or has no load
-WARNING: [Synth 8-7129] Port rdata[119] in module Memory_axi is either unconnected or has no load
-WARNING: [Synth 8-7129] Port rdata[118] in module Memory_axi is either unconnected or has no load
-WARNING: [Synth 8-7129] Port rdata[117] in module Memory_axi is either unconnected or has no load
-WARNING: [Synth 8-7129] Port rdata[116] in module Memory_axi is either unconnected or has no load
-WARNING: [Synth 8-7129] Port rdata[115] in module Memory_axi is either unconnected or has no load
-WARNING: [Synth 8-7129] Port rdata[114] in module Memory_axi is either unconnected or has no load
-WARNING: [Synth 8-7129] Port rdata[113] in module Memory_axi is either unconnected or has no load
-WARNING: [Synth 8-7129] Port rdata[112] in module Memory_axi is either unconnected or has no load
-WARNING: [Synth 8-7129] Port rdata[111] in module Memory_axi is either unconnected or has no load
-WARNING: [Synth 8-7129] Port rdata[110] in module Memory_axi is either unconnected or has no load
-WARNING: [Synth 8-7129] Port rdata[109] in module Memory_axi is either unconnected or has no load
-WARNING: [Synth 8-7129] Port rdata[108] in module Memory_axi is either unconnected or has no load
-WARNING: [Synth 8-7129] Port rdata[107] in module Memory_axi is either unconnected or has no load
-WARNING: [Synth 8-7129] Port rdata[106] in module Memory_axi is either unconnected or has no load
-WARNING: [Synth 8-7129] Port rdata[105] in module Memory_axi is either unconnected or has no load
-WARNING: [Synth 8-7129] Port rdata[104] in module Memory_axi is either unconnected or has no load
-WARNING: [Synth 8-7129] Port rdata[103] in module Memory_axi is either unconnected or has no load
-WARNING: [Synth 8-7129] Port rdata[102] in module Memory_axi is either unconnected or has no load
-WARNING: [Synth 8-7129] Port rdata[101] in module Memory_axi is either unconnected or has no load
-INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+WARNING: [Synth 8-7129] Port rlast in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[31] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[30] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[29] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[28] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[27] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[26] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[25] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[24] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[23] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[22] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[21] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[20] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[19] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[18] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[17] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[16] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[15] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[14] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[13] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[12] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[11] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[10] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[9] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[8] in module axi_core_mig is either unconnected or has no load
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 2250.871 ; gain = 552.684 ; free physical = 3489 ; free virtual = 9369
+Finished RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2250.125 ; gain = 550.684 ; free physical = 3518 ; free virtual = 7595
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 2268.684 ; gain = 570.496 ; free physical = 3483 ; free virtual = 9363
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 2267.938 ; gain = 568.496 ; free physical = 3504 ; free virtual = 7581
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 2268.684 ; gain = 570.496 ; free physical = 3483 ; free virtual = 9363
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 2267.938 ; gain = 568.496 ; free physical = 3504 ; free virtual = 7581
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.07 . Memory (MB): peak = 2268.684 ; gain = 0.000 ; free physical = 3460 ; free virtual = 9340
+Netlist sorting complete. Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.07 . Memory (MB): peak = 2267.938 ; gain = 0.000 ; free physical = 3485 ; free virtual = 7562
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
 Initializing timing engine
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2398.434 ; gain = 0.000 ; free physical = 3358 ; free virtual = 9250
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2398.688 ; gain = 0.000 ; free physical = 3320 ; free virtual = 7397
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00.3 ; elapsed = 00:00:00.07 . Memory (MB): peak = 2398.469 ; gain = 0.000 ; free physical = 3345 ; free virtual = 9237
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.33 ; elapsed = 00:00:00.07 . Memory (MB): peak = 2398.723 ; gain = 0.000 ; free physical = 3290 ; free virtual = 7368
 INFO: [Designutils 20-5008] Incremental synthesis strategy off
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2398.469 ; gain = 700.281 ; free physical = 3273 ; free virtual = 9179
+Finished Constraint Validation : Time (s): cpu = 00:00:08 ; elapsed = 00:00:07 . Memory (MB): peak = 2398.723 ; gain = 699.281 ; free physical = 3061 ; free virtual = 7143
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7a100tcsg324-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2398.469 ; gain = 700.281 ; free physical = 3273 ; free virtual = 9179
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:08 ; elapsed = 00:00:07 . Memory (MB): peak = 2398.723 ; gain = 699.281 ; free physical = 3061 ; free virtual = 7143
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2398.469 ; gain = 700.281 ; free physical = 3273 ; free virtual = 9179
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2398.723 ; gain = 699.281 ; free physical = 3061 ; free virtual = 7143
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'Memory_axi'
 INFO: [Synth 8-802] inferred FSM for state register 'four_word_reg' in module 'Memory_axi'
@@ -281,7 +278,7 @@ WARNING: [Synth 8-327] inferring latch for variable 'next_mem_addr_reg' [/home/j
 INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'axi_core_mig'
 WARNING: [Synth 8-327] inferring latch for variable 'next_x_data_reg_reg[57]' [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:335]
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 2398.469 ; gain = 700.281 ; free physical = 3270 ; free virtual = 9168
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 2398.723 ; gain = 699.281 ; free physical = 2858 ; free virtual = 6941
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
@@ -294,13 +291,15 @@ Detailed RTL Component Info :
 	   4 Input   17 Bit       Adders := 2     
 	   2 Input   16 Bit       Adders := 5     
 	   4 Input    8 Bit       Adders := 2     
+	   2 Input    6 Bit       Adders := 2     
 	   2 Input    3 Bit       Adders := 2     
 +---XORs : 
 	   2 Input     16 Bit         XORs := 4     
 +---Registers : 
 	               64 Bit    Registers := 62    
 	               28 Bit    Registers := 58    
-	               16 Bit    Registers := 110   
+	               16 Bit    Registers := 109   
+	                6 Bit    Registers := 1     
 	                5 Bit    Registers := 1     
 	                3 Bit    Registers := 2     
 	                2 Bit    Registers := 13    
@@ -309,21 +308,20 @@ Detailed RTL Component Info :
 	              256 Bit	(4 X 64 bit)          RAMs := 2     
 	               48 Bit	(4 X 12 bit)          RAMs := 2     
 +---Muxes : 
-	   2 Input   64 Bit        Muxes := 188   
+	   2 Input   64 Bit        Muxes := 186   
 	   4 Input   64 Bit        Muxes := 3     
 	   8 Input   31 Bit        Muxes := 1     
 	   4 Input   28 Bit        Muxes := 57    
 	   2 Input   28 Bit        Muxes := 174   
 	   2 Input   18 Bit        Muxes := 1     
 	  23 Input   17 Bit        Muxes := 4     
-	   2 Input   16 Bit        Muxes := 270   
-	   6 Input   16 Bit        Muxes := 2     
 	   4 Input   16 Bit        Muxes := 9     
 	   7 Input   16 Bit        Muxes := 1     
+	   2 Input   16 Bit        Muxes := 265   
 	   8 Input   16 Bit        Muxes := 1     
 	   2 Input    8 Bit        Muxes := 1     
 	   6 Input    6 Bit        Muxes := 1     
-	   2 Input    6 Bit        Muxes := 1     
+	   2 Input    6 Bit        Muxes := 3     
 	  17 Input    5 Bit        Muxes := 1     
 	   6 Input    3 Bit        Muxes := 1     
 	   8 Input    3 Bit        Muxes := 1     
@@ -332,9 +330,9 @@ Detailed RTL Component Info :
 	   5 Input    2 Bit        Muxes := 2     
 	   2 Input    2 Bit        Muxes := 18    
 	   3 Input    2 Bit        Muxes := 2     
-	   2 Input    1 Bit        Muxes := 448   
-	   6 Input    1 Bit        Muxes := 8     
-	   4 Input    1 Bit        Muxes := 16    
+	   2 Input    1 Bit        Muxes := 450   
+	   6 Input    1 Bit        Muxes := 10    
+	   4 Input    1 Bit        Muxes := 17    
 	   3 Input    1 Bit        Muxes := 7     
 	   5 Input    1 Bit        Muxes := 1     
 	   7 Input    1 Bit        Muxes := 2     
@@ -447,6 +445,9 @@ INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wstrb[3] dri
 INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wstrb[2] driven by constant 1
 INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wstrb[1] driven by constant 1
 INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wstrb[0] driven by constant 1
+WARNING: [Synth 8-7129] Port uart_rdata[31] in module design_1_axi_core_mig_0_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[30] in module design_1_axi_core_mig_0_0 is either unconnected or has no load
+INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 INFO: [Synth 8-6851] RAM (data_bank_reg) has partial Byte Wide Write Enable pattern, however no output register found in fanout of RAM. Recommended to use supported Byte Wide Write Enable template. 
 INFO: [Synth 8-6851] RAM (data_bank_reg) has partial Byte Wide Write Enable pattern, however no output register found in fanout of RAM. Recommended to use supported Byte Wide Write Enable template. 
 WARNING: [Synth 8-3332] Sequential element (next_x_addr_reg_reg[57][27]) is unused and will be removed from module Memory_axi.
@@ -551,7 +552,7 @@ WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[6]) is unused an
 WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[5]) is unused and will be removed from module cache__1.
 INFO: [Common 17-14] Message 'Synth 8-3332' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:37 ; elapsed = 00:00:37 . Memory (MB): peak = 2428.418 ; gain = 730.230 ; free physical = 3172 ; free virtual = 9082
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:39 ; elapsed = 00:00:39 . Memory (MB): peak = 2448.672 ; gain = 749.230 ; free physical = 2635 ; free virtual = 6726
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -575,13 +576,13 @@ Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:40 ; elapsed = 00:00:40 . Memory (MB): peak = 2428.418 ; gain = 730.230 ; free physical = 3160 ; free virtual = 9078
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:41 ; elapsed = 00:00:41 . Memory (MB): peak = 2448.672 ; gain = 749.230 ; free physical = 2920 ; free virtual = 7012
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:40 ; elapsed = 00:00:40 . Memory (MB): peak = 2428.418 ; gain = 730.230 ; free physical = 3160 ; free virtual = 9078
+Finished Timing Optimization : Time (s): cpu = 00:00:41 ; elapsed = 00:00:41 . Memory (MB): peak = 2448.672 ; gain = 749.230 ; free physical = 2920 ; free virtual = 7012
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -604,7 +605,7 @@ Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:41 ; elapsed = 00:00:41 . Memory (MB): peak = 2428.418 ; gain = 730.230 ; free physical = 3159 ; free virtual = 9076
+Finished Technology Mapping : Time (s): cpu = 00:00:43 ; elapsed = 00:00:43 . Memory (MB): peak = 2448.672 ; gain = 749.230 ; free physical = 2913 ; free virtual = 7013
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -622,37 +623,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:43 ; elapsed = 00:00:43 . Memory (MB): peak = 2428.418 ; gain = 730.230 ; free physical = 3153 ; free virtual = 9070
+Finished IO Insertion : Time (s): cpu = 00:00:45 ; elapsed = 00:00:45 . Memory (MB): peak = 2448.672 ; gain = 749.230 ; free physical = 2897 ; free virtual = 7011
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:43 ; elapsed = 00:00:43 . Memory (MB): peak = 2428.418 ; gain = 730.230 ; free physical = 3152 ; free virtual = 9070
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:45 ; elapsed = 00:00:45 . Memory (MB): peak = 2448.672 ; gain = 749.230 ; free physical = 2897 ; free virtual = 7011
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:43 ; elapsed = 00:00:43 . Memory (MB): peak = 2428.418 ; gain = 730.230 ; free physical = 3152 ; free virtual = 9070
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:45 ; elapsed = 00:00:45 . Memory (MB): peak = 2448.672 ; gain = 749.230 ; free physical = 2898 ; free virtual = 7012
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:43 ; elapsed = 00:00:43 . Memory (MB): peak = 2428.418 ; gain = 730.230 ; free physical = 3152 ; free virtual = 9070
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:45 ; elapsed = 00:00:45 . Memory (MB): peak = 2448.672 ; gain = 749.230 ; free physical = 2898 ; free virtual = 7012
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:43 ; elapsed = 00:00:43 . Memory (MB): peak = 2428.418 ; gain = 730.230 ; free physical = 3152 ; free virtual = 9069
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:45 ; elapsed = 00:00:45 . Memory (MB): peak = 2448.672 ; gain = 749.230 ; free physical = 2891 ; free virtual = 7005
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:43 ; elapsed = 00:00:43 . Memory (MB): peak = 2428.418 ; gain = 730.230 ; free physical = 3152 ; free virtual = 9069
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:46 ; elapsed = 00:00:45 . Memory (MB): peak = 2448.672 ; gain = 749.230 ; free physical = 2903 ; free virtual = 7017
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -670,48 +671,48 @@ Report Cell Usage:
 +------+---------+------+
 |1     |CARRY4   |    36|
 |2     |LUT1     |    22|
-|3     |LUT2     |   114|
-|4     |LUT3     |   182|
-|5     |LUT4     |   451|
-|6     |LUT5     |  3892|
-|7     |LUT6     |  1331|
+|3     |LUT2     |   110|
+|4     |LUT3     |   212|
+|5     |LUT4     |   519|
+|6     |LUT5     |  4238|
+|7     |LUT6     |  1348|
 |8     |MUXF7    |     2|
-|9     |RAM16X1S |   104|
-|10    |FDRE     |  5526|
+|9     |RAM16X1S |   152|
+|10    |FDRE     |  5988|
 |11    |FDSE     |     1|
-|12    |LD       |   307|
+|12    |LD       |   319|
 +------+---------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:43 ; elapsed = 00:00:43 . Memory (MB): peak = 2428.418 ; gain = 730.230 ; free physical = 3152 ; free virtual = 9069
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:46 ; elapsed = 00:00:45 . Memory (MB): peak = 2448.672 ; gain = 749.230 ; free physical = 2903 ; free virtual = 7017
 ---------------------------------------------------------------------------------
-Synthesis finished with 0 errors, 0 critical warnings and 183 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:41 ; elapsed = 00:00:42 . Memory (MB): peak = 2428.418 ; gain = 600.445 ; free physical = 3152 ; free virtual = 9069
-Synthesis Optimization Complete : Time (s): cpu = 00:00:43 ; elapsed = 00:00:44 . Memory (MB): peak = 2428.426 ; gain = 730.230 ; free physical = 3152 ; free virtual = 9069
+Synthesis finished with 0 errors, 0 critical warnings and 177 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:43 ; elapsed = 00:00:44 . Memory (MB): peak = 2448.672 ; gain = 618.445 ; free physical = 2902 ; free virtual = 7017
+Synthesis Optimization Complete : Time (s): cpu = 00:00:46 ; elapsed = 00:00:45 . Memory (MB): peak = 2448.680 ; gain = 749.230 ; free physical = 2902 ; free virtual = 7017
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.04 . Memory (MB): peak = 2428.426 ; gain = 0.000 ; free physical = 3436 ; free virtual = 9356
-INFO: [Netlist 29-17] Analyzing 449 Unisim elements for replacement
+Netlist sorting complete. Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.06 . Memory (MB): peak = 2448.680 ; gain = 0.000 ; free physical = 3189 ; free virtual = 7303
+INFO: [Netlist 29-17] Analyzing 509 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 2 inverter(s) to 4 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2460.434 ; gain = 0.000 ; free physical = 3434 ; free virtual = 9354
+Netlist sorting complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00 . Memory (MB): peak = 2480.688 ; gain = 0.000 ; free physical = 3189 ; free virtual = 7303
 INFO: [Project 1-111] Unisim Transformation Summary:
-  A total of 411 instances were transformed.
-  LD => LDCE: 303 instances
+  A total of 471 instances were transformed.
+  LD => LDCE: 315 instances
   LD => LDCE (inverted pins: G): 4 instances
-  RAM16X1S => RAM32X1S (RAMS32): 104 instances
+  RAM16X1S => RAM32X1S (RAMS32): 152 instances
 
-Synth Design complete | Checksum: 76622f81
+Synth Design complete | Checksum: 70ed2ed3
 INFO: [Common 17-83] Releasing license: Synthesis
 153 Infos, 234 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:48 ; elapsed = 00:00:46 . Memory (MB): peak = 2460.469 ; gain = 1105.227 ; free physical = 3433 ; free virtual = 9353
-INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 1978.782; main = 1649.877; forked = 346.057
-INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3423.645; main = 2460.438; forked = 995.223
-Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2484.445 ; gain = 0.000 ; free physical = 3433 ; free virtual = 9353
+synth_design: Time (s): cpu = 00:00:50 ; elapsed = 00:00:48 . Memory (MB): peak = 2480.723 ; gain = 1125.289 ; free physical = 3189 ; free virtual = 7303
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 1967.021; main = 1654.289; forked = 335.540
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3443.789; main = 2480.691; forked = 995.113
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2504.699 ; gain = 0.000 ; free physical = 3189 ; free virtual = 7303
 INFO: [Common 17-1381] The checkpoint '/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/design_1_axi_core_mig_0_0_synth_1/design_1_axi_core_mig_0_0.dcp' has been generated.
-INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP design_1_axi_core_mig_0_0, cache-ID = 73ab81b62cbe88db
+INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP design_1_axi_core_mig_0_0, cache-ID = b83ec67f253d930a
 INFO: [Coretcl 2-1174] Renamed 9 cell refs.
-Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2484.445 ; gain = 0.000 ; free physical = 3423 ; free virtual = 9352
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2504.699 ; gain = 0.000 ; free physical = 3907 ; free virtual = 8031
 INFO: [Common 17-1381] The checkpoint '/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/design_1_axi_core_mig_0_0_synth_1/design_1_axi_core_mig_0_0.dcp' has been generated.
 INFO: [runtcl-4] Executing : report_utilization -file design_1_axi_core_mig_0_0_utilization_synth.rpt -pb design_1_axi_core_mig_0_0_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Thu Jul 24 10:11:51 2025...
+INFO: [Common 17-206] Exiting Vivado at Thu Jul 24 16:24:27 2025...

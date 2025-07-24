@@ -20,7 +20,7 @@
 //////////////////////////////////////////////////////////////////////////////////
 `define NUM_TEST 58
 `define WORD_SIZE 16
-`define READ_MAX 4
+`define READ_MAX 216
 
     
 module axi_core_mig (
@@ -60,8 +60,8 @@ module axi_core_mig (
     output mig_awvalid,
     input mig_awready,
     // write  
-    output [127:0] mig_wdata,
-    output [15:0] mig_wstrb, 
+    output [63:0] mig_wdata,
+    output [7:0] mig_wstrb, 
     output mig_wlast,
     output mig_wvalid,
     input mig_wready,
@@ -87,7 +87,7 @@ module axi_core_mig (
     output mig_rready,
     input mig_arready,
     input [3:0] mig_rid,
-    input [127:0] mig_rdata,             
+    input [63:0] mig_rdata,             
     input [1:0] mig_rresp,
     input mig_rlast, 
     input mig_rvalid,
