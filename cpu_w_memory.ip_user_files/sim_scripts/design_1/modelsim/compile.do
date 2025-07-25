@@ -24,7 +24,6 @@ vcom -work xpm -64 -93  \
 "/tools/Xilinx/Vivado/2023.2/data/ip/xpm/xpm_VCOMP.vhd" \
 
 vlog -work xil_defaultlib -64 -incr -mfcu  "+incdir+../../../../cpu_w_memory.gen/sources_1/bd/design_1/ipshared/c2c6" \
-"../../../bd/design_1/ip/design_1_axi_core_mig_0_0/sim/design_1_axi_core_mig_0_0.v" \
 "../../../bd/design_1/ip/design_1_mig_7series_0_0/design_1_mig_7series_0_0/user_design/rtl/ecc/mig_7series_v4_2_ecc_gen.v" \
 "../../../bd/design_1/ip/design_1_mig_7series_0_0/design_1_mig_7series_0_0/user_design/rtl/ecc/mig_7series_v4_2_fi_xor.v" \
 "../../../bd/design_1/ip/design_1_mig_7series_0_0/design_1_mig_7series_0_0/user_design/rtl/ecc/mig_7series_v4_2_ecc_merge_enc.v" \
@@ -149,6 +148,7 @@ vlog -work xil_defaultlib -64 -incr -mfcu  "+incdir+../../../../cpu_w_memory.gen
 "../../../bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1_clk_wiz.v" \
 "../../../bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1.v" \
 "../../../bd/design_1/ip/design_1_buffer_0_0/sim/design_1_buffer_0_0.v" \
+"../../../bd/design_1/ip/design_1_cpu_io_top_0_0/sim/design_1_cpu_io_top_0_0.v" \
 "../../../bd/design_1/sim/design_1.v" \
 
 vlog -work xil_defaultlib \

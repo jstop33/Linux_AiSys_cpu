@@ -37,11 +37,7 @@ module cache(
     output t_cpu_data_valid,
     input [4*`WORD_SIZE - 1:0] f_mem_data,
     output [4*`WORD_SIZE - 1:0] t_mem_data,
-    input mem_data_valid,
-    output [1:0] p_ls,
-    output p_hit,
-    output [16*`WORD_SIZE - 1:0] p_data_bank,
-    output p_block
+    input mem_data_valid
     );
     reg [15:0] addr_store [0:5];
     reg [15:0] data_store [0:5];

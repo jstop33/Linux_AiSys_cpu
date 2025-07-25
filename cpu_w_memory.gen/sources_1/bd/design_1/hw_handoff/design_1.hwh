@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Fri Jul 25 14:29:15 2025" VIVADOVERSION="2023.2">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Fri Jul 25 16:17:08 2025" VIVADOVERSION="2023.2">
 
   <SYSTEMINFO ARCH="artix7" BOARD="digilentinc.com:arty-a7-100:part0:1.1" DEVICE="7a100t" NAME="design_1" PACKAGE="csg324" SPEEDGRADE="-1"/>
 
@@ -139,437 +139,6 @@
   </EXTERNALINTERFACES>
 
   <MODULES>
-    <MODULE COREREVISION="1" FULLNAME="/axi_core_mig_0" HWVERSION="1.0" INSTANCE="axi_core_mig_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="axi_core_mig" VLNV="xilinx.com:module_ref:axi_core_mig:1.0">
-      <DOCUMENTS/>
-      <PARAMETERS>
-        <PARAMETER NAME="IDLE" VALUE="&quot;100&quot;"/>
-        <PARAMETER NAME="INPUT_ADDR" VALUE="&quot;010&quot;"/>
-        <PARAMETER NAME="INPUT_DATA" VALUE="&quot;011&quot;"/>
-        <PARAMETER NAME="READ_STAT_ADDR" VALUE="&quot;110&quot;"/>
-        <PARAMETER NAME="READ_STAT_ADDR_Rx" VALUE="&quot;000&quot;"/>
-        <PARAMETER NAME="READ_STAT_DATA" VALUE="&quot;111&quot;"/>
-        <PARAMETER NAME="READ_STAT_DATA_Rx" VALUE="&quot;001&quot;"/>
-        <PARAMETER NAME="TRANSMITTING" VALUE="&quot;101&quot;"/>
-        <PARAMETER NAME="Component_Name" VALUE="design_1_axi_core_mig_0_0"/>
-        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
-      </PARAMETERS>
-      <PORTS>
-        <PORT CLKFREQUENCY="81247969" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="mig_7series_0_ui_clk">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="ui_clk"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="27" NAME="mig_araddr" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_araddr">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_araddr"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="1" NAME="mig_arburst" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_arburst">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_arburst"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="3" NAME="mig_arcache" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_arcache">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_arcache"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="3" NAME="mig_arid" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_arid">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_arid"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="7" NAME="mig_arlen" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_arlen">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_arlen"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" NAME="mig_arlock" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_arlock">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_arlock"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="2" NAME="mig_arprot" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_arprot">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_arprot"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" NAME="mig_arready" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_arready">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_arready"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="2" NAME="mig_arsize" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_arsize">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_arsize"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" NAME="mig_arvalid" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_arvalid">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_arvalid"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="27" NAME="mig_awaddr" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_awaddr">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_awaddr"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="1" NAME="mig_awburst" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_awburst">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_awburst"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="3" NAME="mig_awcache" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_awcache">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_awcache"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="3" NAME="mig_awid" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_awid">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_awid"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="7" NAME="mig_awlen" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_awlen">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_awlen"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" NAME="mig_awlock" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_awlock">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_awlock"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="2" NAME="mig_awprot" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_awprot">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_awprot"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="3" NAME="mig_awqos" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_awqos">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_awqos"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" NAME="mig_awready" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_awready">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_awready"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="2" NAME="mig_awsize" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_awsize">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_awsize"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" NAME="mig_awvalid" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_awvalid">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_awvalid"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" LEFT="3" NAME="mig_bid" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_bid">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_bid"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" NAME="mig_bready" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_bready">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_bready"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" LEFT="1" NAME="mig_bresp" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_bresp">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_bresp"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" NAME="mig_bvalid" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_bvalid">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_bvalid"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" LEFT="63" NAME="mig_rdata" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_rdata">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_rdata"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" LEFT="3" NAME="mig_rid" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_rid">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_rid"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" NAME="mig_rlast" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_rlast">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_rlast"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" NAME="mig_rready" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_rready">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_rready"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" LEFT="1" NAME="mig_rresp" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_rresp">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_rresp"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" NAME="mig_rvalid" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_rvalid">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_rvalid"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="63" NAME="mig_wdata" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_wdata">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_wdata"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" NAME="mig_wlast" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_wlast">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_wlast"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" NAME="mig_wready" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_wready">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_wready"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="7" NAME="mig_wstrb" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_wstrb">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_wstrb"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" NAME="mig_wvalid" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_wvalid">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_wvalid"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" NAME="reset" POLARITY="ACTIVE_HIGH" SIGIS="rst" SIGNAME="mig_7series_0_ui_clk_sync_rst">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="ui_clk_sync_rst"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" NAME="reset_n" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="axi_core_mig_0_reset_n">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_aresetn"/>
-            <CONNECTION INSTANCE="mig_7series_0" PORT="aresetn"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="31" NAME="uart_araddr" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_araddr">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_araddr"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" NAME="uart_arready" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_arready">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_arready"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" NAME="uart_arvalid" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_arvalid">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_arvalid"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="31" NAME="uart_awaddr" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_awaddr">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_awaddr"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" NAME="uart_awready" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_awready">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_awready"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" NAME="uart_awvalid" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_awvalid">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_awvalid"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" NAME="uart_bready" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_bready">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_bready"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" LEFT="1" NAME="uart_bresp" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_bresp">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_bresp"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" NAME="uart_bvalid" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_bvalid">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_bvalid"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" LEFT="31" NAME="uart_rdata" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_rdata">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_rdata"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" NAME="uart_rready" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_rready">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_rready"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" LEFT="1" NAME="uart_rresp" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_rresp">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_rresp"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" NAME="uart_rvalid" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_rvalid">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_rvalid"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="31" NAME="uart_wdata" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_wdata">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_wdata"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" NAME="uart_wready" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_wready">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_wready"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="3" NAME="uart_wstrb" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_wstrb">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_wstrb"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" NAME="uart_wvalid" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_wvalid">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_wvalid"/>
-          </CONNECTIONS>
-        </PORT>
-      </PORTS>
-      <BUSINTERFACES>
-        <BUSINTERFACE BUSNAME="axi_core_mig_0_mig" DATAWIDTH="64" NAME="mig" TYPE="MASTER" VLNV="xilinx.com:interface:aximm:1.0">
-          <PARAMETER NAME="ADDR_WIDTH" VALUE="28"/>
-          <PARAMETER NAME="ARUSER_WIDTH" VALUE="0"/>
-          <PARAMETER NAME="AWUSER_WIDTH" VALUE="0"/>
-          <PARAMETER NAME="BUSER_WIDTH" VALUE="0"/>
-          <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_mig_7series_0_0_ui_clk"/>
-          <PARAMETER NAME="DATA_WIDTH" VALUE="64"/>
-          <PARAMETER NAME="FREQ_HZ" VALUE="81247969"/>
-          <PARAMETER NAME="HAS_BRESP" VALUE="1"/>
-          <PARAMETER NAME="HAS_BURST" VALUE="1"/>
-          <PARAMETER NAME="HAS_CACHE" VALUE="1"/>
-          <PARAMETER NAME="HAS_LOCK" VALUE="1"/>
-          <PARAMETER NAME="HAS_PROT" VALUE="1"/>
-          <PARAMETER NAME="HAS_QOS" VALUE="1"/>
-          <PARAMETER NAME="HAS_REGION" VALUE="0"/>
-          <PARAMETER NAME="HAS_RRESP" VALUE="1"/>
-          <PARAMETER NAME="HAS_WSTRB" VALUE="1"/>
-          <PARAMETER NAME="ID_WIDTH" VALUE="4"/>
-          <PARAMETER NAME="INSERT_VIP" VALUE="0"/>
-          <PARAMETER NAME="MAX_BURST_LENGTH" VALUE="256"/>
-          <PARAMETER NAME="NUM_READ_OUTSTANDING" VALUE="2"/>
-          <PARAMETER NAME="NUM_READ_THREADS" VALUE="1"/>
-          <PARAMETER NAME="NUM_WRITE_OUTSTANDING" VALUE="2"/>
-          <PARAMETER NAME="NUM_WRITE_THREADS" VALUE="1"/>
-          <PARAMETER NAME="PHASE" VALUE="0"/>
-          <PARAMETER NAME="PROTOCOL" VALUE="AXI4"/>
-          <PARAMETER NAME="READ_WRITE_MODE" VALUE="READ_WRITE"/>
-          <PARAMETER NAME="RUSER_BITS_PER_BYTE" VALUE="0"/>
-          <PARAMETER NAME="RUSER_WIDTH" VALUE="0"/>
-          <PARAMETER NAME="SUPPORTS_NARROW_BURST" VALUE="1"/>
-          <PARAMETER NAME="WUSER_BITS_PER_BYTE" VALUE="0"/>
-          <PARAMETER NAME="WUSER_WIDTH" VALUE="0"/>
-          <PORTMAPS>
-            <PORTMAP LOGICAL="ARADDR" PHYSICAL="mig_araddr"/>
-            <PORTMAP LOGICAL="ARBURST" PHYSICAL="mig_arburst"/>
-            <PORTMAP LOGICAL="ARCACHE" PHYSICAL="mig_arcache"/>
-            <PORTMAP LOGICAL="ARID" PHYSICAL="mig_arid"/>
-            <PORTMAP LOGICAL="ARLEN" PHYSICAL="mig_arlen"/>
-            <PORTMAP LOGICAL="ARLOCK" PHYSICAL="mig_arlock"/>
-            <PORTMAP LOGICAL="ARPROT" PHYSICAL="mig_arprot"/>
-            <PORTMAP LOGICAL="ARREADY" PHYSICAL="mig_arready"/>
-            <PORTMAP LOGICAL="ARSIZE" PHYSICAL="mig_arsize"/>
-            <PORTMAP LOGICAL="ARVALID" PHYSICAL="mig_arvalid"/>
-            <PORTMAP LOGICAL="AWADDR" PHYSICAL="mig_awaddr"/>
-            <PORTMAP LOGICAL="AWBURST" PHYSICAL="mig_awburst"/>
-            <PORTMAP LOGICAL="AWCACHE" PHYSICAL="mig_awcache"/>
-            <PORTMAP LOGICAL="AWID" PHYSICAL="mig_awid"/>
-            <PORTMAP LOGICAL="AWLEN" PHYSICAL="mig_awlen"/>
-            <PORTMAP LOGICAL="AWLOCK" PHYSICAL="mig_awlock"/>
-            <PORTMAP LOGICAL="AWPROT" PHYSICAL="mig_awprot"/>
-            <PORTMAP LOGICAL="AWQOS" PHYSICAL="mig_awqos"/>
-            <PORTMAP LOGICAL="AWREADY" PHYSICAL="mig_awready"/>
-            <PORTMAP LOGICAL="AWSIZE" PHYSICAL="mig_awsize"/>
-            <PORTMAP LOGICAL="AWVALID" PHYSICAL="mig_awvalid"/>
-            <PORTMAP LOGICAL="BID" PHYSICAL="mig_bid"/>
-            <PORTMAP LOGICAL="BREADY" PHYSICAL="mig_bready"/>
-            <PORTMAP LOGICAL="BRESP" PHYSICAL="mig_bresp"/>
-            <PORTMAP LOGICAL="BVALID" PHYSICAL="mig_bvalid"/>
-            <PORTMAP LOGICAL="RDATA" PHYSICAL="mig_rdata"/>
-            <PORTMAP LOGICAL="RID" PHYSICAL="mig_rid"/>
-            <PORTMAP LOGICAL="RLAST" PHYSICAL="mig_rlast"/>
-            <PORTMAP LOGICAL="RREADY" PHYSICAL="mig_rready"/>
-            <PORTMAP LOGICAL="RRESP" PHYSICAL="mig_rresp"/>
-            <PORTMAP LOGICAL="RVALID" PHYSICAL="mig_rvalid"/>
-            <PORTMAP LOGICAL="WDATA" PHYSICAL="mig_wdata"/>
-            <PORTMAP LOGICAL="WLAST" PHYSICAL="mig_wlast"/>
-            <PORTMAP LOGICAL="WREADY" PHYSICAL="mig_wready"/>
-            <PORTMAP LOGICAL="WSTRB" PHYSICAL="mig_wstrb"/>
-            <PORTMAP LOGICAL="WVALID" PHYSICAL="mig_wvalid"/>
-          </PORTMAPS>
-        </BUSINTERFACE>
-        <BUSINTERFACE BUSNAME="axi_core_mig_0_uart" DATAWIDTH="32" NAME="uart" TYPE="MASTER" VLNV="xilinx.com:interface:aximm:1.0">
-          <PARAMETER NAME="ADDR_WIDTH" VALUE="32"/>
-          <PARAMETER NAME="ARUSER_WIDTH" VALUE="0"/>
-          <PARAMETER NAME="AWUSER_WIDTH" VALUE="0"/>
-          <PARAMETER NAME="BUSER_WIDTH" VALUE="0"/>
-          <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_mig_7series_0_0_ui_clk"/>
-          <PARAMETER NAME="DATA_WIDTH" VALUE="32"/>
-          <PARAMETER NAME="FREQ_HZ" VALUE="81247969"/>
-          <PARAMETER NAME="HAS_BRESP" VALUE="1"/>
-          <PARAMETER NAME="HAS_BURST" VALUE="0"/>
-          <PARAMETER NAME="HAS_CACHE" VALUE="0"/>
-          <PARAMETER NAME="HAS_LOCK" VALUE="0"/>
-          <PARAMETER NAME="HAS_PROT" VALUE="0"/>
-          <PARAMETER NAME="HAS_QOS" VALUE="0"/>
-          <PARAMETER NAME="HAS_REGION" VALUE="0"/>
-          <PARAMETER NAME="HAS_RRESP" VALUE="1"/>
-          <PARAMETER NAME="HAS_WSTRB" VALUE="1"/>
-          <PARAMETER NAME="ID_WIDTH" VALUE="0"/>
-          <PARAMETER NAME="INSERT_VIP" VALUE="0"/>
-          <PARAMETER NAME="MAX_BURST_LENGTH" VALUE="1"/>
-          <PARAMETER NAME="NUM_READ_OUTSTANDING" VALUE="1"/>
-          <PARAMETER NAME="NUM_READ_THREADS" VALUE="1"/>
-          <PARAMETER NAME="NUM_WRITE_OUTSTANDING" VALUE="1"/>
-          <PARAMETER NAME="NUM_WRITE_THREADS" VALUE="1"/>
-          <PARAMETER NAME="PHASE" VALUE="0"/>
-          <PARAMETER NAME="PROTOCOL" VALUE="AXI4LITE"/>
-          <PARAMETER NAME="READ_WRITE_MODE" VALUE="READ_WRITE"/>
-          <PARAMETER NAME="RUSER_BITS_PER_BYTE" VALUE="0"/>
-          <PARAMETER NAME="RUSER_WIDTH" VALUE="0"/>
-          <PARAMETER NAME="SUPPORTS_NARROW_BURST" VALUE="0"/>
-          <PARAMETER NAME="WUSER_BITS_PER_BYTE" VALUE="0"/>
-          <PARAMETER NAME="WUSER_WIDTH" VALUE="0"/>
-          <PORTMAPS>
-            <PORTMAP LOGICAL="ARADDR" PHYSICAL="uart_araddr"/>
-            <PORTMAP LOGICAL="ARREADY" PHYSICAL="uart_arready"/>
-            <PORTMAP LOGICAL="ARVALID" PHYSICAL="uart_arvalid"/>
-            <PORTMAP LOGICAL="AWADDR" PHYSICAL="uart_awaddr"/>
-            <PORTMAP LOGICAL="AWREADY" PHYSICAL="uart_awready"/>
-            <PORTMAP LOGICAL="AWVALID" PHYSICAL="uart_awvalid"/>
-            <PORTMAP LOGICAL="BREADY" PHYSICAL="uart_bready"/>
-            <PORTMAP LOGICAL="BRESP" PHYSICAL="uart_bresp"/>
-            <PORTMAP LOGICAL="BVALID" PHYSICAL="uart_bvalid"/>
-            <PORTMAP LOGICAL="RDATA" PHYSICAL="uart_rdata"/>
-            <PORTMAP LOGICAL="RREADY" PHYSICAL="uart_rready"/>
-            <PORTMAP LOGICAL="RRESP" PHYSICAL="uart_rresp"/>
-            <PORTMAP LOGICAL="RVALID" PHYSICAL="uart_rvalid"/>
-            <PORTMAP LOGICAL="WDATA" PHYSICAL="uart_wdata"/>
-            <PORTMAP LOGICAL="WREADY" PHYSICAL="uart_wready"/>
-            <PORTMAP LOGICAL="WSTRB" PHYSICAL="uart_wstrb"/>
-            <PORTMAP LOGICAL="WVALID" PHYSICAL="uart_wvalid"/>
-          </PORTMAPS>
-        </BUSINTERFACE>
-      </BUSINTERFACES>
-      <MEMORYMAP>
-        <MEMRANGE ADDRESSBLOCK="memaddr" BASENAME="C_BASEADDR" BASEVALUE="0x00000000" HIGHNAME="C_HIGHADDR" HIGHVALUE="0x0FFFFFFF" INSTANCE="mig_7series_0" IS_DATA="TRUE" IS_INSTRUCTION="TRUE" MASTERBUSINTERFACE="mig" MEMTYPE="MEMORY" SLAVEBUSINTERFACE="S_AXI"/>
-        <MEMRANGE ADDRESSBLOCK="Reg" BASENAME="C_BASEADDR" BASEVALUE="0x40600000" HIGHNAME="C_HIGHADDR" HIGHVALUE="0x4060FFFF" INSTANCE="axi_uartlite_0" IS_DATA="TRUE" IS_INSTRUCTION="TRUE" MASTERBUSINTERFACE="uart" MEMTYPE="REGISTER" SLAVEBUSINTERFACE="S_AXI"/>
-      </MEMORYMAP>
-      <PERIPHERALS>
-        <PERIPHERAL INSTANCE="mig_7series_0"/>
-        <PERIPHERAL INSTANCE="axi_uartlite_0"/>
-      </PERIPHERALS>
-    </MODULE>
     <MODULE COREREVISION="33" FULLNAME="/axi_uartlite_0" HWVERSION="2.0" INSTANCE="axi_uartlite_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="axi_uartlite" VLNV="xilinx.com:ip:axi_uartlite:2.0">
       <DOCUMENTS>
         <DOCUMENT SOURCE="http://www.xilinx.com/cgi-bin/docs/ipdoc?c=axi_uartlite;v=v2_0;d=pg142-axi-uartlite.pdf"/>
@@ -604,94 +173,94 @@
             <CONNECTION INSTANCE="mig_7series_0" PORT="ui_clk"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="3" NAME="s_axi_araddr" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_araddr">
+        <PORT DIR="I" LEFT="3" NAME="s_axi_araddr" RIGHT="0" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_araddr">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="uart_araddr"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="uart_araddr"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="s_axi_aresetn" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="axi_core_mig_0_reset_n">
+        <PORT DIR="I" NAME="s_axi_aresetn" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="cpu_io_top_0_reset_n">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="reset_n"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="reset_n"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="s_axi_arready" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_arready">
+        <PORT DIR="O" NAME="s_axi_arready" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_arready">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="uart_arready"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="uart_arready"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="s_axi_arvalid" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_arvalid">
+        <PORT DIR="I" NAME="s_axi_arvalid" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_arvalid">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="uart_arvalid"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="uart_arvalid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="3" NAME="s_axi_awaddr" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_awaddr">
+        <PORT DIR="I" LEFT="3" NAME="s_axi_awaddr" RIGHT="0" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_awaddr">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="uart_awaddr"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="uart_awaddr"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="s_axi_awready" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_awready">
+        <PORT DIR="O" NAME="s_axi_awready" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_awready">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="uart_awready"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="uart_awready"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="s_axi_awvalid" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_awvalid">
+        <PORT DIR="I" NAME="s_axi_awvalid" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_awvalid">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="uart_awvalid"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="uart_awvalid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="s_axi_bready" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_bready">
+        <PORT DIR="I" NAME="s_axi_bready" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_bready">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="uart_bready"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="uart_bready"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="1" NAME="s_axi_bresp" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_bresp">
+        <PORT DIR="O" LEFT="1" NAME="s_axi_bresp" RIGHT="0" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_bresp">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="uart_bresp"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="uart_bresp"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="s_axi_bvalid" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_bvalid">
+        <PORT DIR="O" NAME="s_axi_bvalid" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_bvalid">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="uart_bvalid"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="uart_bvalid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="31" NAME="s_axi_rdata" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_rdata">
+        <PORT DIR="O" LEFT="31" NAME="s_axi_rdata" RIGHT="0" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_rdata">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="uart_rdata"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="uart_rdata"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="s_axi_rready" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_rready">
+        <PORT DIR="I" NAME="s_axi_rready" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_rready">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="uart_rready"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="uart_rready"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="1" NAME="s_axi_rresp" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_rresp">
+        <PORT DIR="O" LEFT="1" NAME="s_axi_rresp" RIGHT="0" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_rresp">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="uart_rresp"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="uart_rresp"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="s_axi_rvalid" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_rvalid">
+        <PORT DIR="O" NAME="s_axi_rvalid" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_rvalid">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="uart_rvalid"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="uart_rvalid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="31" NAME="s_axi_wdata" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_wdata">
+        <PORT DIR="I" LEFT="31" NAME="s_axi_wdata" RIGHT="0" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_wdata">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="uart_wdata"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="uart_wdata"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="s_axi_wready" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_wready">
+        <PORT DIR="O" NAME="s_axi_wready" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_wready">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="uart_wready"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="uart_wready"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="3" NAME="s_axi_wstrb" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_wstrb">
+        <PORT DIR="I" LEFT="3" NAME="s_axi_wstrb" RIGHT="0" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_wstrb">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="uart_wstrb"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="uart_wstrb"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="s_axi_wvalid" SIGIS="undef" SIGNAME="axi_core_mig_0_uart_wvalid">
+        <PORT DIR="I" NAME="s_axi_wvalid" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_wvalid">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="uart_wvalid"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="uart_wvalid"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" NAME="tx" SIGIS="undef" SIGNAME="axi_uartlite_0_tx">
@@ -701,7 +270,7 @@
         </PORT>
       </PORTS>
       <BUSINTERFACES>
-        <BUSINTERFACE BUSNAME="axi_core_mig_0_uart" DATAWIDTH="32" NAME="S_AXI" TYPE="SLAVE" VLNV="xilinx.com:interface:aximm:1.0">
+        <BUSINTERFACE BUSNAME="cpu_io_top_0_uart" DATAWIDTH="32" NAME="S_AXI" TYPE="SLAVE" VLNV="xilinx.com:interface:aximm:1.0">
           <PARAMETER NAME="ADDR_WIDTH" VALUE="4"/>
           <PARAMETER NAME="ARUSER_WIDTH" VALUE="0"/>
           <PARAMETER NAME="AWUSER_WIDTH" VALUE="0"/>
@@ -1384,6 +953,429 @@
         </PORT>
       </PORTS>
       <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/cpu_io_top_0" HWVERSION="1.0" INSTANCE="cpu_io_top_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="cpu_io_top" VLNV="xilinx.com:module_ref:cpu_io_top:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="design_1_cpu_io_top_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="81247969" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="mig_7series_0_ui_clk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="ui_clk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="27" NAME="mig_araddr" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_araddr">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_araddr"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="1" NAME="mig_arburst" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_arburst">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_arburst"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="3" NAME="mig_arcache" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_arcache">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_arcache"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="3" NAME="mig_arid" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_arid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_arid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="7" NAME="mig_arlen" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_arlen">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_arlen"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="mig_arlock" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_arlock">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_arlock"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="2" NAME="mig_arprot" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_arprot">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_arprot"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="mig_arready" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_arready">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_arready"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="2" NAME="mig_arsize" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_arsize">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_arsize"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="mig_arvalid" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_arvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_arvalid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="27" NAME="mig_awaddr" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_awaddr">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_awaddr"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="1" NAME="mig_awburst" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_awburst">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_awburst"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="3" NAME="mig_awcache" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_awcache">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_awcache"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="3" NAME="mig_awid" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_awid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_awid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="7" NAME="mig_awlen" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_awlen">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_awlen"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="mig_awlock" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_awlock">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_awlock"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="2" NAME="mig_awprot" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_awprot">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_awprot"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="3" NAME="mig_awqos" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_awqos">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_awqos"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="mig_awready" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_awready">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_awready"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="2" NAME="mig_awsize" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_awsize">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_awsize"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="mig_awvalid" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_awvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_awvalid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="3" NAME="mig_bid" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_bid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_bid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="mig_bready" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_bready">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_bready"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="1" NAME="mig_bresp" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_bresp">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_bresp"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="mig_bvalid" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_bvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_bvalid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="63" NAME="mig_rdata" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_rdata">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_rdata"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="3" NAME="mig_rid" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_rid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_rid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="mig_rlast" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_rlast">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_rlast"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="mig_rready" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_rready">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_rready"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="1" NAME="mig_rresp" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_rresp">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_rresp"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="mig_rvalid" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_rvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_rvalid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="63" NAME="mig_wdata" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_wdata">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_wdata"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="mig_wlast" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_wlast">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_wlast"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="mig_wready" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_wready">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_wready"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="7" NAME="mig_wstrb" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_wstrb">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_wstrb"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="mig_wvalid" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_wvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="s_axi_wvalid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="reset" POLARITY="ACTIVE_HIGH" SIGIS="rst" SIGNAME="mig_7series_0_ui_clk_sync_rst">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="ui_clk_sync_rst"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="reset_n" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="cpu_io_top_0_reset_n">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_aresetn"/>
+            <CONNECTION INSTANCE="mig_7series_0" PORT="aresetn"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="uart_araddr" RIGHT="0" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_araddr">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_araddr"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="uart_arready" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_arready">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_arready"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="uart_arvalid" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_arvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_arvalid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="uart_awaddr" RIGHT="0" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_awaddr">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_awaddr"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="uart_awready" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_awready">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_awready"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="uart_awvalid" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_awvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_awvalid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="uart_bready" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_bready">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_bready"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="1" NAME="uart_bresp" RIGHT="0" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_bresp">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_bresp"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="uart_bvalid" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_bvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_bvalid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="uart_rdata" RIGHT="0" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_rdata">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_rdata"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="uart_rready" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_rready">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_rready"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="1" NAME="uart_rresp" RIGHT="0" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_rresp">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_rresp"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="uart_rvalid" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_rvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_rvalid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="uart_wdata" RIGHT="0" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_wdata">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_wdata"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="uart_wready" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_wready">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_wready"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="3" NAME="uart_wstrb" RIGHT="0" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_wstrb">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_wstrb"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="uart_wvalid" SIGIS="undef" SIGNAME="axi_uartlite_0_s_axi_wvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_wvalid"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES>
+        <BUSINTERFACE BUSNAME="cpu_io_top_0_mig" DATAWIDTH="64" NAME="mig" TYPE="MASTER" VLNV="xilinx.com:interface:aximm:1.0">
+          <PARAMETER NAME="ADDR_WIDTH" VALUE="28"/>
+          <PARAMETER NAME="ARUSER_WIDTH" VALUE="0"/>
+          <PARAMETER NAME="AWUSER_WIDTH" VALUE="0"/>
+          <PARAMETER NAME="BUSER_WIDTH" VALUE="0"/>
+          <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_mig_7series_0_0_ui_clk"/>
+          <PARAMETER NAME="DATA_WIDTH" VALUE="64"/>
+          <PARAMETER NAME="FREQ_HZ" VALUE="81247969"/>
+          <PARAMETER NAME="HAS_BRESP" VALUE="1"/>
+          <PARAMETER NAME="HAS_BURST" VALUE="1"/>
+          <PARAMETER NAME="HAS_CACHE" VALUE="1"/>
+          <PARAMETER NAME="HAS_LOCK" VALUE="1"/>
+          <PARAMETER NAME="HAS_PROT" VALUE="1"/>
+          <PARAMETER NAME="HAS_QOS" VALUE="1"/>
+          <PARAMETER NAME="HAS_REGION" VALUE="0"/>
+          <PARAMETER NAME="HAS_RRESP" VALUE="1"/>
+          <PARAMETER NAME="HAS_WSTRB" VALUE="1"/>
+          <PARAMETER NAME="ID_WIDTH" VALUE="4"/>
+          <PARAMETER NAME="INSERT_VIP" VALUE="0"/>
+          <PARAMETER NAME="MAX_BURST_LENGTH" VALUE="256"/>
+          <PARAMETER NAME="NUM_READ_OUTSTANDING" VALUE="2"/>
+          <PARAMETER NAME="NUM_READ_THREADS" VALUE="1"/>
+          <PARAMETER NAME="NUM_WRITE_OUTSTANDING" VALUE="2"/>
+          <PARAMETER NAME="NUM_WRITE_THREADS" VALUE="1"/>
+          <PARAMETER NAME="PHASE" VALUE="0"/>
+          <PARAMETER NAME="PROTOCOL" VALUE="AXI4"/>
+          <PARAMETER NAME="READ_WRITE_MODE" VALUE="READ_WRITE"/>
+          <PARAMETER NAME="RUSER_BITS_PER_BYTE" VALUE="0"/>
+          <PARAMETER NAME="RUSER_WIDTH" VALUE="0"/>
+          <PARAMETER NAME="SUPPORTS_NARROW_BURST" VALUE="1"/>
+          <PARAMETER NAME="WUSER_BITS_PER_BYTE" VALUE="0"/>
+          <PARAMETER NAME="WUSER_WIDTH" VALUE="0"/>
+          <PORTMAPS>
+            <PORTMAP LOGICAL="ARADDR" PHYSICAL="mig_araddr"/>
+            <PORTMAP LOGICAL="ARBURST" PHYSICAL="mig_arburst"/>
+            <PORTMAP LOGICAL="ARCACHE" PHYSICAL="mig_arcache"/>
+            <PORTMAP LOGICAL="ARID" PHYSICAL="mig_arid"/>
+            <PORTMAP LOGICAL="ARLEN" PHYSICAL="mig_arlen"/>
+            <PORTMAP LOGICAL="ARLOCK" PHYSICAL="mig_arlock"/>
+            <PORTMAP LOGICAL="ARPROT" PHYSICAL="mig_arprot"/>
+            <PORTMAP LOGICAL="ARREADY" PHYSICAL="mig_arready"/>
+            <PORTMAP LOGICAL="ARSIZE" PHYSICAL="mig_arsize"/>
+            <PORTMAP LOGICAL="ARVALID" PHYSICAL="mig_arvalid"/>
+            <PORTMAP LOGICAL="AWADDR" PHYSICAL="mig_awaddr"/>
+            <PORTMAP LOGICAL="AWBURST" PHYSICAL="mig_awburst"/>
+            <PORTMAP LOGICAL="AWCACHE" PHYSICAL="mig_awcache"/>
+            <PORTMAP LOGICAL="AWID" PHYSICAL="mig_awid"/>
+            <PORTMAP LOGICAL="AWLEN" PHYSICAL="mig_awlen"/>
+            <PORTMAP LOGICAL="AWLOCK" PHYSICAL="mig_awlock"/>
+            <PORTMAP LOGICAL="AWPROT" PHYSICAL="mig_awprot"/>
+            <PORTMAP LOGICAL="AWQOS" PHYSICAL="mig_awqos"/>
+            <PORTMAP LOGICAL="AWREADY" PHYSICAL="mig_awready"/>
+            <PORTMAP LOGICAL="AWSIZE" PHYSICAL="mig_awsize"/>
+            <PORTMAP LOGICAL="AWVALID" PHYSICAL="mig_awvalid"/>
+            <PORTMAP LOGICAL="BID" PHYSICAL="mig_bid"/>
+            <PORTMAP LOGICAL="BREADY" PHYSICAL="mig_bready"/>
+            <PORTMAP LOGICAL="BRESP" PHYSICAL="mig_bresp"/>
+            <PORTMAP LOGICAL="BVALID" PHYSICAL="mig_bvalid"/>
+            <PORTMAP LOGICAL="RDATA" PHYSICAL="mig_rdata"/>
+            <PORTMAP LOGICAL="RID" PHYSICAL="mig_rid"/>
+            <PORTMAP LOGICAL="RLAST" PHYSICAL="mig_rlast"/>
+            <PORTMAP LOGICAL="RREADY" PHYSICAL="mig_rready"/>
+            <PORTMAP LOGICAL="RRESP" PHYSICAL="mig_rresp"/>
+            <PORTMAP LOGICAL="RVALID" PHYSICAL="mig_rvalid"/>
+            <PORTMAP LOGICAL="WDATA" PHYSICAL="mig_wdata"/>
+            <PORTMAP LOGICAL="WLAST" PHYSICAL="mig_wlast"/>
+            <PORTMAP LOGICAL="WREADY" PHYSICAL="mig_wready"/>
+            <PORTMAP LOGICAL="WSTRB" PHYSICAL="mig_wstrb"/>
+            <PORTMAP LOGICAL="WVALID" PHYSICAL="mig_wvalid"/>
+          </PORTMAPS>
+        </BUSINTERFACE>
+        <BUSINTERFACE BUSNAME="cpu_io_top_0_uart" DATAWIDTH="32" NAME="uart" TYPE="MASTER" VLNV="xilinx.com:interface:aximm:1.0">
+          <PARAMETER NAME="ADDR_WIDTH" VALUE="32"/>
+          <PARAMETER NAME="ARUSER_WIDTH" VALUE="0"/>
+          <PARAMETER NAME="AWUSER_WIDTH" VALUE="0"/>
+          <PARAMETER NAME="BUSER_WIDTH" VALUE="0"/>
+          <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_mig_7series_0_0_ui_clk"/>
+          <PARAMETER NAME="DATA_WIDTH" VALUE="32"/>
+          <PARAMETER NAME="FREQ_HZ" VALUE="81247969"/>
+          <PARAMETER NAME="HAS_BRESP" VALUE="1"/>
+          <PARAMETER NAME="HAS_BURST" VALUE="0"/>
+          <PARAMETER NAME="HAS_CACHE" VALUE="0"/>
+          <PARAMETER NAME="HAS_LOCK" VALUE="0"/>
+          <PARAMETER NAME="HAS_PROT" VALUE="0"/>
+          <PARAMETER NAME="HAS_QOS" VALUE="0"/>
+          <PARAMETER NAME="HAS_REGION" VALUE="0"/>
+          <PARAMETER NAME="HAS_RRESP" VALUE="1"/>
+          <PARAMETER NAME="HAS_WSTRB" VALUE="1"/>
+          <PARAMETER NAME="ID_WIDTH" VALUE="0"/>
+          <PARAMETER NAME="INSERT_VIP" VALUE="0"/>
+          <PARAMETER NAME="MAX_BURST_LENGTH" VALUE="1"/>
+          <PARAMETER NAME="NUM_READ_OUTSTANDING" VALUE="1"/>
+          <PARAMETER NAME="NUM_READ_THREADS" VALUE="1"/>
+          <PARAMETER NAME="NUM_WRITE_OUTSTANDING" VALUE="1"/>
+          <PARAMETER NAME="NUM_WRITE_THREADS" VALUE="1"/>
+          <PARAMETER NAME="PHASE" VALUE="0"/>
+          <PARAMETER NAME="PROTOCOL" VALUE="AXI4LITE"/>
+          <PARAMETER NAME="READ_WRITE_MODE" VALUE="READ_WRITE"/>
+          <PARAMETER NAME="RUSER_BITS_PER_BYTE" VALUE="0"/>
+          <PARAMETER NAME="RUSER_WIDTH" VALUE="0"/>
+          <PARAMETER NAME="SUPPORTS_NARROW_BURST" VALUE="0"/>
+          <PARAMETER NAME="WUSER_BITS_PER_BYTE" VALUE="0"/>
+          <PARAMETER NAME="WUSER_WIDTH" VALUE="0"/>
+          <PORTMAPS>
+            <PORTMAP LOGICAL="ARADDR" PHYSICAL="uart_araddr"/>
+            <PORTMAP LOGICAL="ARREADY" PHYSICAL="uart_arready"/>
+            <PORTMAP LOGICAL="ARVALID" PHYSICAL="uart_arvalid"/>
+            <PORTMAP LOGICAL="AWADDR" PHYSICAL="uart_awaddr"/>
+            <PORTMAP LOGICAL="AWREADY" PHYSICAL="uart_awready"/>
+            <PORTMAP LOGICAL="AWVALID" PHYSICAL="uart_awvalid"/>
+            <PORTMAP LOGICAL="BREADY" PHYSICAL="uart_bready"/>
+            <PORTMAP LOGICAL="BRESP" PHYSICAL="uart_bresp"/>
+            <PORTMAP LOGICAL="BVALID" PHYSICAL="uart_bvalid"/>
+            <PORTMAP LOGICAL="RDATA" PHYSICAL="uart_rdata"/>
+            <PORTMAP LOGICAL="RREADY" PHYSICAL="uart_rready"/>
+            <PORTMAP LOGICAL="RRESP" PHYSICAL="uart_rresp"/>
+            <PORTMAP LOGICAL="RVALID" PHYSICAL="uart_rvalid"/>
+            <PORTMAP LOGICAL="WDATA" PHYSICAL="uart_wdata"/>
+            <PORTMAP LOGICAL="WREADY" PHYSICAL="uart_wready"/>
+            <PORTMAP LOGICAL="WSTRB" PHYSICAL="uart_wstrb"/>
+            <PORTMAP LOGICAL="WVALID" PHYSICAL="uart_wvalid"/>
+          </PORTMAPS>
+        </BUSINTERFACE>
+      </BUSINTERFACES>
+      <MEMORYMAP>
+        <MEMRANGE ADDRESSBLOCK="memaddr" BASENAME="C_BASEADDR" BASEVALUE="0x00000000" HIGHNAME="C_HIGHADDR" HIGHVALUE="0x0FFFFFFF" INSTANCE="mig_7series_0" IS_DATA="TRUE" IS_INSTRUCTION="TRUE" MASTERBUSINTERFACE="mig" MEMTYPE="MEMORY" SLAVEBUSINTERFACE="S_AXI"/>
+        <MEMRANGE ADDRESSBLOCK="Reg" BASENAME="C_BASEADDR" BASEVALUE="0x40600000" HIGHNAME="C_HIGHADDR" HIGHVALUE="0x4060FFFF" INSTANCE="axi_uartlite_0" IS_DATA="TRUE" IS_INSTRUCTION="TRUE" MASTERBUSINTERFACE="uart" MEMTYPE="REGISTER" SLAVEBUSINTERFACE="S_AXI"/>
+      </MEMORYMAP>
+      <PERIPHERALS>
+        <PERIPHERAL INSTANCE="mig_7series_0"/>
+        <PERIPHERAL INSTANCE="axi_uartlite_0"/>
+      </PERIPHERALS>
     </MODULE>
     <MODULE COREREVISION="1" FULLNAME="/mig_7series_0" HWVERSION="4.2" INSTANCE="mig_7series_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="MEMORY_CNTLR" MODTYPE="mig_7series" VLNV="xilinx.com:ip:mig_7series:4.2">
       <DOCUMENTS/>
@@ -2549,9 +2541,9 @@
         <PARAMETER NAME="C_HIGHADDR" VALUE="0x0FFFFFFF"/>
       </PARAMETERS>
       <PORTS>
-        <PORT DIR="I" NAME="aresetn" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="axi_core_mig_0_reset_n">
+        <PORT DIR="I" NAME="aresetn" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="cpu_io_top_0_reset_n">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="reset_n"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="reset_n"/>
           </CONNECTIONS>
         </PORT>
         <PORT CLKFREQUENCY="200000000" DIR="I" NAME="clk_ref_i" SIGIS="clk" SIGNAME="clk_wiz_0_clk_out1">
@@ -2636,184 +2628,184 @@
         </PORT>
         <PORT DIR="O" NAME="init_calib_complete" SIGIS="undef"/>
         <PORT DIR="O" NAME="mmcm_locked" SIGIS="undef"/>
-        <PORT DIR="I" LEFT="27" NAME="s_axi_araddr" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_araddr">
+        <PORT DIR="I" LEFT="27" NAME="s_axi_araddr" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_araddr">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_araddr"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_araddr"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="1" NAME="s_axi_arburst" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_arburst">
+        <PORT DIR="I" LEFT="1" NAME="s_axi_arburst" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_arburst">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_arburst"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_arburst"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="3" NAME="s_axi_arcache" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_arcache">
+        <PORT DIR="I" LEFT="3" NAME="s_axi_arcache" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_arcache">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_arcache"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_arcache"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="3" NAME="s_axi_arid" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_arid">
+        <PORT DIR="I" LEFT="3" NAME="s_axi_arid" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_arid">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_arid"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_arid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="7" NAME="s_axi_arlen" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_arlen">
+        <PORT DIR="I" LEFT="7" NAME="s_axi_arlen" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_arlen">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_arlen"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_arlen"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="s_axi_arlock" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_arlock">
+        <PORT DIR="I" NAME="s_axi_arlock" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_arlock">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_arlock"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_arlock"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="2" NAME="s_axi_arprot" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_arprot">
+        <PORT DIR="I" LEFT="2" NAME="s_axi_arprot" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_arprot">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_arprot"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_arprot"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="s_axi_arready" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_arready">
+        <PORT DIR="O" NAME="s_axi_arready" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_arready">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_arready"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_arready"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="2" NAME="s_axi_arsize" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_arsize">
+        <PORT DIR="I" LEFT="2" NAME="s_axi_arsize" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_arsize">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_arsize"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_arsize"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="s_axi_arvalid" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_arvalid">
+        <PORT DIR="I" NAME="s_axi_arvalid" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_arvalid">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_arvalid"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_arvalid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="27" NAME="s_axi_awaddr" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_awaddr">
+        <PORT DIR="I" LEFT="27" NAME="s_axi_awaddr" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_awaddr">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_awaddr"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_awaddr"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="1" NAME="s_axi_awburst" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_awburst">
+        <PORT DIR="I" LEFT="1" NAME="s_axi_awburst" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_awburst">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_awburst"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_awburst"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="3" NAME="s_axi_awcache" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_awcache">
+        <PORT DIR="I" LEFT="3" NAME="s_axi_awcache" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_awcache">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_awcache"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_awcache"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="3" NAME="s_axi_awid" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_awid">
+        <PORT DIR="I" LEFT="3" NAME="s_axi_awid" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_awid">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_awid"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_awid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="7" NAME="s_axi_awlen" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_awlen">
+        <PORT DIR="I" LEFT="7" NAME="s_axi_awlen" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_awlen">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_awlen"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_awlen"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="s_axi_awlock" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_awlock">
+        <PORT DIR="I" NAME="s_axi_awlock" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_awlock">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_awlock"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_awlock"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="2" NAME="s_axi_awprot" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_awprot">
+        <PORT DIR="I" LEFT="2" NAME="s_axi_awprot" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_awprot">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_awprot"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_awprot"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="3" NAME="s_axi_awqos" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_awqos">
+        <PORT DIR="I" LEFT="3" NAME="s_axi_awqos" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_awqos">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_awqos"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_awqos"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="s_axi_awready" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_awready">
+        <PORT DIR="O" NAME="s_axi_awready" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_awready">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_awready"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_awready"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="2" NAME="s_axi_awsize" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_awsize">
+        <PORT DIR="I" LEFT="2" NAME="s_axi_awsize" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_awsize">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_awsize"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_awsize"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="s_axi_awvalid" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_awvalid">
+        <PORT DIR="I" NAME="s_axi_awvalid" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_awvalid">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_awvalid"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_awvalid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="3" NAME="s_axi_bid" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_bid">
+        <PORT DIR="O" LEFT="3" NAME="s_axi_bid" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_bid">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_bid"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_bid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="s_axi_bready" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_bready">
+        <PORT DIR="I" NAME="s_axi_bready" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_bready">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_bready"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_bready"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="1" NAME="s_axi_bresp" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_bresp">
+        <PORT DIR="O" LEFT="1" NAME="s_axi_bresp" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_bresp">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_bresp"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_bresp"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="s_axi_bvalid" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_bvalid">
+        <PORT DIR="O" NAME="s_axi_bvalid" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_bvalid">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_bvalid"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_bvalid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="63" NAME="s_axi_rdata" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_rdata">
+        <PORT DIR="O" LEFT="63" NAME="s_axi_rdata" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_rdata">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_rdata"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_rdata"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="3" NAME="s_axi_rid" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_rid">
+        <PORT DIR="O" LEFT="3" NAME="s_axi_rid" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_rid">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_rid"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_rid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="s_axi_rlast" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_rlast">
+        <PORT DIR="O" NAME="s_axi_rlast" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_rlast">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_rlast"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_rlast"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="s_axi_rready" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_rready">
+        <PORT DIR="I" NAME="s_axi_rready" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_rready">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_rready"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_rready"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="1" NAME="s_axi_rresp" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_rresp">
+        <PORT DIR="O" LEFT="1" NAME="s_axi_rresp" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_rresp">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_rresp"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_rresp"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="s_axi_rvalid" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_rvalid">
+        <PORT DIR="O" NAME="s_axi_rvalid" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_rvalid">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_rvalid"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_rvalid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="63" NAME="s_axi_wdata" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_wdata">
+        <PORT DIR="I" LEFT="63" NAME="s_axi_wdata" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_wdata">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_wdata"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_wdata"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="s_axi_wlast" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_wlast">
+        <PORT DIR="I" NAME="s_axi_wlast" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_wlast">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_wlast"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_wlast"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="s_axi_wready" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_wready">
+        <PORT DIR="O" NAME="s_axi_wready" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_wready">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_wready"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_wready"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="7" NAME="s_axi_wstrb" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_wstrb">
+        <PORT DIR="I" LEFT="7" NAME="s_axi_wstrb" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_wstrb">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_wstrb"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_wstrb"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="s_axi_wvalid" SIGIS="undef" SIGNAME="axi_core_mig_0_mig_wvalid">
+        <PORT DIR="I" NAME="s_axi_wvalid" SIGIS="undef" SIGNAME="cpu_io_top_0_mig_wvalid">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="mig_wvalid"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="mig_wvalid"/>
           </CONNECTIONS>
         </PORT>
         <PORT CLKFREQUENCY="100000000" DIR="I" NAME="sys_clk_i" SIGIS="clk" SIGNAME="buffer_0_buf_clk1">
@@ -2830,12 +2822,12 @@
         <PORT CLKFREQUENCY="81247969" DIR="O" NAME="ui_clk" SIGIS="clk" SIGNAME="mig_7series_0_ui_clk">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_uartlite_0" PORT="s_axi_aclk"/>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="clk"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="clk"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" NAME="ui_clk_sync_rst" POLARITY="ACTIVE_HIGH" SIGIS="rst" SIGNAME="mig_7series_0_ui_clk_sync_rst">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_mig_0" PORT="reset"/>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="reset"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>
@@ -2873,7 +2865,7 @@
             <PORTMAP LOGICAL="WE_N" PHYSICAL="ddr3_we_n"/>
           </PORTMAPS>
         </BUSINTERFACE>
-        <BUSINTERFACE BUSNAME="axi_core_mig_0_mig" DATAWIDTH="64" NAME="S_AXI" TYPE="SLAVE" VLNV="xilinx.com:interface:aximm:1.0">
+        <BUSINTERFACE BUSNAME="cpu_io_top_0_mig" DATAWIDTH="64" NAME="S_AXI" TYPE="SLAVE" VLNV="xilinx.com:interface:aximm:1.0">
           <PARAMETER NAME="ADDR_WIDTH" VALUE="28"/>
           <PARAMETER NAME="ARUSER_WIDTH" VALUE="0"/>
           <PARAMETER NAME="AWUSER_WIDTH" VALUE="0"/>

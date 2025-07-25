@@ -2,7 +2,7 @@
 //Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-//Date        : Fri Jul 25 14:29:01 2025
+//Date        : Fri Jul 25 16:16:53 2025
 //Host        : fpgatest running 64-bit Ubuntu 20.04.6 LTS
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -88,28 +88,28 @@ module design_1
   wire [7:0]axi_core_mig_0_mig_WSTRB;
   wire axi_core_mig_0_mig_WVALID;
   wire axi_core_mig_0_reset_n;
-  wire [31:0]axi_core_mig_0_uart_ARADDR;
-  wire axi_core_mig_0_uart_ARREADY;
-  wire axi_core_mig_0_uart_ARVALID;
-  wire [31:0]axi_core_mig_0_uart_AWADDR;
-  wire axi_core_mig_0_uart_AWREADY;
-  wire axi_core_mig_0_uart_AWVALID;
-  wire axi_core_mig_0_uart_BREADY;
-  wire [1:0]axi_core_mig_0_uart_BRESP;
-  wire axi_core_mig_0_uart_BVALID;
-  wire [31:0]axi_core_mig_0_uart_RDATA;
-  wire axi_core_mig_0_uart_RREADY;
-  wire [1:0]axi_core_mig_0_uart_RRESP;
-  wire axi_core_mig_0_uart_RVALID;
-  wire [31:0]axi_core_mig_0_uart_WDATA;
-  wire axi_core_mig_0_uart_WREADY;
-  wire [3:0]axi_core_mig_0_uart_WSTRB;
-  wire axi_core_mig_0_uart_WVALID;
   wire axi_uartlite_0_tx;
   wire buffer_0_buf_clk1;
   wire buffer_0_buf_clk2;
   wire clk_0_1;
   wire clk_wiz_0_clk_out1;
+  wire [31:0]cpu_io_top_0_uart_ARADDR;
+  wire cpu_io_top_0_uart_ARREADY;
+  wire cpu_io_top_0_uart_ARVALID;
+  wire [31:0]cpu_io_top_0_uart_AWADDR;
+  wire cpu_io_top_0_uart_AWREADY;
+  wire cpu_io_top_0_uart_AWVALID;
+  wire cpu_io_top_0_uart_BREADY;
+  wire [1:0]cpu_io_top_0_uart_BRESP;
+  wire cpu_io_top_0_uart_BVALID;
+  wire [31:0]cpu_io_top_0_uart_RDATA;
+  wire cpu_io_top_0_uart_RREADY;
+  wire [1:0]cpu_io_top_0_uart_RRESP;
+  wire cpu_io_top_0_uart_RVALID;
+  wire [31:0]cpu_io_top_0_uart_WDATA;
+  wire cpu_io_top_0_uart_WREADY;
+  wire [3:0]cpu_io_top_0_uart_WSTRB;
+  wire cpu_io_top_0_uart_WVALID;
   wire [13:0]mig_7series_0_DDR3_ADDR;
   wire [2:0]mig_7series_0_DDR3_BA;
   wire mig_7series_0_DDR3_CAS_N;
@@ -146,7 +146,37 @@ module design_1
   assign reset_0_1 = reset_0;
   assign rx_0_1 = rx_0;
   assign tx_0 = axi_uartlite_0_tx;
-  design_1_axi_core_mig_0_0 axi_core_mig_0
+  design_1_axi_uartlite_0_0 axi_uartlite_0
+       (.rx(rx_0_1),
+        .s_axi_aclk(mig_7series_0_ui_clk),
+        .s_axi_araddr(cpu_io_top_0_uart_ARADDR[3:0]),
+        .s_axi_aresetn(axi_core_mig_0_reset_n),
+        .s_axi_arready(cpu_io_top_0_uart_ARREADY),
+        .s_axi_arvalid(cpu_io_top_0_uart_ARVALID),
+        .s_axi_awaddr(cpu_io_top_0_uart_AWADDR[3:0]),
+        .s_axi_awready(cpu_io_top_0_uart_AWREADY),
+        .s_axi_awvalid(cpu_io_top_0_uart_AWVALID),
+        .s_axi_bready(cpu_io_top_0_uart_BREADY),
+        .s_axi_bresp(cpu_io_top_0_uart_BRESP),
+        .s_axi_bvalid(cpu_io_top_0_uart_BVALID),
+        .s_axi_rdata(cpu_io_top_0_uart_RDATA),
+        .s_axi_rready(cpu_io_top_0_uart_RREADY),
+        .s_axi_rresp(cpu_io_top_0_uart_RRESP),
+        .s_axi_rvalid(cpu_io_top_0_uart_RVALID),
+        .s_axi_wdata(cpu_io_top_0_uart_WDATA),
+        .s_axi_wready(cpu_io_top_0_uart_WREADY),
+        .s_axi_wstrb(cpu_io_top_0_uart_WSTRB),
+        .s_axi_wvalid(cpu_io_top_0_uart_WVALID),
+        .tx(axi_uartlite_0_tx));
+  design_1_buffer_0_0 buffer_0
+       (.buf_clk1(buffer_0_buf_clk1),
+        .buf_clk2(buffer_0_buf_clk2),
+        .clk(clk_0_1));
+  design_1_clk_wiz_0_1 clk_wiz_0
+       (.clk_in1(buffer_0_buf_clk2),
+        .clk_out1(clk_wiz_0_clk_out1),
+        .reset(reset_0_1));
+  design_1_cpu_io_top_0_0 cpu_io_top_0
        (.clk(mig_7series_0_ui_clk),
         .mig_araddr(axi_core_mig_0_mig_ARADDR),
         .mig_arburst(axi_core_mig_0_mig_ARBURST),
@@ -186,53 +216,23 @@ module design_1
         .mig_wvalid(axi_core_mig_0_mig_WVALID),
         .reset(mig_7series_0_ui_clk_sync_rst),
         .reset_n(axi_core_mig_0_reset_n),
-        .uart_araddr(axi_core_mig_0_uart_ARADDR),
-        .uart_arready(axi_core_mig_0_uart_ARREADY),
-        .uart_arvalid(axi_core_mig_0_uart_ARVALID),
-        .uart_awaddr(axi_core_mig_0_uart_AWADDR),
-        .uart_awready(axi_core_mig_0_uart_AWREADY),
-        .uart_awvalid(axi_core_mig_0_uart_AWVALID),
-        .uart_bready(axi_core_mig_0_uart_BREADY),
-        .uart_bresp(axi_core_mig_0_uart_BRESP),
-        .uart_bvalid(axi_core_mig_0_uart_BVALID),
-        .uart_rdata(axi_core_mig_0_uart_RDATA),
-        .uart_rready(axi_core_mig_0_uart_RREADY),
-        .uart_rresp(axi_core_mig_0_uart_RRESP),
-        .uart_rvalid(axi_core_mig_0_uart_RVALID),
-        .uart_wdata(axi_core_mig_0_uart_WDATA),
-        .uart_wready(axi_core_mig_0_uart_WREADY),
-        .uart_wstrb(axi_core_mig_0_uart_WSTRB),
-        .uart_wvalid(axi_core_mig_0_uart_WVALID));
-  design_1_axi_uartlite_0_0 axi_uartlite_0
-       (.rx(rx_0_1),
-        .s_axi_aclk(mig_7series_0_ui_clk),
-        .s_axi_araddr(axi_core_mig_0_uart_ARADDR[3:0]),
-        .s_axi_aresetn(axi_core_mig_0_reset_n),
-        .s_axi_arready(axi_core_mig_0_uart_ARREADY),
-        .s_axi_arvalid(axi_core_mig_0_uart_ARVALID),
-        .s_axi_awaddr(axi_core_mig_0_uart_AWADDR[3:0]),
-        .s_axi_awready(axi_core_mig_0_uart_AWREADY),
-        .s_axi_awvalid(axi_core_mig_0_uart_AWVALID),
-        .s_axi_bready(axi_core_mig_0_uart_BREADY),
-        .s_axi_bresp(axi_core_mig_0_uart_BRESP),
-        .s_axi_bvalid(axi_core_mig_0_uart_BVALID),
-        .s_axi_rdata(axi_core_mig_0_uart_RDATA),
-        .s_axi_rready(axi_core_mig_0_uart_RREADY),
-        .s_axi_rresp(axi_core_mig_0_uart_RRESP),
-        .s_axi_rvalid(axi_core_mig_0_uart_RVALID),
-        .s_axi_wdata(axi_core_mig_0_uart_WDATA),
-        .s_axi_wready(axi_core_mig_0_uart_WREADY),
-        .s_axi_wstrb(axi_core_mig_0_uart_WSTRB),
-        .s_axi_wvalid(axi_core_mig_0_uart_WVALID),
-        .tx(axi_uartlite_0_tx));
-  design_1_buffer_0_0 buffer_0
-       (.buf_clk1(buffer_0_buf_clk1),
-        .buf_clk2(buffer_0_buf_clk2),
-        .clk(clk_0_1));
-  design_1_clk_wiz_0_1 clk_wiz_0
-       (.clk_in1(buffer_0_buf_clk2),
-        .clk_out1(clk_wiz_0_clk_out1),
-        .reset(reset_0_1));
+        .uart_araddr(cpu_io_top_0_uart_ARADDR),
+        .uart_arready(cpu_io_top_0_uart_ARREADY),
+        .uart_arvalid(cpu_io_top_0_uart_ARVALID),
+        .uart_awaddr(cpu_io_top_0_uart_AWADDR),
+        .uart_awready(cpu_io_top_0_uart_AWREADY),
+        .uart_awvalid(cpu_io_top_0_uart_AWVALID),
+        .uart_bready(cpu_io_top_0_uart_BREADY),
+        .uart_bresp(cpu_io_top_0_uart_BRESP),
+        .uart_bvalid(cpu_io_top_0_uart_BVALID),
+        .uart_rdata(cpu_io_top_0_uart_RDATA),
+        .uart_rready(cpu_io_top_0_uart_RREADY),
+        .uart_rresp(cpu_io_top_0_uart_RRESP),
+        .uart_rvalid(cpu_io_top_0_uart_RVALID),
+        .uart_wdata(cpu_io_top_0_uart_WDATA),
+        .uart_wready(cpu_io_top_0_uart_WREADY),
+        .uart_wstrb(cpu_io_top_0_uart_WSTRB),
+        .uart_wvalid(cpu_io_top_0_uart_WVALID));
   design_1_mig_7series_0_0 mig_7series_0
        (.aresetn(axi_core_mig_0_reset_n),
         .clk_ref_i(clk_wiz_0_clk_out1),

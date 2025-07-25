@@ -1,0 +1,140 @@
+`timescale 1ns / 1ps
+//////////////////////////////////////////////////////////////////////////////////
+// Company: 
+// Engineer: 
+// 
+// Create Date: 07/25/2025 03:34:44 PM
+// Design Name: 
+// Module Name: cpu_io_top
+// Project Name: 
+// Target Devices: 
+// Tool Versions: 
+// Description: 
+// 
+// Dependencies: 
+// 
+// Revision:
+// Revision 0.01 - File Created
+// Additional Comments:
+// 
+//////////////////////////////////////////////////////////////////////////////////
+
+
+module cpu_io_top(
+    output [31:0] uart_araddr,
+    input uart_arready, 
+    output uart_arvalid,
+    output [31:0] uart_awaddr,
+    input uart_awready,
+    output uart_awvalid,    
+    output uart_bready,
+    input [1:0] uart_bresp,
+    input uart_bvalid,
+    input [31:0] uart_rdata,
+    output uart_rready,
+    input [1:0] uart_rresp,
+    input uart_rvalid,
+    output [31:0] uart_wdata, 
+    input uart_wready,
+    output [3:0] uart_wstrb, 
+    output uart_wvalid,
+    
+    input clk,
+    input reset,
+    output reset_n,
+    
+    
+    // write address
+    output [3:0] mig_awid,
+    output [27:0] mig_awaddr,
+    output [7:0] mig_awlen,
+    output [2:0] mig_awsize,
+    output [1:0] mig_awburst,
+    output mig_awlock, 
+    output [3:0] mig_awcache,
+    output [2:0] mig_awprot,
+    output [3:0] mig_awqos,
+    output mig_awvalid,
+    input mig_awready,
+    // write  
+    output [63:0] mig_wdata,
+    output [7:0] mig_wstrb, 
+    output mig_wlast,
+    output mig_wvalid,
+    input mig_wready,
+          
+    // write response
+    output mig_bready,
+    input [3:0] mig_bid,
+    input [1:0] mig_bresp,
+    input mig_bvalid,
+         
+    // read address
+    output [3:0] mig_arid,
+    output [27:0] mig_araddr,
+    output [7:0] mig_arlen,
+    output [2:0] mig_arsize,
+    output [1:0] mig_arburst,
+    output mig_arlock,
+    output  [3:0] mig_arcache,
+    output [2:0] mig_arprot,
+    output mig_arvalid,
+            
+    // read
+    output mig_rready,
+    input mig_arready,
+    input [3:0] mig_rid,
+    input [63:0] mig_rdata,             
+    input [1:0] mig_rresp,
+    input mig_rlast, 
+    input mig_rvalid
+        );
+        
+    wire i_readM;
+	wire i_writeM;
+	wire [`WORD_SIZE-1:0] i_address;
+	wire [4*`WORD_SIZE-1:0] f_cpu_i_data;		
+	wire [4*`WORD_SIZE-1:0] t_cpu_i_data;	
+	
+	// Data memory interface
+	wire d_readM;
+	wire d_writeM;
+	wire [`WORD_SIZE-1:0] d_address;
+	wire [4*`WORD_SIZE-1:0] f_cpu_d_data;
+	wire [4*`WORD_SIZE-1:0] t_cpu_d_data;
+    wire i_data_valid;
+    wire d_data_valid; 
+    wire mem_ready;
+    
+	// for debuging purpose
+	//wire [`WORD_SIZE-1:0] num_inst;		// number of instruction during execution
+	//wire [`WORD_SIZE-1:0] output_port;	// this will be used for a "WWD" instruction
+	wire is_halted;				// set if the cpu is halted
+	wire w_mem_data_valid;
+	wire [`WORD_SIZE-1:0] w_mem_data;
+	 
+	wire [`WORD_SIZE-1:0] output_port;
+	wire output_valid;
+	
+	wire [15:0] num_inst;
+    
+    wire [`WORD_SIZE- 1:0] p_next_inc;
+
+        
+    cpu UUT (clk, mem_ready, i_readM, i_writeM, i_address, t_cpu_i_data, f_cpu_i_data, i_data_valid, d_readM, d_writeM, d_address, t_cpu_d_data,f_cpu_d_data, 
+	d_data_valid, num_inst, output_port,output_valid, is_halted,  p_next_inc);
+	
+	
+	Memory_axi NUUT(clk, reset_n, i_readM, i_writeM, i_address, f_cpu_i_data, t_cpu_i_data, i_data_valid, d_readM, d_writeM, d_address, 
+	f_cpu_d_data, t_cpu_d_data, d_data_valid, w_mem_data, w_mem_data_valid, mem_ready,
+	mig_awid,mig_awaddr,mig_awlen,mig_awsize,mig_awburst,mig_awlock,mig_awcache,mig_awprot,mig_awqos,mig_awvalid,mig_awready,
+	mig_wdata,mig_wstrb, mig_wlast,mig_wvalid,mig_wready,
+    mig_bready,mig_bid,mig_bresp,mig_bvalid,
+    mig_arid,mig_araddr,mig_arlen,mig_arsize,mig_arburst,mig_arlock,mig_arcache,mig_arprot,mig_arvalid,
+    mig_rready,mig_arready,mig_rid,mig_rdata, mig_rresp,mig_rlast,mig_rvalid);	
+    
+    axi_core_mig (uart_araddr,uart_arready, uart_arvalid,uart_awaddr,uart_awready,uart_awvalid,uart_bready,uart_bresp,uart_bvalid,uart_rdata,uart_rready,
+    uart_rresp,uart_rvalid,uart_wdata,uart_wready,uart_wstrb,uart_wvalid,clk,reset,reset_n, output_port, output_valid, p_next_inc, w_mem_data, w_mem_data_valid
+        );
+       
+endmodule

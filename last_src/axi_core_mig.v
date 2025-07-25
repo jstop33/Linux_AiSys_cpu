@@ -43,54 +43,15 @@ module axi_core_mig (
     output uart_wvalid,
     
     input clk,
-    input reset,
+    input reset, 
     output reset_n,
     
+    input [`WORD_SIZE- 1:0] output_port,
+    input output_valid,
+    input [`WORD_SIZE- 1:0]  p_next_inc,
     
-    // write address
-    output [3:0] mig_awid,
-    output [27:0] mig_awaddr,
-    output [7:0] mig_awlen,
-    output [2:0] mig_awsize,
-    output [1:0] mig_awburst,
-    output mig_awlock, 
-    output [3:0] mig_awcache,
-    output [2:0] mig_awprot,
-    output [3:0] mig_awqos,
-    output mig_awvalid,
-    input mig_awready,
-    // write  
-    output [63:0] mig_wdata,
-    output [7:0] mig_wstrb, 
-    output mig_wlast,
-    output mig_wvalid,
-    input mig_wready,
-          
-    // write response
-    output mig_bready,
-    input [3:0] mig_bid,
-    input [1:0] mig_bresp,
-    input mig_bvalid,
-         
-    // read address
-    output [3:0] mig_arid,
-    output [27:0] mig_araddr,
-    output [7:0] mig_arlen,
-    output [2:0] mig_arsize,
-    output [1:0] mig_arburst,
-    output mig_arlock,
-    output  [3:0] mig_arcache,
-    output [2:0] mig_arprot,
-    output mig_arvalid,
-            
-    // read
-    output mig_rready,
-    input mig_arready,
-    input [3:0] mig_rid,
-    input [63:0] mig_rdata,             
-    input [1:0] mig_rresp,
-    input mig_rlast, 
-    input mig_rvalid
+    output [`WORD_SIZE- 1:0] out_w_mem_data,
+    output out_w_mem_data_valid
         );
     
     
@@ -111,10 +72,8 @@ module axi_core_mig (
     reg [7:0] next_x_num_q;
     reg [7:0] num_output;
     reg [7:0] next_num_output;
-    wire [15:0] num_inst;
-    wire [`WORD_SIZE- 1:0] output_port;
-    wire [`WORD_SIZE- 1:0] p_next_inc;
-    wire output_valid;
+    
+
     reg [15:0] last_p_next_inc;
     integer i;
     
@@ -144,41 +103,6 @@ module axi_core_mig (
     reg [`WORD_SIZE*10 - 1:0] r_queue;
     reg r_ui_sync_reset;
     reg r_ui_sync_reset_n;
-    
-    
-	wire i_readM;
-	wire i_writeM;
-	wire [`WORD_SIZE-1:0] i_address;
-	wire [4*`WORD_SIZE-1:0] f_cpu_i_data;		
-	wire [4*`WORD_SIZE-1:0] t_cpu_i_data;	
-	
-	// Data memory interface
-	wire d_readM;
-	wire d_writeM;
-	wire [`WORD_SIZE-1:0] d_address;
-	wire [4*`WORD_SIZE-1:0] f_cpu_d_data;
-	wire [4*`WORD_SIZE-1:0] t_cpu_d_data;
-    wire i_data_valid;
-    wire d_data_valid; 
-    wire mem_ready;
-    
-	// for debuging purpose
-	//wire [`WORD_SIZE-1:0] num_inst;		// number of instruction during execution
-	//wire [`WORD_SIZE-1:0] output_port;	// this will be used for a "WWD" instruction
-	wire is_halted;				// set if the cpu is halted
-
-	// instantiate the unit under test
-	cpu UUT (clk, mem_ready, i_readM, i_writeM, i_address, t_cpu_i_data, f_cpu_i_data, i_data_valid, d_readM, d_writeM, d_address, t_cpu_d_data,f_cpu_d_data, 
-	d_data_valid, num_inst, output_port,output_valid, is_halted,  p_next_inc);
-	
-	
-	Memory_axi NUUT(clk, reset_n, i_readM, i_writeM, i_address, f_cpu_i_data, t_cpu_i_data, i_data_valid, d_readM, d_writeM, d_address, 
-	f_cpu_d_data, t_cpu_d_data, d_data_valid, w_mem_data, w_mem_data_valid, mem_ready,
-	mig_awid,mig_awaddr,mig_awlen,mig_awsize,mig_awburst,mig_awlock,mig_awcache,mig_awprot,mig_awqos,mig_awvalid,mig_awready,
-	mig_wdata,mig_wstrb, mig_wlast,mig_wvalid,mig_wready,
-    mig_bready,mig_bid,mig_bresp,mig_bvalid,
-    mig_arid,mig_araddr,mig_arlen,mig_arsize,mig_arburst,mig_arlock,mig_arcache,mig_arprot,mig_arvalid,
-    mig_rready,mig_arready,mig_rid,mig_rdata, mig_rresp,mig_rlast,mig_rvalid);	
 
     
     
@@ -202,6 +126,9 @@ module axi_core_mig (
     assign uart_wstrb = r_wstrb;
     assign uart_araddr = r_araddr;
     assign uart_rready = r_rready;
+    
+    assign out_w_mem_data = w_mem_data;
+    assign out_w_mem_data_valid = w_mem_data_valid;
     
     always @(*) begin // next_state and buffer for next edge
         buffer_decrease = 0;

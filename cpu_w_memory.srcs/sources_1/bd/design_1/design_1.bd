@@ -11,11 +11,11 @@
       "validated": "true"
     },
     "design_tree": {
-      "axi_core_mig_0": "",
       "mig_7series_0": "",
       "axi_uartlite_0": "",
       "clk_wiz_0": "",
-      "buffer_0": ""
+      "buffer_0": "",
+      "cpu_io_top_0": ""
     },
     "interface_ports": {
       "ddr3_sdram": {
@@ -206,15 +206,91 @@
       }
     },
     "components": {
-      "axi_core_mig_0": {
-        "vlnv": "xilinx.com:module_ref:axi_core_mig:1.0",
+      "mig_7series_0": {
+        "vlnv": "xilinx.com:ip:mig_7series:4.2",
         "ip_revision": "1",
-        "xci_name": "design_1_axi_core_mig_0_0",
-        "xci_path": "ip/design_1_axi_core_mig_0_0/design_1_axi_core_mig_0_0.xci",
-        "inst_hier_path": "axi_core_mig_0",
+        "xci_name": "design_1_mig_7series_0_0",
+        "xci_path": "ip/design_1_mig_7series_0_0/design_1_mig_7series_0_0.xci",
+        "inst_hier_path": "mig_7series_0",
+        "parameters": {
+          "BOARD_MIG_PARAM": {
+            "value": "ddr3_sdram"
+          },
+          "MIG_DONT_TOUCH_PARAM": {
+            "value": "Custom"
+          },
+          "RESET_BOARD_INTERFACE": {
+            "value": "Custom"
+          },
+          "XML_INPUT_FILE": {
+            "value": "mig_b.prj"
+          }
+        }
+      },
+      "axi_uartlite_0": {
+        "vlnv": "xilinx.com:ip:axi_uartlite:2.0",
+        "ip_revision": "33",
+        "xci_name": "design_1_axi_uartlite_0_0",
+        "xci_path": "ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0.xci",
+        "inst_hier_path": "axi_uartlite_0"
+      },
+      "clk_wiz_0": {
+        "vlnv": "xilinx.com:ip:clk_wiz:6.0",
+        "ip_revision": "13",
+        "xci_name": "design_1_clk_wiz_0_1",
+        "xci_path": "ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1.xci",
+        "inst_hier_path": "clk_wiz_0",
+        "parameters": {
+          "CLKOUT1_JITTER": {
+            "value": "114.829"
+          },
+          "CLKOUT1_REQUESTED_OUT_FREQ": {
+            "value": "200.000"
+          },
+          "MMCM_CLKOUT0_DIVIDE_F": {
+            "value": "5.000"
+          }
+        }
+      },
+      "buffer_0": {
+        "vlnv": "xilinx.com:module_ref:buffer:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_buffer_0_0",
+        "xci_path": "ip/design_1_buffer_0_0/design_1_buffer_0_0.xci",
+        "inst_hier_path": "buffer_0",
         "reference_info": {
           "ref_type": "hdl",
-          "ref_name": "axi_core_mig",
+          "ref_name": "buffer",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "CLK_DOMAIN": {
+                "value": "design_1_clk_0",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "buf_clk1": {
+            "direction": "O"
+          },
+          "buf_clk2": {
+            "direction": "O"
+          }
+        }
+      },
+      "cpu_io_top_0": {
+        "vlnv": "xilinx.com:module_ref:cpu_io_top:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_cpu_io_top_0_0",
+        "xci_path": "ip/design_1_cpu_io_top_0_0/design_1_cpu_io_top_0_0.xci",
+        "inst_hier_path": "cpu_io_top_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "cpu_io_top",
           "boundary_crc": "0x0"
         },
         "interface_ports": {
@@ -781,95 +857,19 @@
             }
           }
         }
-      },
-      "mig_7series_0": {
-        "vlnv": "xilinx.com:ip:mig_7series:4.2",
-        "ip_revision": "1",
-        "xci_name": "design_1_mig_7series_0_0",
-        "xci_path": "ip/design_1_mig_7series_0_0/design_1_mig_7series_0_0.xci",
-        "inst_hier_path": "mig_7series_0",
-        "parameters": {
-          "BOARD_MIG_PARAM": {
-            "value": "ddr3_sdram"
-          },
-          "MIG_DONT_TOUCH_PARAM": {
-            "value": "Custom"
-          },
-          "RESET_BOARD_INTERFACE": {
-            "value": "Custom"
-          },
-          "XML_INPUT_FILE": {
-            "value": "mig_b.prj"
-          }
-        }
-      },
-      "axi_uartlite_0": {
-        "vlnv": "xilinx.com:ip:axi_uartlite:2.0",
-        "ip_revision": "33",
-        "xci_name": "design_1_axi_uartlite_0_0",
-        "xci_path": "ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0.xci",
-        "inst_hier_path": "axi_uartlite_0"
-      },
-      "clk_wiz_0": {
-        "vlnv": "xilinx.com:ip:clk_wiz:6.0",
-        "ip_revision": "13",
-        "xci_name": "design_1_clk_wiz_0_1",
-        "xci_path": "ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1.xci",
-        "inst_hier_path": "clk_wiz_0",
-        "parameters": {
-          "CLKOUT1_JITTER": {
-            "value": "114.829"
-          },
-          "CLKOUT1_REQUESTED_OUT_FREQ": {
-            "value": "200.000"
-          },
-          "MMCM_CLKOUT0_DIVIDE_F": {
-            "value": "5.000"
-          }
-        }
-      },
-      "buffer_0": {
-        "vlnv": "xilinx.com:module_ref:buffer:1.0",
-        "ip_revision": "1",
-        "xci_name": "design_1_buffer_0_0",
-        "xci_path": "ip/design_1_buffer_0_0/design_1_buffer_0_0.xci",
-        "inst_hier_path": "buffer_0",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "buffer",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "clk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "CLK_DOMAIN": {
-                "value": "design_1_clk_0",
-                "value_src": "default_prop"
-              }
-            }
-          },
-          "buf_clk1": {
-            "direction": "O"
-          },
-          "buf_clk2": {
-            "direction": "O"
-          }
-        }
       }
     },
     "interface_nets": {
       "axi_core_mig_0_mig": {
         "interface_ports": [
-          "axi_core_mig_0/mig",
+          "cpu_io_top_0/mig",
           "mig_7series_0/S_AXI"
         ]
       },
-      "axi_core_mig_0_uart": {
+      "cpu_io_top_0_uart": {
         "interface_ports": [
-          "axi_core_mig_0/uart",
-          "axi_uartlite_0/S_AXI"
+          "axi_uartlite_0/S_AXI",
+          "cpu_io_top_0/uart"
         ]
       },
       "mig_7series_0_DDR3": {
@@ -882,7 +882,7 @@
     "nets": {
       "axi_core_mig_0_reset_n": {
         "ports": [
-          "axi_core_mig_0/reset_n",
+          "cpu_io_top_0/reset_n",
           "axi_uartlite_0/s_axi_aresetn",
           "mig_7series_0/aresetn"
         ]
@@ -921,13 +921,13 @@
         "ports": [
           "mig_7series_0/ui_clk",
           "axi_uartlite_0/s_axi_aclk",
-          "axi_core_mig_0/clk"
+          "cpu_io_top_0/clk"
         ]
       },
       "mig_7series_0_ui_clk_sync_rst": {
         "ports": [
           "mig_7series_0/ui_clk_sync_rst",
-          "axi_core_mig_0/reset"
+          "cpu_io_top_0/reset"
         ]
       },
       "reset_0_1": {
@@ -945,7 +945,7 @@
       }
     },
     "addressing": {
-      "/axi_core_mig_0": {
+      "/cpu_io_top_0": {
         "address_spaces": {
           "mig": {
             "segments": {
