@@ -134,7 +134,11 @@ module design_1_axi_core_mig_0_0 (
   p_block,
   p_c_i_address,
   p_c_t_cpu_i_data,
-  p_c_i_data_valid
+  p_c_i_data_valid,
+  p_d_address,
+  p_f_cpu_d_data,
+  p_d_writeM,
+  p_d_readM
 );
 
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 uart ARADDR" *)
@@ -280,6 +284,10 @@ output wire p_block;
 output wire [15 : 0] p_c_i_address;
 output wire [15 : 0] p_c_t_cpu_i_data;
 output wire p_c_i_data_valid;
+output wire [15 : 0] p_d_address;
+output wire [63 : 0] p_f_cpu_d_data;
+output wire p_d_writeM;
+output wire p_d_readM;
 
   axi_core_mig #(
     .READ_STAT_ADDR_Rx(3'B000),
@@ -370,6 +378,10 @@ output wire p_c_i_data_valid;
     .p_block(p_block),
     .p_c_i_address(p_c_i_address),
     .p_c_t_cpu_i_data(p_c_t_cpu_i_data),
-    .p_c_i_data_valid(p_c_i_data_valid)
+    .p_c_i_data_valid(p_c_i_data_valid),
+    .p_d_address(p_d_address),
+    .p_f_cpu_d_data(p_f_cpu_d_data),
+    .p_d_writeM(p_d_writeM),
+    .p_d_readM(p_d_readM)
   );
 endmodule

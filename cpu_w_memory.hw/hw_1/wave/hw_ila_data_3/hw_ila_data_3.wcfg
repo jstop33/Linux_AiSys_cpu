@@ -9,17 +9,15 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="977"></ZoomStartTime>
-      <ZoomEndTime time="999"></ZoomEndTime>
-      <Cursor1Time time="1,014"></Cursor1Time>
+      <ZoomStartTime time="0"></ZoomStartTime>
+      <ZoomEndTime time="7"></ZoomEndTime>
+      <Cursor1Time time="0"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="381"></NameColumnWidth>
-      <ValueColumnWidth column_width="124"></ValueColumnWidth>
+      <ValueColumnWidth column_width="120"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="24" />
-   <wave_markers>
-   </wave_markers>
    <wvobject type="array" fp_name="design_1_i/axi_core_mig_0_p_four_word">
       <obj_property name="DisplayName">FullPathName</obj_property>
       <obj_property name="ElementShortName">design_1_i/axi_core_mig_0_p_four_word[1:0]</obj_property>

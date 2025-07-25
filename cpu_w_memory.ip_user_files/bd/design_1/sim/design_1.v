@@ -2,7 +2,7 @@
 //Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-//Date        : Thu Jul 24 17:55:36 2025
+//Date        : Fri Jul 25 14:17:33 2025
 //Host        : fpgatest running 64-bit Ubuntu 20.04.6 LTS
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -10,7 +10,7 @@
 //--------------------------------------------------------------------------------
 `timescale 1 ps / 1 ps
 
-(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=8,numReposBlks=8,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=2,numPkgbdBlks=0,bdsource=USER,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
+(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=7,numReposBlks=7,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=2,numPkgbdBlks=0,bdsource=USER,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
 module design_1
    (clk_0,
     ddr3_sdram_addr,
@@ -93,9 +93,13 @@ module design_1
   wire [15:0]axi_core_mig_0_p_c_i_address;
   wire axi_core_mig_0_p_c_i_data_valid;
   wire [15:0]axi_core_mig_0_p_c_t_cpu_i_data;
+  wire [15:0]axi_core_mig_0_p_d_address;
   wire [63:0]axi_core_mig_0_p_d_data;
   wire axi_core_mig_0_p_d_data_valid;
+  wire axi_core_mig_0_p_d_readM;
+  wire axi_core_mig_0_p_d_writeM;
   wire [255:0]axi_core_mig_0_p_data_bank;
+  wire [63:0]axi_core_mig_0_p_f_cpu_data;
   wire [15:0]axi_core_mig_0_p_fill;
   wire [1:0]axi_core_mig_0_p_four_word;
   wire axi_core_mig_0_p_hit;
@@ -214,9 +218,13 @@ module design_1
         .p_c_i_address(axi_core_mig_0_p_c_i_address),
         .p_c_i_data_valid(axi_core_mig_0_p_c_i_data_valid),
         .p_c_t_cpu_i_data(axi_core_mig_0_p_c_t_cpu_i_data),
+        .p_d_address(axi_core_mig_0_p_d_address),
         .p_d_data(axi_core_mig_0_p_d_data),
         .p_d_data_valid(axi_core_mig_0_p_d_data_valid),
+        .p_d_readM(axi_core_mig_0_p_d_readM),
+        .p_d_writeM(axi_core_mig_0_p_d_writeM),
         .p_data_bank(axi_core_mig_0_p_data_bank),
+        .p_f_cpu_d_data(axi_core_mig_0_p_f_cpu_data),
         .p_fill(axi_core_mig_0_p_fill),
         .p_four_word(axi_core_mig_0_p_four_word),
         .p_hit(axi_core_mig_0_p_hit),
@@ -327,28 +335,7 @@ module design_1
         .probe7(axi_core_mig_0_mig_WVALID),
         .probe8(axi_core_mig_0_mig_ARVALID),
         .probe9(axi_core_mig_0_mig_ARREADY));
-  design_1_ila_1_1 ila_1
-       (.clk(mig_7series_0_ui_clk),
-        .probe0(axi_core_mig_0_uart_WREADY),
-        .probe1(axi_core_mig_0_uart_AWADDR),
-        .probe10(axi_core_mig_0_uart_RDATA),
-        .probe11(axi_core_mig_0_uart_AWVALID),
-        .probe12(axi_core_mig_0_uart_AWREADY),
-        .probe13(axi_core_mig_0_uart_RRESP),
-        .probe14(axi_core_mig_0_uart_WDATA),
-        .probe15(axi_core_mig_0_uart_WSTRB),
-        .probe16(axi_core_mig_0_uart_RVALID),
-        .probe17({1'b0,1'b0,1'b0}),
-        .probe18({1'b0,1'b0,1'b0}),
-        .probe2(axi_core_mig_0_uart_BRESP),
-        .probe3(axi_core_mig_0_uart_BVALID),
-        .probe4(axi_core_mig_0_uart_BREADY),
-        .probe5(axi_core_mig_0_uart_ARADDR),
-        .probe6(axi_core_mig_0_uart_RREADY),
-        .probe7(axi_core_mig_0_uart_WVALID),
-        .probe8(axi_core_mig_0_uart_ARVALID),
-        .probe9(axi_core_mig_0_uart_ARREADY));
-  design_1_ila_2_1 ila_2
+  design_1_ila_1_0 ila_1
        (.clk(mig_7series_0_ui_clk),
         .probe0(axi_core_mig_0_p_w_mem_data),
         .probe1(axi_core_mig_0_p_w_mem_data_valid),
@@ -367,6 +354,10 @@ module design_1
         .probe21(axi_core_mig_0_p_c_i_address),
         .probe22(axi_core_mig_0_p_c_t_cpu_i_data),
         .probe23(axi_core_mig_0_p_c_i_data_valid),
+        .probe24(axi_core_mig_0_p_d_address),
+        .probe25(axi_core_mig_0_p_f_cpu_data),
+        .probe26(axi_core_mig_0_p_d_writeM),
+        .probe27(axi_core_mig_0_p_d_readM),
         .probe3(axi_core_mig_0_p_state),
         .probe4(axi_core_mig_0_p_buffer_decrease),
         .probe5(axi_core_mig_0_p_append),

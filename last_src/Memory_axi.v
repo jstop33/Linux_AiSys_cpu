@@ -317,6 +317,7 @@ module Memory_axi (input clk,
         // buffer decrease edit
        next_r_mem_ready = r_mem_ready;
        next_mem_data = mem_data;
+       next_mem_addr = mem_addr;
        if(w_mem_data_valid) begin 
           case(four_word) 
              2'b00: begin
@@ -354,6 +355,7 @@ module Memory_axi (input clk,
        end
        else if(d_writeM) begin // during write, add to buffer
            next_mem_data = in_d_data;
+           next_mem_addr = d_address;
            next_append = 1;
            next_four_word = four_word;
            next_fill = fill;

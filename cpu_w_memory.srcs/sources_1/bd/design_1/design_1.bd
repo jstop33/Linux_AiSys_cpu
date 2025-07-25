@@ -7,7 +7,8 @@
       "name": "design_1",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
       "synth_flow_mode": "Hierarchical",
-      "tool_version": "2023.2"
+      "tool_version": "2023.2",
+      "validated": "true"
     },
     "design_tree": {
       "axi_core_mig_0": "",
@@ -16,8 +17,7 @@
       "clk_wiz_0": "",
       "buffer_0": "",
       "ila_0": "",
-      "ila_1": "",
-      "ila_2": ""
+      "ila_1": ""
     },
     "interface_ports": {
       "ddr3_sdram": {
@@ -165,6 +165,10 @@
         "type": "rst",
         "direction": "I",
         "parameters": {
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
           "POLARITY": {
             "value": "ACTIVE_HIGH"
           }
@@ -178,7 +182,29 @@
       },
       "clk_0": {
         "type": "clk",
-        "direction": "I"
+        "direction": "I",
+        "parameters": {
+          "CLK_DOMAIN": {
+            "value": "design_1_clk_0",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "100000000",
+            "value_src": "default"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          }
+        }
       }
     },
     "components": {
@@ -206,6 +232,10 @@
               "PROTOCOL": {
                 "value": "AXI4",
                 "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "81247969",
+                "value_src": "default_prop"
               },
               "ID_WIDTH": {
                 "value": "4",
@@ -290,6 +320,14 @@
               "MAX_BURST_LENGTH": {
                 "value": "256",
                 "value_src": "auto"
+              },
+              "PHASE": {
+                "value": "0",
+                "value_src": "default_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "design_1_mig_7series_0_0_ui_clk",
+                "value_src": "default_prop"
               }
             },
             "address_space_ref": "mig",
@@ -502,6 +540,10 @@
                 "value": "AXI4LITE",
                 "value_src": "constant"
               },
+              "FREQ_HZ": {
+                "value": "81247969",
+                "value_src": "default_prop"
+              },
               "ID_WIDTH": {
                 "value": "0",
                 "value_src": "constant"
@@ -585,6 +627,14 @@
               "MAX_BURST_LENGTH": {
                 "value": "1",
                 "value_src": "auto"
+              },
+              "PHASE": {
+                "value": "0",
+                "value_src": "default_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "design_1_mig_7series_0_0_ui_clk",
+                "value_src": "default_prop"
               }
             },
             "address_space_ref": "uart",
@@ -691,12 +741,30 @@
               "ASSOCIATED_RESET": {
                 "value": "reset",
                 "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "81247969",
+                "value_src": "default_prop"
+              },
+              "PHASE": {
+                "value": "0",
+                "value_src": "default_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "design_1_mig_7series_0_0_ui_clk",
+                "value_src": "default_prop"
               }
             }
           },
           "reset": {
             "type": "rst",
-            "direction": "I"
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "const_prop"
+              }
+            }
           },
           "reset_n": {
             "type": "rst",
@@ -799,6 +867,22 @@
           },
           "p_c_i_data_valid": {
             "direction": "O"
+          },
+          "p_d_address": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          },
+          "p_f_cpu_d_data": {
+            "direction": "O",
+            "left": "63",
+            "right": "0"
+          },
+          "p_d_writeM": {
+            "direction": "O"
+          },
+          "p_d_readM": {
+            "direction": "O"
           }
         },
         "addressing": {
@@ -900,25 +984,21 @@
       "ila_1": {
         "vlnv": "xilinx.com:ip:ila:6.2",
         "ip_revision": "14",
-        "xci_name": "design_1_ila_1_1",
-        "xci_path": "ip/design_1_ila_1_1/design_1_ila_1_1.xci",
-        "inst_hier_path": "ila_1"
-      },
-      "ila_2": {
-        "vlnv": "xilinx.com:ip:ila:6.2",
-        "ip_revision": "14",
-        "xci_name": "design_1_ila_2_1",
-        "xci_path": "ip/design_1_ila_2_1/design_1_ila_2_1.xci",
-        "inst_hier_path": "ila_2",
+        "xci_name": "design_1_ila_1_0",
+        "xci_path": "ip/design_1_ila_1_0/design_1_ila_1_0.xci",
+        "inst_hier_path": "ila_1",
         "parameters": {
           "C_MONITOR_TYPE": {
             "value": "Native"
           },
           "C_NUM_OF_PROBES": {
-            "value": "24"
+            "value": "28"
           },
           "C_PROBE0_WIDTH": {
             "value": "16"
+          },
+          "C_PROBE10_WIDTH": {
+            "value": "1"
           },
           "C_PROBE11_WIDTH": {
             "value": "2"
@@ -938,17 +1018,32 @@
           "C_PROBE19_WIDTH": {
             "value": "256"
           },
+          "C_PROBE1_WIDTH": {
+            "value": "1"
+          },
           "C_PROBE21_WIDTH": {
             "value": "16"
           },
           "C_PROBE22_WIDTH": {
             "value": "16"
           },
+          "C_PROBE24_WIDTH": {
+            "value": "16"
+          },
+          "C_PROBE25_WIDTH": {
+            "value": "64"
+          },
           "C_PROBE2_WIDTH": {
             "value": "16"
           },
           "C_PROBE3_WIDTH": {
             "value": "3"
+          },
+          "C_PROBE4_WIDTH": {
+            "value": "1"
+          },
+          "C_PROBE5_WIDTH": {
+            "value": "1"
           },
           "C_PROBE6_WIDTH": {
             "value": "64"
@@ -970,8 +1065,7 @@
       "axi_core_mig_0_uart": {
         "interface_ports": [
           "axi_core_mig_0/uart",
-          "axi_uartlite_0/S_AXI",
-          "ila_1/SLOT_0_AXI"
+          "axi_uartlite_0/S_AXI"
         ]
       },
       "mig_7series_0_DDR3": {
@@ -985,145 +1079,169 @@
       "axi_core_mig_0_p_append": {
         "ports": [
           "axi_core_mig_0/p_append",
-          "ila_2/probe5"
+          "ila_1/probe5"
         ]
       },
       "axi_core_mig_0_p_block": {
         "ports": [
           "axi_core_mig_0/p_block",
-          "ila_2/probe20"
+          "ila_1/probe20"
         ]
       },
       "axi_core_mig_0_p_buffer_decrease": {
         "ports": [
           "axi_core_mig_0/p_buffer_decrease",
-          "ila_2/probe4"
+          "ila_1/probe4"
         ]
       },
       "axi_core_mig_0_p_c_i_address": {
         "ports": [
           "axi_core_mig_0/p_c_i_address",
-          "ila_2/probe21"
+          "ila_1/probe21"
         ]
       },
       "axi_core_mig_0_p_c_i_data_valid": {
         "ports": [
           "axi_core_mig_0/p_c_i_data_valid",
-          "ila_2/probe23"
+          "ila_1/probe23"
         ]
       },
       "axi_core_mig_0_p_c_t_cpu_i_data": {
         "ports": [
           "axi_core_mig_0/p_c_t_cpu_i_data",
-          "ila_2/probe22"
+          "ila_1/probe22"
+        ]
+      },
+      "axi_core_mig_0_p_d_address": {
+        "ports": [
+          "axi_core_mig_0/p_d_address",
+          "ila_1/probe24"
         ]
       },
       "axi_core_mig_0_p_d_data": {
         "ports": [
           "axi_core_mig_0/p_d_data",
-          "ila_2/probe14"
+          "ila_1/probe14"
         ]
       },
       "axi_core_mig_0_p_d_data_valid": {
         "ports": [
           "axi_core_mig_0/p_d_data_valid",
-          "ila_2/probe16"
+          "ila_1/probe16"
+        ]
+      },
+      "axi_core_mig_0_p_d_readM": {
+        "ports": [
+          "axi_core_mig_0/p_d_readM",
+          "ila_1/probe27"
+        ]
+      },
+      "axi_core_mig_0_p_d_writeM": {
+        "ports": [
+          "axi_core_mig_0/p_d_writeM",
+          "ila_1/probe26"
         ]
       },
       "axi_core_mig_0_p_data_bank": {
         "ports": [
           "axi_core_mig_0/p_data_bank",
-          "ila_2/probe19"
+          "ila_1/probe19"
+        ]
+      },
+      "axi_core_mig_0_p_f_cpu_data": {
+        "ports": [
+          "axi_core_mig_0/p_f_cpu_d_data",
+          "ila_1/probe25"
         ]
       },
       "axi_core_mig_0_p_fill": {
         "ports": [
           "axi_core_mig_0/p_fill",
-          "ila_2/probe9"
+          "ila_1/probe9"
         ]
       },
       "axi_core_mig_0_p_four_word": {
         "ports": [
           "axi_core_mig_0/p_four_word",
-          "ila_2/probe11"
+          "ila_1/probe11"
         ]
       },
       "axi_core_mig_0_p_hit": {
         "ports": [
           "axi_core_mig_0/p_hit",
-          "ila_2/probe18"
+          "ila_1/probe18"
         ]
       },
       "axi_core_mig_0_p_i_data": {
         "ports": [
           "axi_core_mig_0/p_i_data",
-          "ila_2/probe13"
+          "ila_1/probe13"
         ]
       },
       "axi_core_mig_0_p_i_data_valid": {
         "ports": [
           "axi_core_mig_0/p_i_data_valid",
-          "ila_2/probe15"
+          "ila_1/probe15"
         ]
       },
       "axi_core_mig_0_p_i_readM": {
         "ports": [
           "axi_core_mig_0/p_i_readM",
-          "ila_2/probe8"
+          "ila_1/probe8"
         ]
       },
       "axi_core_mig_0_p_ls": {
         "ports": [
           "axi_core_mig_0/p_ls",
-          "ila_2/probe17"
+          "ila_1/probe17"
         ]
       },
       "axi_core_mig_0_p_mem_data": {
         "ports": [
           "axi_core_mig_0/p_mem_data",
-          "ila_2/probe6"
+          "ila_1/probe6"
         ]
       },
       "axi_core_mig_0_p_mem_ready": {
         "ports": [
           "axi_core_mig_0/p_mem_ready",
-          "ila_2/probe7"
+          "ila_1/probe7"
         ]
       },
       "axi_core_mig_0_p_rburst_num": {
         "ports": [
           "axi_core_mig_0/p_rburst_num",
-          "ila_2/probe12"
+          "ila_1/probe12"
         ]
       },
       "axi_core_mig_0_p_state": {
         "ports": [
           "axi_core_mig_0/p_state",
-          "ila_2/probe3"
+          "ila_1/probe3"
         ]
       },
       "axi_core_mig_0_p_w_mem_data": {
         "ports": [
           "axi_core_mig_0/p_w_mem_data",
-          "ila_2/probe0"
+          "ila_1/probe0"
         ]
       },
       "axi_core_mig_0_p_w_mem_data_valid": {
         "ports": [
           "axi_core_mig_0/p_w_mem_data_valid",
-          "ila_2/probe1"
+          "ila_1/probe1"
         ]
       },
       "axi_core_mig_0_p_x_num_q": {
         "ports": [
           "axi_core_mig_0/p_x_num_q",
-          "ila_2/probe2"
+          "ila_1/probe2"
         ]
       },
       "axi_core_mig_0_pp_w_mem_data_valid": {
         "ports": [
           "axi_core_mig_0/pp_w_mem_data_valid",
-          "ila_2/probe10"
+          "ila_1/probe10"
         ]
       },
       "axi_core_mig_0_reset_n": {
@@ -1166,10 +1284,9 @@
       "mig_7series_0_ui_clk": {
         "ports": [
           "mig_7series_0/ui_clk",
-          "ila_1/clk",
           "ila_0/clk",
-          "ila_2/clk",
           "axi_uartlite_0/s_axi_aclk",
+          "ila_1/clk",
           "axi_core_mig_0/clk"
         ]
       },

@@ -53,7 +53,7 @@ module axi_core_mig (
     output [7:0] mig_awlen,
     output [2:0] mig_awsize,
     output [1:0] mig_awburst,
-    output mig_awlock,
+    output mig_awlock, 
     output [3:0] mig_awcache,
     output [2:0] mig_awprot,
     output [3:0] mig_awqos,
@@ -115,7 +115,11 @@ module axi_core_mig (
     output p_block, 
     output [`WORD_SIZE-1:0] p_c_i_address,
     output [`WORD_SIZE-1:0] p_c_t_cpu_i_data,
-    output p_c_i_data_valid
+    output p_c_i_data_valid,
+    output [`WORD_SIZE-1:0] p_d_address,
+    output [4*`WORD_SIZE - 1:0] p_f_cpu_d_data,
+    output p_d_writeM,
+    output p_d_readM
         );
     
     
@@ -236,6 +240,10 @@ module axi_core_mig (
     assign p_d_data = t_cpu_d_data;
     assign p_i_data_valid = i_data_valid;
     assign p_d_data_valid = d_data_valid;
+    assign p_d_address = d_address;
+    assign p_f_cpu_d_data = f_cpu_d_data;
+    assign p_d_writeM = d_writeM;
+    assign p_d_readM = d_readM;
     
     always @(*) begin // next_state and buffer for next edge
         buffer_decrease = 0;

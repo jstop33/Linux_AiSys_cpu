@@ -1,0 +1,710 @@
+
+*** Running vivado
+    with args -log design_1_axi_core_mig_0_0.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_axi_core_mig_0_0.tcl
+
+
+****** Vivado v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:13:54 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source design_1_axi_core_mig_0_0.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/tools/Xilinx/Vivado/2023.2/data/ip'.
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: design_1_axi_core_mig_0_0
+Command: synth_design -top design_1_axi_core_mig_0_0 -part xc7a100tcsg324-1 -incremental_mode off -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Device 21-403] Loading part xc7a100tcsg324-1
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 438311
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2102.496 ; gain = 402.746 ; free physical = 885 ; free virtual = 7347
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-10940] macro 'WORD_SIZE' is redefined [/home/jstop33/Desktop/cpu_w_memory/last_src/cache.v:2]
+WARNING: [Synth 8-10940] macro 'WORD_SIZE' is redefined [/home/jstop33/Desktop/cpu_w_memory/last_src/cpu.v:2]
+INFO: [Synth 8-11241] undeclared symbol 'IFflush', assumed default net type 'wire' [/home/jstop33/Desktop/cpu_w_memory/last_src/cpu.v:90]
+INFO: [Synth 8-11241] undeclared symbol 'RegWrite', assumed default net type 'wire' [/home/jstop33/Desktop/cpu_w_memory/last_src/cpu.v:96]
+WARNING: [Synth 8-10940] macro 'WORD_SIZE' is redefined [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:22]
+INFO: [Synth 8-6157] synthesizing module 'design_1_axi_core_mig_0_0' [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_core_mig_0_0/synth/design_1_axi_core_mig_0_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'axi_core_mig' [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:26]
+	Parameter READ_STAT_ADDR_Rx bound to: 3'b000 
+	Parameter READ_STAT_DATA_Rx bound to: 3'b001 
+	Parameter INPUT_ADDR bound to: 3'b010 
+	Parameter INPUT_DATA bound to: 3'b011 
+	Parameter IDLE bound to: 3'b100 
+	Parameter TRANSMITTING bound to: 3'b101 
+	Parameter READ_STAT_ADDR bound to: 3'b110 
+	Parameter READ_STAT_DATA bound to: 3'b111 
+INFO: [Synth 8-6157] synthesizing module 'cpu' [/home/jstop33/Desktop/cpu_w_memory/last_src/cpu.v:6]
+INFO: [Synth 8-6157] synthesizing module 'control_unit' [/home/jstop33/Desktop/cpu_w_memory/last_src/control_unit.v:5]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/cpu_w_memory/last_src/control_unit.v:155]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/cpu_w_memory/last_src/control_unit.v:171]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/cpu_w_memory/last_src/control_unit.v:169]
+INFO: [Synth 8-6155] done synthesizing module 'control_unit' (0#1) [/home/jstop33/Desktop/cpu_w_memory/last_src/control_unit.v:5]
+INFO: [Synth 8-6157] synthesizing module 'datapath' [/home/jstop33/Desktop/cpu_w_memory/last_src/datapath.v:3]
+	Parameter WORD_SIZE bound to: 16 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'ALU' [/home/jstop33/Desktop/cpu_w_memory/last_src/ALU.v:3]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/cpu_w_memory/last_src/ALU.v:24]
+INFO: [Synth 8-6155] done synthesizing module 'ALU' (0#1) [/home/jstop33/Desktop/cpu_w_memory/last_src/ALU.v:3]
+INFO: [Synth 8-6157] synthesizing module 'RF' [/home/jstop33/Desktop/cpu_w_memory/last_src/RF.v:23]
+INFO: [Synth 8-6155] done synthesizing module 'RF' (0#1) [/home/jstop33/Desktop/cpu_w_memory/last_src/RF.v:23]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/cpu_w_memory/last_src/datapath.v:295]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/cpu_w_memory/last_src/datapath.v:317]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/cpu_w_memory/last_src/datapath.v:337]
+INFO: [Synth 8-6155] done synthesizing module 'datapath' (0#1) [/home/jstop33/Desktop/cpu_w_memory/last_src/datapath.v:3]
+INFO: [Synth 8-6157] synthesizing module 'datastall_unit' [/home/jstop33/Desktop/cpu_w_memory/last_src/datastall_unit.v:23]
+INFO: [Synth 8-6155] done synthesizing module 'datastall_unit' (0#1) [/home/jstop33/Desktop/cpu_w_memory/last_src/datastall_unit.v:23]
+INFO: [Synth 8-6157] synthesizing module 'cache' [/home/jstop33/Desktop/cpu_w_memory/last_src/cache.v:24]
+INFO: [Synth 8-6155] done synthesizing module 'cache' (0#1) [/home/jstop33/Desktop/cpu_w_memory/last_src/cache.v:24]
+WARNING: [Synth 8-7071] port 'p_ls' of module 'cache' is unconnected for instance 'D_CACHE' [/home/jstop33/Desktop/cpu_w_memory/last_src/cpu.v:193]
+WARNING: [Synth 8-7071] port 'p_hit' of module 'cache' is unconnected for instance 'D_CACHE' [/home/jstop33/Desktop/cpu_w_memory/last_src/cpu.v:193]
+WARNING: [Synth 8-7071] port 'p_data_bank' of module 'cache' is unconnected for instance 'D_CACHE' [/home/jstop33/Desktop/cpu_w_memory/last_src/cpu.v:193]
+WARNING: [Synth 8-7071] port 'p_block' of module 'cache' is unconnected for instance 'D_CACHE' [/home/jstop33/Desktop/cpu_w_memory/last_src/cpu.v:193]
+WARNING: [Synth 8-7023] instance 'D_CACHE' of module 'cache' has 18 connections declared, but only 14 given [/home/jstop33/Desktop/cpu_w_memory/last_src/cpu.v:193]
+INFO: [Synth 8-6155] done synthesizing module 'cpu' (0#1) [/home/jstop33/Desktop/cpu_w_memory/last_src/cpu.v:6]
+INFO: [Synth 8-6157] synthesizing module 'Memory_axi' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:9]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:255]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:433]
+INFO: [Synth 8-6155] done synthesizing module 'Memory_axi' (0#1) [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'axi_core_mig' (0#1) [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:26]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_axi_core_mig_0_0' (0#1) [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_axi_core_mig_0_0/synth/design_1_axi_core_mig_0_0.v:53]
+WARNING: [Synth 8-6014] Unused sequential element num_miss_reg was removed.  [/home/jstop33/Desktop/cpu_w_memory/last_src/cache.v:282]
+WARNING: [Synth 8-6014] Unused sequential element num_access_reg was removed.  [/home/jstop33/Desktop/cpu_w_memory/last_src/cache.v:283]
+WARNING: [Synth 8-6014] Unused sequential element wburst_num_reg was removed.  [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:506]
+WARNING: [Synth 8-6014] Unused sequential element num_output_reg was removed.  [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:465]
+WARNING: [Synth 8-7129] Port i_writeM in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[63] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[62] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[61] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[60] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[59] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[58] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[57] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[56] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[55] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[54] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[53] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[52] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[51] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[50] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[49] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[48] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[47] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[46] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[45] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[44] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[43] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[42] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[41] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[40] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[39] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[38] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[37] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[36] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[35] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[34] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[33] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[32] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[31] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[30] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[29] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[28] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[27] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[26] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[25] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[24] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[23] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[22] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[21] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[20] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[19] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[18] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[17] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[16] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[15] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[14] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[13] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[12] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[11] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[10] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[9] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[8] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[7] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[6] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[5] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[4] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[3] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[2] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[1] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_i_data[0] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port bid[3] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port bid[2] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port bid[1] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port bid[0] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rid[3] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rid[2] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rid[1] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rid[0] in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rlast in module Memory_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[31] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[30] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[29] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[28] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[27] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[26] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[25] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[24] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[23] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[22] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[21] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[20] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[19] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[18] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[17] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[16] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[15] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[14] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[13] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[12] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[11] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[10] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[9] in module axi_core_mig is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[8] in module axi_core_mig is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 2251.434 ; gain = 551.684 ; free physical = 422 ; free virtual = 6887
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 2260.340 ; gain = 560.590 ; free physical = 402 ; free virtual = 6866
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 2260.340 ; gain = 560.590 ; free physical = 402 ; free virtual = 6866
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00.07 ; elapsed = 00:00:00.08 . Memory (MB): peak = 2260.340 ; gain = 0.000 ; free physical = 378 ; free virtual = 6842
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2394.090 ; gain = 0.000 ; free physical = 197 ; free virtual = 6661
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.42 ; elapsed = 00:00:00.08 . Memory (MB): peak = 2394.125 ; gain = 0.000 ; free physical = 182 ; free virtual = 6646
+INFO: [Designutils 20-5008] Incremental synthesis strategy off
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2394.125 ; gain = 694.375 ; free physical = 172 ; free virtual = 6411
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a100tcsg324-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2394.125 ; gain = 694.375 ; free physical = 172 ; free virtual = 6411
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2394.125 ; gain = 694.375 ; free physical = 171 ; free virtual = 6410
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'Memory_axi'
+INFO: [Synth 8-802] inferred FSM for state register 'four_word_reg' in module 'Memory_axi'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'axi_core_mig'
+WARNING: [Synth 8-327] inferring latch for variable 'r_ALUOperation_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/control_unit.v:44]
+WARNING: [Synth 8-327] inferring latch for variable 'r_ALUSrc_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/control_unit.v:45]
+WARNING: [Synth 8-327] inferring latch for variable 'r_whichtoReg_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/control_unit.v:48]
+WARNING: [Synth 8-327] inferring latch for variable 'r_RegDest_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/control_unit.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'r_C_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/ALU.v:20]
+WARNING: [Synth 8-327] inferring latch for variable 'next_r_num_inst_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/datapath.v:160]
+WARNING: [Synth 8-327] inferring latch for variable 'r_output_port_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/datapath.v:161]
+WARNING: [Synth 8-327] inferring latch for variable 'r_output_valid_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/datapath.v:178]
+WARNING: [Synth 8-327] inferring latch for variable 'r_d_address_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/datapath.v:158]
+WARNING: [Synth 8-327] inferring latch for variable 'next_EX_w_addr_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/datapath.v:296]
+WARNING: [Synth 8-327] inferring latch for variable 'next_inc_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/datapath.v:180]
+WARNING: [Synth 8-327] inferring latch for variable 'in_writeData_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/datapath.v:221]
+WARNING: [Synth 8-327] inferring latch for variable 'address_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/cache.v:100]
+WARNING: [Synth 8-327] inferring latch for variable 'ls_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/cache.v:110]
+WARNING: [Synth 8-327] inferring latch for variable 'data_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/cache.v:128]
+WARNING: [Synth 8-327] inferring latch for variable 'next_r_mem_data_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/cache.v:221]
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                              000 |                              000
+             OUTPUT_ADDR |                              001 |                              100
+             OUTPUT_DATA |                              010 |                              101
+             OUTPUT_RESP |                              011 |                              110
+              INPUT_ADDR |                              100 |                              001
+              INPUT_DATA |                              101 |                              010
+             INPUT_VALID |                              110 |                              011
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'Memory_axi'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  iSTATE |                               00 |                               00
+                 iSTATE0 |                               01 |                               01
+                 iSTATE1 |                               10 |                               10
+                 iSTATE2 |                               11 |                               11
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'four_word_reg' using encoding 'sequential' in module 'Memory_axi'
+WARNING: [Synth 8-327] inferring latch for variable 'next_x_addr_reg_reg[57]' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:374]
+WARNING: [Synth 8-327] inferring latch for variable 'r_awvalid_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:208]
+WARNING: [Synth 8-327] inferring latch for variable 'next_x_data_reg_reg[57]' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:373]
+WARNING: [Synth 8-327] inferring latch for variable 'r_wvalid_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:212]
+WARNING: [Synth 8-327] inferring latch for variable 'r_bready_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:217]
+WARNING: [Synth 8-327] inferring latch for variable 'r_araddr_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:221]
+WARNING: [Synth 8-327] inferring latch for variable 'r_arvalid_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:228]
+WARNING: [Synth 8-327] inferring latch for variable 'r_rready_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:230]
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+       READ_STAT_ADDR_Rx |                              000 |                              000
+       READ_STAT_DATA_Rx |                              001 |                              001
+              INPUT_ADDR |                              010 |                              010
+              INPUT_DATA |                              011 |                              011
+                    IDLE |                              100 |                              100
+            TRANSMITTING |                              101 |                              101
+          READ_STAT_ADDR |                              110 |                              110
+          READ_STAT_DATA |                              111 |                              111
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'axi_core_mig'
+WARNING: [Synth 8-327] inferring latch for variable 'next_x_data_reg_reg[57]' [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:350]
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 2394.125 ; gain = 694.375 ; free physical = 174 ; free virtual = 6138
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   4 Input   18 Bit       Adders := 2     
+	   3 Input   17 Bit       Adders := 2     
+	   2 Input   17 Bit       Adders := 2     
+	   4 Input   17 Bit       Adders := 2     
+	   2 Input   16 Bit       Adders := 5     
+	   4 Input    8 Bit       Adders := 2     
+	   2 Input    6 Bit       Adders := 2     
+	   2 Input    3 Bit       Adders := 2     
++---XORs : 
+	   2 Input     16 Bit         XORs := 4     
++---Registers : 
+	               64 Bit    Registers := 70    
+	               28 Bit    Registers := 58    
+	               16 Bit    Registers := 109   
+	                6 Bit    Registers := 1     
+	                5 Bit    Registers := 1     
+	                3 Bit    Registers := 2     
+	                2 Bit    Registers := 13    
+	                1 Bit    Registers := 44    
++---RAMs : 
+	               48 Bit	(4 X 12 bit)          RAMs := 2     
++---Muxes : 
+	   2 Input   64 Bit        Muxes := 196   
+	   4 Input   64 Bit        Muxes := 5     
+	   8 Input   31 Bit        Muxes := 1     
+	   4 Input   28 Bit        Muxes := 57    
+	   2 Input   28 Bit        Muxes := 174   
+	   2 Input   18 Bit        Muxes := 1     
+	  23 Input   17 Bit        Muxes := 4     
+	   2 Input   16 Bit        Muxes := 266   
+	   4 Input   16 Bit        Muxes := 9     
+	   7 Input   16 Bit        Muxes := 1     
+	   8 Input   16 Bit        Muxes := 1     
+	   2 Input    8 Bit        Muxes := 1     
+	   2 Input    6 Bit        Muxes := 2     
+	  17 Input    5 Bit        Muxes := 1     
+	   7 Input    3 Bit        Muxes := 2     
+	   2 Input    3 Bit        Muxes := 7     
+	   8 Input    3 Bit        Muxes := 1     
+	   4 Input    2 Bit        Muxes := 3     
+	   5 Input    2 Bit        Muxes := 2     
+	   2 Input    2 Bit        Muxes := 18    
+	   3 Input    2 Bit        Muxes := 2     
+	   2 Input    1 Bit        Muxes := 459   
+	   7 Input    1 Bit        Muxes := 17    
+	   4 Input    1 Bit        Muxes := 17    
+	   3 Input    1 Bit        Muxes := 7     
+	   5 Input    1 Bit        Muxes := 1     
+	  23 Input    1 Bit        Muxes := 4     
+	   8 Input    1 Bit        Muxes := 10    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 240 (col length:80)
+BRAMs: 270 (col length: RAMB18 80 RAMB36 40)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[31] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[30] driven by constant 1
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[29] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[28] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[27] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[26] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[25] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[24] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[23] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[22] driven by constant 1
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[21] driven by constant 1
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[20] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[19] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[18] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[17] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[16] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[15] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[14] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[13] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[12] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[11] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[10] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[9] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[8] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[7] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[6] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[5] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[4] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[2] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[1] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_araddr[0] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[31] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[30] driven by constant 1
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[29] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[28] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[27] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[26] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[25] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[24] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[23] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[22] driven by constant 1
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[21] driven by constant 1
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[20] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[19] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[18] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[17] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[16] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[15] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[14] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[13] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[12] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[11] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[10] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[9] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[8] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[7] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[6] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[5] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[4] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[3] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[2] driven by constant 1
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[1] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_awaddr[0] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wdata[31] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wdata[30] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wdata[29] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wdata[28] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wdata[27] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wdata[26] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wdata[25] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wdata[24] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wdata[23] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wdata[22] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wdata[21] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wdata[20] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wdata[19] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wdata[18] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wdata[17] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wdata[16] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wdata[15] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wdata[14] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wdata[13] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wdata[12] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wdata[11] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wdata[10] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wdata[9] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wdata[8] driven by constant 0
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wstrb[3] driven by constant 1
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wstrb[2] driven by constant 1
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wstrb[1] driven by constant 1
+INFO: [Synth 8-3917] design design_1_axi_core_mig_0_0 has port uart_wstrb[0] driven by constant 1
+WARNING: [Synth 8-7129] Port uart_rdata[31] in module design_1_axi_core_mig_0_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port uart_rdata[30] in module design_1_axi_core_mig_0_0 is either unconnected or has no load
+INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+WARNING: [Synth 8-3332] Sequential element (next_x_addr_reg_reg[57][27]) is unused and will be removed from module Memory_axi.
+WARNING: [Synth 8-3332] Sequential element (r_araddr_reg[27]) is unused and will be removed from module Memory_axi.
+WARNING: [Synth 8-3332] Sequential element (r_araddr_reg[17]) is unused and will be removed from module Memory_axi.
+WARNING: [Synth 8-3332] Sequential element (Control/r_ALUSrc_reg[1]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/alu/r_C_reg[16]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/branch_alu/r_C_reg[16]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/branch_alu/r_C_reg[15]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/branch_alu/r_C_reg[14]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/branch_alu/r_C_reg[13]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/branch_alu/r_C_reg[12]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/branch_alu/r_C_reg[11]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/branch_alu/r_C_reg[10]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/branch_alu/r_C_reg[9]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/branch_alu/r_C_reg[8]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/branch_alu/r_C_reg[7]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/branch_alu/r_C_reg[6]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/branch_alu/r_C_reg[5]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/branch_alu/r_C_reg[4]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/branch_alu/r_C_reg[3]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/branch_alu/r_C_reg[2]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/branch_alu/r_C_reg[1]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/branch_alu/r_C_reg[0]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/next_r_num_inst_reg[15]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/next_r_num_inst_reg[14]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/next_r_num_inst_reg[13]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/next_r_num_inst_reg[12]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/next_r_num_inst_reg[11]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/next_r_num_inst_reg[10]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/next_r_num_inst_reg[9]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/next_r_num_inst_reg[8]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/next_r_num_inst_reg[7]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/next_r_num_inst_reg[6]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/next_r_num_inst_reg[5]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/next_r_num_inst_reg[4]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/next_r_num_inst_reg[3]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/next_r_num_inst_reg[2]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/next_r_num_inst_reg[1]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (DP/next_r_num_inst_reg[0]) is unused and will be removed from module cpu.
+WARNING: [Synth 8-3332] Sequential element (data_reg[15]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (r_araddr_reg[2]) is unused and will be removed from module Memory_axi.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[63]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[62]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[61]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[60]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[59]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[58]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[57]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[56]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[55]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[54]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[53]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[52]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[51]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[50]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[49]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[48]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[47]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[46]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[45]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[44]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[43]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[42]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[41]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[40]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[39]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[38]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[37]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[36]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[35]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[34]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[33]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[32]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[31]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[30]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[29]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[28]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[27]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[26]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[25]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[24]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[23]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[22]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[21]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[20]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[19]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[18]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[17]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[16]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[15]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[14]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[13]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[12]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[11]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[10]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[9]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[8]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[7]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[6]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[5]) is unused and will be removed from module cache__1.
+WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[4]) is unused and will be removed from module cache__1.
+INFO: [Common 17-14] Message 'Synth 8-3332' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:44 ; elapsed = 00:00:44 . Memory (MB): peak = 2480.074 ; gain = 780.324 ; free physical = 412 ; free virtual = 5889
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++--------------------+--------------+-----------+----------------------+----------------+
+|Module Name         | RTL Object   | Inference | Size (Depth x Width) | Primitives     | 
++--------------------+--------------+-----------+----------------------+----------------+
+|insti_0/UUT/I_CACHE | tag_bank_reg | Implied   | 4 x 12               | RAM16X1S x 12  | 
+|insti_0/UUT/D_CACHE | tag_bank_reg | Implied   | 4 x 12               | RAM16X1S x 12  | 
++--------------------+--------------+-----------+----------------------+----------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:46 ; elapsed = 00:00:46 . Memory (MB): peak = 2480.074 ; gain = 780.324 ; free physical = 693 ; free virtual = 6173
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:46 ; elapsed = 00:00:46 . Memory (MB): peak = 2480.074 ; gain = 780.324 ; free physical = 693 ; free virtual = 6173
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Final Mapping Report
++--------------------+--------------+-----------+----------------------+----------------+
+|Module Name         | RTL Object   | Inference | Size (Depth x Width) | Primitives     | 
++--------------------+--------------+-----------+----------------------+----------------+
+|insti_0/UUT/I_CACHE | tag_bank_reg | Implied   | 4 x 12               | RAM16X1S x 12  | 
+|insti_0/UUT/D_CACHE | tag_bank_reg | Implied   | 4 x 12               | RAM16X1S x 12  | 
++--------------------+--------------+-----------+----------------------+----------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:48 ; elapsed = 00:00:48 . Memory (MB): peak = 2480.074 ; gain = 780.324 ; free physical = 673 ; free virtual = 6160
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:50 ; elapsed = 00:00:50 . Memory (MB): peak = 2480.074 ; gain = 780.324 ; free physical = 625 ; free virtual = 6132
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:50 ; elapsed = 00:00:50 . Memory (MB): peak = 2480.074 ; gain = 780.324 ; free physical = 625 ; free virtual = 6132
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:50 ; elapsed = 00:00:50 . Memory (MB): peak = 2480.074 ; gain = 780.324 ; free physical = 612 ; free virtual = 6119
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:50 ; elapsed = 00:00:50 . Memory (MB): peak = 2480.074 ; gain = 780.324 ; free physical = 608 ; free virtual = 6115
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:51 ; elapsed = 00:00:51 . Memory (MB): peak = 2480.074 ; gain = 780.324 ; free physical = 489 ; free virtual = 6024
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:51 ; elapsed = 00:00:51 . Memory (MB): peak = 2480.074 ; gain = 780.324 ; free physical = 518 ; free virtual = 6053
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+---------+------+
+|      |Cell     |Count |
++------+---------+------+
+|1     |CARRY4   |    36|
+|2     |LUT1     |    22|
+|3     |LUT2     |    99|
+|4     |LUT3     |   175|
+|5     |LUT4     |   294|
+|6     |LUT5     |  4880|
+|7     |LUT6     |  1598|
+|8     |MUXF7    |     2|
+|9     |RAM16X1S |    24|
+|10    |FDRE     |  6968|
+|11    |LD       |   321|
++------+---------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:51 ; elapsed = 00:00:51 . Memory (MB): peak = 2480.074 ; gain = 780.324 ; free physical = 518 ; free virtual = 6053
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 167 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:49 ; elapsed = 00:00:49 . Memory (MB): peak = 2480.074 ; gain = 646.539 ; free physical = 516 ; free virtual = 6051
+Synthesis Optimization Complete : Time (s): cpu = 00:00:51 ; elapsed = 00:00:51 . Memory (MB): peak = 2480.082 ; gain = 780.324 ; free physical = 516 ; free virtual = 6051
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.06 . Memory (MB): peak = 2480.082 ; gain = 0.000 ; free physical = 793 ; free virtual = 6327
+INFO: [Netlist 29-17] Analyzing 383 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 2 inverter(s) to 4 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 2512.090 ; gain = 0.000 ; free physical = 815 ; free virtual = 6350
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 345 instances were transformed.
+  LD => LDCE: 317 instances
+  LD => LDCE (inverted pins: G): 4 instances
+  RAM16X1S => RAM32X1S (RAMS32): 24 instances
+
+Synth Design complete | Checksum: f690deec
+INFO: [Common 17-83] Releasing license: Synthesis
+149 Infos, 238 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:55 ; elapsed = 00:00:54 . Memory (MB): peak = 2512.125 ; gain = 1156.383 ; free physical = 815 ; free virtual = 6350
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 1993.572; main = 1665.993; forked = 338.303
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3475.301; main = 2512.094; forked = 995.223
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2536.102 ; gain = 0.000 ; free physical = 815 ; free virtual = 6350
+INFO: [Common 17-1381] The checkpoint '/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/design_1_axi_core_mig_0_0_synth_1/design_1_axi_core_mig_0_0.dcp' has been generated.
+INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP design_1_axi_core_mig_0_0, cache-ID = 09603e5b4da95fec
+INFO: [Coretcl 2-1174] Renamed 9 cell refs.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2536.102 ; gain = 0.000 ; free physical = 2525 ; free virtual = 8070
+INFO: [Common 17-1381] The checkpoint '/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/design_1_axi_core_mig_0_0_synth_1/design_1_axi_core_mig_0_0.dcp' has been generated.
+INFO: [runtcl-4] Executing : report_utilization -file design_1_axi_core_mig_0_0_utilization_synth.rpt -pb design_1_axi_core_mig_0_0_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Fri Jul 25 14:18:53 2025...
