@@ -56,8 +56,8 @@ module axi_core_mig (
     
     
     
-    reg [2:0] state;
-    reg [2:0] next_state;
+    reg [3:0] state;
+    reg [3:0] next_state;
        
     reg cpu_rx_valid;
     reg [7:0] data_to_xmit; // treat it as output for core
@@ -89,9 +89,7 @@ module axi_core_mig (
     reg [31:0] r_araddr;
     reg r_rready;
     reg [1:0] r_state;
-    
-    reg [15:0] num_of_read;
-    reg [15:0] next_num_of_read;
+
     reg concat;
     reg next_concat;
     reg Tx_concat;
@@ -105,16 +103,21 @@ module axi_core_mig (
     reg r_ui_sync_reset_n;
 
     
+    parameter IDLE = 4'd0;
     
-    parameter READ_STAT_ADDR_Rx = 3'b000;
-    parameter READ_STAT_DATA_Rx = 3'b001;
-    parameter INPUT_ADDR = 3'b010;
-    parameter INPUT_DATA = 3'b011;
+    parameter READ_STAT_ADDR_Tx = 4'd1;
+    parameter READ_STAT_DATA_Tx = 4'd2;
+    parameter WAIT_TRANSMIT = 4'd3;
+    parameter TRANSMITTING = 4'd4;
     
-    parameter IDLE = 3'b100;
-    parameter TRANSMITTING = 3'b101;
-    parameter READ_STAT_ADDR = 3'b110;
-    parameter READ_STAT_DATA = 3'b111;
+    parameter READ_STAT_ADDR_Rx = 4'd5;
+    parameter READ_STAT_DATA_Rx = 4'd7;
+    parameter INPUT_ADDR = 4'd8;
+    parameter INPUT_DATA = 4'd9;
+    
+    
+    
+    
     
     assign uart_awvalid = r_awvalid;
     assign uart_wvalid = r_wvalid;
@@ -130,15 +133,64 @@ module axi_core_mig (
     assign out_w_mem_data = w_mem_data;
     assign out_w_mem_data_valid = w_mem_data_valid;
     
+    // if read status empty, go to idle
+    
     always @(*) begin // next_state and buffer for next edge
         buffer_decrease = 0;
         next_state = state;
-        next_num_of_read = num_of_read;
         next_w_mem_data = w_mem_data;
         next_w_mem_data_valid = 0;
         next_concat = concat;
         next_Tx_concat = Tx_concat;
         case(state) 
+        
+        IDLE: begin 
+            if(x_num_q >=  8'd1) begin
+               next_state = READ_STAT_ADDR_Tx;
+            end
+            else begin 
+               next_state = READ_STAT_ADDR_Rx; 
+            end
+        end
+        
+        READ_STAT_ADDR_Tx: begin
+            if(uart_arready) begin 
+               next_state = READ_STAT_DATA_Tx;
+            end
+        end
+        READ_STAT_DATA_Tx: begin 
+            if(uart_rvalid) begin                
+               if(!uart_rdata[3] && uart_rresp == 2'b00) begin 
+                   next_state = WAIT_TRANSMIT;
+               end 
+               else begin 
+                   next_state = READ_STAT_ADDR_Tx;
+               end 
+            end
+        end
+        
+        WAIT_TRANSMIT: begin 
+            if(uart_awready && uart_wready) begin
+                next_state = TRANSMITTING;   
+            end
+        end
+        
+        TRANSMITTING: begin 
+            if(uart_bvalid) begin 
+                if(uart_bresp == 2'b00 ) begin
+                    if(Tx_concat) begin 
+                        next_state = IDLE;            
+                        buffer_decrease = 1;     
+                        next_Tx_concat = 0;
+                    end
+                    else begin 
+                        next_state = READ_STAT_ADDR_Tx;      
+                        next_Tx_concat = 1;
+                    end   
+                end
+            end
+        end
+        
         READ_STAT_ADDR_Rx: begin 
             if(uart_arready) begin 
                next_state = READ_STAT_DATA_Rx;
@@ -150,7 +202,7 @@ module axi_core_mig (
                    next_state =  INPUT_ADDR;
                end 
                else begin 
-                   next_state = READ_STAT_ADDR_Rx;
+                   next_state = IDLE;
                end 
             end
         end
@@ -165,14 +217,7 @@ module axi_core_mig (
                     if(concat) begin 
                         next_w_mem_data_valid = 1;
                         next_w_mem_data = { uart_rdata[7:0],w_mem_data[7:0]};
-                        if(num_of_read == `READ_MAX - 1) begin 
-                            next_state = IDLE;
-                            next_num_of_read = 16'h0;
-                        end
-                        else begin 
-                            next_state = READ_STAT_ADDR_Rx;   
-                            next_num_of_read = num_of_read + 16'h1;
-                        end
+                        next_state = IDLE;   
                         next_concat = 0;
                     end
                     else begin 
@@ -186,43 +231,7 @@ module axi_core_mig (
                 end 
             end
         end
-        IDLE: begin 
-            if(x_num_q >=  8'd1) begin
-                if(uart_awready && uart_wready) begin
-                    next_state = TRANSMITTING;   
-                end
-            end
-        end
-        TRANSMITTING: begin 
-            if(uart_bvalid) begin 
-                if(uart_bresp == 2'b00 ) begin
-                    if(Tx_concat) begin 
-                        next_state = READ_STAT_ADDR;            
-                        buffer_decrease = 1;     
-                        next_Tx_concat = 0;
-                    end
-                    else begin 
-                        next_state = READ_STAT_ADDR;      
-                        next_Tx_concat = 1;
-                    end   
-                end
-            end
-        end
-        READ_STAT_ADDR: begin
-            if(uart_arready) begin 
-               next_state = READ_STAT_DATA;
-            end
-        end
-        READ_STAT_DATA: begin 
-            if(uart_rvalid) begin                
-               if(!uart_rdata[3] && uart_rresp == 2'b00) begin 
-                   next_state = IDLE;
-               end 
-               else begin 
-                   next_state = READ_STAT_ADDR;
-               end 
-            end
-        end
+        
         endcase
         // buffer decrease edit
        //cpu_rx_valid = output_valid && (last_p_next_inc != p_next_inc) && (num_output <= 8'd58);
@@ -267,6 +276,54 @@ module axi_core_mig (
       r_araddr = 32'h4060_0008;     
       r_wstrb = 4'b1111;    
       case(state)
+          IDLE: begin 
+              r_bready = 0;  
+              r_arvalid = 0; 
+              r_awvalid = 0;  
+              r_rready = 0; 
+              r_wvalid = 0;
+          end
+          // transmit
+          READ_STAT_ADDR_Tx: begin 
+              r_bready = 0;  
+              r_arvalid = 1; 
+              r_awvalid = 0;  
+              r_rready = 0; 
+              r_wvalid = 0;
+          end
+          READ_STAT_DATA_Tx: begin 
+              r_bready = 0;  
+              r_arvalid = 0; 
+              r_awvalid = 0;  
+              r_rready = 1; 
+              r_wvalid = 0;
+          end
+           WAIT_TRANSMIT:  begin                   
+              r_bready = 1;
+              r_arvalid = 0;  
+              r_awvalid = 1;    
+              r_rready = 0;   
+              if(x_num_q > 8'd0) begin 
+                 r_wvalid = 1;
+              end
+              else begin
+                 r_wvalid = 0;
+              end                      
+          end
+          TRANSMITTING: begin       
+              r_bready = 1;  
+              r_arvalid = 0; 
+              r_awvalid = 1;         
+              r_rready = 0; 
+              if(x_num_q > 8'd0) begin 
+                 r_wvalid = 1;
+              end
+              else begin
+                 r_wvalid = 0;
+              end     
+          end
+          
+          // read
           READ_STAT_ADDR_Rx: begin 
               r_bready = 0;  
               r_arvalid = 1; 
@@ -297,56 +354,19 @@ module axi_core_mig (
               r_wvalid = 0;
               r_araddr = 32'h4060_0000;               
           end
-          IDLE:  begin                   
-              r_bready = 1;
-              r_arvalid = 0;  
-              r_awvalid = 1;    
-              r_rready = 0;   
-              if(x_num_q > 8'd0) begin 
-                 r_wvalid = 1;
-              end
-              else begin
-                 r_wvalid = 0;
-              end                      
-          end
-          TRANSMITTING: begin       
-              r_bready = 1;  
-              r_arvalid = 0; 
-              r_awvalid = 1;         
-              r_rready = 0; 
-              if(x_num_q > 8'd0) begin 
-                 r_wvalid = 1;
-              end
-              else begin
-                 r_wvalid = 0;
-              end     
-          end
-          READ_STAT_ADDR: begin 
-              r_bready = 0;  
-              r_arvalid = 1; 
-              r_awvalid = 0;  
-              r_rready = 0; 
-              r_wvalid = 0;
-          end
-          READ_STAT_DATA: begin 
-              r_bready = 0;  
-              r_arvalid = 0; 
-              r_awvalid = 0;  
-              r_rready = 1; 
-              r_wvalid = 0;
-          end
+         
+          
       endcase
    end
 
  
     always @(posedge clk) begin 
         if(reset) begin 
-            state <= READ_STAT_ADDR_Rx; 
+            state <= IDLE; 
             x_num_q <= 8'd0; 
             last_p_next_inc <= 16'd0;
             concat <= 0;
-            w_mem_data_valid = 0;    
-            num_of_read <= 16'h0;
+            w_mem_data_valid = 0;
             num_output <= 8'd0;
             Tx_concat <= 0;
         end
@@ -360,7 +380,6 @@ module axi_core_mig (
             w_mem_data <= next_w_mem_data;
             w_mem_data_valid <= next_w_mem_data_valid;
             concat <= next_concat;
-            num_of_read <= next_num_of_read;
             num_output <= next_num_output;
             Tx_concat <= next_Tx_concat;
         end  

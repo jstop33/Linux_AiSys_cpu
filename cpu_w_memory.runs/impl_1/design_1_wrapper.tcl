@@ -126,6 +126,7 @@ set ACTIVE_STEP write_bitstream
 set rc [catch {
   create_msg_db write_bitstream.pb
   set_param chipscope.maxJobs 5
+  set_param xicom.use_bs_reader 1
   set_param runs.launchOptions { -jobs 20  }
   open_checkpoint design_1_wrapper_routed.dcp
   set_property webtalk.parent_dir /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.cache/wt [current_project]

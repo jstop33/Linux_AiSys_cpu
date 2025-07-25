@@ -103,15 +103,15 @@ module cpu_io_top(
 	wire [4*`WORD_SIZE-1:0] f_cpu_d_data;
 	wire [4*`WORD_SIZE-1:0] t_cpu_d_data;
     wire i_data_valid;
-    wire d_data_valid; 
-    wire mem_ready;
+    wire d_data_valid;  
+    wire mem_ready;  
     
 	// for debuging purpose
 	//wire [`WORD_SIZE-1:0] num_inst;		// number of instruction during execution
 	//wire [`WORD_SIZE-1:0] output_port;	// this will be used for a "WWD" instruction
 	wire is_halted;				// set if the cpu is halted
 	wire w_mem_data_valid;
-	wire [`WORD_SIZE-1:0] w_mem_data;
+	wire [`WORD_SIZE-1:0] w_mem_data;  
 	 
 	wire [`WORD_SIZE-1:0] output_port;
 	wire output_valid;
@@ -133,7 +133,7 @@ module cpu_io_top(
     mig_arid,mig_araddr,mig_arlen,mig_arsize,mig_arburst,mig_arlock,mig_arcache,mig_arprot,mig_arvalid,
     mig_rready,mig_arready,mig_rid,mig_rdata, mig_rresp,mig_rlast,mig_rvalid);	
     
-    axi_core_mig (uart_araddr,uart_arready, uart_arvalid,uart_awaddr,uart_awready,uart_awvalid,uart_bready,uart_bresp,uart_bvalid,uart_rdata,uart_rready,
+    axi_core_mig AXI_CORE (uart_araddr,uart_arready, uart_arvalid,uart_awaddr,uart_awready,uart_awvalid,uart_bready,uart_bresp,uart_bvalid,uart_rdata,uart_rready,
     uart_rresp,uart_rvalid,uart_wdata,uart_wready,uart_wstrb,uart_wvalid,clk,reset,reset_n, output_port, output_valid, p_next_inc, w_mem_data, w_mem_data_valid
         );
        

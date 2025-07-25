@@ -2,7 +2,7 @@
 // Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-// Date        : Fri Jul 25 16:18:07 2025
+// Date        : Fri Jul 25 17:07:17 2025
 // Host        : fpgatest running 64-bit Ubuntu 20.04.6 LTS
 // Command     : write_verilog -force -mode funcsim
 //               /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_cpu_io_top_0_0/design_1_cpu_io_top_0_0_sim_netlist.v
@@ -151,7 +151,7 @@ module design_1_cpu_io_top_0_0
   wire mig_wready;
   wire reset;
   wire reset_n;
-  wire [3:3]\^uart_araddr ;
+  wire [30:3]\^uart_araddr ;
   wire uart_arready;
   wire uart_arvalid;
   wire uart_awready;
@@ -260,7 +260,7 @@ module design_1_cpu_io_top_0_0
   assign mig_wstrb[0] = \<const1> ;
   assign mig_wvalid = mig_wlast;
   assign uart_araddr[31] = \<const0> ;
-  assign uart_araddr[30] = \<const1> ;
+  assign uart_araddr[30] = \^uart_araddr [30];
   assign uart_araddr[29] = \<const0> ;
   assign uart_araddr[28] = \<const0> ;
   assign uart_araddr[27] = \<const0> ;
@@ -268,8 +268,8 @@ module design_1_cpu_io_top_0_0
   assign uart_araddr[25] = \<const0> ;
   assign uart_araddr[24] = \<const0> ;
   assign uart_araddr[23] = \<const0> ;
-  assign uart_araddr[22] = \<const1> ;
-  assign uart_araddr[21] = \<const1> ;
+  assign uart_araddr[22] = \^uart_araddr [30];
+  assign uart_araddr[21] = \^uart_araddr [30];
   assign uart_araddr[20] = \<const0> ;
   assign uart_araddr[19] = \<const0> ;
   assign uart_araddr[18] = \<const0> ;
@@ -377,7 +377,7 @@ module design_1_cpu_io_top_0_0
         .mig_wready(mig_wready),
         .reset(reset),
         .reset_n(reset_n),
-        .uart_araddr(\^uart_araddr ),
+        .uart_araddr({\^uart_araddr [30],\^uart_araddr [3]}),
         .uart_arready(uart_arready),
         .uart_arvalid(uart_arvalid),
         .uart_awready(uart_awready),
@@ -1041,7 +1041,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I4(\ALUOut_reg[1] [3]),
         .I5(Q[0]),
         .O(\r_C_reg[0]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair106" *) 
+  (* SOFT_HLUTNM = "soft_lutpair161" *) 
   LUT4 #(
     .INIT(16'hEEEF)) 
     \r_C_reg[0]_i_7 
@@ -1118,7 +1118,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I3(\ALUOut_reg[1] [4]),
         .I4(\r_C_reg[12]_i_11_n_6 ),
         .O(\r_C_reg[10]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair111" *) 
+  (* SOFT_HLUTNM = "soft_lutpair166" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \r_C_reg[10]_i_6 
@@ -1126,7 +1126,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I1(ID_ALUSrc),
         .I2(\r_C_reg[15]_i_9_0 [2]),
         .O(ALU_input2[2]));
-  (* SOFT_HLUTNM = "soft_lutpair107" *) 
+  (* SOFT_HLUTNM = "soft_lutpair162" *) 
   LUT4 #(
     .INIT(16'hEEEF)) 
     \r_C_reg[10]_i_7 
@@ -1135,7 +1135,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I2(r_C0_carry__1_n_5),
         .I3(\ALUOut_reg[1] [3]),
         .O(\r_C_reg[10]_i_7_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair114" *) 
+  (* SOFT_HLUTNM = "soft_lutpair169" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \r_C_reg[10]_i_8 
@@ -1221,7 +1221,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I3(\ALUOut_reg[1] [4]),
         .I4(\r_C_reg[12]_i_11_n_5 ),
         .O(\r_C_reg[11]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair111" *) 
+  (* SOFT_HLUTNM = "soft_lutpair166" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \r_C_reg[11]_i_6 
@@ -1229,7 +1229,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I1(ID_ALUSrc),
         .I2(\r_C_reg[15]_i_9_0 [3]),
         .O(ALU_input2[3]));
-  (* SOFT_HLUTNM = "soft_lutpair108" *) 
+  (* SOFT_HLUTNM = "soft_lutpair163" *) 
   LUT4 #(
     .INIT(16'hEEEF)) 
     \r_C_reg[11]_i_7 
@@ -1238,7 +1238,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I2(r_C0_carry__1_n_4),
         .I3(\ALUOut_reg[1] [3]),
         .O(\r_C_reg[11]_i_7_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair114" *) 
+  (* SOFT_HLUTNM = "soft_lutpair169" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \r_C_reg[11]_i_8 
@@ -1351,7 +1351,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I3(\ALUOut_reg[1] [4]),
         .I4(\r_C_reg[12]_i_11_n_4 ),
         .O(\r_C_reg[12]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair112" *) 
+  (* SOFT_HLUTNM = "soft_lutpair167" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \r_C_reg[12]_i_6 
@@ -1359,7 +1359,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I1(ID_ALUSrc),
         .I2(\r_C_reg[15]_i_9_0 [4]),
         .O(ALU_input2[4]));
-  (* SOFT_HLUTNM = "soft_lutpair108" *) 
+  (* SOFT_HLUTNM = "soft_lutpair163" *) 
   LUT4 #(
     .INIT(16'hEEEF)) 
     \r_C_reg[12]_i_7 
@@ -1368,7 +1368,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I2(r_C0_carry__2_n_7),
         .I3(\ALUOut_reg[1] [3]),
         .O(\r_C_reg[12]_i_7_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair115" *) 
+  (* SOFT_HLUTNM = "soft_lutpair170" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \r_C_reg[12]_i_8 
@@ -1406,14 +1406,14 @@ module design_1_cpu_io_top_0_0_ALU
         .I4(Q[14]),
         .I5(\r_C_reg[13]_i_2_n_0 ),
         .O(\r_C_reg[13]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair109" *) 
+  (* SOFT_HLUTNM = "soft_lutpair164" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \r_C_reg[13]_i_10 
        (.I0(\ALUOut_reg[1] [2]),
         .I1(\ALUOut_reg[1] [4]),
         .O(\r_C_reg[13]_i_10_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair115" *) 
+  (* SOFT_HLUTNM = "soft_lutpair170" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \r_C_reg[13]_i_11 
@@ -1455,7 +1455,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I4(ALU_input2[13]),
         .I5(Q[13]),
         .O(\r_C_reg[13]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair102" *) 
+  (* SOFT_HLUTNM = "soft_lutpair157" *) 
   LUT4 #(
     .INIT(16'hE200)) 
     \r_C_reg[13]_i_6 
@@ -1484,7 +1484,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I4(\ALUOut_reg[1] [1]),
         .I5(\ALUOut_reg[1] [3]),
         .O(\r_C_reg[13]_i_8_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair94" *) 
+  (* SOFT_HLUTNM = "soft_lutpair149" *) 
   LUT3 #(
     .INIT(8'h73)) 
     \r_C_reg[13]_i_9 
@@ -1582,7 +1582,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I3(\ALUOut_reg[1] [4]),
         .I4(\r_C_reg[14]_i_11_n_6 ),
         .O(\r_C_reg[14]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair112" *) 
+  (* SOFT_HLUTNM = "soft_lutpair167" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \r_C_reg[14]_i_6 
@@ -1597,7 +1597,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I1(ID_ALUSrc),
         .I2(\r_C_reg[15]_i_9_0 [14]),
         .O(ALU_input2[14]));
-  (* SOFT_HLUTNM = "soft_lutpair109" *) 
+  (* SOFT_HLUTNM = "soft_lutpair164" *) 
   LUT4 #(
     .INIT(16'hEEEF)) 
     \r_C_reg[14]_i_8 
@@ -1626,7 +1626,7 @@ module design_1_cpu_io_top_0_0_ALU
         .G(\r_C_reg[15]_i_2_n_0 ),
         .GE(1'b1),
         .Q(\A_reg[14] [15]));
-  (* SOFT_HLUTNM = "soft_lutpair94" *) 
+  (* SOFT_HLUTNM = "soft_lutpair149" *) 
   LUT5 #(
     .INIT(32'hFFFF8000)) 
     \r_C_reg[15]_i_1 
@@ -1636,7 +1636,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I3(\ALUOut_reg[1] [1]),
         .I4(\r_C_reg[15]_i_3_n_0 ),
         .O(\r_C_reg[15]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair105" *) 
+  (* SOFT_HLUTNM = "soft_lutpair160" *) 
   LUT4 #(
     .INIT(16'hFEAE)) 
     \r_C_reg[15]_i_10 
@@ -1645,7 +1645,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I2(ID_ALUSrc),
         .I3(ID_rd[1]),
         .O(\r_C_reg[15]_i_10_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair105" *) 
+  (* SOFT_HLUTNM = "soft_lutpair160" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \r_C_reg[15]_i_11 
@@ -1653,7 +1653,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I1(ID_ALUSrc),
         .I2(\r_C_reg[15]_i_9_0 [15]),
         .O(\r_C_reg[15]_i_11_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair104" *) 
+  (* SOFT_HLUTNM = "soft_lutpair159" *) 
   LUT4 #(
     .INIT(16'h01FF)) 
     \r_C_reg[15]_i_2 
@@ -1696,7 +1696,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I4(Q[0]),
         .I5(\r_C_reg[15]_i_10_n_0 ),
         .O(\r_C_reg[15]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair103" *) 
+  (* SOFT_HLUTNM = "soft_lutpair158" *) 
   LUT4 #(
     .INIT(16'hE200)) 
     \r_C_reg[15]_i_7 
@@ -1745,7 +1745,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I4(\r_C_reg[7]_i_4_n_0 ),
         .I5(\r_C_reg[1]_i_3_n_0 ),
         .O(\r_C_reg[1]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair95" *) 
+  (* SOFT_HLUTNM = "soft_lutpair150" *) 
   LUT5 #(
     .INIT(32'hB8FFB800)) 
     \r_C_reg[1]_i_2 
@@ -1785,7 +1785,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I4(r_C0_carry_n_6),
         .I5(\ALUOut_reg[1] [3]),
         .O(\r_C_reg[1]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair95" *) 
+  (* SOFT_HLUTNM = "soft_lutpair150" *) 
   LUT3 #(
     .INIT(8'h3B)) 
     \r_C_reg[1]_i_6 
@@ -1813,7 +1813,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I4(\r_C_reg[7]_i_4_n_0 ),
         .I5(\r_C_reg[2]_i_3_n_0 ),
         .O(\r_C_reg[2]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair96" *) 
+  (* SOFT_HLUTNM = "soft_lutpair151" *) 
   LUT5 #(
     .INIT(32'h111DDD1D)) 
     \r_C_reg[2]_i_2 
@@ -1843,7 +1843,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I4(Q[2]),
         .I5(\ALUOut_reg[1] [2]),
         .O(\r_C_reg[2]_i_4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair96" *) 
+  (* SOFT_HLUTNM = "soft_lutpair151" *) 
   LUT3 #(
     .INIT(8'h3B)) 
     \r_C_reg[2]_i_5 
@@ -1881,7 +1881,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I4(\r_C_reg[7]_i_4_n_0 ),
         .I5(\r_C_reg[3]_i_3_n_0 ),
         .O(\r_C_reg[3]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair97" *) 
+  (* SOFT_HLUTNM = "soft_lutpair152" *) 
   LUT5 #(
     .INIT(32'h1DFF1D00)) 
     \r_C_reg[3]_i_2 
@@ -1911,7 +1911,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I4(ID_ALUSrc),
         .I5(\r_C_reg[15]_i_9_0 [3]),
         .O(\r_C_reg[3]_i_4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair97" *) 
+  (* SOFT_HLUTNM = "soft_lutpair152" *) 
   LUT3 #(
     .INIT(8'h3B)) 
     \r_C_reg[3]_i_5 
@@ -1959,7 +1959,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I4(ID_ALUSrc),
         .I5(\r_C_reg[15]_i_9_0 [4]),
         .O(\r_C_reg[4]_i_10_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair98" *) 
+  (* SOFT_HLUTNM = "soft_lutpair153" *) 
   LUT3 #(
     .INIT(8'h3B)) 
     \r_C_reg[4]_i_11 
@@ -1984,7 +1984,7 @@ module design_1_cpu_io_top_0_0_ALU
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\r_C_reg[4]_i_2_n_4 ,\r_C_reg[4]_i_2_n_5 ,\r_C_reg[4]_i_2_n_6 ,\r_C_reg[4]_i_2_n_7 }),
         .S(r_C0[4:1]));
-  (* SOFT_HLUTNM = "soft_lutpair98" *) 
+  (* SOFT_HLUTNM = "soft_lutpair153" *) 
   LUT5 #(
     .INIT(32'h1DFF1D00)) 
     \r_C_reg[4]_i_3 
@@ -2049,7 +2049,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I4(\r_C_reg[7]_i_4_n_0 ),
         .I5(\r_C_reg[5]_i_3_n_0 ),
         .O(\r_C_reg[5]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair99" *) 
+  (* SOFT_HLUTNM = "soft_lutpair154" *) 
   LUT5 #(
     .INIT(32'h111DDD1D)) 
     \r_C_reg[5]_i_2 
@@ -2079,7 +2079,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I4(Q[5]),
         .I5(\ALUOut_reg[1] [2]),
         .O(\r_C_reg[5]_i_4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair99" *) 
+  (* SOFT_HLUTNM = "soft_lutpair154" *) 
   LUT3 #(
     .INIT(8'h3B)) 
     \r_C_reg[5]_i_5 
@@ -2087,7 +2087,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I1(\ALUOut_reg[1] [2]),
         .I2(Q[6]),
         .O(\r_C_reg[5]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair102" *) 
+  (* SOFT_HLUTNM = "soft_lutpair157" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \r_C_reg[5]_i_6 
@@ -2125,7 +2125,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I4(\r_C_reg[7]_i_4_n_0 ),
         .I5(\r_C_reg[6]_i_3_n_0 ),
         .O(\r_C_reg[6]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair100" *) 
+  (* SOFT_HLUTNM = "soft_lutpair155" *) 
   LUT5 #(
     .INIT(32'h111DDD1D)) 
     \r_C_reg[6]_i_2 
@@ -2155,7 +2155,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I4(Q[6]),
         .I5(\ALUOut_reg[1] [2]),
         .O(\r_C_reg[6]_i_4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair100" *) 
+  (* SOFT_HLUTNM = "soft_lutpair155" *) 
   LUT3 #(
     .INIT(8'h3B)) 
     \r_C_reg[6]_i_5 
@@ -2203,7 +2203,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I4(Q[7]),
         .I5(\ALUOut_reg[1] [2]),
         .O(\r_C_reg[7]_i_10_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair101" *) 
+  (* SOFT_HLUTNM = "soft_lutpair156" *) 
   LUT3 #(
     .INIT(8'h4F)) 
     \r_C_reg[7]_i_11 
@@ -2211,7 +2211,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I1(\ALUOut_reg[1] [3]),
         .I2(\ALUOut_reg[1] [2]),
         .O(\r_C_reg[7]_i_11_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair103" *) 
+  (* SOFT_HLUTNM = "soft_lutpair158" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \r_C_reg[7]_i_12 
@@ -2236,7 +2236,7 @@ module design_1_cpu_io_top_0_0_ALU
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\r_C_reg[7]_i_2_n_4 ,\r_C_reg[7]_i_2_n_5 ,\r_C_reg[7]_i_2_n_6 ,\r_C_reg[7]_i_2_n_7 }),
         .S(r_C0[8:5]));
-  (* SOFT_HLUTNM = "soft_lutpair101" *) 
+  (* SOFT_HLUTNM = "soft_lutpair156" *) 
   LUT5 #(
     .INIT(32'h111DDD1D)) 
     \r_C_reg[7]_i_3 
@@ -2246,7 +2246,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I3(\ALUOut_reg[1] [2]),
         .I4(Q[6]),
         .O(\r_C_reg[7]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair104" *) 
+  (* SOFT_HLUTNM = "soft_lutpair159" *) 
   LUT4 #(
     .INIT(16'h1555)) 
     \r_C_reg[7]_i_4 
@@ -2354,7 +2354,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I4(\ALUOut_reg[1] [1]),
         .I5(\r_C_reg[8]_i_10_n_0 ),
         .O(\r_C_reg[8]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair110" *) 
+  (* SOFT_HLUTNM = "soft_lutpair165" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \r_C_reg[8]_i_6 
@@ -2362,7 +2362,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I1(ID_ALUSrc),
         .I2(\r_C_reg[15]_i_9_0 [0]),
         .O(ALU_input2[0]));
-  (* SOFT_HLUTNM = "soft_lutpair106" *) 
+  (* SOFT_HLUTNM = "soft_lutpair161" *) 
   LUT4 #(
     .INIT(16'hEEEF)) 
     \r_C_reg[8]_i_7 
@@ -2371,7 +2371,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I2(r_C0_carry__1_n_7),
         .I3(\ALUOut_reg[1] [3]),
         .O(\r_C_reg[8]_i_7_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair113" *) 
+  (* SOFT_HLUTNM = "soft_lutpair168" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \r_C_reg[8]_i_8 
@@ -2457,7 +2457,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I3(\ALUOut_reg[1] [4]),
         .I4(\r_C_reg[12]_i_11_n_7 ),
         .O(\r_C_reg[9]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair110" *) 
+  (* SOFT_HLUTNM = "soft_lutpair165" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \r_C_reg[9]_i_6 
@@ -2465,7 +2465,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I1(ID_ALUSrc),
         .I2(\r_C_reg[15]_i_9_0 [1]),
         .O(ALU_input2[1]));
-  (* SOFT_HLUTNM = "soft_lutpair107" *) 
+  (* SOFT_HLUTNM = "soft_lutpair162" *) 
   LUT4 #(
     .INIT(16'hEEEF)) 
     \r_C_reg[9]_i_7 
@@ -2474,7 +2474,7 @@ module design_1_cpu_io_top_0_0_ALU
         .I2(r_C0_carry__1_n_6),
         .I3(\ALUOut_reg[1] [3]),
         .O(\r_C_reg[9]_i_7_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair113" *) 
+  (* SOFT_HLUTNM = "soft_lutpair168" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \r_C_reg[9]_i_8 
@@ -3586,13 +3586,13 @@ module design_1_cpu_io_top_0_0_Memory_axi
   wire \x_num_q_reg[7]_i_1_n_7 ;
   wire [3:3]\NLW_x_num_q_reg[7]_i_1_CO_UNCONNECTED ;
 
-  (* SOFT_HLUTNM = "soft_lutpair92" *) 
+  (* SOFT_HLUTNM = "soft_lutpair147" *) 
   LUT1 #(
     .INIT(2'h1)) 
     \FSM_sequential_four_word[0]_i_1 
        (.I0(four_word__0[0]),
         .O(next_four_word[0]));
-  (* SOFT_HLUTNM = "soft_lutpair92" *) 
+  (* SOFT_HLUTNM = "soft_lutpair147" *) 
   LUT2 #(
     .INIT(4'h6)) 
     \FSM_sequential_four_word[1]_i_1 
@@ -3653,7 +3653,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I4(mig_wready),
         .I5(mig_awready),
         .O(\FSM_sequential_state[1]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair8" *) 
+  (* SOFT_HLUTNM = "soft_lutpair63" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \FSM_sequential_state[1]_i_4 
@@ -3669,7 +3669,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(mig_bvalid),
         .I2(mig_bresp[1]),
         .O(\FSM_sequential_state[1]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair4" *) 
+  (* SOFT_HLUTNM = "soft_lutpair59" *) 
   LUT5 #(
     .INIT(32'h3030F0F4)) 
     \FSM_sequential_state[2]_i_1 
@@ -3679,7 +3679,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I3(state[0]),
         .I4(state[1]),
         .O(\FSM_sequential_state[2]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair2" *) 
+  (* SOFT_HLUTNM = "soft_lutpair57" *) 
   LUT5 #(
     .INIT(32'hFFFFFFFE)) 
     \FSM_sequential_state[2]_i_2 
@@ -3709,7 +3709,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I4(mig_rvalid),
         .I5(mig_rresp[1]),
         .O(\FSM_sequential_state[2]_i_4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair12" *) 
+  (* SOFT_HLUTNM = "soft_lutpair67" *) 
   LUT4 #(
     .INIT(16'h3DD0)) 
     \FSM_sequential_state[2]_i_5 
@@ -3718,7 +3718,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I2(state[1]),
         .I3(state[2]),
         .O(\FSM_sequential_state[2]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair3" *) 
+  (* SOFT_HLUTNM = "soft_lutpair58" *) 
   LUT5 #(
     .INIT(32'hFFFFFF0E)) 
     \FSM_sequential_state[2]_i_6 
@@ -5416,13 +5416,13 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I2(\data_bank_reg[0][9] ),
         .I3(\data_bank_reg[0][15]_0 ),
         .O(D[9]));
-  (* SOFT_HLUTNM = "soft_lutpair93" *) 
+  (* SOFT_HLUTNM = "soft_lutpair148" *) 
   LUT1 #(
     .INIT(2'h1)) 
     \four_word[0]_i_1 
        (.I0(four_word[0]),
         .O(\four_word[0]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair93" *) 
+  (* SOFT_HLUTNM = "soft_lutpair148" *) 
   LUT2 #(
     .INIT(4'h6)) 
     \four_word[1]_i_1 
@@ -5461,7 +5461,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I4(i__i_2_n_0),
         .I5(d_read_cont_reg_n_0),
         .O(i___0_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair0" *) 
+  (* SOFT_HLUTNM = "soft_lutpair55" *) 
   LUT5 #(
     .INIT(32'hFFFF0080)) 
     i___1
@@ -5471,7 +5471,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I3(i___1_i_1_n_0),
         .I4(r_mem_ready_reg_0),
         .O(i___1_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair3" *) 
+  (* SOFT_HLUTNM = "soft_lutpair58" *) 
   LUT3 #(
     .INIT(8'h04)) 
     i___10
@@ -5787,7 +5787,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I3(x_num_q[7]),
         .I4(x_num_q[5]),
         .O(i___11__1023_i_2_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair9" *) 
+  (* SOFT_HLUTNM = "soft_lutpair64" *) 
   LUT4 #(
     .INIT(16'h7FFF)) 
     i___11__1023_i_3
@@ -8409,7 +8409,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I4(x_num_q[7]),
         .I5(x_num_q[5]),
         .O(i___11__127_i_1_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair86" *) 
+  (* SOFT_HLUTNM = "soft_lutpair141" *) 
   LUT2 #(
     .INIT(4'h7)) 
     i___11__127_i_2
@@ -13044,7 +13044,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I4(x_num_q[4]),
         .I5(x_num_q[7]),
         .O(i___11__1727_i_2_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair89" *) 
+  (* SOFT_HLUTNM = "soft_lutpair144" *) 
   LUT2 #(
     .INIT(4'hB)) 
     i___11__1727_i_3
@@ -15036,7 +15036,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I4(\x_addr_reg[29][15]_i_2_n_0 ),
         .I5(i___11__191_i_2_n_0),
         .O(i___11__191_i_1_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair88" *) 
+  (* SOFT_HLUTNM = "soft_lutpair143" *) 
   LUT2 #(
     .INIT(4'h1)) 
     i___11__191_i_2
@@ -27470,7 +27470,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I3(i___11__3133_i_1_n_0),
         .I4(\x_addr_reg_reg[13]_211 [15]),
         .O(\next_x_addr_reg[12]_81 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair2" *) 
+  (* SOFT_HLUTNM = "soft_lutpair57" *) 
   LUT5 #(
     .INIT(32'h00000800)) 
     i___11__3133_i_1
@@ -28157,7 +28157,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I3(x_num_q[1]),
         .I4(i___11__319_i_3_n_0),
         .O(i___11__319_i_2_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair10" *) 
+  (* SOFT_HLUTNM = "soft_lutpair65" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     i___11__319_i_3
@@ -34697,7 +34697,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I3(x_num_q[2]),
         .I4(i___11__383_i_3_n_0),
         .O(i___11__383_i_2_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair5" *) 
+  (* SOFT_HLUTNM = "soft_lutpair60" *) 
   LUT4 #(
     .INIT(16'h0001)) 
     i___11__383_i_3
@@ -35616,7 +35616,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I3(x_num_q[3]),
         .I4(x_num_q[1]),
         .O(i___11__3927_i_2_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair7" *) 
+  (* SOFT_HLUTNM = "soft_lutpair62" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     i___11__3927_i_3
@@ -38311,7 +38311,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I4(x_num_q[3]),
         .I5(x_num_q[2]),
         .O(i___11__4189_i_1_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair6" *) 
+  (* SOFT_HLUTNM = "soft_lutpair61" *) 
   LUT4 #(
     .INIT(16'hEFFF)) 
     i___11__4189_i_2
@@ -44597,7 +44597,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I4(x_num_q[1]),
         .I5(x_num_q[4]),
         .O(i___11__959_i_1_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair88" *) 
+  (* SOFT_HLUTNM = "soft_lutpair143" *) 
   LUT2 #(
     .INIT(4'h8)) 
     i___11__959_i_2
@@ -45020,7 +45020,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I4(x_num_q[5]),
         .I5(\x_addr_reg[52][15]_i_2_n_0 ),
         .O(i___11_i_2_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair87" *) 
+  (* SOFT_HLUTNM = "soft_lutpair142" *) 
   LUT2 #(
     .INIT(4'h1)) 
     i___11_i_3
@@ -45044,7 +45044,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I4(mig_bvalid),
         .I5(mig_bresp[0]),
         .O(i___12_i_1_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair4" *) 
+  (* SOFT_HLUTNM = "soft_lutpair59" *) 
   LUT3 #(
     .INIT(8'h04)) 
     i___13
@@ -45052,7 +45052,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(state[1]),
         .I2(state[2]),
         .O(i___13_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair5" *) 
+  (* SOFT_HLUTNM = "soft_lutpair60" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     i___14
@@ -45061,7 +45061,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I2(x_num_q[6]),
         .I3(x_num_q[4]),
         .O(i___14_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair6" *) 
+  (* SOFT_HLUTNM = "soft_lutpair61" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     i___15
@@ -45070,7 +45070,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I2(x_num_q[7]),
         .I3(x_num_q[3]),
         .O(i___15_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair12" *) 
+  (* SOFT_HLUTNM = "soft_lutpair67" *) 
   LUT3 #(
     .INIT(8'h7F)) 
     i___16
@@ -45078,7 +45078,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(state[2]),
         .I2(state[0]),
         .O(i___16_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair13" *) 
+  (* SOFT_HLUTNM = "soft_lutpair68" *) 
   LUT3 #(
     .INIT(8'h10)) 
     i___17
@@ -45086,7 +45086,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(state[2]),
         .I2(state[0]),
         .O(i___17_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair13" *) 
+  (* SOFT_HLUTNM = "soft_lutpair68" *) 
   LUT3 #(
     .INIT(8'h54)) 
     i___18
@@ -45160,7 +45160,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I4(mig_bvalid),
         .I5(mig_bresp[0]),
         .O(i___2_i_1_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair8" *) 
+  (* SOFT_HLUTNM = "soft_lutpair63" *) 
   LUT4 #(
     .INIT(16'hFFDF)) 
     i___2_i_2
@@ -45169,7 +45169,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I2(x_num_q[3]),
         .I3(x_num_q[2]),
         .O(i___2_i_2_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair91" *) 
+  (* SOFT_HLUTNM = "soft_lutpair146" *) 
   LUT2 #(
     .INIT(4'h7)) 
     i___2_i_3
@@ -45186,21 +45186,21 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I4(x_num_q[2]),
         .I5(x_num_q[3]),
         .O(i___3_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair82" *) 
+  (* SOFT_HLUTNM = "soft_lutpair137" *) 
   LUT2 #(
     .INIT(4'h1)) 
     i___3_i_1
        (.I0(reset),
         .I1(i___2_i_1_n_0),
         .O(i___3_i_1_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair82" *) 
+  (* SOFT_HLUTNM = "soft_lutpair137" *) 
   LUT2 #(
     .INIT(4'h4)) 
     i___3_i_2
        (.I0(reset),
         .I1(append_reg_rep__39_n_0),
         .O(i___3_i_2_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair7" *) 
+  (* SOFT_HLUTNM = "soft_lutpair62" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     i___3_i_3
@@ -45209,7 +45209,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I2(x_num_q[6]),
         .I3(x_num_q[7]),
         .O(i___3_i_3_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair83" *) 
+  (* SOFT_HLUTNM = "soft_lutpair138" *) 
   LUT2 #(
     .INIT(4'hE)) 
     i___3_i_4
@@ -45253,7 +45253,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I4(state[1]),
         .I5(state[0]),
         .O(i___7_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair1" *) 
+  (* SOFT_HLUTNM = "soft_lutpair56" *) 
   LUT5 #(
     .INIT(32'h00002000)) 
     i___8
@@ -45270,7 +45270,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(mig_rvalid),
         .I2(mig_rresp[1]),
         .O(i___8_i_1_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair1" *) 
+  (* SOFT_HLUTNM = "soft_lutpair56" *) 
   LUT3 #(
     .INIT(8'hDF)) 
     i___9
@@ -45692,7 +45692,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I2(four_word__0[1]),
         .I3(four_word__0[0]),
         .O(\mem_addr[15]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair81" *) 
+  (* SOFT_HLUTNM = "soft_lutpair136" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_addr[2]_i_1 
@@ -45700,7 +45700,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(w_mem_data_valid),
         .I2(r_t_mem_address0_out[0]),
         .O(next_mem_addr[2]));
-  (* SOFT_HLUTNM = "soft_lutpair81" *) 
+  (* SOFT_HLUTNM = "soft_lutpair136" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_addr[3]_i_1 
@@ -45708,7 +45708,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(w_mem_data_valid),
         .I2(r_t_mem_address0_out[1]),
         .O(next_mem_addr[3]));
-  (* SOFT_HLUTNM = "soft_lutpair80" *) 
+  (* SOFT_HLUTNM = "soft_lutpair135" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_addr[4]_i_1 
@@ -45716,7 +45716,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(w_mem_data_valid),
         .I2(r_t_mem_address0_out[2]),
         .O(next_mem_addr[4]));
-  (* SOFT_HLUTNM = "soft_lutpair80" *) 
+  (* SOFT_HLUTNM = "soft_lutpair135" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_addr[5]_i_1 
@@ -45724,7 +45724,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(w_mem_data_valid),
         .I2(r_t_mem_address0_out[3]),
         .O(next_mem_addr[5]));
-  (* SOFT_HLUTNM = "soft_lutpair79" *) 
+  (* SOFT_HLUTNM = "soft_lutpair134" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_addr[6]_i_1 
@@ -45741,7 +45741,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I3(four_word__0[1]),
         .I4(w_mem_data_valid),
         .O(mem_addr__0));
-  (* SOFT_HLUTNM = "soft_lutpair79" *) 
+  (* SOFT_HLUTNM = "soft_lutpair134" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_addr[7]_i_2 
@@ -46426,7 +46426,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I4(i___2_i_3_n_0),
         .I5(\next_x_addr_reg_reg[57][15]_i_2_n_0 ),
         .O(\next_x_addr_reg_reg[57][15]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair11" *) 
+  (* SOFT_HLUTNM = "soft_lutpair66" *) 
   LUT4 #(
     .INIT(16'h0001)) 
     \next_x_addr_reg_reg[57][15]_i_2 
@@ -47155,7 +47155,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .G(\next_x_addr_reg_reg[57][15]_i_1_n_0 ),
         .GE(1'b1),
         .Q(\next_x_data_reg_reg_n_0_[57][9] ));
-  (* SOFT_HLUTNM = "soft_lutpair0" *) 
+  (* SOFT_HLUTNM = "soft_lutpair55" *) 
   LUT1 #(
     .INIT(2'h1)) 
     \num_q[2]_i_1 
@@ -47337,7 +47337,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .G(i___16_n_0),
         .GE(1'b1),
         .Q(mig_bready));
-  (* SOFT_HLUTNM = "soft_lutpair78" *) 
+  (* SOFT_HLUTNM = "soft_lutpair133" *) 
   LUT3 #(
     .INIT(8'h20)) 
     r_bready_reg_i_1
@@ -47383,7 +47383,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .G(i___16_n_0),
         .GE(1'b1),
         .Q(mig_rready));
-  (* SOFT_HLUTNM = "soft_lutpair78" *) 
+  (* SOFT_HLUTNM = "soft_lutpair133" *) 
   LUT3 #(
     .INIT(8'h20)) 
     r_rready_reg_i_1
@@ -47510,7 +47510,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I4(\x_addr_reg[16][15]_i_2_n_0 ),
         .I5(\x_addr_reg[16][15]_i_3_n_0 ),
         .O(\x_addr_reg[16][15]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair11" *) 
+  (* SOFT_HLUTNM = "soft_lutpair66" *) 
   LUT4 #(
     .INIT(16'h0001)) 
     \x_addr_reg[16][15]_i_2 
@@ -47519,7 +47519,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I2(x_num_q[6]),
         .I3(x_num_q[2]),
         .O(\x_addr_reg[16][15]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair87" *) 
+  (* SOFT_HLUTNM = "soft_lutpair142" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \x_addr_reg[16][15]_i_3 
@@ -47586,14 +47586,14 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I4(\x_addr_reg[29][15]_i_2_n_0 ),
         .I5(\x_addr_reg[22][15]_i_3_n_0 ),
         .O(\x_addr_reg[22][15]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair90" *) 
+  (* SOFT_HLUTNM = "soft_lutpair145" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \x_addr_reg[22][15]_i_2 
        (.I0(x_num_q[0]),
         .I1(x_num_q[7]),
         .O(\x_addr_reg[22][15]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair9" *) 
+  (* SOFT_HLUTNM = "soft_lutpair64" *) 
   LUT4 #(
     .INIT(16'hDFFF)) 
     \x_addr_reg[22][15]_i_3 
@@ -47660,21 +47660,21 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I4(\x_addr_reg[29][15]_i_3_n_0 ),
         .I5(\x_addr_reg[29][15]_i_4_n_0 ),
         .O(\x_addr_reg[29][15]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair89" *) 
+  (* SOFT_HLUTNM = "soft_lutpair144" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \x_addr_reg[29][15]_i_2 
        (.I0(x_num_q[5]),
         .I1(x_num_q[6]),
         .O(\x_addr_reg[29][15]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair85" *) 
+  (* SOFT_HLUTNM = "soft_lutpair140" *) 
   LUT2 #(
     .INIT(4'h7)) 
     \x_addr_reg[29][15]_i_3 
        (.I0(x_num_q[0]),
         .I1(x_num_q[2]),
         .O(\x_addr_reg[29][15]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair86" *) 
+  (* SOFT_HLUTNM = "soft_lutpair141" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \x_addr_reg[29][15]_i_4 
@@ -47715,7 +47715,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I4(x_num_q[5]),
         .I5(x_num_q[1]),
         .O(\x_addr_reg[32][15]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair83" *) 
+  (* SOFT_HLUTNM = "soft_lutpair138" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \x_addr_reg[32][15]_i_2 
@@ -47756,7 +47756,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I4(x_num_q[5]),
         .I5(x_num_q[0]),
         .O(\x_addr_reg[36][15]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair84" *) 
+  (* SOFT_HLUTNM = "soft_lutpair139" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \x_addr_reg[36][15]_i_2 
@@ -47809,7 +47809,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I4(i___3_i_3_n_0),
         .I5(i___3_i_2_n_0),
         .O(\x_addr_reg[3][15]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair84" *) 
+  (* SOFT_HLUTNM = "soft_lutpair139" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \x_addr_reg[3][15]_i_2 
@@ -47826,7 +47826,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I4(i___3_i_2_n_0),
         .I5(\x_addr_reg[40][15]_i_2_n_0 ),
         .O(\x_addr_reg[40][15]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair90" *) 
+  (* SOFT_HLUTNM = "soft_lutpair145" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \x_addr_reg[40][15]_i_2 
@@ -47931,14 +47931,14 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I4(i___3_i_2_n_0),
         .I5(\x_addr_reg[52][15]_i_3_n_0 ),
         .O(\x_addr_reg[52][15]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair85" *) 
+  (* SOFT_HLUTNM = "soft_lutpair140" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \x_addr_reg[52][15]_i_2 
        (.I0(x_num_q[0]),
         .I1(x_num_q[2]),
         .O(\x_addr_reg[52][15]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair10" *) 
+  (* SOFT_HLUTNM = "soft_lutpair65" *) 
   LUT4 #(
     .INIT(16'h0010)) 
     \x_addr_reg[52][15]_i_3 
@@ -47981,7 +47981,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I4(x_num_q[5]),
         .I5(x_num_q[1]),
         .O(x_data_reg));
-  (* SOFT_HLUTNM = "soft_lutpair91" *) 
+  (* SOFT_HLUTNM = "soft_lutpair146" *) 
   LUT2 #(
     .INIT(4'h7)) 
     \x_addr_reg[56][15]_i_2 
@@ -52902,7 +52902,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .D(\next_x_addr_reg[9]_86 [9]),
         .Q(\x_addr_reg_reg[9]_215 [9]),
         .R(1'b0));
-  (* SOFT_HLUTNM = "soft_lutpair46" *) 
+  (* SOFT_HLUTNM = "soft_lutpair101" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][0]_i_1 
@@ -52910,7 +52910,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [0]),
         .O(\next_x_data_reg[12]_283 [0]));
-  (* SOFT_HLUTNM = "soft_lutpair51" *) 
+  (* SOFT_HLUTNM = "soft_lutpair106" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][10]_i_1 
@@ -52918,7 +52918,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [10]),
         .O(\next_x_data_reg[12]_283 [10]));
-  (* SOFT_HLUTNM = "soft_lutpair51" *) 
+  (* SOFT_HLUTNM = "soft_lutpair106" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][11]_i_1 
@@ -52926,7 +52926,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [11]),
         .O(\next_x_data_reg[12]_283 [11]));
-  (* SOFT_HLUTNM = "soft_lutpair52" *) 
+  (* SOFT_HLUTNM = "soft_lutpair107" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][12]_i_1 
@@ -52934,7 +52934,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [12]),
         .O(\next_x_data_reg[12]_283 [12]));
-  (* SOFT_HLUTNM = "soft_lutpair52" *) 
+  (* SOFT_HLUTNM = "soft_lutpair107" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][13]_i_1 
@@ -52942,7 +52942,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [13]),
         .O(\next_x_data_reg[12]_283 [13]));
-  (* SOFT_HLUTNM = "soft_lutpair53" *) 
+  (* SOFT_HLUTNM = "soft_lutpair108" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][14]_i_1 
@@ -52950,7 +52950,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [14]),
         .O(\next_x_data_reg[12]_283 [14]));
-  (* SOFT_HLUTNM = "soft_lutpair53" *) 
+  (* SOFT_HLUTNM = "soft_lutpair108" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][15]_i_1 
@@ -52958,7 +52958,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [15]),
         .O(\next_x_data_reg[12]_283 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair54" *) 
+  (* SOFT_HLUTNM = "soft_lutpair109" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][16]_i_1 
@@ -52966,7 +52966,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [16]),
         .O(\next_x_data_reg[12]_283 [16]));
-  (* SOFT_HLUTNM = "soft_lutpair54" *) 
+  (* SOFT_HLUTNM = "soft_lutpair109" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][17]_i_1 
@@ -52974,7 +52974,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [17]),
         .O(\next_x_data_reg[12]_283 [17]));
-  (* SOFT_HLUTNM = "soft_lutpair55" *) 
+  (* SOFT_HLUTNM = "soft_lutpair110" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][18]_i_1 
@@ -52982,7 +52982,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [18]),
         .O(\next_x_data_reg[12]_283 [18]));
-  (* SOFT_HLUTNM = "soft_lutpair55" *) 
+  (* SOFT_HLUTNM = "soft_lutpair110" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][19]_i_1 
@@ -52990,7 +52990,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [19]),
         .O(\next_x_data_reg[12]_283 [19]));
-  (* SOFT_HLUTNM = "soft_lutpair46" *) 
+  (* SOFT_HLUTNM = "soft_lutpair101" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][1]_i_1 
@@ -52998,7 +52998,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [1]),
         .O(\next_x_data_reg[12]_283 [1]));
-  (* SOFT_HLUTNM = "soft_lutpair56" *) 
+  (* SOFT_HLUTNM = "soft_lutpair111" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][20]_i_1 
@@ -53006,7 +53006,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [20]),
         .O(\next_x_data_reg[12]_283 [20]));
-  (* SOFT_HLUTNM = "soft_lutpair56" *) 
+  (* SOFT_HLUTNM = "soft_lutpair111" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][21]_i_1 
@@ -53014,7 +53014,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [21]),
         .O(\next_x_data_reg[12]_283 [21]));
-  (* SOFT_HLUTNM = "soft_lutpair57" *) 
+  (* SOFT_HLUTNM = "soft_lutpair112" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][22]_i_1 
@@ -53022,7 +53022,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [22]),
         .O(\next_x_data_reg[12]_283 [22]));
-  (* SOFT_HLUTNM = "soft_lutpair57" *) 
+  (* SOFT_HLUTNM = "soft_lutpair112" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][23]_i_1 
@@ -53030,7 +53030,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [23]),
         .O(\next_x_data_reg[12]_283 [23]));
-  (* SOFT_HLUTNM = "soft_lutpair58" *) 
+  (* SOFT_HLUTNM = "soft_lutpair113" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][24]_i_1 
@@ -53038,7 +53038,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [24]),
         .O(\next_x_data_reg[12]_283 [24]));
-  (* SOFT_HLUTNM = "soft_lutpair58" *) 
+  (* SOFT_HLUTNM = "soft_lutpair113" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][25]_i_1 
@@ -53046,7 +53046,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [25]),
         .O(\next_x_data_reg[12]_283 [25]));
-  (* SOFT_HLUTNM = "soft_lutpair59" *) 
+  (* SOFT_HLUTNM = "soft_lutpair114" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][26]_i_1 
@@ -53054,7 +53054,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [26]),
         .O(\next_x_data_reg[12]_283 [26]));
-  (* SOFT_HLUTNM = "soft_lutpair59" *) 
+  (* SOFT_HLUTNM = "soft_lutpair114" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][27]_i_1 
@@ -53062,7 +53062,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [27]),
         .O(\next_x_data_reg[12]_283 [27]));
-  (* SOFT_HLUTNM = "soft_lutpair60" *) 
+  (* SOFT_HLUTNM = "soft_lutpair115" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][28]_i_1 
@@ -53070,7 +53070,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [28]),
         .O(\next_x_data_reg[12]_283 [28]));
-  (* SOFT_HLUTNM = "soft_lutpair60" *) 
+  (* SOFT_HLUTNM = "soft_lutpair115" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][29]_i_1 
@@ -53078,7 +53078,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [29]),
         .O(\next_x_data_reg[12]_283 [29]));
-  (* SOFT_HLUTNM = "soft_lutpair47" *) 
+  (* SOFT_HLUTNM = "soft_lutpair102" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][2]_i_1 
@@ -53086,7 +53086,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [2]),
         .O(\next_x_data_reg[12]_283 [2]));
-  (* SOFT_HLUTNM = "soft_lutpair61" *) 
+  (* SOFT_HLUTNM = "soft_lutpair116" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][30]_i_1 
@@ -53094,7 +53094,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [30]),
         .O(\next_x_data_reg[12]_283 [30]));
-  (* SOFT_HLUTNM = "soft_lutpair61" *) 
+  (* SOFT_HLUTNM = "soft_lutpair116" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][31]_i_1 
@@ -53102,7 +53102,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [31]),
         .O(\next_x_data_reg[12]_283 [31]));
-  (* SOFT_HLUTNM = "soft_lutpair62" *) 
+  (* SOFT_HLUTNM = "soft_lutpair117" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][32]_i_1 
@@ -53110,7 +53110,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [32]),
         .O(\next_x_data_reg[12]_283 [32]));
-  (* SOFT_HLUTNM = "soft_lutpair62" *) 
+  (* SOFT_HLUTNM = "soft_lutpair117" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][33]_i_1 
@@ -53118,7 +53118,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [33]),
         .O(\next_x_data_reg[12]_283 [33]));
-  (* SOFT_HLUTNM = "soft_lutpair63" *) 
+  (* SOFT_HLUTNM = "soft_lutpair118" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][34]_i_1 
@@ -53126,7 +53126,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [34]),
         .O(\next_x_data_reg[12]_283 [34]));
-  (* SOFT_HLUTNM = "soft_lutpair63" *) 
+  (* SOFT_HLUTNM = "soft_lutpair118" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][35]_i_1 
@@ -53134,7 +53134,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [35]),
         .O(\next_x_data_reg[12]_283 [35]));
-  (* SOFT_HLUTNM = "soft_lutpair64" *) 
+  (* SOFT_HLUTNM = "soft_lutpair119" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][36]_i_1 
@@ -53142,7 +53142,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [36]),
         .O(\next_x_data_reg[12]_283 [36]));
-  (* SOFT_HLUTNM = "soft_lutpair64" *) 
+  (* SOFT_HLUTNM = "soft_lutpair119" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][37]_i_1 
@@ -53150,7 +53150,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [37]),
         .O(\next_x_data_reg[12]_283 [37]));
-  (* SOFT_HLUTNM = "soft_lutpair65" *) 
+  (* SOFT_HLUTNM = "soft_lutpair120" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][38]_i_1 
@@ -53158,7 +53158,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [38]),
         .O(\next_x_data_reg[12]_283 [38]));
-  (* SOFT_HLUTNM = "soft_lutpair65" *) 
+  (* SOFT_HLUTNM = "soft_lutpair120" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][39]_i_1 
@@ -53166,7 +53166,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [39]),
         .O(\next_x_data_reg[12]_283 [39]));
-  (* SOFT_HLUTNM = "soft_lutpair47" *) 
+  (* SOFT_HLUTNM = "soft_lutpair102" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][3]_i_1 
@@ -53174,7 +53174,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [3]),
         .O(\next_x_data_reg[12]_283 [3]));
-  (* SOFT_HLUTNM = "soft_lutpair66" *) 
+  (* SOFT_HLUTNM = "soft_lutpair121" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][40]_i_1 
@@ -53182,7 +53182,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [40]),
         .O(\next_x_data_reg[12]_283 [40]));
-  (* SOFT_HLUTNM = "soft_lutpair66" *) 
+  (* SOFT_HLUTNM = "soft_lutpair121" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][41]_i_1 
@@ -53190,7 +53190,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [41]),
         .O(\next_x_data_reg[12]_283 [41]));
-  (* SOFT_HLUTNM = "soft_lutpair67" *) 
+  (* SOFT_HLUTNM = "soft_lutpair122" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][42]_i_1 
@@ -53198,7 +53198,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [42]),
         .O(\next_x_data_reg[12]_283 [42]));
-  (* SOFT_HLUTNM = "soft_lutpair67" *) 
+  (* SOFT_HLUTNM = "soft_lutpair122" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][43]_i_1 
@@ -53206,7 +53206,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [43]),
         .O(\next_x_data_reg[12]_283 [43]));
-  (* SOFT_HLUTNM = "soft_lutpair68" *) 
+  (* SOFT_HLUTNM = "soft_lutpair123" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][44]_i_1 
@@ -53214,7 +53214,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [44]),
         .O(\next_x_data_reg[12]_283 [44]));
-  (* SOFT_HLUTNM = "soft_lutpair68" *) 
+  (* SOFT_HLUTNM = "soft_lutpair123" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][45]_i_1 
@@ -53222,7 +53222,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [45]),
         .O(\next_x_data_reg[12]_283 [45]));
-  (* SOFT_HLUTNM = "soft_lutpair69" *) 
+  (* SOFT_HLUTNM = "soft_lutpair124" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][46]_i_1 
@@ -53230,7 +53230,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [46]),
         .O(\next_x_data_reg[12]_283 [46]));
-  (* SOFT_HLUTNM = "soft_lutpair69" *) 
+  (* SOFT_HLUTNM = "soft_lutpair124" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][47]_i_1 
@@ -53238,7 +53238,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [47]),
         .O(\next_x_data_reg[12]_283 [47]));
-  (* SOFT_HLUTNM = "soft_lutpair70" *) 
+  (* SOFT_HLUTNM = "soft_lutpair125" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][48]_i_1 
@@ -53246,7 +53246,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [48]),
         .O(\next_x_data_reg[12]_283 [48]));
-  (* SOFT_HLUTNM = "soft_lutpair70" *) 
+  (* SOFT_HLUTNM = "soft_lutpair125" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][49]_i_1 
@@ -53254,7 +53254,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [49]),
         .O(\next_x_data_reg[12]_283 [49]));
-  (* SOFT_HLUTNM = "soft_lutpair48" *) 
+  (* SOFT_HLUTNM = "soft_lutpair103" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][4]_i_1 
@@ -53262,7 +53262,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [4]),
         .O(\next_x_data_reg[12]_283 [4]));
-  (* SOFT_HLUTNM = "soft_lutpair71" *) 
+  (* SOFT_HLUTNM = "soft_lutpair126" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][50]_i_1 
@@ -53270,7 +53270,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [50]),
         .O(\next_x_data_reg[12]_283 [50]));
-  (* SOFT_HLUTNM = "soft_lutpair71" *) 
+  (* SOFT_HLUTNM = "soft_lutpair126" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][51]_i_1 
@@ -53278,7 +53278,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [51]),
         .O(\next_x_data_reg[12]_283 [51]));
-  (* SOFT_HLUTNM = "soft_lutpair72" *) 
+  (* SOFT_HLUTNM = "soft_lutpair127" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][52]_i_1 
@@ -53286,7 +53286,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [52]),
         .O(\next_x_data_reg[12]_283 [52]));
-  (* SOFT_HLUTNM = "soft_lutpair72" *) 
+  (* SOFT_HLUTNM = "soft_lutpair127" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][53]_i_1 
@@ -53294,7 +53294,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [53]),
         .O(\next_x_data_reg[12]_283 [53]));
-  (* SOFT_HLUTNM = "soft_lutpair73" *) 
+  (* SOFT_HLUTNM = "soft_lutpair128" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][54]_i_1 
@@ -53302,7 +53302,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [54]),
         .O(\next_x_data_reg[12]_283 [54]));
-  (* SOFT_HLUTNM = "soft_lutpair73" *) 
+  (* SOFT_HLUTNM = "soft_lutpair128" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][55]_i_1 
@@ -53310,7 +53310,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [55]),
         .O(\next_x_data_reg[12]_283 [55]));
-  (* SOFT_HLUTNM = "soft_lutpair74" *) 
+  (* SOFT_HLUTNM = "soft_lutpair129" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][56]_i_1 
@@ -53318,7 +53318,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [56]),
         .O(\next_x_data_reg[12]_283 [56]));
-  (* SOFT_HLUTNM = "soft_lutpair74" *) 
+  (* SOFT_HLUTNM = "soft_lutpair129" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][57]_i_1 
@@ -53326,7 +53326,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [57]),
         .O(\next_x_data_reg[12]_283 [57]));
-  (* SOFT_HLUTNM = "soft_lutpair75" *) 
+  (* SOFT_HLUTNM = "soft_lutpair130" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][58]_i_1 
@@ -53334,7 +53334,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [58]),
         .O(\next_x_data_reg[12]_283 [58]));
-  (* SOFT_HLUTNM = "soft_lutpair75" *) 
+  (* SOFT_HLUTNM = "soft_lutpair130" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][59]_i_1 
@@ -53342,7 +53342,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [59]),
         .O(\next_x_data_reg[12]_283 [59]));
-  (* SOFT_HLUTNM = "soft_lutpair48" *) 
+  (* SOFT_HLUTNM = "soft_lutpair103" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][5]_i_1 
@@ -53350,7 +53350,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [5]),
         .O(\next_x_data_reg[12]_283 [5]));
-  (* SOFT_HLUTNM = "soft_lutpair76" *) 
+  (* SOFT_HLUTNM = "soft_lutpair131" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][60]_i_1 
@@ -53358,7 +53358,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [60]),
         .O(\next_x_data_reg[12]_283 [60]));
-  (* SOFT_HLUTNM = "soft_lutpair76" *) 
+  (* SOFT_HLUTNM = "soft_lutpair131" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][61]_i_1 
@@ -53366,7 +53366,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [61]),
         .O(\next_x_data_reg[12]_283 [61]));
-  (* SOFT_HLUTNM = "soft_lutpair77" *) 
+  (* SOFT_HLUTNM = "soft_lutpair132" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][62]_i_1 
@@ -53374,7 +53374,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [62]),
         .O(\next_x_data_reg[12]_283 [62]));
-  (* SOFT_HLUTNM = "soft_lutpair77" *) 
+  (* SOFT_HLUTNM = "soft_lutpair132" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][63]_i_1 
@@ -53392,7 +53392,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I4(i___11__959_i_2_n_0),
         .I5(append_reg_rep__47_n_0),
         .O(\x_data_reg[12][63]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair49" *) 
+  (* SOFT_HLUTNM = "soft_lutpair104" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][6]_i_1 
@@ -53400,7 +53400,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [6]),
         .O(\next_x_data_reg[12]_283 [6]));
-  (* SOFT_HLUTNM = "soft_lutpair49" *) 
+  (* SOFT_HLUTNM = "soft_lutpair104" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][7]_i_1 
@@ -53408,7 +53408,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [7]),
         .O(\next_x_data_reg[12]_283 [7]));
-  (* SOFT_HLUTNM = "soft_lutpair50" *) 
+  (* SOFT_HLUTNM = "soft_lutpair105" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][8]_i_1 
@@ -53416,7 +53416,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(\x_data_reg[12][63]_i_2_n_0 ),
         .I2(\x_data_reg_reg[13]_268 [8]),
         .O(\next_x_data_reg[12]_283 [8]));
-  (* SOFT_HLUTNM = "soft_lutpair50" *) 
+  (* SOFT_HLUTNM = "soft_lutpair105" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[12][9]_i_1 
@@ -54576,7 +54576,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I3(i___11__4005_i_1_n_0),
         .I4(\x_data_reg_reg[41]_240 [9]),
         .O(\next_x_data_reg[40]_282 [9]));
-  (* SOFT_HLUTNM = "soft_lutpair45" *) 
+  (* SOFT_HLUTNM = "soft_lutpair100" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][0]_i_1 
@@ -54584,7 +54584,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[0]),
         .O(\next_x_data_reg[56]_281 [0]));
-  (* SOFT_HLUTNM = "soft_lutpair40" *) 
+  (* SOFT_HLUTNM = "soft_lutpair95" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][10]_i_1 
@@ -54592,7 +54592,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[10]),
         .O(\next_x_data_reg[56]_281 [10]));
-  (* SOFT_HLUTNM = "soft_lutpair40" *) 
+  (* SOFT_HLUTNM = "soft_lutpair95" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][11]_i_1 
@@ -54600,7 +54600,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[11]),
         .O(\next_x_data_reg[56]_281 [11]));
-  (* SOFT_HLUTNM = "soft_lutpair39" *) 
+  (* SOFT_HLUTNM = "soft_lutpair94" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][12]_i_1 
@@ -54608,7 +54608,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[12]),
         .O(\next_x_data_reg[56]_281 [12]));
-  (* SOFT_HLUTNM = "soft_lutpair39" *) 
+  (* SOFT_HLUTNM = "soft_lutpair94" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][13]_i_1 
@@ -54616,7 +54616,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[13]),
         .O(\next_x_data_reg[56]_281 [13]));
-  (* SOFT_HLUTNM = "soft_lutpair38" *) 
+  (* SOFT_HLUTNM = "soft_lutpair93" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][14]_i_1 
@@ -54624,7 +54624,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[14]),
         .O(\next_x_data_reg[56]_281 [14]));
-  (* SOFT_HLUTNM = "soft_lutpair38" *) 
+  (* SOFT_HLUTNM = "soft_lutpair93" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][15]_i_1 
@@ -54632,7 +54632,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[15]),
         .O(\next_x_data_reg[56]_281 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair37" *) 
+  (* SOFT_HLUTNM = "soft_lutpair92" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][16]_i_1 
@@ -54640,7 +54640,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[16]),
         .O(\next_x_data_reg[56]_281 [16]));
-  (* SOFT_HLUTNM = "soft_lutpair37" *) 
+  (* SOFT_HLUTNM = "soft_lutpair92" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][17]_i_1 
@@ -54648,7 +54648,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[17]),
         .O(\next_x_data_reg[56]_281 [17]));
-  (* SOFT_HLUTNM = "soft_lutpair36" *) 
+  (* SOFT_HLUTNM = "soft_lutpair91" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][18]_i_1 
@@ -54656,7 +54656,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[18]),
         .O(\next_x_data_reg[56]_281 [18]));
-  (* SOFT_HLUTNM = "soft_lutpair36" *) 
+  (* SOFT_HLUTNM = "soft_lutpair91" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][19]_i_1 
@@ -54664,7 +54664,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[19]),
         .O(\next_x_data_reg[56]_281 [19]));
-  (* SOFT_HLUTNM = "soft_lutpair45" *) 
+  (* SOFT_HLUTNM = "soft_lutpair100" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][1]_i_1 
@@ -54672,7 +54672,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[1]),
         .O(\next_x_data_reg[56]_281 [1]));
-  (* SOFT_HLUTNM = "soft_lutpair35" *) 
+  (* SOFT_HLUTNM = "soft_lutpair90" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][20]_i_1 
@@ -54680,7 +54680,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[20]),
         .O(\next_x_data_reg[56]_281 [20]));
-  (* SOFT_HLUTNM = "soft_lutpair35" *) 
+  (* SOFT_HLUTNM = "soft_lutpair90" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][21]_i_1 
@@ -54688,7 +54688,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[21]),
         .O(\next_x_data_reg[56]_281 [21]));
-  (* SOFT_HLUTNM = "soft_lutpair34" *) 
+  (* SOFT_HLUTNM = "soft_lutpair89" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][22]_i_1 
@@ -54696,7 +54696,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[22]),
         .O(\next_x_data_reg[56]_281 [22]));
-  (* SOFT_HLUTNM = "soft_lutpair34" *) 
+  (* SOFT_HLUTNM = "soft_lutpair89" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][23]_i_1 
@@ -54704,7 +54704,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[23]),
         .O(\next_x_data_reg[56]_281 [23]));
-  (* SOFT_HLUTNM = "soft_lutpair33" *) 
+  (* SOFT_HLUTNM = "soft_lutpair88" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][24]_i_1 
@@ -54712,7 +54712,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[24]),
         .O(\next_x_data_reg[56]_281 [24]));
-  (* SOFT_HLUTNM = "soft_lutpair33" *) 
+  (* SOFT_HLUTNM = "soft_lutpair88" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][25]_i_1 
@@ -54720,7 +54720,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[25]),
         .O(\next_x_data_reg[56]_281 [25]));
-  (* SOFT_HLUTNM = "soft_lutpair32" *) 
+  (* SOFT_HLUTNM = "soft_lutpair87" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][26]_i_1 
@@ -54728,7 +54728,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[26]),
         .O(\next_x_data_reg[56]_281 [26]));
-  (* SOFT_HLUTNM = "soft_lutpair32" *) 
+  (* SOFT_HLUTNM = "soft_lutpair87" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][27]_i_1 
@@ -54736,7 +54736,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[27]),
         .O(\next_x_data_reg[56]_281 [27]));
-  (* SOFT_HLUTNM = "soft_lutpair31" *) 
+  (* SOFT_HLUTNM = "soft_lutpair86" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][28]_i_1 
@@ -54744,7 +54744,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[28]),
         .O(\next_x_data_reg[56]_281 [28]));
-  (* SOFT_HLUTNM = "soft_lutpair31" *) 
+  (* SOFT_HLUTNM = "soft_lutpair86" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][29]_i_1 
@@ -54752,7 +54752,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[29]),
         .O(\next_x_data_reg[56]_281 [29]));
-  (* SOFT_HLUTNM = "soft_lutpair44" *) 
+  (* SOFT_HLUTNM = "soft_lutpair99" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][2]_i_1 
@@ -54760,7 +54760,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[2]),
         .O(\next_x_data_reg[56]_281 [2]));
-  (* SOFT_HLUTNM = "soft_lutpair30" *) 
+  (* SOFT_HLUTNM = "soft_lutpair85" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][30]_i_1 
@@ -54768,7 +54768,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[30]),
         .O(\next_x_data_reg[56]_281 [30]));
-  (* SOFT_HLUTNM = "soft_lutpair30" *) 
+  (* SOFT_HLUTNM = "soft_lutpair85" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][31]_i_1 
@@ -54776,7 +54776,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[31]),
         .O(\next_x_data_reg[56]_281 [31]));
-  (* SOFT_HLUTNM = "soft_lutpair29" *) 
+  (* SOFT_HLUTNM = "soft_lutpair84" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][32]_i_1 
@@ -54784,7 +54784,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[32]),
         .O(\next_x_data_reg[56]_281 [32]));
-  (* SOFT_HLUTNM = "soft_lutpair29" *) 
+  (* SOFT_HLUTNM = "soft_lutpair84" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][33]_i_1 
@@ -54792,7 +54792,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[33]),
         .O(\next_x_data_reg[56]_281 [33]));
-  (* SOFT_HLUTNM = "soft_lutpair28" *) 
+  (* SOFT_HLUTNM = "soft_lutpair83" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][34]_i_1 
@@ -54800,7 +54800,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[34]),
         .O(\next_x_data_reg[56]_281 [34]));
-  (* SOFT_HLUTNM = "soft_lutpair28" *) 
+  (* SOFT_HLUTNM = "soft_lutpair83" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][35]_i_1 
@@ -54808,7 +54808,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[35]),
         .O(\next_x_data_reg[56]_281 [35]));
-  (* SOFT_HLUTNM = "soft_lutpair27" *) 
+  (* SOFT_HLUTNM = "soft_lutpair82" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][36]_i_1 
@@ -54816,7 +54816,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[36]),
         .O(\next_x_data_reg[56]_281 [36]));
-  (* SOFT_HLUTNM = "soft_lutpair27" *) 
+  (* SOFT_HLUTNM = "soft_lutpair82" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][37]_i_1 
@@ -54824,7 +54824,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[37]),
         .O(\next_x_data_reg[56]_281 [37]));
-  (* SOFT_HLUTNM = "soft_lutpair26" *) 
+  (* SOFT_HLUTNM = "soft_lutpair81" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][38]_i_1 
@@ -54832,7 +54832,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[38]),
         .O(\next_x_data_reg[56]_281 [38]));
-  (* SOFT_HLUTNM = "soft_lutpair26" *) 
+  (* SOFT_HLUTNM = "soft_lutpair81" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][39]_i_1 
@@ -54840,7 +54840,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[39]),
         .O(\next_x_data_reg[56]_281 [39]));
-  (* SOFT_HLUTNM = "soft_lutpair44" *) 
+  (* SOFT_HLUTNM = "soft_lutpair99" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][3]_i_1 
@@ -54848,7 +54848,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[3]),
         .O(\next_x_data_reg[56]_281 [3]));
-  (* SOFT_HLUTNM = "soft_lutpair25" *) 
+  (* SOFT_HLUTNM = "soft_lutpair80" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][40]_i_1 
@@ -54856,7 +54856,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[40]),
         .O(\next_x_data_reg[56]_281 [40]));
-  (* SOFT_HLUTNM = "soft_lutpair25" *) 
+  (* SOFT_HLUTNM = "soft_lutpair80" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][41]_i_1 
@@ -54864,7 +54864,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[41]),
         .O(\next_x_data_reg[56]_281 [41]));
-  (* SOFT_HLUTNM = "soft_lutpair24" *) 
+  (* SOFT_HLUTNM = "soft_lutpair79" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][42]_i_1 
@@ -54872,7 +54872,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[42]),
         .O(\next_x_data_reg[56]_281 [42]));
-  (* SOFT_HLUTNM = "soft_lutpair24" *) 
+  (* SOFT_HLUTNM = "soft_lutpair79" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][43]_i_1 
@@ -54880,7 +54880,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[43]),
         .O(\next_x_data_reg[56]_281 [43]));
-  (* SOFT_HLUTNM = "soft_lutpair23" *) 
+  (* SOFT_HLUTNM = "soft_lutpair78" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][44]_i_1 
@@ -54888,7 +54888,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[44]),
         .O(\next_x_data_reg[56]_281 [44]));
-  (* SOFT_HLUTNM = "soft_lutpair23" *) 
+  (* SOFT_HLUTNM = "soft_lutpair78" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][45]_i_1 
@@ -54896,7 +54896,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[45]),
         .O(\next_x_data_reg[56]_281 [45]));
-  (* SOFT_HLUTNM = "soft_lutpair22" *) 
+  (* SOFT_HLUTNM = "soft_lutpair77" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][46]_i_1 
@@ -54904,7 +54904,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[46]),
         .O(\next_x_data_reg[56]_281 [46]));
-  (* SOFT_HLUTNM = "soft_lutpair22" *) 
+  (* SOFT_HLUTNM = "soft_lutpair77" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][47]_i_1 
@@ -54912,7 +54912,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[47]),
         .O(\next_x_data_reg[56]_281 [47]));
-  (* SOFT_HLUTNM = "soft_lutpair21" *) 
+  (* SOFT_HLUTNM = "soft_lutpair76" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][48]_i_1 
@@ -54920,7 +54920,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[48]),
         .O(\next_x_data_reg[56]_281 [48]));
-  (* SOFT_HLUTNM = "soft_lutpair21" *) 
+  (* SOFT_HLUTNM = "soft_lutpair76" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][49]_i_1 
@@ -54928,7 +54928,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[49]),
         .O(\next_x_data_reg[56]_281 [49]));
-  (* SOFT_HLUTNM = "soft_lutpair43" *) 
+  (* SOFT_HLUTNM = "soft_lutpair98" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][4]_i_1 
@@ -54936,7 +54936,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[4]),
         .O(\next_x_data_reg[56]_281 [4]));
-  (* SOFT_HLUTNM = "soft_lutpair20" *) 
+  (* SOFT_HLUTNM = "soft_lutpair75" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][50]_i_1 
@@ -54944,7 +54944,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[50]),
         .O(\next_x_data_reg[56]_281 [50]));
-  (* SOFT_HLUTNM = "soft_lutpair20" *) 
+  (* SOFT_HLUTNM = "soft_lutpair75" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][51]_i_1 
@@ -54952,7 +54952,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[51]),
         .O(\next_x_data_reg[56]_281 [51]));
-  (* SOFT_HLUTNM = "soft_lutpair19" *) 
+  (* SOFT_HLUTNM = "soft_lutpair74" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][52]_i_1 
@@ -54960,7 +54960,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[52]),
         .O(\next_x_data_reg[56]_281 [52]));
-  (* SOFT_HLUTNM = "soft_lutpair19" *) 
+  (* SOFT_HLUTNM = "soft_lutpair74" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][53]_i_1 
@@ -54968,7 +54968,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[53]),
         .O(\next_x_data_reg[56]_281 [53]));
-  (* SOFT_HLUTNM = "soft_lutpair18" *) 
+  (* SOFT_HLUTNM = "soft_lutpair73" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][54]_i_1 
@@ -54976,7 +54976,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[54]),
         .O(\next_x_data_reg[56]_281 [54]));
-  (* SOFT_HLUTNM = "soft_lutpair18" *) 
+  (* SOFT_HLUTNM = "soft_lutpair73" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][55]_i_1 
@@ -54984,7 +54984,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[55]),
         .O(\next_x_data_reg[56]_281 [55]));
-  (* SOFT_HLUTNM = "soft_lutpair17" *) 
+  (* SOFT_HLUTNM = "soft_lutpair72" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][56]_i_1 
@@ -54992,7 +54992,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[56]),
         .O(\next_x_data_reg[56]_281 [56]));
-  (* SOFT_HLUTNM = "soft_lutpair17" *) 
+  (* SOFT_HLUTNM = "soft_lutpair72" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][57]_i_1 
@@ -55000,7 +55000,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[57]),
         .O(\next_x_data_reg[56]_281 [57]));
-  (* SOFT_HLUTNM = "soft_lutpair16" *) 
+  (* SOFT_HLUTNM = "soft_lutpair71" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][58]_i_1 
@@ -55008,7 +55008,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[58]),
         .O(\next_x_data_reg[56]_281 [58]));
-  (* SOFT_HLUTNM = "soft_lutpair16" *) 
+  (* SOFT_HLUTNM = "soft_lutpair71" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][59]_i_1 
@@ -55016,7 +55016,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[59]),
         .O(\next_x_data_reg[56]_281 [59]));
-  (* SOFT_HLUTNM = "soft_lutpair43" *) 
+  (* SOFT_HLUTNM = "soft_lutpair98" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][5]_i_1 
@@ -55024,7 +55024,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[5]),
         .O(\next_x_data_reg[56]_281 [5]));
-  (* SOFT_HLUTNM = "soft_lutpair15" *) 
+  (* SOFT_HLUTNM = "soft_lutpair70" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][60]_i_1 
@@ -55032,7 +55032,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[60]),
         .O(\next_x_data_reg[56]_281 [60]));
-  (* SOFT_HLUTNM = "soft_lutpair15" *) 
+  (* SOFT_HLUTNM = "soft_lutpair70" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][61]_i_1 
@@ -55040,7 +55040,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[61]),
         .O(\next_x_data_reg[56]_281 [61]));
-  (* SOFT_HLUTNM = "soft_lutpair14" *) 
+  (* SOFT_HLUTNM = "soft_lutpair69" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][62]_i_1 
@@ -55048,7 +55048,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[62]),
         .O(\next_x_data_reg[56]_281 [62]));
-  (* SOFT_HLUTNM = "soft_lutpair14" *) 
+  (* SOFT_HLUTNM = "soft_lutpair69" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][63]_i_1 
@@ -55056,7 +55056,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[63]),
         .O(\next_x_data_reg[56]_281 [63]));
-  (* SOFT_HLUTNM = "soft_lutpair42" *) 
+  (* SOFT_HLUTNM = "soft_lutpair97" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][6]_i_1 
@@ -55064,7 +55064,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[6]),
         .O(\next_x_data_reg[56]_281 [6]));
-  (* SOFT_HLUTNM = "soft_lutpair42" *) 
+  (* SOFT_HLUTNM = "soft_lutpair97" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][7]_i_1 
@@ -55072,7 +55072,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[7]),
         .O(\next_x_data_reg[56]_281 [7]));
-  (* SOFT_HLUTNM = "soft_lutpair41" *) 
+  (* SOFT_HLUTNM = "soft_lutpair96" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][8]_i_1 
@@ -55080,7 +55080,7 @@ module design_1_cpu_io_top_0_0_Memory_axi
         .I1(i___2_n_0),
         .I2(mem_data[8]),
         .O(\next_x_data_reg[56]_281 [8]));
-  (* SOFT_HLUTNM = "soft_lutpair41" *) 
+  (* SOFT_HLUTNM = "soft_lutpair96" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \x_data_reg[56][9]_i_1 
@@ -77896,7 +77896,7 @@ module design_1_cpu_io_top_0_0_RF
         .I4(\IF_valid_reg[0]_4 [0]),
         .I5(\IF_valid[0]_i_6_n_0 ),
         .O(\IF_valid[0]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair116" *) 
+  (* SOFT_HLUTNM = "soft_lutpair171" *) 
   LUT5 #(
     .INIT(32'hFFFFFFFE)) 
     \IF_valid[0]_i_6 
@@ -78022,7 +78022,7 @@ module design_1_cpu_io_top_0_0_RF
         .I4(\pc[15]_i_25_n_0 ),
         .I5(\pc[15]_i_26_n_0 ),
         .O(\pc[15]_i_17_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair117" *) 
+  (* SOFT_HLUTNM = "soft_lutpair172" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \pc[15]_i_18 
@@ -78049,7 +78049,7 @@ module design_1_cpu_io_top_0_0_RF
         .I4(next_A[15]),
         .I5(\pc_reg[0] ),
         .O(D[15]));
-  (* SOFT_HLUTNM = "soft_lutpair117" *) 
+  (* SOFT_HLUTNM = "soft_lutpair172" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \pc[15]_i_20 
@@ -78067,7 +78067,7 @@ module design_1_cpu_io_top_0_0_RF
         .I3(next_A[12]),
         .I4(next_A[15]),
         .O(\pc[15]_i_21_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair116" *) 
+  (* SOFT_HLUTNM = "soft_lutpair171" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \pc[15]_i_22 
@@ -78669,84 +78669,84 @@ endmodule
 
 (* ORIG_REF_NAME = "axi_core_mig" *) 
 module design_1_cpu_io_top_0_0_axi_core_mig
-   (w_mem_data_valid,
-    \w_mem_data_reg[15]_0 ,
-    uart_arvalid,
+   (uart_arvalid,
+    \FSM_sequential_state_reg[0]_0 ,
+    uart_awvalid,
     uart_rready,
     uart_wvalid,
-    uart_awvalid,
+    w_mem_data_valid,
+    D,
     uart_araddr,
     Q,
     uart_wdata,
     reset,
     clk,
-    uart_rvalid,
-    \x_data_reg_reg[0][15]_0 ,
-    \mem_data_reg[63] ,
-    uart_arready,
-    uart_wready,
-    uart_awready,
+    output_port,
+    out_d_data,
     uart_rdata,
-    uart_bvalid,
+    uart_arready,
+    uart_awready,
+    uart_wready,
+    uart_rvalid,
     uart_bresp,
+    uart_bvalid,
     output_valid,
+    p_next_inc,
     uart_rresp,
-    D,
     S,
     E);
-  output w_mem_data_valid;
-  output [63:0]\w_mem_data_reg[15]_0 ;
   output uart_arvalid;
+  output \FSM_sequential_state_reg[0]_0 ;
+  output uart_awvalid;
   output uart_rready;
   output uart_wvalid;
-  output uart_awvalid;
+  output w_mem_data_valid;
+  output [63:0]D;
   output [0:0]uart_araddr;
   output [0:0]Q;
   output [7:0]uart_wdata;
   input reset;
   input clk;
-  input uart_rvalid;
-  input [15:0]\x_data_reg_reg[0][15]_0 ;
-  input [63:0]\mem_data_reg[63] ;
-  input uart_arready;
-  input uart_wready;
-  input uart_awready;
+  input [15:0]output_port;
+  input [63:0]out_d_data;
   input [7:0]uart_rdata;
-  input uart_bvalid;
+  input uart_arready;
+  input uart_awready;
+  input uart_wready;
+  input uart_rvalid;
   input [1:0]uart_bresp;
+  input uart_bvalid;
   input output_valid;
+  input [15:0]p_next_inc;
   input [1:0]uart_rresp;
-  input [15:0]D;
   input [0:0]S;
   input [0:0]E;
 
-  wire [15:0]D;
+  wire [63:0]D;
   wire [0:0]E;
-  wire \FSM_sequential_state[0]_i_1__0_n_0 ;
-  wire \FSM_sequential_state[1]_i_1__0_n_0 ;
+  wire \FSM_sequential_state[0]_i_2_n_0 ;
+  wire \FSM_sequential_state[0]_i_3_n_0 ;
   wire \FSM_sequential_state[1]_i_2__0_n_0 ;
   wire \FSM_sequential_state[1]_i_3__0_n_0 ;
-  wire \FSM_sequential_state[2]_i_1__0_n_0 ;
   wire \FSM_sequential_state[2]_i_2__0_n_0 ;
-  wire \FSM_sequential_state[2]_i_3__0_n_0 ;
-  wire \FSM_sequential_state[2]_i_4__0_n_0 ;
-  wire \FSM_sequential_state[2]_i_5__0_n_0 ;
-  wire \FSM_sequential_state[2]_i_6__0_n_0 ;
-  wire \FSM_sequential_state[2]_i_8_n_0 ;
-  wire \FSM_sequential_state[2]_i_9_n_0 ;
+  wire \FSM_sequential_state[3]_i_1_n_0 ;
+  wire \FSM_sequential_state[3]_i_3_n_0 ;
+  wire \FSM_sequential_state[3]_i_4_n_0 ;
+  wire \FSM_sequential_state[3]_i_5_n_0 ;
+  wire \FSM_sequential_state[3]_i_6_n_0 ;
+  wire \FSM_sequential_state_reg[0]_0 ;
   wire [0:0]Q;
   wire [0:0]S;
   wire Tx_concat;
   wire Tx_concat_i_1_n_0;
+  wire Tx_concat_i_2_n_0;
   wire buffer_decrease;
   wire clk;
   wire concat;
   wire concat_i_1_n_0;
   wire [14:0]last_p_next_inc;
-  wire [63:0]\mem_data_reg[63] ;
-  wire next_Tx_concat;
-  wire next_state2;
-  wire next_w_mem_data_valid;
+  wire next_concat;
+  wire [3:0]next_state__0;
   wire [15:0]\next_x_data_reg[0]_110 ;
   wire [15:0]\next_x_data_reg[10]_120 ;
   wire [15:0]\next_x_data_reg[11]_121 ;
@@ -78818,6 +78818,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
   wire \next_x_data_reg_reg[57][15]_i_6_n_0 ;
   wire \next_x_data_reg_reg[57][15]_i_7_n_0 ;
   wire \next_x_data_reg_reg[57][15]_i_8_n_0 ;
+  wire \next_x_data_reg_reg[57][15]_i_9_n_0 ;
   wire \next_x_data_reg_reg[57][1]_i_1_n_0 ;
   wire \next_x_data_reg_reg[57][2]_i_1_n_0 ;
   wire \next_x_data_reg_reg[57][3]_i_1_n_0 ;
@@ -78843,60 +78844,18 @@ module design_1_cpu_io_top_0_0_axi_core_mig
   wire \next_x_data_reg_reg_n_0_[57][7] ;
   wire \next_x_data_reg_reg_n_0_[57][8] ;
   wire \next_x_data_reg_reg_n_0_[57][9] ;
-  wire [15:0]num_of_read;
-  wire \num_of_read[0]_i_1_n_0 ;
-  wire \num_of_read[10]_i_1_n_0 ;
-  wire \num_of_read[11]_i_1_n_0 ;
-  wire \num_of_read[12]_i_1_n_0 ;
-  wire \num_of_read[13]_i_1_n_0 ;
-  wire \num_of_read[14]_i_1_n_0 ;
-  wire \num_of_read[15]_i_2_n_0 ;
-  wire \num_of_read[15]_i_4_n_0 ;
-  wire \num_of_read[15]_i_5_n_0 ;
-  wire \num_of_read[15]_i_6_n_0 ;
-  wire \num_of_read[15]_i_7_n_0 ;
-  wire \num_of_read[1]_i_1_n_0 ;
-  wire \num_of_read[2]_i_1_n_0 ;
-  wire \num_of_read[3]_i_1_n_0 ;
-  wire \num_of_read[4]_i_1_n_0 ;
-  wire \num_of_read[5]_i_1_n_0 ;
-  wire \num_of_read[6]_i_1_n_0 ;
-  wire \num_of_read[7]_i_1_n_0 ;
-  wire \num_of_read[8]_i_1_n_0 ;
-  wire \num_of_read[9]_i_1_n_0 ;
-  wire \num_of_read_reg[12]_i_2_n_0 ;
-  wire \num_of_read_reg[12]_i_2_n_1 ;
-  wire \num_of_read_reg[12]_i_2_n_2 ;
-  wire \num_of_read_reg[12]_i_2_n_3 ;
-  wire \num_of_read_reg[12]_i_2_n_4 ;
-  wire \num_of_read_reg[12]_i_2_n_5 ;
-  wire \num_of_read_reg[12]_i_2_n_6 ;
-  wire \num_of_read_reg[12]_i_2_n_7 ;
-  wire \num_of_read_reg[15]_i_3_n_2 ;
-  wire \num_of_read_reg[15]_i_3_n_3 ;
-  wire \num_of_read_reg[15]_i_3_n_5 ;
-  wire \num_of_read_reg[15]_i_3_n_6 ;
-  wire \num_of_read_reg[15]_i_3_n_7 ;
-  wire \num_of_read_reg[4]_i_2_n_0 ;
-  wire \num_of_read_reg[4]_i_2_n_1 ;
-  wire \num_of_read_reg[4]_i_2_n_2 ;
-  wire \num_of_read_reg[4]_i_2_n_3 ;
-  wire \num_of_read_reg[4]_i_2_n_4 ;
-  wire \num_of_read_reg[4]_i_2_n_5 ;
-  wire \num_of_read_reg[4]_i_2_n_6 ;
-  wire \num_of_read_reg[4]_i_2_n_7 ;
-  wire \num_of_read_reg[8]_i_2_n_0 ;
-  wire \num_of_read_reg[8]_i_2_n_1 ;
-  wire \num_of_read_reg[8]_i_2_n_2 ;
-  wire \num_of_read_reg[8]_i_2_n_3 ;
-  wire \num_of_read_reg[8]_i_2_n_4 ;
-  wire \num_of_read_reg[8]_i_2_n_5 ;
-  wire \num_of_read_reg[8]_i_2_n_6 ;
-  wire \num_of_read_reg[8]_i_2_n_7 ;
+  wire [63:0]out_d_data;
+  wire [15:0]output_port;
   wire output_valid;
   wire p_6_out;
+  wire [15:0]p_next_inc;
+  wire r_arvalid;
+  wire r_bready;
+  wire r_rready;
+  wire r_wvalid;
+  wire r_wvalid_reg_i_2_n_0;
   wire reset;
-  wire [2:0]state;
+  wire [3:0]state;
   wire [0:0]uart_araddr;
   wire uart_arready;
   wire uart_arvalid;
@@ -78911,17 +78870,12 @@ module design_1_cpu_io_top_0_0_axi_core_mig
   wire [7:0]uart_wdata;
   wire uart_wready;
   wire uart_wvalid;
-  wire uart_wvalid_INST_0_i_1_n_0;
-  wire uart_wvalid_INST_0_i_2_n_0;
-  wire uart_wvalid_INST_0_i_3_n_0;
-  wire uart_wvalid_INST_0_i_4_n_0;
   wire [15:0]w_mem_data;
   wire \w_mem_data[15]_i_1_n_0 ;
   wire \w_mem_data[15]_i_2_n_0 ;
   wire \w_mem_data[7]_i_1_n_0 ;
-  wire \w_mem_data[7]_i_2_n_0 ;
-  wire [63:0]\w_mem_data_reg[15]_0 ;
   wire w_mem_data_valid;
+  wire w_mem_data_valid_i_1_n_0;
   wire x_data_reg;
   wire \x_data_reg[0][15]_i_1_n_0 ;
   wire \x_data_reg[0][15]_i_3_n_0 ;
@@ -79060,6 +79014,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
   wire \x_data_reg[56][15]_i_5_n_0 ;
   wire \x_data_reg[56][15]_i_6_n_0 ;
   wire \x_data_reg[56][15]_i_7_n_0 ;
+  wire \x_data_reg[56][15]_i_8_n_0 ;
   wire \x_data_reg[56][2]_i_2_n_0 ;
   wire \x_data_reg[56][5]_i_2_n_0 ;
   wire \x_data_reg[56][5]_i_3_n_0 ;
@@ -79075,7 +79030,6 @@ module design_1_cpu_io_top_0_0_axi_core_mig
   wire \x_data_reg[8][15]_i_3_n_0 ;
   wire \x_data_reg[9][15]_i_1_n_0 ;
   wire \x_data_reg[9][15]_i_3_n_0 ;
-  wire [15:0]\x_data_reg_reg[0][15]_0 ;
   wire [15:0]\x_data_reg_reg[0]_375 ;
   wire [15:0]\x_data_reg_reg[10]_365 ;
   wire [15:0]\x_data_reg_reg[11]_364 ;
@@ -79165,190 +79119,196 @@ module design_1_cpu_io_top_0_0_axi_core_mig
   wire \x_num_q_reg[7]_i_1_n_5 ;
   wire \x_num_q_reg[7]_i_1_n_6 ;
   wire \x_num_q_reg[7]_i_1_n_7 ;
-  wire [3:2]\NLW_num_of_read_reg[15]_i_3_CO_UNCONNECTED ;
-  wire [3:3]\NLW_num_of_read_reg[15]_i_3_O_UNCONNECTED ;
   wire [3:2]\NLW_x_data_reg_reg[44][15]_i_4_CO_UNCONNECTED ;
   wire [3:0]\NLW_x_data_reg_reg[44][15]_i_4_O_UNCONNECTED ;
   wire [3:0]\NLW_x_data_reg_reg[44][15]_i_6_O_UNCONNECTED ;
   wire [3:3]\NLW_x_num_q_reg[7]_i_1_CO_UNCONNECTED ;
 
-  (* SOFT_HLUTNM = "soft_lutpair179" *) 
-  LUT5 #(
-    .INIT(32'h00FFDF00)) 
+  LUT6 #(
+    .INIT(64'hFAFAFAFAABAAAAAA)) 
     \FSM_sequential_state[0]_i_1__0 
-       (.I0(state[2]),
-        .I1(uart_arready),
-        .I2(state[1]),
-        .I3(\FSM_sequential_state[2]_i_3__0_n_0 ),
-        .I4(state[0]),
-        .O(\FSM_sequential_state[0]_i_1__0_n_0 ));
+       (.I0(\FSM_sequential_state[0]_i_2_n_0 ),
+        .I1(state[0]),
+        .I2(state[3]),
+        .I3(state[1]),
+        .I4(uart_rdata[0]),
+        .I5(\FSM_sequential_state[0]_i_3_n_0 ),
+        .O(next_state__0[0]));
   LUT6 #(
-    .INIT(64'hAAFAFFFFAEAE0000)) 
-    \FSM_sequential_state[1]_i_1__0 
-       (.I0(\FSM_sequential_state[1]_i_2__0_n_0 ),
-        .I1(uart_rdata[0]),
-        .I2(\FSM_sequential_state[1]_i_3__0_n_0 ),
+    .INIT(64'h0000FFFF01330133)) 
+    \FSM_sequential_state[0]_i_2 
+       (.I0(state[1]),
+        .I1(state[0]),
+        .I2(Tx_concat),
         .I3(state[2]),
-        .I4(\FSM_sequential_state[2]_i_3__0_n_0 ),
-        .I5(state[1]),
-        .O(\FSM_sequential_state[1]_i_1__0_n_0 ));
-  LUT6 #(
-    .INIT(64'hDF5FF000D050F000)) 
-    \FSM_sequential_state[1]_i_2__0 
-       (.I0(next_state2),
-        .I1(uart_rdata[3]),
-        .I2(state[0]),
-        .I3(state[2]),
-        .I4(state[1]),
-        .I5(uart_arready),
-        .O(\FSM_sequential_state[1]_i_2__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair178" *) 
-  LUT3 #(
-    .INIT(8'hEF)) 
-    \FSM_sequential_state[1]_i_3__0 
+        .I4(concat),
+        .I5(state[3]),
+        .O(\FSM_sequential_state[0]_i_2_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair14" *) 
+  LUT2 #(
+    .INIT(4'hE)) 
+    \FSM_sequential_state[0]_i_3 
        (.I0(uart_rresp[0]),
         .I1(uart_rresp[1]),
-        .I2(state[0]),
-        .O(\FSM_sequential_state[1]_i_3__0_n_0 ));
-  LUT2 #(
-    .INIT(4'h1)) 
-    \FSM_sequential_state[1]_i_4__0 
+        .O(\FSM_sequential_state[0]_i_3_n_0 ));
+  LUT6 #(
+    .INIT(64'hAAAAAAAAAAFFAEAE)) 
+    \FSM_sequential_state[1]_i_1__0 
+       (.I0(\FSM_sequential_state[1]_i_2__0_n_0 ),
+        .I1(\FSM_sequential_state[1]_i_3__0_n_0 ),
+        .I2(uart_rdata[3]),
+        .I3(state[1]),
+        .I4(state[0]),
+        .I5(state[3]),
+        .O(next_state__0[1]));
+  LUT6 #(
+    .INIT(64'hFFFF000000000080)) 
+    \FSM_sequential_state[1]_i_2__0 
+       (.I0(uart_rdata[0]),
+        .I1(state[2]),
+        .I2(state[1]),
+        .I3(state[0]),
+        .I4(state[3]),
+        .I5(\FSM_sequential_state[0]_i_3_n_0 ),
+        .O(\FSM_sequential_state[1]_i_2__0_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair14" *) 
+  LUT4 #(
+    .INIT(16'h0010)) 
+    \FSM_sequential_state[1]_i_3__0 
        (.I0(uart_rresp[1]),
         .I1(uart_rresp[0]),
-        .O(next_state2));
+        .I2(state[1]),
+        .I3(state[2]),
+        .O(\FSM_sequential_state[1]_i_3__0_n_0 ));
   LUT6 #(
-    .INIT(64'hFFCFFFFFA0A00000)) 
+    .INIT(64'hAAAEAAAAAAAEAAAB)) 
     \FSM_sequential_state[2]_i_1__0 
        (.I0(\FSM_sequential_state[2]_i_2__0_n_0 ),
         .I1(state[0]),
-        .I2(state[1]),
-        .I3(uart_arready),
-        .I4(\FSM_sequential_state[2]_i_3__0_n_0 ),
-        .I5(state[2]),
-        .O(\FSM_sequential_state[2]_i_1__0_n_0 ));
+        .I2(state[3]),
+        .I3(state[2]),
+        .I4(state[1]),
+        .I5(r_wvalid_reg_i_2_n_0),
+        .O(next_state__0[2]));
   LUT6 #(
-    .INIT(64'h0000800000000000)) 
+    .INIT(64'hAAAAFFFFBAAABAAA)) 
     \FSM_sequential_state[2]_i_2__0 
-       (.I0(\FSM_sequential_state[2]_i_4__0_n_0 ),
-        .I1(num_of_read[0]),
-        .I2(num_of_read[1]),
-        .I3(num_of_read[2]),
-        .I4(\FSM_sequential_state[1]_i_3__0_n_0 ),
-        .I5(\FSM_sequential_state[2]_i_5__0_n_0 ),
+       (.I0(\FSM_sequential_state[1]_i_2__0_n_0 ),
+        .I1(state[1]),
+        .I2(state[2]),
+        .I3(state[0]),
+        .I4(concat),
+        .I5(state[3]),
         .O(\FSM_sequential_state[2]_i_2__0_n_0 ));
   LUT6 #(
-    .INIT(64'hFFFEEEEEEFEEEEEE)) 
-    \FSM_sequential_state[2]_i_3__0 
-       (.I0(\FSM_sequential_state[2]_i_6__0_n_0 ),
-        .I1(next_Tx_concat),
-        .I2(state[0]),
-        .I3(uart_arready),
-        .I4(uart_wvalid_INST_0_i_4_n_0),
-        .I5(uart_rvalid),
-        .O(\FSM_sequential_state[2]_i_3__0_n_0 ));
-  LUT5 #(
-    .INIT(32'h00200000)) 
-    \FSM_sequential_state[2]_i_4__0 
-       (.I0(num_of_read[4]),
-        .I1(num_of_read[3]),
-        .I2(num_of_read[6]),
-        .I3(num_of_read[5]),
-        .I4(\FSM_sequential_state[2]_i_8_n_0 ),
-        .O(\FSM_sequential_state[2]_i_4__0_n_0 ));
+    .INIT(64'hEFAAEAAAEAAAEAAA)) 
+    \FSM_sequential_state[3]_i_1 
+       (.I0(\FSM_sequential_state[3]_i_3_n_0 ),
+        .I1(uart_arready),
+        .I2(\FSM_sequential_state[3]_i_4_n_0 ),
+        .I3(\FSM_sequential_state[3]_i_5_n_0 ),
+        .I4(uart_awready),
+        .I5(uart_wready),
+        .O(\FSM_sequential_state[3]_i_1_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair15" *) 
+  LUT4 #(
+    .INIT(16'h4000)) 
+    \FSM_sequential_state[3]_i_2 
+       (.I0(state[3]),
+        .I1(state[0]),
+        .I2(state[1]),
+        .I3(state[2]),
+        .O(next_state__0[3]));
   LUT6 #(
-    .INIT(64'h0000000100000000)) 
-    \FSM_sequential_state[2]_i_5__0 
-       (.I0(num_of_read[11]),
-        .I1(num_of_read[12]),
-        .I2(num_of_read[13]),
-        .I3(num_of_read[14]),
-        .I4(num_of_read[15]),
-        .I5(concat),
-        .O(\FSM_sequential_state[2]_i_5__0_n_0 ));
+    .INIT(64'hAAABAAAABBABAAAB)) 
+    \FSM_sequential_state[3]_i_3 
+       (.I0(\FSM_sequential_state[3]_i_6_n_0 ),
+        .I1(state[0]),
+        .I2(state[2]),
+        .I3(state[1]),
+        .I4(uart_rvalid),
+        .I5(state[3]),
+        .O(\FSM_sequential_state[3]_i_3_n_0 ));
+  LUT2 #(
+    .INIT(4'hB)) 
+    \FSM_sequential_state[3]_i_4 
+       (.I0(state[2]),
+        .I1(state[1]),
+        .O(\FSM_sequential_state[3]_i_4_n_0 ));
+  LUT2 #(
+    .INIT(4'h2)) 
+    \FSM_sequential_state[3]_i_5 
+       (.I0(state[0]),
+        .I1(state[3]),
+        .O(\FSM_sequential_state[3]_i_5_n_0 ));
   LUT6 #(
-    .INIT(64'h0000400000000000)) 
-    \FSM_sequential_state[2]_i_6__0 
-       (.I0(state[1]),
-        .I1(state[2]),
-        .I2(uart_wready),
-        .I3(uart_awready),
-        .I4(state[0]),
-        .I5(\FSM_sequential_state[2]_i_9_n_0 ),
-        .O(\FSM_sequential_state[2]_i_6__0_n_0 ));
-  LUT6 #(
-    .INIT(64'h0002000000000000)) 
-    \FSM_sequential_state[2]_i_7 
-       (.I0(uart_bvalid),
-        .I1(uart_bresp[0]),
+    .INIT(64'h0000000000000004)) 
+    \FSM_sequential_state[3]_i_6 
+       (.I0(uart_bresp[0]),
+        .I1(uart_bvalid),
         .I2(uart_bresp[1]),
         .I3(state[1]),
-        .I4(state[2]),
-        .I5(state[0]),
-        .O(next_Tx_concat));
-  LUT4 #(
-    .INIT(16'h0100)) 
-    \FSM_sequential_state[2]_i_8 
-       (.I0(num_of_read[10]),
-        .I1(num_of_read[9]),
-        .I2(num_of_read[8]),
-        .I3(num_of_read[7]),
-        .O(\FSM_sequential_state[2]_i_8_n_0 ));
-  LUT6 #(
-    .INIT(64'hFFFFFFFFFFFFFFFE)) 
-    \FSM_sequential_state[2]_i_9 
-       (.I0(uart_wvalid_INST_0_i_3_n_0),
-        .I1(uart_wvalid_INST_0_i_2_n_0),
-        .I2(x_num_q[5]),
-        .I3(x_num_q[4]),
-        .I4(x_num_q[0]),
-        .I5(x_num_q[3]),
-        .O(\FSM_sequential_state[2]_i_9_n_0 ));
-  (* FSM_ENCODED_STATES = "READ_STAT_DATA_Rx:001,INPUT_DATA:011,TRANSMITTING:101,INPUT_ADDR:010,READ_STAT_ADDR_Rx:000,READ_STAT_DATA:111,READ_STAT_ADDR:110,IDLE:100" *) 
+        .I4(state[0]),
+        .I5(state[3]),
+        .O(\FSM_sequential_state[3]_i_6_n_0 ));
+  (* FSM_ENCODED_STATES = "WAIT_TRANSMIT:0011,TRANSMITTING:0100,READ_STAT_DATA_Tx:0010,READ_STAT_ADDR_Tx:0001,IDLE:0000,READ_STAT_DATA_Rx:0110,INPUT_DATA:1000,INPUT_ADDR:0111,READ_STAT_ADDR_Rx:0101" *) 
   FDRE \FSM_sequential_state_reg[0] 
        (.C(clk),
-        .CE(1'b1),
-        .D(\FSM_sequential_state[0]_i_1__0_n_0 ),
+        .CE(\FSM_sequential_state[3]_i_1_n_0 ),
+        .D(next_state__0[0]),
         .Q(state[0]),
         .R(reset));
-  (* FSM_ENCODED_STATES = "READ_STAT_DATA_Rx:001,INPUT_DATA:011,TRANSMITTING:101,INPUT_ADDR:010,READ_STAT_ADDR_Rx:000,READ_STAT_DATA:111,READ_STAT_ADDR:110,IDLE:100" *) 
+  (* FSM_ENCODED_STATES = "WAIT_TRANSMIT:0011,TRANSMITTING:0100,READ_STAT_DATA_Tx:0010,READ_STAT_ADDR_Tx:0001,IDLE:0000,READ_STAT_DATA_Rx:0110,INPUT_DATA:1000,INPUT_ADDR:0111,READ_STAT_ADDR_Rx:0101" *) 
   FDRE \FSM_sequential_state_reg[1] 
        (.C(clk),
-        .CE(1'b1),
-        .D(\FSM_sequential_state[1]_i_1__0_n_0 ),
+        .CE(\FSM_sequential_state[3]_i_1_n_0 ),
+        .D(next_state__0[1]),
         .Q(state[1]),
         .R(reset));
-  (* FSM_ENCODED_STATES = "READ_STAT_DATA_Rx:001,INPUT_DATA:011,TRANSMITTING:101,INPUT_ADDR:010,READ_STAT_ADDR_Rx:000,READ_STAT_DATA:111,READ_STAT_ADDR:110,IDLE:100" *) 
+  (* FSM_ENCODED_STATES = "WAIT_TRANSMIT:0011,TRANSMITTING:0100,READ_STAT_DATA_Tx:0010,READ_STAT_ADDR_Tx:0001,IDLE:0000,READ_STAT_DATA_Rx:0110,INPUT_DATA:1000,INPUT_ADDR:0111,READ_STAT_ADDR_Rx:0101" *) 
   FDRE \FSM_sequential_state_reg[2] 
        (.C(clk),
-        .CE(1'b1),
-        .D(\FSM_sequential_state[2]_i_1__0_n_0 ),
+        .CE(\FSM_sequential_state[3]_i_1_n_0 ),
+        .D(next_state__0[2]),
         .Q(state[2]),
         .R(reset));
+  (* FSM_ENCODED_STATES = "WAIT_TRANSMIT:0011,TRANSMITTING:0100,READ_STAT_DATA_Tx:0010,READ_STAT_ADDR_Tx:0001,IDLE:0000,READ_STAT_DATA_Rx:0110,INPUT_DATA:1000,INPUT_ADDR:0111,READ_STAT_ADDR_Rx:0101" *) 
+  FDRE \FSM_sequential_state_reg[3] 
+       (.C(clk),
+        .CE(\FSM_sequential_state[3]_i_1_n_0 ),
+        .D(next_state__0[3]),
+        .Q(state[3]),
+        .R(reset));
   LUT6 #(
-    .INIT(64'hFFFDFFFF00020000)) 
+    .INIT(64'hFFDFFFFF00200000)) 
     Tx_concat_i_1
-       (.I0(state[0]),
-        .I1(uart_wvalid_INST_0_i_4_n_0),
-        .I2(uart_bresp[1]),
-        .I3(uart_bresp[0]),
+       (.I0(Tx_concat_i_2_n_0),
+        .I1(uart_bresp[0]),
+        .I2(state[2]),
+        .I3(uart_bresp[1]),
         .I4(uart_bvalid),
         .I5(Tx_concat),
         .O(Tx_concat_i_1_n_0));
+  (* SOFT_HLUTNM = "soft_lutpair16" *) 
+  LUT3 #(
+    .INIT(8'h01)) 
+    Tx_concat_i_2
+       (.I0(state[3]),
+        .I1(state[0]),
+        .I2(state[1]),
+        .O(Tx_concat_i_2_n_0));
   FDRE Tx_concat_reg
        (.C(clk),
         .CE(1'b1),
         .D(Tx_concat_i_1_n_0),
         .Q(Tx_concat),
         .R(reset));
-  (* SOFT_HLUTNM = "soft_lutpair178" *) 
-  LUT5 #(
-    .INIT(32'hFDFF0200)) 
+  (* SOFT_HLUTNM = "soft_lutpair54" *) 
+  LUT2 #(
+    .INIT(4'h6)) 
     concat_i_1
-       (.I0(\w_mem_data[7]_i_2_n_0 ),
-        .I1(uart_rresp[1]),
-        .I2(uart_rresp[0]),
-        .I3(state[0]),
-        .I4(concat),
+       (.I0(next_concat),
+        .I1(concat),
         .O(concat_i_1_n_0));
   FDRE concat_reg
        (.C(clk),
@@ -79359,611 +79319,611 @@ module design_1_cpu_io_top_0_0_axi_core_mig
   FDRE \last_p_next_inc_reg[0] 
        (.C(clk),
         .CE(1'b1),
-        .D(D[0]),
+        .D(p_next_inc[0]),
         .Q(last_p_next_inc[0]),
         .R(reset));
   FDRE \last_p_next_inc_reg[10] 
        (.C(clk),
         .CE(1'b1),
-        .D(D[10]),
+        .D(p_next_inc[10]),
         .Q(last_p_next_inc[10]),
         .R(reset));
   FDRE \last_p_next_inc_reg[11] 
        (.C(clk),
         .CE(1'b1),
-        .D(D[11]),
+        .D(p_next_inc[11]),
         .Q(last_p_next_inc[11]),
         .R(reset));
   FDRE \last_p_next_inc_reg[12] 
        (.C(clk),
         .CE(1'b1),
-        .D(D[12]),
+        .D(p_next_inc[12]),
         .Q(last_p_next_inc[12]),
         .R(reset));
   FDRE \last_p_next_inc_reg[13] 
        (.C(clk),
         .CE(1'b1),
-        .D(D[13]),
+        .D(p_next_inc[13]),
         .Q(last_p_next_inc[13]),
         .R(reset));
   FDRE \last_p_next_inc_reg[14] 
        (.C(clk),
         .CE(1'b1),
-        .D(D[14]),
+        .D(p_next_inc[14]),
         .Q(last_p_next_inc[14]),
         .R(reset));
   FDRE \last_p_next_inc_reg[15] 
        (.C(clk),
         .CE(1'b1),
-        .D(D[15]),
+        .D(p_next_inc[15]),
         .Q(Q),
         .R(reset));
   FDRE \last_p_next_inc_reg[1] 
        (.C(clk),
         .CE(1'b1),
-        .D(D[1]),
+        .D(p_next_inc[1]),
         .Q(last_p_next_inc[1]),
         .R(reset));
   FDRE \last_p_next_inc_reg[2] 
        (.C(clk),
         .CE(1'b1),
-        .D(D[2]),
+        .D(p_next_inc[2]),
         .Q(last_p_next_inc[2]),
         .R(reset));
   FDRE \last_p_next_inc_reg[3] 
        (.C(clk),
         .CE(1'b1),
-        .D(D[3]),
+        .D(p_next_inc[3]),
         .Q(last_p_next_inc[3]),
         .R(reset));
   FDRE \last_p_next_inc_reg[4] 
        (.C(clk),
         .CE(1'b1),
-        .D(D[4]),
+        .D(p_next_inc[4]),
         .Q(last_p_next_inc[4]),
         .R(reset));
   FDRE \last_p_next_inc_reg[5] 
        (.C(clk),
         .CE(1'b1),
-        .D(D[5]),
+        .D(p_next_inc[5]),
         .Q(last_p_next_inc[5]),
         .R(reset));
   FDRE \last_p_next_inc_reg[6] 
        (.C(clk),
         .CE(1'b1),
-        .D(D[6]),
+        .D(p_next_inc[6]),
         .Q(last_p_next_inc[6]),
         .R(reset));
   FDRE \last_p_next_inc_reg[7] 
        (.C(clk),
         .CE(1'b1),
-        .D(D[7]),
+        .D(p_next_inc[7]),
         .Q(last_p_next_inc[7]),
         .R(reset));
   FDRE \last_p_next_inc_reg[8] 
        (.C(clk),
         .CE(1'b1),
-        .D(D[8]),
+        .D(p_next_inc[8]),
         .Q(last_p_next_inc[8]),
         .R(reset));
   FDRE \last_p_next_inc_reg[9] 
        (.C(clk),
         .CE(1'b1),
-        .D(D[9]),
+        .D(p_next_inc[9]),
         .Q(last_p_next_inc[9]),
         .R(reset));
-  (* SOFT_HLUTNM = "soft_lutpair213" *) 
+  (* SOFT_HLUTNM = "soft_lutpair48" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[0]_i_1 
        (.I0(w_mem_data[0]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [0]),
-        .O(\w_mem_data_reg[15]_0 [0]));
-  (* SOFT_HLUTNM = "soft_lutpair203" *) 
+        .I2(out_d_data[0]),
+        .O(D[0]));
+  (* SOFT_HLUTNM = "soft_lutpair38" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[10]_i_1 
        (.I0(w_mem_data[10]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [10]),
-        .O(\w_mem_data_reg[15]_0 [10]));
-  (* SOFT_HLUTNM = "soft_lutpair202" *) 
+        .I2(out_d_data[10]),
+        .O(D[10]));
+  (* SOFT_HLUTNM = "soft_lutpair37" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[11]_i_1 
        (.I0(w_mem_data[11]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [11]),
-        .O(\w_mem_data_reg[15]_0 [11]));
-  (* SOFT_HLUTNM = "soft_lutpair201" *) 
+        .I2(out_d_data[11]),
+        .O(D[11]));
+  (* SOFT_HLUTNM = "soft_lutpair36" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[12]_i_1 
        (.I0(w_mem_data[12]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [12]),
-        .O(\w_mem_data_reg[15]_0 [12]));
-  (* SOFT_HLUTNM = "soft_lutpair200" *) 
+        .I2(out_d_data[12]),
+        .O(D[12]));
+  (* SOFT_HLUTNM = "soft_lutpair35" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[13]_i_1 
        (.I0(w_mem_data[13]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [13]),
-        .O(\w_mem_data_reg[15]_0 [13]));
-  (* SOFT_HLUTNM = "soft_lutpair199" *) 
+        .I2(out_d_data[13]),
+        .O(D[13]));
+  (* SOFT_HLUTNM = "soft_lutpair34" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[14]_i_1 
        (.I0(w_mem_data[14]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [14]),
-        .O(\w_mem_data_reg[15]_0 [14]));
-  (* SOFT_HLUTNM = "soft_lutpair198" *) 
+        .I2(out_d_data[14]),
+        .O(D[14]));
+  (* SOFT_HLUTNM = "soft_lutpair33" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[15]_i_2 
        (.I0(w_mem_data[15]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [15]),
-        .O(\w_mem_data_reg[15]_0 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair213" *) 
+        .I2(out_d_data[15]),
+        .O(D[15]));
+  (* SOFT_HLUTNM = "soft_lutpair48" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[16]_i_1 
        (.I0(w_mem_data[0]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [16]),
-        .O(\w_mem_data_reg[15]_0 [16]));
-  (* SOFT_HLUTNM = "soft_lutpair212" *) 
+        .I2(out_d_data[16]),
+        .O(D[16]));
+  (* SOFT_HLUTNM = "soft_lutpair47" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[17]_i_1 
        (.I0(w_mem_data[1]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [17]),
-        .O(\w_mem_data_reg[15]_0 [17]));
-  (* SOFT_HLUTNM = "soft_lutpair211" *) 
+        .I2(out_d_data[17]),
+        .O(D[17]));
+  (* SOFT_HLUTNM = "soft_lutpair46" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[18]_i_1 
        (.I0(w_mem_data[2]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [18]),
-        .O(\w_mem_data_reg[15]_0 [18]));
-  (* SOFT_HLUTNM = "soft_lutpair210" *) 
+        .I2(out_d_data[18]),
+        .O(D[18]));
+  (* SOFT_HLUTNM = "soft_lutpair45" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[19]_i_1 
        (.I0(w_mem_data[3]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [19]),
-        .O(\w_mem_data_reg[15]_0 [19]));
-  (* SOFT_HLUTNM = "soft_lutpair212" *) 
+        .I2(out_d_data[19]),
+        .O(D[19]));
+  (* SOFT_HLUTNM = "soft_lutpair47" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[1]_i_1 
        (.I0(w_mem_data[1]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [1]),
-        .O(\w_mem_data_reg[15]_0 [1]));
-  (* SOFT_HLUTNM = "soft_lutpair209" *) 
+        .I2(out_d_data[1]),
+        .O(D[1]));
+  (* SOFT_HLUTNM = "soft_lutpair44" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[20]_i_1 
        (.I0(w_mem_data[4]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [20]),
-        .O(\w_mem_data_reg[15]_0 [20]));
-  (* SOFT_HLUTNM = "soft_lutpair208" *) 
+        .I2(out_d_data[20]),
+        .O(D[20]));
+  (* SOFT_HLUTNM = "soft_lutpair43" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[21]_i_1 
        (.I0(w_mem_data[5]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [21]),
-        .O(\w_mem_data_reg[15]_0 [21]));
-  (* SOFT_HLUTNM = "soft_lutpair207" *) 
+        .I2(out_d_data[21]),
+        .O(D[21]));
+  (* SOFT_HLUTNM = "soft_lutpair42" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[22]_i_1 
        (.I0(w_mem_data[6]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [22]),
-        .O(\w_mem_data_reg[15]_0 [22]));
-  (* SOFT_HLUTNM = "soft_lutpair206" *) 
+        .I2(out_d_data[22]),
+        .O(D[22]));
+  (* SOFT_HLUTNM = "soft_lutpair41" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[23]_i_1 
        (.I0(w_mem_data[7]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [23]),
-        .O(\w_mem_data_reg[15]_0 [23]));
-  (* SOFT_HLUTNM = "soft_lutpair205" *) 
+        .I2(out_d_data[23]),
+        .O(D[23]));
+  (* SOFT_HLUTNM = "soft_lutpair40" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[24]_i_1 
        (.I0(w_mem_data[8]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [24]),
-        .O(\w_mem_data_reg[15]_0 [24]));
-  (* SOFT_HLUTNM = "soft_lutpair204" *) 
+        .I2(out_d_data[24]),
+        .O(D[24]));
+  (* SOFT_HLUTNM = "soft_lutpair39" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[25]_i_1 
        (.I0(w_mem_data[9]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [25]),
-        .O(\w_mem_data_reg[15]_0 [25]));
-  (* SOFT_HLUTNM = "soft_lutpair203" *) 
+        .I2(out_d_data[25]),
+        .O(D[25]));
+  (* SOFT_HLUTNM = "soft_lutpair38" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[26]_i_1 
        (.I0(w_mem_data[10]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [26]),
-        .O(\w_mem_data_reg[15]_0 [26]));
-  (* SOFT_HLUTNM = "soft_lutpair202" *) 
+        .I2(out_d_data[26]),
+        .O(D[26]));
+  (* SOFT_HLUTNM = "soft_lutpair37" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[27]_i_1 
        (.I0(w_mem_data[11]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [27]),
-        .O(\w_mem_data_reg[15]_0 [27]));
-  (* SOFT_HLUTNM = "soft_lutpair201" *) 
+        .I2(out_d_data[27]),
+        .O(D[27]));
+  (* SOFT_HLUTNM = "soft_lutpair36" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[28]_i_1 
        (.I0(w_mem_data[12]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [28]),
-        .O(\w_mem_data_reg[15]_0 [28]));
-  (* SOFT_HLUTNM = "soft_lutpair200" *) 
+        .I2(out_d_data[28]),
+        .O(D[28]));
+  (* SOFT_HLUTNM = "soft_lutpair35" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[29]_i_1 
        (.I0(w_mem_data[13]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [29]),
-        .O(\w_mem_data_reg[15]_0 [29]));
-  (* SOFT_HLUTNM = "soft_lutpair211" *) 
+        .I2(out_d_data[29]),
+        .O(D[29]));
+  (* SOFT_HLUTNM = "soft_lutpair46" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[2]_i_1 
        (.I0(w_mem_data[2]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [2]),
-        .O(\w_mem_data_reg[15]_0 [2]));
-  (* SOFT_HLUTNM = "soft_lutpair199" *) 
+        .I2(out_d_data[2]),
+        .O(D[2]));
+  (* SOFT_HLUTNM = "soft_lutpair34" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[30]_i_1 
        (.I0(w_mem_data[14]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [30]),
-        .O(\w_mem_data_reg[15]_0 [30]));
-  (* SOFT_HLUTNM = "soft_lutpair198" *) 
+        .I2(out_d_data[30]),
+        .O(D[30]));
+  (* SOFT_HLUTNM = "soft_lutpair33" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[31]_i_2 
        (.I0(w_mem_data[15]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [31]),
-        .O(\w_mem_data_reg[15]_0 [31]));
-  (* SOFT_HLUTNM = "soft_lutpair197" *) 
+        .I2(out_d_data[31]),
+        .O(D[31]));
+  (* SOFT_HLUTNM = "soft_lutpair32" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[32]_i_1 
        (.I0(w_mem_data[0]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [32]),
-        .O(\w_mem_data_reg[15]_0 [32]));
-  (* SOFT_HLUTNM = "soft_lutpair196" *) 
+        .I2(out_d_data[32]),
+        .O(D[32]));
+  (* SOFT_HLUTNM = "soft_lutpair31" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[33]_i_1 
        (.I0(w_mem_data[1]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [33]),
-        .O(\w_mem_data_reg[15]_0 [33]));
-  (* SOFT_HLUTNM = "soft_lutpair195" *) 
+        .I2(out_d_data[33]),
+        .O(D[33]));
+  (* SOFT_HLUTNM = "soft_lutpair30" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[34]_i_1 
        (.I0(w_mem_data[2]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [34]),
-        .O(\w_mem_data_reg[15]_0 [34]));
-  (* SOFT_HLUTNM = "soft_lutpair194" *) 
+        .I2(out_d_data[34]),
+        .O(D[34]));
+  (* SOFT_HLUTNM = "soft_lutpair29" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[35]_i_1 
        (.I0(w_mem_data[3]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [35]),
-        .O(\w_mem_data_reg[15]_0 [35]));
-  (* SOFT_HLUTNM = "soft_lutpair193" *) 
+        .I2(out_d_data[35]),
+        .O(D[35]));
+  (* SOFT_HLUTNM = "soft_lutpair28" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[36]_i_1 
        (.I0(w_mem_data[4]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [36]),
-        .O(\w_mem_data_reg[15]_0 [36]));
-  (* SOFT_HLUTNM = "soft_lutpair192" *) 
+        .I2(out_d_data[36]),
+        .O(D[36]));
+  (* SOFT_HLUTNM = "soft_lutpair27" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[37]_i_1 
        (.I0(w_mem_data[5]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [37]),
-        .O(\w_mem_data_reg[15]_0 [37]));
-  (* SOFT_HLUTNM = "soft_lutpair191" *) 
+        .I2(out_d_data[37]),
+        .O(D[37]));
+  (* SOFT_HLUTNM = "soft_lutpair26" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[38]_i_1 
        (.I0(w_mem_data[6]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [38]),
-        .O(\w_mem_data_reg[15]_0 [38]));
-  (* SOFT_HLUTNM = "soft_lutpair190" *) 
+        .I2(out_d_data[38]),
+        .O(D[38]));
+  (* SOFT_HLUTNM = "soft_lutpair25" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[39]_i_1 
        (.I0(w_mem_data[7]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [39]),
-        .O(\w_mem_data_reg[15]_0 [39]));
-  (* SOFT_HLUTNM = "soft_lutpair210" *) 
+        .I2(out_d_data[39]),
+        .O(D[39]));
+  (* SOFT_HLUTNM = "soft_lutpair45" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[3]_i_1 
        (.I0(w_mem_data[3]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [3]),
-        .O(\w_mem_data_reg[15]_0 [3]));
-  (* SOFT_HLUTNM = "soft_lutpair189" *) 
+        .I2(out_d_data[3]),
+        .O(D[3]));
+  (* SOFT_HLUTNM = "soft_lutpair24" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[40]_i_1 
        (.I0(w_mem_data[8]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [40]),
-        .O(\w_mem_data_reg[15]_0 [40]));
-  (* SOFT_HLUTNM = "soft_lutpair188" *) 
+        .I2(out_d_data[40]),
+        .O(D[40]));
+  (* SOFT_HLUTNM = "soft_lutpair23" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[41]_i_1 
        (.I0(w_mem_data[9]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [41]),
-        .O(\w_mem_data_reg[15]_0 [41]));
-  (* SOFT_HLUTNM = "soft_lutpair187" *) 
+        .I2(out_d_data[41]),
+        .O(D[41]));
+  (* SOFT_HLUTNM = "soft_lutpair22" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[42]_i_1 
        (.I0(w_mem_data[10]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [42]),
-        .O(\w_mem_data_reg[15]_0 [42]));
-  (* SOFT_HLUTNM = "soft_lutpair186" *) 
+        .I2(out_d_data[42]),
+        .O(D[42]));
+  (* SOFT_HLUTNM = "soft_lutpair21" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[43]_i_1 
        (.I0(w_mem_data[11]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [43]),
-        .O(\w_mem_data_reg[15]_0 [43]));
-  (* SOFT_HLUTNM = "soft_lutpair185" *) 
+        .I2(out_d_data[43]),
+        .O(D[43]));
+  (* SOFT_HLUTNM = "soft_lutpair20" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[44]_i_1 
        (.I0(w_mem_data[12]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [44]),
-        .O(\w_mem_data_reg[15]_0 [44]));
-  (* SOFT_HLUTNM = "soft_lutpair184" *) 
+        .I2(out_d_data[44]),
+        .O(D[44]));
+  (* SOFT_HLUTNM = "soft_lutpair19" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[45]_i_1 
        (.I0(w_mem_data[13]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [45]),
-        .O(\w_mem_data_reg[15]_0 [45]));
-  (* SOFT_HLUTNM = "soft_lutpair183" *) 
+        .I2(out_d_data[45]),
+        .O(D[45]));
+  (* SOFT_HLUTNM = "soft_lutpair18" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[46]_i_1 
        (.I0(w_mem_data[14]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [46]),
-        .O(\w_mem_data_reg[15]_0 [46]));
-  (* SOFT_HLUTNM = "soft_lutpair182" *) 
+        .I2(out_d_data[46]),
+        .O(D[46]));
+  (* SOFT_HLUTNM = "soft_lutpair17" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[47]_i_2 
        (.I0(w_mem_data[15]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [47]),
-        .O(\w_mem_data_reg[15]_0 [47]));
-  (* SOFT_HLUTNM = "soft_lutpair197" *) 
+        .I2(out_d_data[47]),
+        .O(D[47]));
+  (* SOFT_HLUTNM = "soft_lutpair32" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[48]_i_1 
        (.I0(w_mem_data[0]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [48]),
-        .O(\w_mem_data_reg[15]_0 [48]));
-  (* SOFT_HLUTNM = "soft_lutpair196" *) 
+        .I2(out_d_data[48]),
+        .O(D[48]));
+  (* SOFT_HLUTNM = "soft_lutpair31" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[49]_i_1 
        (.I0(w_mem_data[1]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [49]),
-        .O(\w_mem_data_reg[15]_0 [49]));
-  (* SOFT_HLUTNM = "soft_lutpair209" *) 
+        .I2(out_d_data[49]),
+        .O(D[49]));
+  (* SOFT_HLUTNM = "soft_lutpair44" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[4]_i_1 
        (.I0(w_mem_data[4]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [4]),
-        .O(\w_mem_data_reg[15]_0 [4]));
-  (* SOFT_HLUTNM = "soft_lutpair195" *) 
+        .I2(out_d_data[4]),
+        .O(D[4]));
+  (* SOFT_HLUTNM = "soft_lutpair30" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[50]_i_1 
        (.I0(w_mem_data[2]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [50]),
-        .O(\w_mem_data_reg[15]_0 [50]));
-  (* SOFT_HLUTNM = "soft_lutpair194" *) 
+        .I2(out_d_data[50]),
+        .O(D[50]));
+  (* SOFT_HLUTNM = "soft_lutpair29" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[51]_i_1 
        (.I0(w_mem_data[3]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [51]),
-        .O(\w_mem_data_reg[15]_0 [51]));
-  (* SOFT_HLUTNM = "soft_lutpair193" *) 
+        .I2(out_d_data[51]),
+        .O(D[51]));
+  (* SOFT_HLUTNM = "soft_lutpair28" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[52]_i_1 
        (.I0(w_mem_data[4]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [52]),
-        .O(\w_mem_data_reg[15]_0 [52]));
-  (* SOFT_HLUTNM = "soft_lutpair192" *) 
+        .I2(out_d_data[52]),
+        .O(D[52]));
+  (* SOFT_HLUTNM = "soft_lutpair27" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[53]_i_1 
        (.I0(w_mem_data[5]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [53]),
-        .O(\w_mem_data_reg[15]_0 [53]));
-  (* SOFT_HLUTNM = "soft_lutpair191" *) 
+        .I2(out_d_data[53]),
+        .O(D[53]));
+  (* SOFT_HLUTNM = "soft_lutpair26" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[54]_i_1 
        (.I0(w_mem_data[6]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [54]),
-        .O(\w_mem_data_reg[15]_0 [54]));
-  (* SOFT_HLUTNM = "soft_lutpair190" *) 
+        .I2(out_d_data[54]),
+        .O(D[54]));
+  (* SOFT_HLUTNM = "soft_lutpair25" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[55]_i_1 
        (.I0(w_mem_data[7]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [55]),
-        .O(\w_mem_data_reg[15]_0 [55]));
-  (* SOFT_HLUTNM = "soft_lutpair189" *) 
+        .I2(out_d_data[55]),
+        .O(D[55]));
+  (* SOFT_HLUTNM = "soft_lutpair24" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[56]_i_1 
        (.I0(w_mem_data[8]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [56]),
-        .O(\w_mem_data_reg[15]_0 [56]));
-  (* SOFT_HLUTNM = "soft_lutpair188" *) 
+        .I2(out_d_data[56]),
+        .O(D[56]));
+  (* SOFT_HLUTNM = "soft_lutpair23" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[57]_i_1 
        (.I0(w_mem_data[9]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [57]),
-        .O(\w_mem_data_reg[15]_0 [57]));
-  (* SOFT_HLUTNM = "soft_lutpair187" *) 
+        .I2(out_d_data[57]),
+        .O(D[57]));
+  (* SOFT_HLUTNM = "soft_lutpair22" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[58]_i_1 
        (.I0(w_mem_data[10]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [58]),
-        .O(\w_mem_data_reg[15]_0 [58]));
-  (* SOFT_HLUTNM = "soft_lutpair186" *) 
+        .I2(out_d_data[58]),
+        .O(D[58]));
+  (* SOFT_HLUTNM = "soft_lutpair21" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[59]_i_1 
        (.I0(w_mem_data[11]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [59]),
-        .O(\w_mem_data_reg[15]_0 [59]));
-  (* SOFT_HLUTNM = "soft_lutpair208" *) 
+        .I2(out_d_data[59]),
+        .O(D[59]));
+  (* SOFT_HLUTNM = "soft_lutpair43" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[5]_i_1 
        (.I0(w_mem_data[5]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [5]),
-        .O(\w_mem_data_reg[15]_0 [5]));
-  (* SOFT_HLUTNM = "soft_lutpair185" *) 
+        .I2(out_d_data[5]),
+        .O(D[5]));
+  (* SOFT_HLUTNM = "soft_lutpair20" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[60]_i_1 
        (.I0(w_mem_data[12]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [60]),
-        .O(\w_mem_data_reg[15]_0 [60]));
-  (* SOFT_HLUTNM = "soft_lutpair184" *) 
+        .I2(out_d_data[60]),
+        .O(D[60]));
+  (* SOFT_HLUTNM = "soft_lutpair19" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[61]_i_1 
        (.I0(w_mem_data[13]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [61]),
-        .O(\w_mem_data_reg[15]_0 [61]));
-  (* SOFT_HLUTNM = "soft_lutpair183" *) 
+        .I2(out_d_data[61]),
+        .O(D[61]));
+  (* SOFT_HLUTNM = "soft_lutpair18" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[62]_i_1 
        (.I0(w_mem_data[14]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [62]),
-        .O(\w_mem_data_reg[15]_0 [62]));
-  (* SOFT_HLUTNM = "soft_lutpair182" *) 
+        .I2(out_d_data[62]),
+        .O(D[62]));
+  (* SOFT_HLUTNM = "soft_lutpair17" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[63]_i_2 
        (.I0(w_mem_data[15]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [63]),
-        .O(\w_mem_data_reg[15]_0 [63]));
-  (* SOFT_HLUTNM = "soft_lutpair207" *) 
+        .I2(out_d_data[63]),
+        .O(D[63]));
+  (* SOFT_HLUTNM = "soft_lutpair42" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[6]_i_1 
        (.I0(w_mem_data[6]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [6]),
-        .O(\w_mem_data_reg[15]_0 [6]));
-  (* SOFT_HLUTNM = "soft_lutpair206" *) 
+        .I2(out_d_data[6]),
+        .O(D[6]));
+  (* SOFT_HLUTNM = "soft_lutpair41" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[7]_i_1 
        (.I0(w_mem_data[7]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [7]),
-        .O(\w_mem_data_reg[15]_0 [7]));
-  (* SOFT_HLUTNM = "soft_lutpair205" *) 
+        .I2(out_d_data[7]),
+        .O(D[7]));
+  (* SOFT_HLUTNM = "soft_lutpair40" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[8]_i_1 
        (.I0(w_mem_data[8]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [8]),
-        .O(\w_mem_data_reg[15]_0 [8]));
-  (* SOFT_HLUTNM = "soft_lutpair204" *) 
+        .I2(out_d_data[8]),
+        .O(D[8]));
+  (* SOFT_HLUTNM = "soft_lutpair39" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \mem_data[9]_i_1 
        (.I0(w_mem_data[9]),
         .I1(w_mem_data_valid),
-        .I2(\mem_data_reg[63] [9]),
-        .O(\w_mem_data_reg[15]_0 [9]));
+        .I2(out_d_data[9]),
+        .O(D[9]));
   (* XILINX_LEGACY_PRIM = "LD" *) 
   (* XILINX_TRANSFORM_PINMAP = "VCC:GE GND:CLR" *) 
   LDCE #(
@@ -79981,7 +79941,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(\next_x_data_reg_reg[57][15]_i_4_n_0 ),
         .I2(\x_data_reg_reg[57]_318 [0]),
         .I3(\next_x_data_reg_reg[57][15]_i_5_n_0 ),
-        .I4(\x_data_reg_reg[0][15]_0 [0]),
+        .I4(output_port[0]),
         .I5(\next_x_data_reg_reg[57][15]_i_6_n_0 ),
         .O(\next_x_data_reg_reg[57][0]_i_1_n_0 ));
   (* XILINX_LEGACY_PRIM = "LD" *) 
@@ -80001,7 +79961,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(\next_x_data_reg_reg[57][15]_i_4_n_0 ),
         .I2(\x_data_reg_reg[57]_318 [10]),
         .I3(\next_x_data_reg_reg[57][15]_i_5_n_0 ),
-        .I4(\x_data_reg_reg[0][15]_0 [10]),
+        .I4(output_port[10]),
         .I5(\next_x_data_reg_reg[57][15]_i_6_n_0 ),
         .O(\next_x_data_reg_reg[57][10]_i_1_n_0 ));
   (* XILINX_LEGACY_PRIM = "LD" *) 
@@ -80021,7 +79981,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(\next_x_data_reg_reg[57][15]_i_4_n_0 ),
         .I2(\x_data_reg_reg[57]_318 [11]),
         .I3(\next_x_data_reg_reg[57][15]_i_5_n_0 ),
-        .I4(\x_data_reg_reg[0][15]_0 [11]),
+        .I4(output_port[11]),
         .I5(\next_x_data_reg_reg[57][15]_i_6_n_0 ),
         .O(\next_x_data_reg_reg[57][11]_i_1_n_0 ));
   (* XILINX_LEGACY_PRIM = "LD" *) 
@@ -80041,7 +80001,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(\next_x_data_reg_reg[57][15]_i_4_n_0 ),
         .I2(\x_data_reg_reg[57]_318 [12]),
         .I3(\next_x_data_reg_reg[57][15]_i_5_n_0 ),
-        .I4(\x_data_reg_reg[0][15]_0 [12]),
+        .I4(output_port[12]),
         .I5(\next_x_data_reg_reg[57][15]_i_6_n_0 ),
         .O(\next_x_data_reg_reg[57][12]_i_1_n_0 ));
   (* XILINX_LEGACY_PRIM = "LD" *) 
@@ -80061,7 +80021,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(\next_x_data_reg_reg[57][15]_i_4_n_0 ),
         .I2(\x_data_reg_reg[57]_318 [13]),
         .I3(\next_x_data_reg_reg[57][15]_i_5_n_0 ),
-        .I4(\x_data_reg_reg[0][15]_0 [13]),
+        .I4(output_port[13]),
         .I5(\next_x_data_reg_reg[57][15]_i_6_n_0 ),
         .O(\next_x_data_reg_reg[57][13]_i_1_n_0 ));
   (* XILINX_LEGACY_PRIM = "LD" *) 
@@ -80081,7 +80041,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(\next_x_data_reg_reg[57][15]_i_4_n_0 ),
         .I2(\x_data_reg_reg[57]_318 [14]),
         .I3(\next_x_data_reg_reg[57][15]_i_5_n_0 ),
-        .I4(\x_data_reg_reg[0][15]_0 [14]),
+        .I4(output_port[14]),
         .I5(\next_x_data_reg_reg[57][15]_i_6_n_0 ),
         .O(\next_x_data_reg_reg[57][14]_i_1_n_0 ));
   (* XILINX_LEGACY_PRIM = "LD" *) 
@@ -80101,7 +80061,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(\next_x_data_reg_reg[57][15]_i_4_n_0 ),
         .I2(\x_data_reg_reg[57]_318 [15]),
         .I3(\next_x_data_reg_reg[57][15]_i_5_n_0 ),
-        .I4(\x_data_reg_reg[0][15]_0 [15]),
+        .I4(output_port[15]),
         .I5(\next_x_data_reg_reg[57][15]_i_6_n_0 ),
         .O(\next_x_data_reg_reg[57][15]_i_1_n_0 ));
   LUT6 #(
@@ -80109,10 +80069,10 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     \next_x_data_reg_reg[57][15]_i_2 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
         .I1(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
-        .I2(uart_wvalid_INST_0_i_2_n_0),
+        .I2(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I3(x_num_q[3]),
         .I4(x_num_q[0]),
-        .I5(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
+        .I5(\next_x_data_reg_reg[57][15]_i_9_n_0 ),
         .O(\next_x_data_reg_reg[57][15]_i_2_n_0 ));
   LUT3 #(
     .INIT(8'h80)) 
@@ -80121,7 +80081,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(x_num_q3),
         .I2(output_valid),
         .O(\next_x_data_reg_reg[57][15]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair167" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1" *) 
   LUT5 #(
     .INIT(32'h0000FFF7)) 
     \next_x_data_reg_reg[57][15]_i_4 
@@ -80141,7 +80101,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I4(x_num_q[5]),
         .I5(x_num_q[4]),
         .O(\next_x_data_reg_reg[57][15]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair167" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1" *) 
   LUT5 #(
     .INIT(32'h00000008)) 
     \next_x_data_reg_reg[57][15]_i_6 
@@ -80152,24 +80112,30 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
         .O(\next_x_data_reg_reg[57][15]_i_6_n_0 ));
   LUT6 #(
-    .INIT(64'h0000100000000000)) 
+    .INIT(64'h0200000000000000)) 
     \next_x_data_reg_reg[57][15]_i_7 
-       (.I0(uart_bresp[0]),
+       (.I0(uart_bvalid),
         .I1(uart_bresp[1]),
-        .I2(Tx_concat),
-        .I3(uart_bvalid),
-        .I4(uart_wvalid_INST_0_i_4_n_0),
-        .I5(state[0]),
+        .I2(uart_bresp[0]),
+        .I3(Tx_concat),
+        .I4(state[2]),
+        .I5(Tx_concat_i_2_n_0),
         .O(\next_x_data_reg_reg[57][15]_i_7_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair180" *) 
+  LUT2 #(
+    .INIT(4'hE)) 
+    \next_x_data_reg_reg[57][15]_i_8 
+       (.I0(x_num_q[6]),
+        .I1(x_num_q[7]),
+        .O(\next_x_data_reg_reg[57][15]_i_8_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair13" *) 
   LUT4 #(
     .INIT(16'h4000)) 
-    \next_x_data_reg_reg[57][15]_i_8 
+    \next_x_data_reg_reg[57][15]_i_9 
        (.I0(x_num_q[2]),
         .I1(x_num_q[1]),
         .I2(x_num_q[4]),
         .I3(x_num_q[5]),
-        .O(\next_x_data_reg_reg[57][15]_i_8_n_0 ));
+        .O(\next_x_data_reg_reg[57][15]_i_9_n_0 ));
   (* XILINX_LEGACY_PRIM = "LD" *) 
   (* XILINX_TRANSFORM_PINMAP = "VCC:GE GND:CLR" *) 
   LDCE #(
@@ -80187,7 +80153,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(\next_x_data_reg_reg[57][15]_i_4_n_0 ),
         .I2(\x_data_reg_reg[57]_318 [1]),
         .I3(\next_x_data_reg_reg[57][15]_i_5_n_0 ),
-        .I4(\x_data_reg_reg[0][15]_0 [1]),
+        .I4(output_port[1]),
         .I5(\next_x_data_reg_reg[57][15]_i_6_n_0 ),
         .O(\next_x_data_reg_reg[57][1]_i_1_n_0 ));
   (* XILINX_LEGACY_PRIM = "LD" *) 
@@ -80207,7 +80173,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(\next_x_data_reg_reg[57][15]_i_4_n_0 ),
         .I2(\x_data_reg_reg[57]_318 [2]),
         .I3(\next_x_data_reg_reg[57][15]_i_5_n_0 ),
-        .I4(\x_data_reg_reg[0][15]_0 [2]),
+        .I4(output_port[2]),
         .I5(\next_x_data_reg_reg[57][15]_i_6_n_0 ),
         .O(\next_x_data_reg_reg[57][2]_i_1_n_0 ));
   (* XILINX_LEGACY_PRIM = "LD" *) 
@@ -80227,7 +80193,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(\next_x_data_reg_reg[57][15]_i_4_n_0 ),
         .I2(\x_data_reg_reg[57]_318 [3]),
         .I3(\next_x_data_reg_reg[57][15]_i_5_n_0 ),
-        .I4(\x_data_reg_reg[0][15]_0 [3]),
+        .I4(output_port[3]),
         .I5(\next_x_data_reg_reg[57][15]_i_6_n_0 ),
         .O(\next_x_data_reg_reg[57][3]_i_1_n_0 ));
   (* XILINX_LEGACY_PRIM = "LD" *) 
@@ -80247,7 +80213,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(\next_x_data_reg_reg[57][15]_i_4_n_0 ),
         .I2(\x_data_reg_reg[57]_318 [4]),
         .I3(\next_x_data_reg_reg[57][15]_i_5_n_0 ),
-        .I4(\x_data_reg_reg[0][15]_0 [4]),
+        .I4(output_port[4]),
         .I5(\next_x_data_reg_reg[57][15]_i_6_n_0 ),
         .O(\next_x_data_reg_reg[57][4]_i_1_n_0 ));
   (* XILINX_LEGACY_PRIM = "LD" *) 
@@ -80267,7 +80233,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(\next_x_data_reg_reg[57][15]_i_4_n_0 ),
         .I2(\x_data_reg_reg[57]_318 [5]),
         .I3(\next_x_data_reg_reg[57][15]_i_5_n_0 ),
-        .I4(\x_data_reg_reg[0][15]_0 [5]),
+        .I4(output_port[5]),
         .I5(\next_x_data_reg_reg[57][15]_i_6_n_0 ),
         .O(\next_x_data_reg_reg[57][5]_i_1_n_0 ));
   (* XILINX_LEGACY_PRIM = "LD" *) 
@@ -80287,7 +80253,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(\next_x_data_reg_reg[57][15]_i_4_n_0 ),
         .I2(\x_data_reg_reg[57]_318 [6]),
         .I3(\next_x_data_reg_reg[57][15]_i_5_n_0 ),
-        .I4(\x_data_reg_reg[0][15]_0 [6]),
+        .I4(output_port[6]),
         .I5(\next_x_data_reg_reg[57][15]_i_6_n_0 ),
         .O(\next_x_data_reg_reg[57][6]_i_1_n_0 ));
   (* XILINX_LEGACY_PRIM = "LD" *) 
@@ -80307,7 +80273,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(\next_x_data_reg_reg[57][15]_i_4_n_0 ),
         .I2(\x_data_reg_reg[57]_318 [7]),
         .I3(\next_x_data_reg_reg[57][15]_i_5_n_0 ),
-        .I4(\x_data_reg_reg[0][15]_0 [7]),
+        .I4(output_port[7]),
         .I5(\next_x_data_reg_reg[57][15]_i_6_n_0 ),
         .O(\next_x_data_reg_reg[57][7]_i_1_n_0 ));
   (* XILINX_LEGACY_PRIM = "LD" *) 
@@ -80327,7 +80293,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(\next_x_data_reg_reg[57][15]_i_4_n_0 ),
         .I2(\x_data_reg_reg[57]_318 [8]),
         .I3(\next_x_data_reg_reg[57][15]_i_5_n_0 ),
-        .I4(\x_data_reg_reg[0][15]_0 [8]),
+        .I4(output_port[8]),
         .I5(\next_x_data_reg_reg[57][15]_i_6_n_0 ),
         .O(\next_x_data_reg_reg[57][8]_i_1_n_0 ));
   (* XILINX_LEGACY_PRIM = "LD" *) 
@@ -80347,323 +80313,115 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(\next_x_data_reg_reg[57][15]_i_4_n_0 ),
         .I2(\x_data_reg_reg[57]_318 [9]),
         .I3(\next_x_data_reg_reg[57][15]_i_5_n_0 ),
-        .I4(\x_data_reg_reg[0][15]_0 [9]),
+        .I4(output_port[9]),
         .I5(\next_x_data_reg_reg[57][15]_i_6_n_0 ),
         .O(\next_x_data_reg_reg[57][9]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair181" *) 
-  LUT2 #(
-    .INIT(4'h2)) 
-    \num_of_read[0]_i_1 
-       (.I0(\num_of_read[15]_i_4_n_0 ),
-        .I1(num_of_read[0]),
-        .O(\num_of_read[0]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair225" *) 
-  LUT2 #(
-    .INIT(4'h8)) 
-    \num_of_read[10]_i_1 
-       (.I0(\num_of_read_reg[12]_i_2_n_6 ),
-        .I1(\num_of_read[15]_i_4_n_0 ),
-        .O(\num_of_read[10]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair226" *) 
-  LUT2 #(
-    .INIT(4'h8)) 
-    \num_of_read[11]_i_1 
-       (.I0(\num_of_read_reg[12]_i_2_n_5 ),
-        .I1(\num_of_read[15]_i_4_n_0 ),
-        .O(\num_of_read[11]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair226" *) 
-  LUT2 #(
-    .INIT(4'h8)) 
-    \num_of_read[12]_i_1 
-       (.I0(\num_of_read_reg[12]_i_2_n_4 ),
-        .I1(\num_of_read[15]_i_4_n_0 ),
-        .O(\num_of_read[12]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair227" *) 
-  LUT2 #(
-    .INIT(4'h8)) 
-    \num_of_read[13]_i_1 
-       (.I0(\num_of_read_reg[15]_i_3_n_7 ),
-        .I1(\num_of_read[15]_i_4_n_0 ),
-        .O(\num_of_read[13]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair227" *) 
-  LUT2 #(
-    .INIT(4'h8)) 
-    \num_of_read[14]_i_1 
-       (.I0(\num_of_read_reg[15]_i_3_n_6 ),
-        .I1(\num_of_read[15]_i_4_n_0 ),
-        .O(\num_of_read[14]_i_1_n_0 ));
+  (* XILINX_LEGACY_PRIM = "LD" *) 
+  (* XILINX_TRANSFORM_PINMAP = "VCC:GE GND:CLR" *) 
+  LDCE #(
+    .INIT(1'b0)) 
+    r_arvalid_reg
+       (.CLR(1'b0),
+        .D(r_arvalid),
+        .G(\FSM_sequential_state_reg[0]_0 ),
+        .GE(1'b1),
+        .Q(uart_arvalid));
+  (* SOFT_HLUTNM = "soft_lutpair15" *) 
+  LUT4 #(
+    .INIT(16'h4404)) 
+    r_arvalid_reg_i_1
+       (.I0(state[3]),
+        .I1(state[0]),
+        .I2(state[1]),
+        .I3(state[2]),
+        .O(r_arvalid));
+  (* XILINX_LEGACY_PRIM = "LD" *) 
+  (* XILINX_TRANSFORM_PINMAP = "VCC:GE GND:CLR" *) 
+  LDCE #(
+    .INIT(1'b0)) 
+    r_bready_reg
+       (.CLR(1'b0),
+        .D(r_bready),
+        .G(\FSM_sequential_state_reg[0]_0 ),
+        .GE(1'b1),
+        .Q(uart_awvalid));
+  (* SOFT_HLUTNM = "soft_lutpair12" *) 
+  LUT4 #(
+    .INIT(16'h0042)) 
+    r_bready_reg_i_1__0
+       (.I0(state[2]),
+        .I1(state[1]),
+        .I2(state[0]),
+        .I3(state[3]),
+        .O(r_bready));
+  (* XILINX_LEGACY_PRIM = "LD" *) 
+  (* XILINX_TRANSFORM_PINMAP = "VCC:GE GND:CLR" *) 
+  LDCE #(
+    .INIT(1'b0)) 
+    r_rready_reg
+       (.CLR(1'b0),
+        .D(r_rready),
+        .G(\FSM_sequential_state_reg[0]_0 ),
+        .GE(1'b1),
+        .Q(uart_rready));
+  (* SOFT_HLUTNM = "soft_lutpair12" *) 
+  LUT4 #(
+    .INIT(16'h010C)) 
+    r_rready_reg_i_1__0
+       (.I0(state[2]),
+        .I1(state[1]),
+        .I2(state[0]),
+        .I3(state[3]),
+        .O(r_rready));
+  (* XILINX_LEGACY_PRIM = "LD" *) 
+  (* XILINX_TRANSFORM_PINMAP = "VCC:GE GND:CLR" *) 
+  LDCE #(
+    .INIT(1'b0)) 
+    r_wvalid_reg
+       (.CLR(1'b0),
+        .D(r_wvalid),
+        .G(\FSM_sequential_state_reg[0]_0 ),
+        .GE(1'b1),
+        .Q(uart_wvalid));
+  (* SOFT_HLUTNM = "soft_lutpair0" *) 
   LUT5 #(
-    .INIT(32'h04000000)) 
-    \num_of_read[15]_i_1 
-       (.I0(\FSM_sequential_state[1]_i_3__0_n_0 ),
-        .I1(concat),
-        .I2(state[2]),
-        .I3(state[1]),
-        .I4(uart_rvalid),
-        .O(next_w_mem_data_valid));
-  LUT2 #(
-    .INIT(4'h8)) 
-    \num_of_read[15]_i_2 
-       (.I0(\num_of_read_reg[15]_i_3_n_5 ),
-        .I1(\num_of_read[15]_i_4_n_0 ),
-        .O(\num_of_read[15]_i_2_n_0 ));
+    .INIT(32'h01400000)) 
+    r_wvalid_reg_i_1
+       (.I0(state[3]),
+        .I1(state[0]),
+        .I2(state[1]),
+        .I3(state[2]),
+        .I4(r_wvalid_reg_i_2_n_0),
+        .O(r_wvalid));
   LUT6 #(
     .INIT(64'hFFFFFFFFFFFFFFFE)) 
-    \num_of_read[15]_i_4 
-       (.I0(\num_of_read[15]_i_5_n_0 ),
-        .I1(num_of_read[15]),
-        .I2(num_of_read[13]),
-        .I3(num_of_read[12]),
-        .I4(num_of_read[3]),
-        .I5(\num_of_read[15]_i_6_n_0 ),
-        .O(\num_of_read[15]_i_4_n_0 ));
+    r_wvalid_reg_i_2
+       (.I0(\x_data_reg[56][15]_i_4_n_0 ),
+        .I1(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
+        .I2(x_num_q[5]),
+        .I3(x_num_q[4]),
+        .I4(x_num_q[0]),
+        .I5(x_num_q[3]),
+        .O(r_wvalid_reg_i_2_n_0));
+  (* SOFT_HLUTNM = "soft_lutpair16" *) 
   LUT4 #(
-    .INIT(16'hFFFE)) 
-    \num_of_read[15]_i_5 
-       (.I0(num_of_read[11]),
-        .I1(num_of_read[5]),
-        .I2(num_of_read[10]),
-        .I3(num_of_read[9]),
-        .O(\num_of_read[15]_i_5_n_0 ));
-  LUT5 #(
-    .INIT(32'hFFFFFFF7)) 
-    \num_of_read[15]_i_6 
-       (.I0(num_of_read[6]),
-        .I1(num_of_read[4]),
-        .I2(num_of_read[14]),
-        .I3(num_of_read[8]),
-        .I4(\num_of_read[15]_i_7_n_0 ),
-        .O(\num_of_read[15]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair181" *) 
+    .INIT(16'h01FF)) 
+    \uart_araddr[21]_INST_0 
+       (.I0(state[0]),
+        .I1(state[2]),
+        .I2(state[1]),
+        .I3(state[3]),
+        .O(\FSM_sequential_state_reg[0]_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair0" *) 
   LUT4 #(
-    .INIT(16'h7FFF)) 
-    \num_of_read[15]_i_7 
-       (.I0(num_of_read[7]),
-        .I1(num_of_read[0]),
-        .I2(num_of_read[2]),
-        .I3(num_of_read[1]),
-        .O(\num_of_read[15]_i_7_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair221" *) 
-  LUT2 #(
-    .INIT(4'h8)) 
-    \num_of_read[1]_i_1 
-       (.I0(\num_of_read_reg[4]_i_2_n_7 ),
-        .I1(\num_of_read[15]_i_4_n_0 ),
-        .O(\num_of_read[1]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair221" *) 
-  LUT2 #(
-    .INIT(4'h8)) 
-    \num_of_read[2]_i_1 
-       (.I0(\num_of_read_reg[4]_i_2_n_6 ),
-        .I1(\num_of_read[15]_i_4_n_0 ),
-        .O(\num_of_read[2]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair222" *) 
-  LUT2 #(
-    .INIT(4'h8)) 
-    \num_of_read[3]_i_1 
-       (.I0(\num_of_read_reg[4]_i_2_n_5 ),
-        .I1(\num_of_read[15]_i_4_n_0 ),
-        .O(\num_of_read[3]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair222" *) 
-  LUT2 #(
-    .INIT(4'h8)) 
-    \num_of_read[4]_i_1 
-       (.I0(\num_of_read_reg[4]_i_2_n_4 ),
-        .I1(\num_of_read[15]_i_4_n_0 ),
-        .O(\num_of_read[4]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair223" *) 
-  LUT2 #(
-    .INIT(4'h8)) 
-    \num_of_read[5]_i_1 
-       (.I0(\num_of_read_reg[8]_i_2_n_7 ),
-        .I1(\num_of_read[15]_i_4_n_0 ),
-        .O(\num_of_read[5]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair223" *) 
-  LUT2 #(
-    .INIT(4'h8)) 
-    \num_of_read[6]_i_1 
-       (.I0(\num_of_read_reg[8]_i_2_n_6 ),
-        .I1(\num_of_read[15]_i_4_n_0 ),
-        .O(\num_of_read[6]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair224" *) 
-  LUT2 #(
-    .INIT(4'h8)) 
-    \num_of_read[7]_i_1 
-       (.I0(\num_of_read_reg[8]_i_2_n_5 ),
-        .I1(\num_of_read[15]_i_4_n_0 ),
-        .O(\num_of_read[7]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair224" *) 
-  LUT2 #(
-    .INIT(4'h8)) 
-    \num_of_read[8]_i_1 
-       (.I0(\num_of_read_reg[8]_i_2_n_4 ),
-        .I1(\num_of_read[15]_i_4_n_0 ),
-        .O(\num_of_read[8]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair225" *) 
-  LUT2 #(
-    .INIT(4'h8)) 
-    \num_of_read[9]_i_1 
-       (.I0(\num_of_read_reg[12]_i_2_n_7 ),
-        .I1(\num_of_read[15]_i_4_n_0 ),
-        .O(\num_of_read[9]_i_1_n_0 ));
-  FDRE \num_of_read_reg[0] 
-       (.C(clk),
-        .CE(next_w_mem_data_valid),
-        .D(\num_of_read[0]_i_1_n_0 ),
-        .Q(num_of_read[0]),
-        .R(reset));
-  FDRE \num_of_read_reg[10] 
-       (.C(clk),
-        .CE(next_w_mem_data_valid),
-        .D(\num_of_read[10]_i_1_n_0 ),
-        .Q(num_of_read[10]),
-        .R(reset));
-  FDRE \num_of_read_reg[11] 
-       (.C(clk),
-        .CE(next_w_mem_data_valid),
-        .D(\num_of_read[11]_i_1_n_0 ),
-        .Q(num_of_read[11]),
-        .R(reset));
-  FDRE \num_of_read_reg[12] 
-       (.C(clk),
-        .CE(next_w_mem_data_valid),
-        .D(\num_of_read[12]_i_1_n_0 ),
-        .Q(num_of_read[12]),
-        .R(reset));
-  (* ADDER_THRESHOLD = "35" *) 
-  CARRY4 \num_of_read_reg[12]_i_2 
-       (.CI(\num_of_read_reg[8]_i_2_n_0 ),
-        .CO({\num_of_read_reg[12]_i_2_n_0 ,\num_of_read_reg[12]_i_2_n_1 ,\num_of_read_reg[12]_i_2_n_2 ,\num_of_read_reg[12]_i_2_n_3 }),
-        .CYINIT(1'b0),
-        .DI({1'b0,1'b0,1'b0,1'b0}),
-        .O({\num_of_read_reg[12]_i_2_n_4 ,\num_of_read_reg[12]_i_2_n_5 ,\num_of_read_reg[12]_i_2_n_6 ,\num_of_read_reg[12]_i_2_n_7 }),
-        .S(num_of_read[12:9]));
-  FDRE \num_of_read_reg[13] 
-       (.C(clk),
-        .CE(next_w_mem_data_valid),
-        .D(\num_of_read[13]_i_1_n_0 ),
-        .Q(num_of_read[13]),
-        .R(reset));
-  FDRE \num_of_read_reg[14] 
-       (.C(clk),
-        .CE(next_w_mem_data_valid),
-        .D(\num_of_read[14]_i_1_n_0 ),
-        .Q(num_of_read[14]),
-        .R(reset));
-  FDRE \num_of_read_reg[15] 
-       (.C(clk),
-        .CE(next_w_mem_data_valid),
-        .D(\num_of_read[15]_i_2_n_0 ),
-        .Q(num_of_read[15]),
-        .R(reset));
-  (* ADDER_THRESHOLD = "35" *) 
-  CARRY4 \num_of_read_reg[15]_i_3 
-       (.CI(\num_of_read_reg[12]_i_2_n_0 ),
-        .CO({\NLW_num_of_read_reg[15]_i_3_CO_UNCONNECTED [3:2],\num_of_read_reg[15]_i_3_n_2 ,\num_of_read_reg[15]_i_3_n_3 }),
-        .CYINIT(1'b0),
-        .DI({1'b0,1'b0,1'b0,1'b0}),
-        .O({\NLW_num_of_read_reg[15]_i_3_O_UNCONNECTED [3],\num_of_read_reg[15]_i_3_n_5 ,\num_of_read_reg[15]_i_3_n_6 ,\num_of_read_reg[15]_i_3_n_7 }),
-        .S({1'b0,num_of_read[15:13]}));
-  FDRE \num_of_read_reg[1] 
-       (.C(clk),
-        .CE(next_w_mem_data_valid),
-        .D(\num_of_read[1]_i_1_n_0 ),
-        .Q(num_of_read[1]),
-        .R(reset));
-  FDRE \num_of_read_reg[2] 
-       (.C(clk),
-        .CE(next_w_mem_data_valid),
-        .D(\num_of_read[2]_i_1_n_0 ),
-        .Q(num_of_read[2]),
-        .R(reset));
-  FDRE \num_of_read_reg[3] 
-       (.C(clk),
-        .CE(next_w_mem_data_valid),
-        .D(\num_of_read[3]_i_1_n_0 ),
-        .Q(num_of_read[3]),
-        .R(reset));
-  FDRE \num_of_read_reg[4] 
-       (.C(clk),
-        .CE(next_w_mem_data_valid),
-        .D(\num_of_read[4]_i_1_n_0 ),
-        .Q(num_of_read[4]),
-        .R(reset));
-  (* ADDER_THRESHOLD = "35" *) 
-  CARRY4 \num_of_read_reg[4]_i_2 
-       (.CI(1'b0),
-        .CO({\num_of_read_reg[4]_i_2_n_0 ,\num_of_read_reg[4]_i_2_n_1 ,\num_of_read_reg[4]_i_2_n_2 ,\num_of_read_reg[4]_i_2_n_3 }),
-        .CYINIT(num_of_read[0]),
-        .DI({1'b0,1'b0,1'b0,1'b0}),
-        .O({\num_of_read_reg[4]_i_2_n_4 ,\num_of_read_reg[4]_i_2_n_5 ,\num_of_read_reg[4]_i_2_n_6 ,\num_of_read_reg[4]_i_2_n_7 }),
-        .S(num_of_read[4:1]));
-  FDRE \num_of_read_reg[5] 
-       (.C(clk),
-        .CE(next_w_mem_data_valid),
-        .D(\num_of_read[5]_i_1_n_0 ),
-        .Q(num_of_read[5]),
-        .R(reset));
-  FDRE \num_of_read_reg[6] 
-       (.C(clk),
-        .CE(next_w_mem_data_valid),
-        .D(\num_of_read[6]_i_1_n_0 ),
-        .Q(num_of_read[6]),
-        .R(reset));
-  FDRE \num_of_read_reg[7] 
-       (.C(clk),
-        .CE(next_w_mem_data_valid),
-        .D(\num_of_read[7]_i_1_n_0 ),
-        .Q(num_of_read[7]),
-        .R(reset));
-  FDRE \num_of_read_reg[8] 
-       (.C(clk),
-        .CE(next_w_mem_data_valid),
-        .D(\num_of_read[8]_i_1_n_0 ),
-        .Q(num_of_read[8]),
-        .R(reset));
-  (* ADDER_THRESHOLD = "35" *) 
-  CARRY4 \num_of_read_reg[8]_i_2 
-       (.CI(\num_of_read_reg[4]_i_2_n_0 ),
-        .CO({\num_of_read_reg[8]_i_2_n_0 ,\num_of_read_reg[8]_i_2_n_1 ,\num_of_read_reg[8]_i_2_n_2 ,\num_of_read_reg[8]_i_2_n_3 }),
-        .CYINIT(1'b0),
-        .DI({1'b0,1'b0,1'b0,1'b0}),
-        .O({\num_of_read_reg[8]_i_2_n_4 ,\num_of_read_reg[8]_i_2_n_5 ,\num_of_read_reg[8]_i_2_n_6 ,\num_of_read_reg[8]_i_2_n_7 }),
-        .S(num_of_read[8:5]));
-  FDRE \num_of_read_reg[9] 
-       (.C(clk),
-        .CE(next_w_mem_data_valid),
-        .D(\num_of_read[9]_i_1_n_0 ),
-        .Q(num_of_read[9]),
-        .R(reset));
-  LUT2 #(
-    .INIT(4'hB)) 
+    .INIT(16'h070F)) 
     \uart_araddr[3]_INST_0 
        (.I0(state[2]),
         .I1(state[1]),
+        .I2(state[3]),
+        .I3(state[0]),
         .O(uart_araddr));
-  (* SOFT_HLUTNM = "soft_lutpair179" *) 
-  LUT3 #(
-    .INIT(8'h0D)) 
-    uart_arvalid_INST_0
-       (.I0(state[2]),
-        .I1(state[1]),
-        .I2(state[0]),
-        .O(uart_arvalid));
-  (* SOFT_HLUTNM = "soft_lutpair214" *) 
-  LUT2 #(
-    .INIT(4'h2)) 
-    uart_bready_INST_0
-       (.I0(state[2]),
-        .I1(state[1]),
-        .O(uart_awvalid));
-  (* SOFT_HLUTNM = "soft_lutpair214" *) 
-  LUT3 #(
-    .INIT(8'hD0)) 
-    uart_rready_INST_0
-       (.I0(state[2]),
-        .I1(state[1]),
-        .I2(state[0]),
-        .O(uart_rready));
-  (* SOFT_HLUTNM = "soft_lutpair219" *) 
+  (* SOFT_HLUTNM = "soft_lutpair52" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \uart_wdata[0]_INST_0 
@@ -80671,7 +80429,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(Tx_concat),
         .I2(\x_data_reg_reg[0]_375 [0]),
         .O(uart_wdata[0]));
-  (* SOFT_HLUTNM = "soft_lutpair219" *) 
+  (* SOFT_HLUTNM = "soft_lutpair52" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \uart_wdata[1]_INST_0 
@@ -80679,7 +80437,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(Tx_concat),
         .I2(\x_data_reg_reg[0]_375 [1]),
         .O(uart_wdata[1]));
-  (* SOFT_HLUTNM = "soft_lutpair218" *) 
+  (* SOFT_HLUTNM = "soft_lutpair51" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \uart_wdata[2]_INST_0 
@@ -80687,7 +80445,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(Tx_concat),
         .I2(\x_data_reg_reg[0]_375 [2]),
         .O(uart_wdata[2]));
-  (* SOFT_HLUTNM = "soft_lutpair218" *) 
+  (* SOFT_HLUTNM = "soft_lutpair51" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \uart_wdata[3]_INST_0 
@@ -80695,7 +80453,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(Tx_concat),
         .I2(\x_data_reg_reg[0]_375 [3]),
         .O(uart_wdata[3]));
-  (* SOFT_HLUTNM = "soft_lutpair217" *) 
+  (* SOFT_HLUTNM = "soft_lutpair50" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \uart_wdata[4]_INST_0 
@@ -80703,7 +80461,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(Tx_concat),
         .I2(\x_data_reg_reg[0]_375 [4]),
         .O(uart_wdata[4]));
-  (* SOFT_HLUTNM = "soft_lutpair217" *) 
+  (* SOFT_HLUTNM = "soft_lutpair50" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \uart_wdata[5]_INST_0 
@@ -80711,7 +80469,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(Tx_concat),
         .I2(\x_data_reg_reg[0]_375 [5]),
         .O(uart_wdata[5]));
-  (* SOFT_HLUTNM = "soft_lutpair216" *) 
+  (* SOFT_HLUTNM = "soft_lutpair49" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \uart_wdata[6]_INST_0 
@@ -80719,7 +80477,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(Tx_concat),
         .I2(\x_data_reg_reg[0]_375 [6]),
         .O(uart_wdata[6]));
-  (* SOFT_HLUTNM = "soft_lutpair216" *) 
+  (* SOFT_HLUTNM = "soft_lutpair49" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \uart_wdata[7]_INST_0 
@@ -80727,80 +80485,36 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(Tx_concat),
         .I2(\x_data_reg_reg[0]_375 [7]),
         .O(uart_wdata[7]));
-  LUT6 #(
-    .INIT(64'h00000000FFFFFFFE)) 
-    uart_wvalid_INST_0
-       (.I0(uart_wvalid_INST_0_i_1_n_0),
-        .I1(x_num_q[4]),
-        .I2(x_num_q[5]),
-        .I3(uart_wvalid_INST_0_i_2_n_0),
-        .I4(uart_wvalid_INST_0_i_3_n_0),
-        .I5(uart_wvalid_INST_0_i_4_n_0),
-        .O(uart_wvalid));
-  (* SOFT_HLUTNM = "soft_lutpair177" *) 
-  LUT2 #(
-    .INIT(4'hE)) 
-    uart_wvalid_INST_0_i_1
-       (.I0(x_num_q[0]),
-        .I1(x_num_q[3]),
-        .O(uart_wvalid_INST_0_i_1_n_0));
-  LUT2 #(
-    .INIT(4'hE)) 
-    uart_wvalid_INST_0_i_2
-       (.I0(x_num_q[6]),
-        .I1(x_num_q[7]),
-        .O(uart_wvalid_INST_0_i_2_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair180" *) 
-  LUT2 #(
-    .INIT(4'hE)) 
-    uart_wvalid_INST_0_i_3
-       (.I0(x_num_q[1]),
-        .I1(x_num_q[2]),
-        .O(uart_wvalid_INST_0_i_3_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair215" *) 
-  LUT2 #(
-    .INIT(4'hB)) 
-    uart_wvalid_INST_0_i_4
-       (.I0(state[1]),
-        .I1(state[2]),
-        .O(uart_wvalid_INST_0_i_4_n_0));
-  LUT6 #(
-    .INIT(64'h0000000001000000)) 
-    \w_mem_data[15]_i_1 
-       (.I0(reset),
-        .I1(\FSM_sequential_state[1]_i_3__0_n_0 ),
-        .I2(state[2]),
-        .I3(state[1]),
-        .I4(uart_rvalid),
-        .I5(concat),
-        .O(\w_mem_data[15]_i_1_n_0 ));
-  LUT5 #(
-    .INIT(32'h01000000)) 
-    \w_mem_data[15]_i_2 
-       (.I0(reset),
-        .I1(\FSM_sequential_state[1]_i_3__0_n_0 ),
-        .I2(state[2]),
-        .I3(state[1]),
-        .I4(uart_rvalid),
-        .O(\w_mem_data[15]_i_2_n_0 ));
-  LUT6 #(
-    .INIT(64'h0000010000000000)) 
-    \w_mem_data[7]_i_1 
-       (.I0(uart_rresp[0]),
-        .I1(uart_rresp[1]),
-        .I2(reset),
-        .I3(state[0]),
-        .I4(concat),
-        .I5(\w_mem_data[7]_i_2_n_0 ),
-        .O(\w_mem_data[7]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair215" *) 
   LUT3 #(
-    .INIT(8'h08)) 
+    .INIT(8'h02)) 
+    \w_mem_data[15]_i_1 
+       (.I0(next_concat),
+        .I1(reset),
+        .I2(concat),
+        .O(\w_mem_data[15]_i_1_n_0 ));
+  LUT2 #(
+    .INIT(4'h2)) 
+    \w_mem_data[15]_i_2 
+       (.I0(next_concat),
+        .I1(reset),
+        .O(\w_mem_data[15]_i_2_n_0 ));
+  LUT3 #(
+    .INIT(8'h10)) 
+    \w_mem_data[7]_i_1 
+       (.I0(reset),
+        .I1(concat),
+        .I2(next_concat),
+        .O(\w_mem_data[7]_i_1_n_0 ));
+  LUT6 #(
+    .INIT(64'h0000000000000040)) 
     \w_mem_data[7]_i_2 
-       (.I0(uart_rvalid),
-        .I1(state[1]),
-        .I2(state[2]),
-        .O(\w_mem_data[7]_i_2_n_0 ));
+       (.I0(\FSM_sequential_state[0]_i_3_n_0 ),
+        .I1(state[3]),
+        .I2(uart_rvalid),
+        .I3(state[1]),
+        .I4(state[2]),
+        .I5(state[0]),
+        .O(next_concat));
   FDRE \w_mem_data_reg[0] 
        (.C(clk),
         .CE(\w_mem_data[7]_i_1_n_0 ),
@@ -80897,17 +80611,24 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .D(uart_rdata[1]),
         .Q(w_mem_data[9]),
         .R(\w_mem_data[15]_i_1_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair54" *) 
+  LUT2 #(
+    .INIT(4'h8)) 
+    w_mem_data_valid_i_1
+       (.I0(next_concat),
+        .I1(concat),
+        .O(w_mem_data_valid_i_1_n_0));
   FDRE w_mem_data_valid_reg
        (.C(clk),
         .CE(1'b1),
-        .D(next_w_mem_data_valid),
+        .D(w_mem_data_valid_i_1_n_0),
         .Q(w_mem_data_valid),
         .R(reset));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[0][0]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[1]_374 [0]),
         .I3(\x_data_reg[0][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -80917,7 +80638,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[0][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[1]_374 [10]),
         .I3(\x_data_reg[0][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -80927,7 +80648,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[0][11]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[1]_374 [11]),
         .I3(\x_data_reg[0][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -80937,7 +80658,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[0][12]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[1]_374 [12]),
         .I3(\x_data_reg[0][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -80947,7 +80668,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[0][13]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[1]_374 [13]),
         .I3(\x_data_reg[0][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -80957,33 +80678,33 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[0][14]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[1]_374 [14]),
         .I3(\x_data_reg[0][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[0]_110 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00000004)) 
     \x_data_reg[0][15]_i_1 
        (.I0(x_num_q[3]),
-        .I1(\x_data_reg[56][15]_i_4_n_0 ),
+        .I1(\x_data_reg[56][15]_i_5_n_0 ),
         .I2(x_num_q[0]),
         .I3(\x_data_reg[14][15]_i_3_n_0 ),
-        .I4(uart_wvalid_INST_0_i_3_n_0),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I4(\x_data_reg[56][15]_i_4_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[0][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[0][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[1]_374 [15]),
         .I3(\x_data_reg[0][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[0]_110 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair170" *) 
+  (* SOFT_HLUTNM = "soft_lutpair4" *) 
   LUT5 #(
     .INIT(32'h00000004)) 
     \x_data_reg[0][15]_i_3 
@@ -80997,7 +80718,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[0][1]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[1]_374 [1]),
         .I3(\x_data_reg[0][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -81007,7 +80728,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[0][2]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[1]_374 [2]),
         .I3(\x_data_reg[0][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -81017,7 +80738,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[0][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[1]_374 [3]),
         .I3(\x_data_reg[0][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -81027,7 +80748,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[0][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[1]_374 [4]),
         .I3(\x_data_reg[0][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -81037,7 +80758,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[0][5]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[1]_374 [5]),
         .I3(\x_data_reg[0][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -81047,27 +80768,27 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[0][6]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[1]_374 [6]),
         .I3(\x_data_reg[0][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[0]_110 [6]));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[0][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[1]_374 [7]),
         .I3(\x_data_reg[0][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[0]_110 [7]));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[0][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[1]_374 [8]),
         .I3(\x_data_reg[0][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -81077,7 +80798,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[0][9]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[1]_374 [9]),
         .I3(\x_data_reg[0][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -81087,7 +80808,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[10][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[11]_364 [0]),
         .I3(\x_data_reg[10][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -81097,7 +80818,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[10][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[11]_364 [10]),
         .I3(\x_data_reg[10][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -81107,7 +80828,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[10][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[11]_364 [11]),
         .I3(\x_data_reg[10][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -81117,7 +80838,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[10][12]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[11]_364 [12]),
         .I3(\x_data_reg[10][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -81127,7 +80848,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[10][13]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[11]_364 [13]),
         .I3(\x_data_reg[10][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -81137,11 +80858,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[10][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[11]_364 [14]),
         .I3(\x_data_reg[10][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[10]_120 [14]));
   LUT5 #(
     .INIT(32'hFFFF0020)) 
@@ -81150,19 +80871,19 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(x_num_q[2]),
         .I2(x_num_q[1]),
         .I3(\x_data_reg[14][15]_i_3_n_0 ),
-        .I4(\x_data_reg[56][15]_i_5_n_0 ),
+        .I4(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[10][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[10][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[11]_364 [15]),
         .I3(\x_data_reg[10][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[10]_120 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair171" *) 
+  (* SOFT_HLUTNM = "soft_lutpair5" *) 
   LUT5 #(
     .INIT(32'h00400000)) 
     \x_data_reg[10][15]_i_3 
@@ -81176,7 +80897,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[10][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[11]_364 [1]),
         .I3(\x_data_reg[10][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -81186,7 +80907,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[10][2]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[11]_364 [2]),
         .I3(\x_data_reg[10][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -81196,7 +80917,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[10][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[11]_364 [3]),
         .I3(\x_data_reg[10][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -81206,7 +80927,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[10][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[11]_364 [4]),
         .I3(\x_data_reg[10][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -81216,7 +80937,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[10][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[11]_364 [5]),
         .I3(\x_data_reg[10][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -81226,7 +80947,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[10][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[11]_364 [6]),
         .I3(\x_data_reg[10][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -81236,7 +80957,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[10][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[11]_364 [7]),
         .I3(\x_data_reg[10][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -81246,7 +80967,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[10][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[11]_364 [8]),
         .I3(\x_data_reg[10][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -81256,7 +80977,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[10][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[11]_364 [9]),
         .I3(\x_data_reg[10][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -81266,7 +80987,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[11][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[12]_363 [0]),
         .I3(\x_data_reg[11][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -81276,7 +80997,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[11][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[12]_363 [10]),
         .I3(\x_data_reg[11][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -81286,7 +81007,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[11][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[12]_363 [11]),
         .I3(\x_data_reg[11][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -81296,7 +81017,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[11][12]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[12]_363 [12]),
         .I3(\x_data_reg[11][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -81306,7 +81027,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[11][13]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[12]_363 [13]),
         .I3(\x_data_reg[11][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -81316,11 +81037,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[11][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[12]_363 [14]),
         .I3(\x_data_reg[11][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[11]_121 [14]));
   LUT5 #(
     .INIT(32'hFFFF0020)) 
@@ -81329,19 +81050,19 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(x_num_q[2]),
         .I2(x_num_q[1]),
         .I3(\x_data_reg[14][15]_i_3_n_0 ),
-        .I4(\x_data_reg[56][15]_i_5_n_0 ),
+        .I4(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[11][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[11][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[12]_363 [15]),
         .I3(\x_data_reg[11][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[11]_121 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair173" *) 
+  (* SOFT_HLUTNM = "soft_lutpair7" *) 
   LUT5 #(
     .INIT(32'h00040000)) 
     \x_data_reg[11][15]_i_3 
@@ -81355,7 +81076,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[11][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[12]_363 [1]),
         .I3(\x_data_reg[11][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -81365,7 +81086,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[11][2]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[12]_363 [2]),
         .I3(\x_data_reg[11][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -81375,7 +81096,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[11][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[12]_363 [3]),
         .I3(\x_data_reg[11][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -81385,7 +81106,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[11][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[12]_363 [4]),
         .I3(\x_data_reg[11][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -81395,7 +81116,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[11][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[12]_363 [5]),
         .I3(\x_data_reg[11][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -81405,7 +81126,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[11][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[12]_363 [6]),
         .I3(\x_data_reg[11][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -81415,7 +81136,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[11][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[12]_363 [7]),
         .I3(\x_data_reg[11][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -81425,7 +81146,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[11][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[12]_363 [8]),
         .I3(\x_data_reg[11][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -81435,7 +81156,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[11][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[12]_363 [9]),
         .I3(\x_data_reg[11][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -81445,7 +81166,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[12][0]_i_1__0 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[13]_362 [0]),
         .I3(\x_data_reg[12][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -81455,7 +81176,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[12][10]_i_1__0 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[13]_362 [10]),
         .I3(\x_data_reg[12][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -81465,7 +81186,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[12][11]_i_1__0 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[13]_362 [11]),
         .I3(\x_data_reg[12][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -81475,7 +81196,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[12][12]_i_1__0 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[13]_362 [12]),
         .I3(\x_data_reg[12][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -81485,7 +81206,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[12][13]_i_1__0 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[13]_362 [13]),
         .I3(\x_data_reg[12][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -81495,11 +81216,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[12][14]_i_1__0 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[13]_362 [14]),
         .I3(\x_data_reg[12][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[12]_122 [14]));
   LUT5 #(
     .INIT(32'hFFFF0020)) 
@@ -81508,19 +81229,19 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(x_num_q[1]),
         .I2(x_num_q[2]),
         .I3(\x_data_reg[14][15]_i_3_n_0 ),
-        .I4(\x_data_reg[56][15]_i_5_n_0 ),
+        .I4(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[12][15]_i_1__0_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[12][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[13]_362 [15]),
         .I3(\x_data_reg[12][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[12]_122 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair172" *) 
+  (* SOFT_HLUTNM = "soft_lutpair6" *) 
   LUT5 #(
     .INIT(32'h00400000)) 
     \x_data_reg[12][15]_i_3 
@@ -81534,7 +81255,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[12][1]_i_1__0 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[13]_362 [1]),
         .I3(\x_data_reg[12][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -81544,7 +81265,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[12][2]_i_1__0 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[13]_362 [2]),
         .I3(\x_data_reg[12][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -81554,7 +81275,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[12][3]_i_1__0 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[13]_362 [3]),
         .I3(\x_data_reg[12][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -81564,7 +81285,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[12][4]_i_1__0 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[13]_362 [4]),
         .I3(\x_data_reg[12][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -81574,7 +81295,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[12][5]_i_1__0 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[13]_362 [5]),
         .I3(\x_data_reg[12][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -81584,7 +81305,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[12][6]_i_1__0 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[13]_362 [6]),
         .I3(\x_data_reg[12][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -81594,7 +81315,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[12][7]_i_1__0 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[13]_362 [7]),
         .I3(\x_data_reg[12][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -81604,7 +81325,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[12][8]_i_1__0 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[13]_362 [8]),
         .I3(\x_data_reg[12][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -81614,7 +81335,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[12][9]_i_1__0 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[13]_362 [9]),
         .I3(\x_data_reg[12][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -81624,7 +81345,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[13][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[14]_361 [0]),
         .I3(\x_data_reg[13][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -81634,7 +81355,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[13][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[14]_361 [10]),
         .I3(\x_data_reg[13][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -81644,7 +81365,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[13][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[14]_361 [11]),
         .I3(\x_data_reg[13][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -81654,7 +81375,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[13][12]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[14]_361 [12]),
         .I3(\x_data_reg[13][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -81664,7 +81385,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[13][13]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[14]_361 [13]),
         .I3(\x_data_reg[13][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -81674,11 +81395,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[13][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[14]_361 [14]),
         .I3(\x_data_reg[13][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[13]_123 [14]));
   LUT5 #(
     .INIT(32'hFFFF0020)) 
@@ -81687,19 +81408,19 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(x_num_q[1]),
         .I2(x_num_q[2]),
         .I3(\x_data_reg[14][15]_i_3_n_0 ),
-        .I4(\x_data_reg[56][15]_i_5_n_0 ),
+        .I4(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[13][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[13][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[14]_361 [15]),
         .I3(\x_data_reg[13][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[13]_123 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair174" *) 
+  (* SOFT_HLUTNM = "soft_lutpair8" *) 
   LUT5 #(
     .INIT(32'h04000000)) 
     \x_data_reg[13][15]_i_3 
@@ -81713,7 +81434,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[13][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[14]_361 [1]),
         .I3(\x_data_reg[13][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -81723,7 +81444,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[13][2]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[14]_361 [2]),
         .I3(\x_data_reg[13][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -81733,7 +81454,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[13][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[14]_361 [3]),
         .I3(\x_data_reg[13][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -81743,7 +81464,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[13][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[14]_361 [4]),
         .I3(\x_data_reg[13][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -81753,7 +81474,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[13][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[14]_361 [5]),
         .I3(\x_data_reg[13][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -81763,7 +81484,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[13][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[14]_361 [6]),
         .I3(\x_data_reg[13][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -81773,7 +81494,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[13][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[14]_361 [7]),
         .I3(\x_data_reg[13][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -81783,7 +81504,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[13][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[14]_361 [8]),
         .I3(\x_data_reg[13][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -81793,7 +81514,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[13][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[14]_361 [9]),
         .I3(\x_data_reg[13][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -81803,7 +81524,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[14][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[15]_360 [0]),
         .I3(\x_data_reg[14][15]_i_4_n_0 ),
         .I4(p_6_out),
@@ -81813,7 +81534,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[14][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[15]_360 [10]),
         .I3(\x_data_reg[14][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -81823,7 +81544,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[14][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[15]_360 [11]),
         .I3(\x_data_reg[14][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -81833,7 +81554,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[14][12]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[15]_360 [12]),
         .I3(\x_data_reg[14][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -81843,7 +81564,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[14][13]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[15]_360 [13]),
         .I3(\x_data_reg[14][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -81853,11 +81574,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[14][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[15]_360 [14]),
         .I3(\x_data_reg[14][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[14]_124 [14]));
   LUT5 #(
     .INIT(32'hFFFF0080)) 
@@ -81866,17 +81587,17 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(x_num_q[2]),
         .I2(x_num_q[1]),
         .I3(\x_data_reg[14][15]_i_3_n_0 ),
-        .I4(\x_data_reg[56][15]_i_5_n_0 ),
+        .I4(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[14][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[14][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[15]_360 [15]),
         .I3(\x_data_reg[14][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[14]_124 [15]));
   LUT4 #(
     .INIT(16'hFFFE)) 
@@ -81886,7 +81607,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I2(x_num_q[7]),
         .I3(x_num_q[6]),
         .O(\x_data_reg[14][15]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair172" *) 
+  (* SOFT_HLUTNM = "soft_lutpair6" *) 
   LUT5 #(
     .INIT(32'h40000000)) 
     \x_data_reg[14][15]_i_4 
@@ -81900,7 +81621,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[14][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[15]_360 [1]),
         .I3(\x_data_reg[14][15]_i_4_n_0 ),
         .I4(p_6_out),
@@ -81910,7 +81631,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[14][2]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[15]_360 [2]),
         .I3(\x_data_reg[14][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -81920,7 +81641,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[14][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[15]_360 [3]),
         .I3(\x_data_reg[14][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -81930,7 +81651,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[14][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[15]_360 [4]),
         .I3(\x_data_reg[14][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -81940,7 +81661,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[14][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[15]_360 [5]),
         .I3(\x_data_reg[14][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -81950,7 +81671,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[14][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[15]_360 [6]),
         .I3(\x_data_reg[14][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -81960,7 +81681,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[14][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[15]_360 [7]),
         .I3(\x_data_reg[14][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -81970,7 +81691,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[14][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[15]_360 [8]),
         .I3(\x_data_reg[14][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -81980,7 +81701,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[14][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[15]_360 [9]),
         .I3(\x_data_reg[14][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -81990,7 +81711,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[15][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[16]_359 [0]),
         .I3(\x_data_reg[15][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -82000,7 +81721,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[15][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[16]_359 [10]),
         .I3(\x_data_reg[15][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -82010,7 +81731,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[15][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[16]_359 [11]),
         .I3(\x_data_reg[15][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -82020,7 +81741,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[15][12]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[16]_359 [12]),
         .I3(\x_data_reg[15][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -82030,7 +81751,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[15][13]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[16]_359 [13]),
         .I3(\x_data_reg[15][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -82040,47 +81761,47 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[15][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[16]_359 [14]),
         .I3(\x_data_reg[15][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[15]_125 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00000020)) 
     \x_data_reg[15][15]_i_1 
        (.I0(\x_data_reg[55][15]_i_4_n_0 ),
-        .I1(uart_wvalid_INST_0_i_2_n_0),
+        .I1(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I2(\x_data_reg[47][15]_i_3_n_0 ),
         .I3(x_num_q[4]),
         .I4(x_num_q[5]),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[15][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[15][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[16]_359 [15]),
         .I3(\x_data_reg[15][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[15]_125 [15]));
   LUT6 #(
     .INIT(64'h0000000000000004)) 
     \x_data_reg[15][15]_i_3 
        (.I0(x_num_q[0]),
         .I1(x_num_q[4]),
-        .I2(uart_wvalid_INST_0_i_2_n_0),
+        .I2(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I3(x_num_q[3]),
         .I4(x_num_q[5]),
-        .I5(uart_wvalid_INST_0_i_3_n_0),
+        .I5(\x_data_reg[56][15]_i_4_n_0 ),
         .O(\x_data_reg[15][15]_i_3_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[15][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[16]_359 [1]),
         .I3(\x_data_reg[15][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -82090,7 +81811,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[15][2]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[16]_359 [2]),
         .I3(\x_data_reg[15][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -82100,7 +81821,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[15][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[16]_359 [3]),
         .I3(\x_data_reg[15][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -82110,7 +81831,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[15][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[16]_359 [4]),
         .I3(\x_data_reg[15][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -82120,7 +81841,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[15][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[16]_359 [5]),
         .I3(\x_data_reg[15][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -82130,7 +81851,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[15][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[16]_359 [6]),
         .I3(\x_data_reg[15][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -82140,7 +81861,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[15][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[16]_359 [7]),
         .I3(\x_data_reg[15][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -82150,7 +81871,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[15][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[16]_359 [8]),
         .I3(\x_data_reg[15][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -82160,7 +81881,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[15][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[16]_359 [9]),
         .I3(\x_data_reg[15][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -82170,7 +81891,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[16][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[17]_358 [0]),
         .I3(\x_data_reg[16][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -82180,7 +81901,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[16][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[17]_358 [10]),
         .I3(\x_data_reg[16][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -82190,7 +81911,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[16][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[17]_358 [11]),
         .I3(\x_data_reg[16][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -82200,7 +81921,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[16][12]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[17]_358 [12]),
         .I3(\x_data_reg[16][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -82210,7 +81931,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[16][13]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[17]_358 [13]),
         .I3(\x_data_reg[16][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -82220,11 +81941,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[16][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[17]_358 [14]),
         .I3(\x_data_reg[16][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[16]_126 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00000020)) 
@@ -82234,33 +81955,33 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I2(x_num_q[4]),
         .I3(x_num_q[2]),
         .I4(x_num_q[1]),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[16][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[16][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[17]_358 [15]),
         .I3(\x_data_reg[16][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[16]_126 [15]));
   LUT6 #(
     .INIT(64'h0000000000000008)) 
     \x_data_reg[16][15]_i_3 
        (.I0(x_num_q[0]),
         .I1(x_num_q[4]),
-        .I2(uart_wvalid_INST_0_i_2_n_0),
+        .I2(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I3(x_num_q[3]),
         .I4(x_num_q[5]),
-        .I5(uart_wvalid_INST_0_i_3_n_0),
+        .I5(\x_data_reg[56][15]_i_4_n_0 ),
         .O(\x_data_reg[16][15]_i_3_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[16][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[17]_358 [1]),
         .I3(\x_data_reg[16][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -82270,7 +81991,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[16][2]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[17]_358 [2]),
         .I3(\x_data_reg[16][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -82280,7 +82001,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[16][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[17]_358 [3]),
         .I3(\x_data_reg[16][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -82290,7 +82011,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[16][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[17]_358 [4]),
         .I3(\x_data_reg[16][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -82300,7 +82021,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[16][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[17]_358 [5]),
         .I3(\x_data_reg[16][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -82310,7 +82031,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[16][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[17]_358 [6]),
         .I3(\x_data_reg[16][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -82320,7 +82041,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[16][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[17]_358 [7]),
         .I3(\x_data_reg[16][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -82330,7 +82051,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[16][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[17]_358 [8]),
         .I3(\x_data_reg[16][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -82340,7 +82061,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[16][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[17]_358 [9]),
         .I3(\x_data_reg[16][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -82350,7 +82071,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[17][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[18]_357 [0]),
         .I3(\x_data_reg[17][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -82360,7 +82081,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[17][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[18]_357 [10]),
         .I3(\x_data_reg[17][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -82370,7 +82091,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[17][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[18]_357 [11]),
         .I3(\x_data_reg[17][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -82380,7 +82101,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[17][12]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[18]_357 [12]),
         .I3(\x_data_reg[17][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -82390,7 +82111,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[17][13]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[18]_357 [13]),
         .I3(\x_data_reg[17][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -82400,38 +82121,38 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[17][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[18]_357 [14]),
         .I3(\x_data_reg[17][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[17]_127 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00020000)) 
     \x_data_reg[17][15]_i_1 
        (.I0(\x_data_reg[55][15]_i_3_n_0 ),
-        .I1(uart_wvalid_INST_0_i_2_n_0),
-        .I2(uart_wvalid_INST_0_i_3_n_0),
+        .I1(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
+        .I2(\x_data_reg[56][15]_i_4_n_0 ),
         .I3(x_num_q[5]),
         .I4(x_num_q[4]),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[17][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[17][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[18]_357 [15]),
         .I3(\x_data_reg[17][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[17]_127 [15]));
   LUT6 #(
     .INIT(64'h0000000400000000)) 
     \x_data_reg[17][15]_i_3 
        (.I0(x_num_q[0]),
         .I1(x_num_q[4]),
-        .I2(uart_wvalid_INST_0_i_2_n_0),
+        .I2(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I3(x_num_q[3]),
         .I4(x_num_q[5]),
         .I5(\x_data_reg[51][15]_i_3_n_0 ),
@@ -82440,7 +82161,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[17][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[18]_357 [1]),
         .I3(\x_data_reg[17][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -82450,7 +82171,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[17][2]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[18]_357 [2]),
         .I3(\x_data_reg[17][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -82460,7 +82181,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[17][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[18]_357 [3]),
         .I3(\x_data_reg[17][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -82470,7 +82191,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[17][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[18]_357 [4]),
         .I3(\x_data_reg[17][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -82480,7 +82201,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[17][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[18]_357 [5]),
         .I3(\x_data_reg[17][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -82490,7 +82211,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[17][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[18]_357 [6]),
         .I3(\x_data_reg[17][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -82500,7 +82221,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[17][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[18]_357 [7]),
         .I3(\x_data_reg[17][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -82510,7 +82231,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[17][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[18]_357 [8]),
         .I3(\x_data_reg[17][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -82520,7 +82241,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[17][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[18]_357 [9]),
         .I3(\x_data_reg[17][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -82530,7 +82251,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[18][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[19]_356 [0]),
         .I3(\x_data_reg[18][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -82540,7 +82261,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[18][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[19]_356 [10]),
         .I3(\x_data_reg[18][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -82550,7 +82271,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[18][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[19]_356 [11]),
         .I3(\x_data_reg[18][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -82560,7 +82281,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[18][12]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[19]_356 [12]),
         .I3(\x_data_reg[18][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -82570,7 +82291,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[18][13]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[19]_356 [13]),
         .I3(\x_data_reg[18][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -82580,11 +82301,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[18][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[19]_356 [14]),
         .I3(\x_data_reg[18][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[18]_128 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00200000)) 
@@ -82594,24 +82315,24 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I2(x_num_q[4]),
         .I3(x_num_q[2]),
         .I4(x_num_q[1]),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[18][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[18][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[19]_356 [15]),
         .I3(\x_data_reg[18][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[18]_128 [15]));
   LUT6 #(
     .INIT(64'h0000000800000000)) 
     \x_data_reg[18][15]_i_3 
        (.I0(x_num_q[0]),
         .I1(x_num_q[4]),
-        .I2(uart_wvalid_INST_0_i_2_n_0),
+        .I2(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I3(x_num_q[3]),
         .I4(x_num_q[5]),
         .I5(\x_data_reg[51][15]_i_3_n_0 ),
@@ -82620,7 +82341,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[18][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[19]_356 [1]),
         .I3(\x_data_reg[18][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -82630,7 +82351,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[18][2]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[19]_356 [2]),
         .I3(\x_data_reg[18][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -82640,7 +82361,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[18][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[19]_356 [3]),
         .I3(\x_data_reg[18][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -82650,7 +82371,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[18][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[19]_356 [4]),
         .I3(\x_data_reg[18][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -82660,7 +82381,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[18][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[19]_356 [5]),
         .I3(\x_data_reg[18][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -82670,7 +82391,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[18][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[19]_356 [6]),
         .I3(\x_data_reg[18][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -82680,7 +82401,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[18][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[19]_356 [7]),
         .I3(\x_data_reg[18][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -82690,7 +82411,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[18][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[19]_356 [8]),
         .I3(\x_data_reg[18][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -82700,7 +82421,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[18][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[19]_356 [9]),
         .I3(\x_data_reg[18][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -82710,7 +82431,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[19][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[20]_355 [0]),
         .I3(\x_data_reg[19][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -82720,7 +82441,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[19][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[20]_355 [10]),
         .I3(\x_data_reg[19][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -82730,7 +82451,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[19][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[20]_355 [11]),
         .I3(\x_data_reg[19][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -82740,7 +82461,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[19][12]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[20]_355 [12]),
         .I3(\x_data_reg[19][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -82750,7 +82471,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[19][13]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[20]_355 [13]),
         .I3(\x_data_reg[19][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -82760,11 +82481,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[19][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[20]_355 [14]),
         .I3(\x_data_reg[19][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[19]_129 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00004000)) 
@@ -82773,25 +82494,25 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(x_num_q[4]),
         .I2(\x_data_reg[51][15]_i_3_n_0 ),
         .I3(\x_data_reg[55][15]_i_3_n_0 ),
-        .I4(uart_wvalid_INST_0_i_2_n_0),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I4(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[19][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[19][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[20]_355 [15]),
         .I3(\x_data_reg[19][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[19]_129 [15]));
   LUT6 #(
     .INIT(64'h0000000400000000)) 
     \x_data_reg[19][15]_i_3 
        (.I0(x_num_q[0]),
         .I1(x_num_q[4]),
-        .I2(uart_wvalid_INST_0_i_2_n_0),
+        .I2(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I3(x_num_q[3]),
         .I4(x_num_q[5]),
         .I5(\x_data_reg[53][15]_i_3_n_0 ),
@@ -82800,7 +82521,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[19][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[20]_355 [1]),
         .I3(\x_data_reg[19][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -82810,7 +82531,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[19][2]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[20]_355 [2]),
         .I3(\x_data_reg[19][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -82820,7 +82541,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[19][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[20]_355 [3]),
         .I3(\x_data_reg[19][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -82830,7 +82551,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[19][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[20]_355 [4]),
         .I3(\x_data_reg[19][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -82840,7 +82561,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[19][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[20]_355 [5]),
         .I3(\x_data_reg[19][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -82850,7 +82571,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[19][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[20]_355 [6]),
         .I3(\x_data_reg[19][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -82860,7 +82581,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[19][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[20]_355 [7]),
         .I3(\x_data_reg[19][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -82870,7 +82591,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[19][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[20]_355 [8]),
         .I3(\x_data_reg[19][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -82880,7 +82601,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[19][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[20]_355 [9]),
         .I3(\x_data_reg[19][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -82890,7 +82611,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[1][0]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[2]_373 [0]),
         .I3(\x_data_reg[1][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -82900,7 +82621,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[1][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[2]_373 [10]),
         .I3(\x_data_reg[1][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -82910,7 +82631,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[1][11]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[2]_373 [11]),
         .I3(\x_data_reg[1][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -82920,7 +82641,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[1][12]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[2]_373 [12]),
         .I3(\x_data_reg[1][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -82930,7 +82651,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[1][13]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[2]_373 [13]),
         .I3(\x_data_reg[1][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -82940,11 +82661,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[1][14]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[2]_373 [14]),
         .I3(\x_data_reg[1][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[1]_111 [14]));
   LUT5 #(
     .INIT(32'hFFFF0002)) 
@@ -82953,19 +82674,19 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(\x_data_reg[14][15]_i_3_n_0 ),
         .I2(x_num_q[2]),
         .I3(x_num_q[1]),
-        .I4(\x_data_reg[56][15]_i_5_n_0 ),
+        .I4(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[1][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[1][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[2]_373 [15]),
         .I3(\x_data_reg[1][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[1]_111 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair177" *) 
+  (* SOFT_HLUTNM = "soft_lutpair11" *) 
   LUT5 #(
     .INIT(32'h00000010)) 
     \x_data_reg[1][15]_i_3 
@@ -82979,7 +82700,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[1][1]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[2]_373 [1]),
         .I3(\x_data_reg[1][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -82989,7 +82710,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[1][2]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[2]_373 [2]),
         .I3(\x_data_reg[1][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -82999,7 +82720,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[1][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[2]_373 [3]),
         .I3(\x_data_reg[1][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -83009,7 +82730,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[1][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[2]_373 [4]),
         .I3(\x_data_reg[1][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -83019,7 +82740,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[1][5]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[2]_373 [5]),
         .I3(\x_data_reg[1][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -83029,27 +82750,27 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[1][6]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[2]_373 [6]),
         .I3(\x_data_reg[1][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[1]_111 [6]));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[1][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[2]_373 [7]),
         .I3(\x_data_reg[1][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[1]_111 [7]));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[1][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[2]_373 [8]),
         .I3(\x_data_reg[1][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -83059,7 +82780,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[1][9]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[2]_373 [9]),
         .I3(\x_data_reg[1][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -83069,7 +82790,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[20][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[21]_354 [0]),
         .I3(\x_data_reg[20][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -83079,7 +82800,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[20][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[21]_354 [10]),
         .I3(\x_data_reg[20][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -83089,7 +82810,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[20][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[21]_354 [11]),
         .I3(\x_data_reg[20][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -83099,7 +82820,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[20][12]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[21]_354 [12]),
         .I3(\x_data_reg[20][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -83109,7 +82830,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[20][13]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[21]_354 [13]),
         .I3(\x_data_reg[20][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -83119,11 +82840,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[20][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[21]_354 [14]),
         .I3(\x_data_reg[20][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[20]_130 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00200000)) 
@@ -83133,24 +82854,24 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I2(x_num_q[4]),
         .I3(x_num_q[1]),
         .I4(x_num_q[2]),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[20][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[20][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[21]_354 [15]),
         .I3(\x_data_reg[20][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[20]_130 [15]));
   LUT6 #(
     .INIT(64'h0000000800000000)) 
     \x_data_reg[20][15]_i_3 
        (.I0(x_num_q[0]),
         .I1(x_num_q[4]),
-        .I2(uart_wvalid_INST_0_i_2_n_0),
+        .I2(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I3(x_num_q[3]),
         .I4(x_num_q[5]),
         .I5(\x_data_reg[53][15]_i_3_n_0 ),
@@ -83159,7 +82880,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[20][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[21]_354 [1]),
         .I3(\x_data_reg[20][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -83169,7 +82890,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[20][2]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[21]_354 [2]),
         .I3(\x_data_reg[20][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -83179,7 +82900,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[20][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[21]_354 [3]),
         .I3(\x_data_reg[20][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -83189,7 +82910,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[20][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[21]_354 [4]),
         .I3(\x_data_reg[20][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -83199,7 +82920,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[20][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[21]_354 [5]),
         .I3(\x_data_reg[20][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -83209,7 +82930,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[20][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[21]_354 [6]),
         .I3(\x_data_reg[20][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -83219,7 +82940,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[20][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[21]_354 [7]),
         .I3(\x_data_reg[20][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -83229,7 +82950,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[20][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[21]_354 [8]),
         .I3(\x_data_reg[20][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -83239,7 +82960,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[20][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[21]_354 [9]),
         .I3(\x_data_reg[20][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -83249,7 +82970,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[21][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[22]_353 [0]),
         .I3(\x_data_reg[21][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -83259,7 +82980,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[21][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[22]_353 [10]),
         .I3(\x_data_reg[21][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -83269,7 +82990,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[21][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[22]_353 [11]),
         .I3(\x_data_reg[21][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -83279,7 +83000,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[21][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[22]_353 [12]),
         .I3(\x_data_reg[21][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -83289,7 +83010,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[21][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[22]_353 [13]),
         .I3(\x_data_reg[21][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -83299,11 +83020,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[21][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[22]_353 [14]),
         .I3(\x_data_reg[21][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[21]_131 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00004000)) 
@@ -83312,25 +83033,25 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(x_num_q[4]),
         .I2(\x_data_reg[53][15]_i_3_n_0 ),
         .I3(\x_data_reg[55][15]_i_3_n_0 ),
-        .I4(uart_wvalid_INST_0_i_2_n_0),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I4(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[21][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[21][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[22]_353 [15]),
         .I3(\x_data_reg[21][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[21]_131 [15]));
   LUT6 #(
     .INIT(64'h0000000400000000)) 
     \x_data_reg[21][15]_i_3 
        (.I0(x_num_q[0]),
         .I1(x_num_q[4]),
-        .I2(uart_wvalid_INST_0_i_2_n_0),
+        .I2(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I3(x_num_q[3]),
         .I4(x_num_q[5]),
         .I5(\x_data_reg[55][15]_i_4_n_0 ),
@@ -83339,7 +83060,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[21][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[22]_353 [1]),
         .I3(\x_data_reg[21][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -83349,7 +83070,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[21][2]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[22]_353 [2]),
         .I3(\x_data_reg[21][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -83359,7 +83080,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[21][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[22]_353 [3]),
         .I3(\x_data_reg[21][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -83369,7 +83090,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[21][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[22]_353 [4]),
         .I3(\x_data_reg[21][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -83379,7 +83100,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[21][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[22]_353 [5]),
         .I3(\x_data_reg[21][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -83389,7 +83110,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[21][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[22]_353 [6]),
         .I3(\x_data_reg[21][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -83399,7 +83120,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[21][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[22]_353 [7]),
         .I3(\x_data_reg[21][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -83409,7 +83130,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[21][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[22]_353 [8]),
         .I3(\x_data_reg[21][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -83419,7 +83140,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[21][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[22]_353 [9]),
         .I3(\x_data_reg[21][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -83429,7 +83150,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[22][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[23]_352 [0]),
         .I3(\x_data_reg[22][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -83439,7 +83160,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[22][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[23]_352 [10]),
         .I3(\x_data_reg[22][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -83449,7 +83170,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[22][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[23]_352 [11]),
         .I3(\x_data_reg[22][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -83459,7 +83180,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[22][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[23]_352 [12]),
         .I3(\x_data_reg[22][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -83469,7 +83190,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[22][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[23]_352 [13]),
         .I3(\x_data_reg[22][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -83479,11 +83200,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[22][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[23]_352 [14]),
         .I3(\x_data_reg[22][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[22]_132 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF20000000)) 
@@ -83493,24 +83214,24 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I2(x_num_q[4]),
         .I3(x_num_q[2]),
         .I4(x_num_q[1]),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[22][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[22][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[23]_352 [15]),
         .I3(\x_data_reg[22][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[22]_132 [15]));
   LUT6 #(
     .INIT(64'h0000000800000000)) 
     \x_data_reg[22][15]_i_3 
        (.I0(x_num_q[0]),
         .I1(x_num_q[4]),
-        .I2(uart_wvalid_INST_0_i_2_n_0),
+        .I2(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I3(x_num_q[3]),
         .I4(x_num_q[5]),
         .I5(\x_data_reg[55][15]_i_4_n_0 ),
@@ -83519,7 +83240,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[22][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[23]_352 [1]),
         .I3(\x_data_reg[22][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -83529,7 +83250,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[22][2]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[23]_352 [2]),
         .I3(\x_data_reg[22][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -83539,7 +83260,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[22][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[23]_352 [3]),
         .I3(\x_data_reg[22][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -83549,7 +83270,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[22][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[23]_352 [4]),
         .I3(\x_data_reg[22][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -83559,7 +83280,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[22][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[23]_352 [5]),
         .I3(\x_data_reg[22][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -83569,7 +83290,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[22][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[23]_352 [6]),
         .I3(\x_data_reg[22][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -83579,7 +83300,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[22][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[23]_352 [7]),
         .I3(\x_data_reg[22][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -83589,7 +83310,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[22][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[23]_352 [8]),
         .I3(\x_data_reg[22][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -83599,7 +83320,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[22][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[23]_352 [9]),
         .I3(\x_data_reg[22][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -83609,7 +83330,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[23][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[24]_351 [0]),
         .I3(\x_data_reg[23][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -83619,7 +83340,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[23][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[24]_351 [10]),
         .I3(\x_data_reg[23][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -83629,7 +83350,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[23][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[24]_351 [11]),
         .I3(\x_data_reg[23][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -83639,7 +83360,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[23][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[24]_351 [12]),
         .I3(\x_data_reg[23][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -83649,7 +83370,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[23][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[24]_351 [13]),
         .I3(\x_data_reg[23][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -83659,47 +83380,47 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[23][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[24]_351 [14]),
         .I3(\x_data_reg[23][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[23]_133 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00200000)) 
     \x_data_reg[23][15]_i_1 
        (.I0(\x_data_reg[55][15]_i_3_n_0 ),
-        .I1(uart_wvalid_INST_0_i_2_n_0),
+        .I1(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I2(\x_data_reg[55][15]_i_4_n_0 ),
         .I3(x_num_q[5]),
         .I4(x_num_q[4]),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[23][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[23][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[24]_351 [15]),
         .I3(\x_data_reg[23][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[23]_133 [15]));
   LUT6 #(
     .INIT(64'h0000000000020000)) 
     \x_data_reg[23][15]_i_3 
        (.I0(x_num_q[4]),
         .I1(x_num_q[5]),
-        .I2(uart_wvalid_INST_0_i_2_n_0),
+        .I2(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I3(x_num_q[0]),
         .I4(x_num_q[3]),
-        .I5(uart_wvalid_INST_0_i_3_n_0),
+        .I5(\x_data_reg[56][15]_i_4_n_0 ),
         .O(\x_data_reg[23][15]_i_3_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[23][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[24]_351 [1]),
         .I3(\x_data_reg[23][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -83709,7 +83430,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[23][2]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[24]_351 [2]),
         .I3(\x_data_reg[23][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -83719,7 +83440,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[23][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[24]_351 [3]),
         .I3(\x_data_reg[23][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -83729,7 +83450,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[23][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[24]_351 [4]),
         .I3(\x_data_reg[23][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -83739,7 +83460,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[23][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[24]_351 [5]),
         .I3(\x_data_reg[23][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -83749,7 +83470,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[23][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[24]_351 [6]),
         .I3(\x_data_reg[23][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -83759,7 +83480,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[23][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[24]_351 [7]),
         .I3(\x_data_reg[23][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -83769,7 +83490,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[23][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[24]_351 [8]),
         .I3(\x_data_reg[23][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -83779,7 +83500,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[23][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[24]_351 [9]),
         .I3(\x_data_reg[23][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -83789,7 +83510,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[24][0]_i_1__0 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[25]_350 [0]),
         .I3(\x_data_reg[24][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -83799,7 +83520,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[24][10]_i_1__0 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[25]_350 [10]),
         .I3(\x_data_reg[24][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -83809,7 +83530,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[24][11]_i_1__0 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[25]_350 [11]),
         .I3(\x_data_reg[24][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -83819,7 +83540,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[24][12]_i_1__0 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[25]_350 [12]),
         .I3(\x_data_reg[24][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -83829,7 +83550,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[24][13]_i_1__0 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[25]_350 [13]),
         .I3(\x_data_reg[24][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -83839,11 +83560,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[24][14]_i_1__0 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[25]_350 [14]),
         .I3(\x_data_reg[24][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[24]_134 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00002000)) 
@@ -83852,18 +83573,18 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(reset),
         .I2(output_valid),
         .I3(x_num_q3),
-        .I4(uart_wvalid_INST_0_i_3_n_0),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I4(\x_data_reg[56][15]_i_4_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[24][15]_i_1__0_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[24][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[25]_350 [15]),
         .I3(\x_data_reg[24][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[24]_134 [15]));
   LUT6 #(
     .INIT(64'h0000000000000080)) 
@@ -83872,14 +83593,14 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(x_num_q[3]),
         .I2(x_num_q[4]),
         .I3(x_num_q[5]),
-        .I4(uart_wvalid_INST_0_i_2_n_0),
-        .I5(uart_wvalid_INST_0_i_3_n_0),
+        .I4(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
+        .I5(\x_data_reg[56][15]_i_4_n_0 ),
         .O(\x_data_reg[24][15]_i_3_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[24][1]_i_1__0 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[25]_350 [1]),
         .I3(\x_data_reg[24][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -83889,7 +83610,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[24][2]_i_1__0 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[25]_350 [2]),
         .I3(\x_data_reg[24][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -83899,7 +83620,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[24][3]_i_1__0 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[25]_350 [3]),
         .I3(\x_data_reg[24][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -83909,7 +83630,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[24][4]_i_1__0 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[25]_350 [4]),
         .I3(\x_data_reg[24][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -83919,7 +83640,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[24][5]_i_1__0 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[25]_350 [5]),
         .I3(\x_data_reg[24][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -83929,7 +83650,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[24][6]_i_1__0 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[25]_350 [6]),
         .I3(\x_data_reg[24][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -83939,7 +83660,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[24][7]_i_1__0 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[25]_350 [7]),
         .I3(\x_data_reg[24][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -83949,7 +83670,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[24][8]_i_1__0 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[25]_350 [8]),
         .I3(\x_data_reg[24][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -83959,7 +83680,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[24][9]_i_1__0 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[25]_350 [9]),
         .I3(\x_data_reg[24][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -83969,7 +83690,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[25][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[26]_349 [0]),
         .I3(\x_data_reg[25][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -83979,7 +83700,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[25][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[26]_349 [10]),
         .I3(\x_data_reg[25][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -83989,7 +83710,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[25][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[26]_349 [11]),
         .I3(\x_data_reg[25][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -83999,7 +83720,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[25][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[26]_349 [12]),
         .I3(\x_data_reg[25][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -84009,7 +83730,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[25][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[26]_349 [13]),
         .I3(\x_data_reg[25][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -84019,38 +83740,38 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[25][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[26]_349 [14]),
         .I3(\x_data_reg[25][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[25]_135 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00100000)) 
     \x_data_reg[25][15]_i_1 
-       (.I0(uart_wvalid_INST_0_i_3_n_0),
-        .I1(uart_wvalid_INST_0_i_2_n_0),
+       (.I0(\x_data_reg[56][15]_i_4_n_0 ),
+        .I1(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I2(\x_data_reg[47][15]_i_3_n_0 ),
         .I3(x_num_q[5]),
         .I4(x_num_q[4]),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[25][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[25][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[26]_349 [15]),
         .I3(\x_data_reg[25][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[25]_135 [15]));
   LUT6 #(
     .INIT(64'h0002000000000000)) 
     \x_data_reg[25][15]_i_3 
        (.I0(x_num_q[4]),
         .I1(x_num_q[5]),
-        .I2(uart_wvalid_INST_0_i_2_n_0),
+        .I2(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I3(x_num_q[0]),
         .I4(x_num_q[3]),
         .I5(\x_data_reg[51][15]_i_3_n_0 ),
@@ -84059,7 +83780,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[25][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[26]_349 [1]),
         .I3(\x_data_reg[25][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -84069,7 +83790,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[25][2]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[26]_349 [2]),
         .I3(\x_data_reg[25][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -84079,7 +83800,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[25][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[26]_349 [3]),
         .I3(\x_data_reg[25][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -84089,7 +83810,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[25][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[26]_349 [4]),
         .I3(\x_data_reg[25][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -84099,7 +83820,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[25][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[26]_349 [5]),
         .I3(\x_data_reg[25][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -84109,7 +83830,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[25][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[26]_349 [6]),
         .I3(\x_data_reg[25][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -84119,7 +83840,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[25][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[26]_349 [7]),
         .I3(\x_data_reg[25][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -84129,7 +83850,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[25][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[26]_349 [8]),
         .I3(\x_data_reg[25][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -84139,7 +83860,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[25][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[26]_349 [9]),
         .I3(\x_data_reg[25][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -84149,7 +83870,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[26][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[27]_348 [0]),
         .I3(\x_data_reg[26][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -84159,7 +83880,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[26][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[27]_348 [10]),
         .I3(\x_data_reg[26][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -84169,7 +83890,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[26][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[27]_348 [11]),
         .I3(\x_data_reg[26][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -84179,7 +83900,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[26][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[27]_348 [12]),
         .I3(\x_data_reg[26][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -84189,7 +83910,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[26][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[27]_348 [13]),
         .I3(\x_data_reg[26][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -84199,11 +83920,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[26][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[27]_348 [14]),
         .I3(\x_data_reg[26][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[26]_136 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF20000000)) 
@@ -84213,17 +83934,17 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I2(output_valid),
         .I3(x_num_q3),
         .I4(\x_data_reg[51][15]_i_3_n_0 ),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[26][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[26][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[27]_348 [15]),
         .I3(\x_data_reg[26][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[26]_136 [15]));
   LUT6 #(
     .INIT(64'h0008000000000000)) 
@@ -84231,7 +83952,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
        (.I0(\x_data_reg[51][15]_i_3_n_0 ),
         .I1(x_num_q[4]),
         .I2(x_num_q[5]),
-        .I3(uart_wvalid_INST_0_i_2_n_0),
+        .I3(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I4(x_num_q[0]),
         .I5(x_num_q[3]),
         .O(\x_data_reg[26][15]_i_3_n_0 ));
@@ -84239,7 +83960,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[26][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[27]_348 [1]),
         .I3(\x_data_reg[26][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -84249,7 +83970,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[26][2]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[27]_348 [2]),
         .I3(\x_data_reg[26][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -84259,7 +83980,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[26][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[27]_348 [3]),
         .I3(\x_data_reg[26][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -84269,7 +83990,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[26][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[27]_348 [4]),
         .I3(\x_data_reg[26][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -84279,7 +84000,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[26][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[27]_348 [5]),
         .I3(\x_data_reg[26][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -84289,7 +84010,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[26][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[27]_348 [6]),
         .I3(\x_data_reg[26][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -84299,7 +84020,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[26][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[27]_348 [7]),
         .I3(\x_data_reg[26][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -84309,7 +84030,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[26][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[27]_348 [8]),
         .I3(\x_data_reg[26][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -84319,7 +84040,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[26][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[27]_348 [9]),
         .I3(\x_data_reg[26][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -84329,7 +84050,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[27][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[28]_347 [0]),
         .I3(\x_data_reg[27][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -84339,7 +84060,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[27][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[28]_347 [10]),
         .I3(\x_data_reg[27][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -84349,7 +84070,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[27][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[28]_347 [11]),
         .I3(\x_data_reg[27][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -84359,7 +84080,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[27][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[28]_347 [12]),
         .I3(\x_data_reg[27][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -84369,7 +84090,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[27][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[28]_347 [13]),
         .I3(\x_data_reg[27][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -84379,11 +84100,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[27][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[28]_347 [14]),
         .I3(\x_data_reg[27][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[27]_137 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00004000)) 
@@ -84392,25 +84113,25 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(x_num_q[4]),
         .I2(\x_data_reg[51][15]_i_3_n_0 ),
         .I3(\x_data_reg[47][15]_i_3_n_0 ),
-        .I4(uart_wvalid_INST_0_i_2_n_0),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I4(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[27][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[27][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[28]_347 [15]),
         .I3(\x_data_reg[27][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[27]_137 [15]));
   LUT6 #(
     .INIT(64'h0002000000000000)) 
     \x_data_reg[27][15]_i_3 
        (.I0(x_num_q[4]),
         .I1(x_num_q[5]),
-        .I2(uart_wvalid_INST_0_i_2_n_0),
+        .I2(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I3(x_num_q[0]),
         .I4(x_num_q[3]),
         .I5(\x_data_reg[53][15]_i_3_n_0 ),
@@ -84419,7 +84140,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[27][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[28]_347 [1]),
         .I3(\x_data_reg[27][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -84429,7 +84150,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[27][2]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[28]_347 [2]),
         .I3(\x_data_reg[27][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -84439,7 +84160,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[27][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[28]_347 [3]),
         .I3(\x_data_reg[27][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -84449,7 +84170,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[27][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[28]_347 [4]),
         .I3(\x_data_reg[27][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -84459,7 +84180,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[27][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[28]_347 [5]),
         .I3(\x_data_reg[27][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -84469,7 +84190,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[27][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[28]_347 [6]),
         .I3(\x_data_reg[27][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -84479,7 +84200,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[27][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[28]_347 [7]),
         .I3(\x_data_reg[27][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -84489,7 +84210,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[27][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[28]_347 [8]),
         .I3(\x_data_reg[27][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -84499,7 +84220,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[27][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[28]_347 [9]),
         .I3(\x_data_reg[27][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -84509,7 +84230,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[28][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[29]_346 [0]),
         .I3(\x_data_reg[28][15]_i_4_n_0 ),
         .I4(p_6_out),
@@ -84519,7 +84240,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[28][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[29]_346 [10]),
         .I3(\x_data_reg[28][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -84529,7 +84250,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[28][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[29]_346 [11]),
         .I3(\x_data_reg[28][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -84539,7 +84260,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[28][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[29]_346 [12]),
         .I3(\x_data_reg[28][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -84549,7 +84270,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[28][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[29]_346 [13]),
         .I3(\x_data_reg[28][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -84559,11 +84280,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[28][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[29]_346 [14]),
         .I3(\x_data_reg[28][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[28]_138 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF20000000)) 
@@ -84573,17 +84294,17 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I2(output_valid),
         .I3(x_num_q3),
         .I4(\x_data_reg[53][15]_i_3_n_0 ),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[28][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[28][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[29]_346 [15]),
         .I3(\x_data_reg[28][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[28]_138 [15]));
   LUT6 #(
     .INIT(64'h0000000200000000)) 
@@ -84601,7 +84322,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
        (.I0(\x_data_reg[53][15]_i_3_n_0 ),
         .I1(x_num_q[4]),
         .I2(x_num_q[5]),
-        .I3(uart_wvalid_INST_0_i_2_n_0),
+        .I3(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I4(x_num_q[0]),
         .I5(x_num_q[3]),
         .O(\x_data_reg[28][15]_i_4_n_0 ));
@@ -84609,7 +84330,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[28][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[29]_346 [1]),
         .I3(\x_data_reg[28][15]_i_4_n_0 ),
         .I4(p_6_out),
@@ -84619,7 +84340,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[28][2]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[29]_346 [2]),
         .I3(\x_data_reg[28][15]_i_4_n_0 ),
         .I4(p_6_out),
@@ -84629,7 +84350,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[28][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[29]_346 [3]),
         .I3(\x_data_reg[28][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -84639,7 +84360,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[28][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[29]_346 [4]),
         .I3(\x_data_reg[28][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -84649,7 +84370,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[28][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[29]_346 [5]),
         .I3(\x_data_reg[28][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -84659,7 +84380,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[28][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[29]_346 [6]),
         .I3(\x_data_reg[28][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -84669,7 +84390,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[28][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[29]_346 [7]),
         .I3(\x_data_reg[28][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -84679,7 +84400,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[28][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[29]_346 [8]),
         .I3(\x_data_reg[28][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -84689,7 +84410,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[28][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[29]_346 [9]),
         .I3(\x_data_reg[28][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -84699,7 +84420,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[29][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[30]_345 [0]),
         .I3(\x_data_reg[29][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -84709,7 +84430,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[29][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[30]_345 [10]),
         .I3(\x_data_reg[29][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -84719,7 +84440,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[29][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[30]_345 [11]),
         .I3(\x_data_reg[29][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -84729,7 +84450,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[29][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[30]_345 [12]),
         .I3(\x_data_reg[29][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -84739,7 +84460,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[29][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[30]_345 [13]),
         .I3(\x_data_reg[29][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -84749,11 +84470,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[29][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[30]_345 [14]),
         .I3(\x_data_reg[29][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[29]_139 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00004000)) 
@@ -84762,25 +84483,25 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(x_num_q[4]),
         .I2(\x_data_reg[53][15]_i_3_n_0 ),
         .I3(\x_data_reg[47][15]_i_3_n_0 ),
-        .I4(uart_wvalid_INST_0_i_2_n_0),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I4(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[29][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[29][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[30]_345 [15]),
         .I3(\x_data_reg[29][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[29]_139 [15]));
   LUT6 #(
     .INIT(64'h0002000000000000)) 
     \x_data_reg[29][15]_i_3 
        (.I0(x_num_q[4]),
         .I1(x_num_q[5]),
-        .I2(uart_wvalid_INST_0_i_2_n_0),
+        .I2(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I3(x_num_q[0]),
         .I4(x_num_q[3]),
         .I5(\x_data_reg[55][15]_i_4_n_0 ),
@@ -84789,7 +84510,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[29][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[30]_345 [1]),
         .I3(\x_data_reg[29][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -84799,7 +84520,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[29][2]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[30]_345 [2]),
         .I3(\x_data_reg[29][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -84809,7 +84530,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[29][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[30]_345 [3]),
         .I3(\x_data_reg[29][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -84819,7 +84540,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[29][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[30]_345 [4]),
         .I3(\x_data_reg[29][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -84829,7 +84550,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[29][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[30]_345 [5]),
         .I3(\x_data_reg[29][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -84839,7 +84560,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[29][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[30]_345 [6]),
         .I3(\x_data_reg[29][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -84849,7 +84570,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[29][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[30]_345 [7]),
         .I3(\x_data_reg[29][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -84859,7 +84580,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[29][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[30]_345 [8]),
         .I3(\x_data_reg[29][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -84869,7 +84590,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[29][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[30]_345 [9]),
         .I3(\x_data_reg[29][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -84879,7 +84600,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[2][0]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[3]_372 [0]),
         .I3(\x_data_reg[2][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -84889,7 +84610,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[2][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[3]_372 [10]),
         .I3(\x_data_reg[2][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -84899,7 +84620,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[2][11]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[3]_372 [11]),
         .I3(\x_data_reg[2][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -84909,7 +84630,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[2][12]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[3]_372 [12]),
         .I3(\x_data_reg[2][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -84919,7 +84640,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[2][13]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[3]_372 [13]),
         .I3(\x_data_reg[2][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -84929,11 +84650,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[2][14]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[3]_372 [14]),
         .I3(\x_data_reg[2][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[2]_112 [14]));
   LUT5 #(
     .INIT(32'hFFFF0020)) 
@@ -84942,19 +84663,19 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(x_num_q[2]),
         .I2(x_num_q[1]),
         .I3(\x_data_reg[14][15]_i_3_n_0 ),
-        .I4(\x_data_reg[56][15]_i_5_n_0 ),
+        .I4(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[2][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[2][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[3]_372 [15]),
         .I3(\x_data_reg[2][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[2]_112 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair174" *) 
+  (* SOFT_HLUTNM = "soft_lutpair8" *) 
   LUT5 #(
     .INIT(32'h00040000)) 
     \x_data_reg[2][15]_i_3 
@@ -84968,7 +84689,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[2][1]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[3]_372 [1]),
         .I3(\x_data_reg[2][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -84978,7 +84699,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[2][2]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[3]_372 [2]),
         .I3(\x_data_reg[2][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -84988,7 +84709,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[2][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[3]_372 [3]),
         .I3(\x_data_reg[2][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -84998,7 +84719,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[2][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[3]_372 [4]),
         .I3(\x_data_reg[2][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -85008,7 +84729,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[2][5]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[3]_372 [5]),
         .I3(\x_data_reg[2][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -85018,27 +84739,27 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[2][6]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[3]_372 [6]),
         .I3(\x_data_reg[2][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[2]_112 [6]));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[2][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[3]_372 [7]),
         .I3(\x_data_reg[2][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[2]_112 [7]));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[2][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[3]_372 [8]),
         .I3(\x_data_reg[2][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -85048,7 +84769,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[2][9]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[3]_372 [9]),
         .I3(\x_data_reg[2][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -85058,7 +84779,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[30][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[31]_344 [0]),
         .I3(\x_data_reg[30][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -85068,7 +84789,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[30][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[31]_344 [10]),
         .I3(\x_data_reg[30][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -85078,7 +84799,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[30][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[31]_344 [11]),
         .I3(\x_data_reg[30][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -85088,7 +84809,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[30][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[31]_344 [12]),
         .I3(\x_data_reg[30][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -85098,7 +84819,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[30][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[31]_344 [13]),
         .I3(\x_data_reg[30][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -85108,31 +84829,31 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[30][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[31]_344 [14]),
         .I3(\x_data_reg[30][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[30]_140 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00200000)) 
     \x_data_reg[30][15]_i_1 
        (.I0(\x_data_reg[55][15]_i_4_n_0 ),
-        .I1(uart_wvalid_INST_0_i_2_n_0),
+        .I1(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I2(\x_data_reg[46][15]_i_3_n_0 ),
         .I3(x_num_q[5]),
         .I4(x_num_q[4]),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[30][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[30][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[31]_344 [15]),
         .I3(\x_data_reg[30][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[30]_140 [15]));
   LUT6 #(
     .INIT(64'h0000008000000000)) 
@@ -85141,14 +84862,14 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(x_num_q[3]),
         .I2(x_num_q[4]),
         .I3(x_num_q[5]),
-        .I4(uart_wvalid_INST_0_i_2_n_0),
+        .I4(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I5(\x_data_reg[55][15]_i_4_n_0 ),
         .O(\x_data_reg[30][15]_i_3_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[30][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[31]_344 [1]),
         .I3(\x_data_reg[30][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -85158,7 +84879,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[30][2]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[31]_344 [2]),
         .I3(\x_data_reg[30][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -85168,7 +84889,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[30][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[31]_344 [3]),
         .I3(\x_data_reg[30][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -85178,7 +84899,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[30][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[31]_344 [4]),
         .I3(\x_data_reg[30][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -85188,7 +84909,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[30][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[31]_344 [5]),
         .I3(\x_data_reg[30][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -85198,7 +84919,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[30][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[31]_344 [6]),
         .I3(\x_data_reg[30][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -85208,7 +84929,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[30][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[31]_344 [7]),
         .I3(\x_data_reg[30][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -85218,7 +84939,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[30][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[31]_344 [8]),
         .I3(\x_data_reg[30][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -85228,7 +84949,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[30][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[31]_344 [9]),
         .I3(\x_data_reg[30][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -85238,7 +84959,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[31][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[32]_343 [0]),
         .I3(\x_data_reg[31][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -85248,7 +84969,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[31][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[32]_343 [10]),
         .I3(\x_data_reg[31][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -85258,7 +84979,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[31][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[32]_343 [11]),
         .I3(\x_data_reg[31][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -85268,7 +84989,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[31][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[32]_343 [12]),
         .I3(\x_data_reg[31][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -85278,7 +84999,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[31][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[32]_343 [13]),
         .I3(\x_data_reg[31][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -85288,47 +85009,47 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[31][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[32]_343 [14]),
         .I3(\x_data_reg[31][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[31]_141 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00200000)) 
     \x_data_reg[31][15]_i_1 
        (.I0(\x_data_reg[55][15]_i_4_n_0 ),
-        .I1(uart_wvalid_INST_0_i_2_n_0),
+        .I1(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I2(\x_data_reg[47][15]_i_3_n_0 ),
         .I3(x_num_q[5]),
         .I4(x_num_q[4]),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[31][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[31][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[32]_343 [15]),
         .I3(\x_data_reg[31][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[31]_141 [15]));
   LUT6 #(
     .INIT(64'h0000000000000004)) 
     \x_data_reg[31][15]_i_3 
        (.I0(x_num_q[0]),
         .I1(x_num_q[5]),
-        .I2(uart_wvalid_INST_0_i_2_n_0),
+        .I2(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I3(x_num_q[3]),
         .I4(x_num_q[4]),
-        .I5(uart_wvalid_INST_0_i_3_n_0),
+        .I5(\x_data_reg[56][15]_i_4_n_0 ),
         .O(\x_data_reg[31][15]_i_3_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[31][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[32]_343 [1]),
         .I3(\x_data_reg[31][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -85338,7 +85059,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[31][2]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[32]_343 [2]),
         .I3(\x_data_reg[31][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -85348,7 +85069,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[31][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[32]_343 [3]),
         .I3(\x_data_reg[31][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -85358,7 +85079,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[31][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[32]_343 [4]),
         .I3(\x_data_reg[31][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -85368,7 +85089,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[31][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[32]_343 [5]),
         .I3(\x_data_reg[31][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -85378,7 +85099,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[31][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[32]_343 [6]),
         .I3(\x_data_reg[31][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -85388,7 +85109,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[31][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[32]_343 [7]),
         .I3(\x_data_reg[31][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -85398,7 +85119,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[31][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[32]_343 [8]),
         .I3(\x_data_reg[31][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -85408,7 +85129,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[31][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[32]_343 [9]),
         .I3(\x_data_reg[31][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -85418,7 +85139,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[32][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[33]_342 [0]),
         .I3(\x_data_reg[32][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -85428,7 +85149,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[32][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[33]_342 [10]),
         .I3(\x_data_reg[32][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -85438,7 +85159,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[32][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[33]_342 [11]),
         .I3(\x_data_reg[32][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -85448,7 +85169,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[32][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[33]_342 [12]),
         .I3(\x_data_reg[32][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -85458,7 +85179,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[32][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[33]_342 [13]),
         .I3(\x_data_reg[32][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -85468,11 +85189,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[32][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[33]_342 [14]),
         .I3(\x_data_reg[32][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[32]_142 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00000020)) 
@@ -85482,33 +85203,33 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I2(x_num_q[5]),
         .I3(x_num_q[2]),
         .I4(x_num_q[1]),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[32][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[32][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[33]_342 [15]),
         .I3(\x_data_reg[32][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[32]_142 [15]));
   LUT6 #(
     .INIT(64'h0000000000000008)) 
     \x_data_reg[32][15]_i_3 
        (.I0(x_num_q[0]),
         .I1(x_num_q[5]),
-        .I2(uart_wvalid_INST_0_i_2_n_0),
+        .I2(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I3(x_num_q[3]),
         .I4(x_num_q[4]),
-        .I5(uart_wvalid_INST_0_i_3_n_0),
+        .I5(\x_data_reg[56][15]_i_4_n_0 ),
         .O(\x_data_reg[32][15]_i_3_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[32][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[33]_342 [1]),
         .I3(\x_data_reg[32][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -85518,7 +85239,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[32][2]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[33]_342 [2]),
         .I3(\x_data_reg[32][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -85528,7 +85249,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[32][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[33]_342 [3]),
         .I3(\x_data_reg[32][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -85538,7 +85259,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[32][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[33]_342 [4]),
         .I3(\x_data_reg[32][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -85548,7 +85269,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[32][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[33]_342 [5]),
         .I3(\x_data_reg[32][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -85558,7 +85279,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[32][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[33]_342 [6]),
         .I3(\x_data_reg[32][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -85568,7 +85289,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[32][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[33]_342 [7]),
         .I3(\x_data_reg[32][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -85578,7 +85299,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[32][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[33]_342 [8]),
         .I3(\x_data_reg[32][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -85588,7 +85309,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[32][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[33]_342 [9]),
         .I3(\x_data_reg[32][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -85598,7 +85319,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[33][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[34]_341 [0]),
         .I3(\x_data_reg[33][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -85608,7 +85329,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[33][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[34]_341 [10]),
         .I3(\x_data_reg[33][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -85618,7 +85339,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[33][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[34]_341 [11]),
         .I3(\x_data_reg[33][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -85628,7 +85349,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[33][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[34]_341 [12]),
         .I3(\x_data_reg[33][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -85638,7 +85359,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[33][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[34]_341 [13]),
         .I3(\x_data_reg[33][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -85648,38 +85369,38 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[33][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[34]_341 [14]),
         .I3(\x_data_reg[33][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[33]_143 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00020000)) 
     \x_data_reg[33][15]_i_1 
        (.I0(\x_data_reg[55][15]_i_3_n_0 ),
-        .I1(uart_wvalid_INST_0_i_2_n_0),
-        .I2(uart_wvalid_INST_0_i_3_n_0),
+        .I1(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
+        .I2(\x_data_reg[56][15]_i_4_n_0 ),
         .I3(x_num_q[4]),
         .I4(x_num_q[5]),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[33][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[33][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[34]_341 [15]),
         .I3(\x_data_reg[33][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[33]_143 [15]));
   LUT6 #(
     .INIT(64'h0000000400000000)) 
     \x_data_reg[33][15]_i_3 
        (.I0(x_num_q[0]),
         .I1(x_num_q[5]),
-        .I2(uart_wvalid_INST_0_i_2_n_0),
+        .I2(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I3(x_num_q[3]),
         .I4(x_num_q[4]),
         .I5(\x_data_reg[51][15]_i_3_n_0 ),
@@ -85688,7 +85409,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[33][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[34]_341 [1]),
         .I3(\x_data_reg[33][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -85698,7 +85419,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[33][2]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[34]_341 [2]),
         .I3(\x_data_reg[33][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -85708,7 +85429,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[33][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[34]_341 [3]),
         .I3(\x_data_reg[33][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -85718,7 +85439,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[33][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[34]_341 [4]),
         .I3(\x_data_reg[33][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -85728,7 +85449,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[33][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[34]_341 [5]),
         .I3(\x_data_reg[33][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -85738,7 +85459,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[33][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[34]_341 [6]),
         .I3(\x_data_reg[33][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -85748,7 +85469,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[33][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[34]_341 [7]),
         .I3(\x_data_reg[33][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -85758,7 +85479,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[33][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[34]_341 [8]),
         .I3(\x_data_reg[33][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -85768,7 +85489,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[33][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[34]_341 [9]),
         .I3(\x_data_reg[33][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -85778,7 +85499,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[34][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[35]_340 [0]),
         .I3(\x_data_reg[34][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -85788,7 +85509,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[34][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[35]_340 [10]),
         .I3(\x_data_reg[34][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -85798,7 +85519,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[34][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[35]_340 [11]),
         .I3(\x_data_reg[34][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -85808,7 +85529,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[34][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[35]_340 [12]),
         .I3(\x_data_reg[34][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -85818,7 +85539,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[34][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[35]_340 [13]),
         .I3(\x_data_reg[34][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -85828,11 +85549,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[34][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[35]_340 [14]),
         .I3(\x_data_reg[34][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[34]_144 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00200000)) 
@@ -85842,24 +85563,24 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I2(x_num_q[5]),
         .I3(x_num_q[2]),
         .I4(x_num_q[1]),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[34][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[34][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[35]_340 [15]),
         .I3(\x_data_reg[34][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[34]_144 [15]));
   LUT6 #(
     .INIT(64'h0000000800000000)) 
     \x_data_reg[34][15]_i_3 
        (.I0(x_num_q[0]),
         .I1(x_num_q[5]),
-        .I2(uart_wvalid_INST_0_i_2_n_0),
+        .I2(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I3(x_num_q[3]),
         .I4(x_num_q[4]),
         .I5(\x_data_reg[51][15]_i_3_n_0 ),
@@ -85868,7 +85589,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[34][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[35]_340 [1]),
         .I3(\x_data_reg[34][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -85878,7 +85599,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[34][2]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[35]_340 [2]),
         .I3(\x_data_reg[34][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -85888,7 +85609,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[34][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[35]_340 [3]),
         .I3(\x_data_reg[34][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -85898,7 +85619,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[34][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[35]_340 [4]),
         .I3(\x_data_reg[34][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -85908,7 +85629,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[34][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[35]_340 [5]),
         .I3(\x_data_reg[34][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -85918,7 +85639,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[34][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[35]_340 [6]),
         .I3(\x_data_reg[34][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -85928,7 +85649,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[34][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[35]_340 [7]),
         .I3(\x_data_reg[34][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -85938,7 +85659,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[34][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[35]_340 [8]),
         .I3(\x_data_reg[34][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -85948,7 +85669,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[34][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[35]_340 [9]),
         .I3(\x_data_reg[34][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -85958,7 +85679,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[35][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[36]_339 [0]),
         .I3(\x_data_reg[35][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -85968,7 +85689,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[35][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[36]_339 [10]),
         .I3(\x_data_reg[35][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -85978,7 +85699,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[35][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[36]_339 [11]),
         .I3(\x_data_reg[35][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -85988,7 +85709,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[35][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[36]_339 [12]),
         .I3(\x_data_reg[35][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -85998,7 +85719,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[35][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[36]_339 [13]),
         .I3(\x_data_reg[35][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -86008,11 +85729,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[35][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[36]_339 [14]),
         .I3(\x_data_reg[35][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[35]_145 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00004000)) 
@@ -86021,25 +85742,25 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(x_num_q[5]),
         .I2(\x_data_reg[51][15]_i_3_n_0 ),
         .I3(\x_data_reg[55][15]_i_3_n_0 ),
-        .I4(uart_wvalid_INST_0_i_2_n_0),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I4(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[35][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[35][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[36]_339 [15]),
         .I3(\x_data_reg[35][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[35]_145 [15]));
   LUT6 #(
     .INIT(64'h0000000400000000)) 
     \x_data_reg[35][15]_i_3 
        (.I0(x_num_q[0]),
         .I1(x_num_q[5]),
-        .I2(uart_wvalid_INST_0_i_2_n_0),
+        .I2(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I3(x_num_q[3]),
         .I4(x_num_q[4]),
         .I5(\x_data_reg[53][15]_i_3_n_0 ),
@@ -86048,7 +85769,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[35][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[36]_339 [1]),
         .I3(\x_data_reg[35][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -86058,7 +85779,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[35][2]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[36]_339 [2]),
         .I3(\x_data_reg[35][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -86068,7 +85789,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[35][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[36]_339 [3]),
         .I3(\x_data_reg[35][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -86078,7 +85799,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[35][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[36]_339 [4]),
         .I3(\x_data_reg[35][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -86088,7 +85809,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[35][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[36]_339 [5]),
         .I3(\x_data_reg[35][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -86098,7 +85819,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[35][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[36]_339 [6]),
         .I3(\x_data_reg[35][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -86108,7 +85829,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[35][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[36]_339 [7]),
         .I3(\x_data_reg[35][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -86118,7 +85839,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[35][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[36]_339 [8]),
         .I3(\x_data_reg[35][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -86128,7 +85849,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[35][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[36]_339 [9]),
         .I3(\x_data_reg[35][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -86138,7 +85859,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[36][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[37]_338 [0]),
         .I3(\x_data_reg[36][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -86148,7 +85869,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[36][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[37]_338 [10]),
         .I3(\x_data_reg[36][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -86158,7 +85879,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[36][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[37]_338 [11]),
         .I3(\x_data_reg[36][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -86168,7 +85889,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[36][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[37]_338 [12]),
         .I3(\x_data_reg[36][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -86178,7 +85899,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[36][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[37]_338 [13]),
         .I3(\x_data_reg[36][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -86188,11 +85909,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[36][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[37]_338 [14]),
         .I3(\x_data_reg[36][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[36]_146 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00200000)) 
@@ -86202,24 +85923,24 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I2(x_num_q[5]),
         .I3(x_num_q[1]),
         .I4(x_num_q[2]),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[36][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[36][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[37]_338 [15]),
         .I3(\x_data_reg[36][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[36]_146 [15]));
   LUT6 #(
     .INIT(64'h0000000800000000)) 
     \x_data_reg[36][15]_i_3 
        (.I0(x_num_q[0]),
         .I1(x_num_q[5]),
-        .I2(uart_wvalid_INST_0_i_2_n_0),
+        .I2(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I3(x_num_q[3]),
         .I4(x_num_q[4]),
         .I5(\x_data_reg[53][15]_i_3_n_0 ),
@@ -86228,7 +85949,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[36][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[37]_338 [1]),
         .I3(\x_data_reg[36][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -86238,7 +85959,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[36][2]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[37]_338 [2]),
         .I3(\x_data_reg[36][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -86248,7 +85969,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[36][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[37]_338 [3]),
         .I3(\x_data_reg[36][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -86258,7 +85979,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[36][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[37]_338 [4]),
         .I3(\x_data_reg[36][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -86268,7 +85989,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[36][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[37]_338 [5]),
         .I3(\x_data_reg[36][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -86278,7 +85999,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[36][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[37]_338 [6]),
         .I3(\x_data_reg[36][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -86288,7 +86009,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[36][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[37]_338 [7]),
         .I3(\x_data_reg[36][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -86298,7 +86019,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[36][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[37]_338 [8]),
         .I3(\x_data_reg[36][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -86308,7 +86029,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[36][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[37]_338 [9]),
         .I3(\x_data_reg[36][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -86318,7 +86039,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[37][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[38]_337 [0]),
         .I3(\x_data_reg[37][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -86328,7 +86049,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[37][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[38]_337 [10]),
         .I3(\x_data_reg[37][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -86338,7 +86059,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[37][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[38]_337 [11]),
         .I3(\x_data_reg[37][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -86348,7 +86069,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[37][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[38]_337 [12]),
         .I3(\x_data_reg[37][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -86358,7 +86079,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[37][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[38]_337 [13]),
         .I3(\x_data_reg[37][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -86368,11 +86089,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[37][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[38]_337 [14]),
         .I3(\x_data_reg[37][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[37]_147 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00004000)) 
@@ -86381,25 +86102,25 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(x_num_q[5]),
         .I2(\x_data_reg[53][15]_i_3_n_0 ),
         .I3(\x_data_reg[55][15]_i_3_n_0 ),
-        .I4(uart_wvalid_INST_0_i_2_n_0),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I4(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[37][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[37][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[38]_337 [15]),
         .I3(\x_data_reg[37][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[37]_147 [15]));
   LUT6 #(
     .INIT(64'h0000000400000000)) 
     \x_data_reg[37][15]_i_3 
        (.I0(x_num_q[0]),
         .I1(x_num_q[5]),
-        .I2(uart_wvalid_INST_0_i_2_n_0),
+        .I2(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I3(x_num_q[3]),
         .I4(x_num_q[4]),
         .I5(\x_data_reg[55][15]_i_4_n_0 ),
@@ -86408,7 +86129,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[37][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[38]_337 [1]),
         .I3(\x_data_reg[37][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -86418,7 +86139,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[37][2]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[38]_337 [2]),
         .I3(\x_data_reg[37][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -86428,7 +86149,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[37][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[38]_337 [3]),
         .I3(\x_data_reg[37][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -86438,7 +86159,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[37][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[38]_337 [4]),
         .I3(\x_data_reg[37][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -86448,7 +86169,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[37][5]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[38]_337 [5]),
         .I3(\x_data_reg[37][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -86458,7 +86179,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[37][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[38]_337 [6]),
         .I3(\x_data_reg[37][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -86468,7 +86189,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[37][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[38]_337 [7]),
         .I3(\x_data_reg[37][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -86478,7 +86199,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[37][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[38]_337 [8]),
         .I3(\x_data_reg[37][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -86488,7 +86209,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[37][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[38]_337 [9]),
         .I3(\x_data_reg[37][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -86498,7 +86219,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[38][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[39]_336 [0]),
         .I3(\x_data_reg[38][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -86508,7 +86229,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[38][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[39]_336 [10]),
         .I3(\x_data_reg[38][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -86518,7 +86239,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[38][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[39]_336 [11]),
         .I3(\x_data_reg[38][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -86528,7 +86249,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[38][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[39]_336 [12]),
         .I3(\x_data_reg[38][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -86538,7 +86259,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[38][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[39]_336 [13]),
         .I3(\x_data_reg[38][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -86548,11 +86269,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[38][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[39]_336 [14]),
         .I3(\x_data_reg[38][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[38]_148 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF20000000)) 
@@ -86562,24 +86283,24 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I2(x_num_q[5]),
         .I3(x_num_q[2]),
         .I4(x_num_q[1]),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[38][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[38][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[39]_336 [15]),
         .I3(\x_data_reg[38][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[38]_148 [15]));
   LUT6 #(
     .INIT(64'h0000000800000000)) 
     \x_data_reg[38][15]_i_3 
        (.I0(x_num_q[0]),
         .I1(x_num_q[5]),
-        .I2(uart_wvalid_INST_0_i_2_n_0),
+        .I2(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I3(x_num_q[3]),
         .I4(x_num_q[4]),
         .I5(\x_data_reg[55][15]_i_4_n_0 ),
@@ -86588,7 +86309,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[38][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[39]_336 [1]),
         .I3(\x_data_reg[38][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -86598,7 +86319,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[38][2]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[39]_336 [2]),
         .I3(\x_data_reg[38][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -86608,7 +86329,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[38][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[39]_336 [3]),
         .I3(\x_data_reg[38][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -86618,7 +86339,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[38][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[39]_336 [4]),
         .I3(\x_data_reg[38][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -86628,7 +86349,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[38][5]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[39]_336 [5]),
         .I3(\x_data_reg[38][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -86638,7 +86359,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[38][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[39]_336 [6]),
         .I3(\x_data_reg[38][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -86648,7 +86369,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[38][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[39]_336 [7]),
         .I3(\x_data_reg[38][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -86658,7 +86379,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[38][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[39]_336 [8]),
         .I3(\x_data_reg[38][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -86668,7 +86389,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[38][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[39]_336 [9]),
         .I3(\x_data_reg[38][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -86678,7 +86399,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[39][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[40]_335 [0]),
         .I3(\x_data_reg[39][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -86688,7 +86409,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[39][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[40]_335 [10]),
         .I3(\x_data_reg[39][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -86698,7 +86419,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[39][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[40]_335 [11]),
         .I3(\x_data_reg[39][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -86708,7 +86429,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[39][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[40]_335 [12]),
         .I3(\x_data_reg[39][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -86718,7 +86439,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[39][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[40]_335 [13]),
         .I3(\x_data_reg[39][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -86728,47 +86449,47 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[39][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[40]_335 [14]),
         .I3(\x_data_reg[39][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[39]_149 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00200000)) 
     \x_data_reg[39][15]_i_1 
        (.I0(\x_data_reg[55][15]_i_3_n_0 ),
-        .I1(uart_wvalid_INST_0_i_2_n_0),
+        .I1(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I2(\x_data_reg[55][15]_i_4_n_0 ),
         .I3(x_num_q[4]),
         .I4(x_num_q[5]),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[39][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[39][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[40]_335 [15]),
         .I3(\x_data_reg[39][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[39]_149 [15]));
   LUT6 #(
     .INIT(64'h0000000000020000)) 
     \x_data_reg[39][15]_i_3 
        (.I0(x_num_q[5]),
         .I1(x_num_q[4]),
-        .I2(uart_wvalid_INST_0_i_2_n_0),
+        .I2(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I3(x_num_q[0]),
         .I4(x_num_q[3]),
-        .I5(uart_wvalid_INST_0_i_3_n_0),
+        .I5(\x_data_reg[56][15]_i_4_n_0 ),
         .O(\x_data_reg[39][15]_i_3_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[39][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[40]_335 [1]),
         .I3(\x_data_reg[39][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -86778,7 +86499,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[39][2]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[40]_335 [2]),
         .I3(\x_data_reg[39][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -86788,7 +86509,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[39][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[40]_335 [3]),
         .I3(\x_data_reg[39][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -86798,7 +86519,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[39][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[40]_335 [4]),
         .I3(\x_data_reg[39][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -86808,7 +86529,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[39][5]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[40]_335 [5]),
         .I3(\x_data_reg[39][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -86818,7 +86539,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[39][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[40]_335 [6]),
         .I3(\x_data_reg[39][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -86828,7 +86549,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[39][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[40]_335 [7]),
         .I3(\x_data_reg[39][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -86838,7 +86559,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[39][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[40]_335 [8]),
         .I3(\x_data_reg[39][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -86848,7 +86569,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[39][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[40]_335 [9]),
         .I3(\x_data_reg[39][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -86858,7 +86579,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[3][0]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[4]_371 [0]),
         .I3(\x_data_reg[3][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -86868,7 +86589,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[3][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[4]_371 [10]),
         .I3(\x_data_reg[3][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -86878,7 +86599,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[3][11]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[4]_371 [11]),
         .I3(\x_data_reg[3][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -86888,7 +86609,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[3][12]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[4]_371 [12]),
         .I3(\x_data_reg[3][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -86898,7 +86619,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[3][13]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[4]_371 [13]),
         .I3(\x_data_reg[3][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -86908,11 +86629,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[3][14]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[4]_371 [14]),
         .I3(\x_data_reg[3][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[3]_113 [14]));
   LUT5 #(
     .INIT(32'hFFFF0020)) 
@@ -86921,19 +86642,19 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(x_num_q[2]),
         .I2(x_num_q[1]),
         .I3(\x_data_reg[14][15]_i_3_n_0 ),
-        .I4(\x_data_reg[56][15]_i_5_n_0 ),
+        .I4(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[3][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[3][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[4]_371 [15]),
         .I3(\x_data_reg[3][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[3]_113 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair176" *) 
+  (* SOFT_HLUTNM = "soft_lutpair10" *) 
   LUT5 #(
     .INIT(32'h00000010)) 
     \x_data_reg[3][15]_i_3 
@@ -86947,7 +86668,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[3][1]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[4]_371 [1]),
         .I3(\x_data_reg[3][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -86957,7 +86678,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[3][2]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[4]_371 [2]),
         .I3(\x_data_reg[3][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -86967,7 +86688,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[3][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[4]_371 [3]),
         .I3(\x_data_reg[3][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -86977,7 +86698,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[3][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[4]_371 [4]),
         .I3(\x_data_reg[3][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -86987,7 +86708,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[3][5]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[4]_371 [5]),
         .I3(\x_data_reg[3][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -86997,27 +86718,27 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[3][6]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[4]_371 [6]),
         .I3(\x_data_reg[3][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[3]_113 [6]));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[3][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[4]_371 [7]),
         .I3(\x_data_reg[3][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[3]_113 [7]));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[3][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[4]_371 [8]),
         .I3(\x_data_reg[3][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -87027,7 +86748,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[3][9]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[4]_371 [9]),
         .I3(\x_data_reg[3][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -87037,7 +86758,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[40][0]_i_1__0 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[41]_334 [0]),
         .I3(\x_data_reg[40][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -87047,7 +86768,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[40][10]_i_1__0 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[41]_334 [10]),
         .I3(\x_data_reg[40][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -87057,7 +86778,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[40][11]_i_1__0 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[41]_334 [11]),
         .I3(\x_data_reg[40][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -87067,7 +86788,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[40][12]_i_1__0 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[41]_334 [12]),
         .I3(\x_data_reg[40][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -87077,7 +86798,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[40][13]_i_1__0 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[41]_334 [13]),
         .I3(\x_data_reg[40][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -87087,11 +86808,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[40][14]_i_1__0 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[41]_334 [14]),
         .I3(\x_data_reg[40][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[40]_150 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00002000)) 
@@ -87100,18 +86821,18 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(reset),
         .I2(output_valid),
         .I3(x_num_q3),
-        .I4(uart_wvalid_INST_0_i_3_n_0),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I4(\x_data_reg[56][15]_i_4_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[40][15]_i_1__0_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[40][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[41]_334 [15]),
         .I3(\x_data_reg[40][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[40]_150 [15]));
   LUT6 #(
     .INIT(64'h0000000000000080)) 
@@ -87120,14 +86841,14 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(x_num_q[3]),
         .I2(x_num_q[5]),
         .I3(x_num_q[4]),
-        .I4(uart_wvalid_INST_0_i_2_n_0),
-        .I5(uart_wvalid_INST_0_i_3_n_0),
+        .I4(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
+        .I5(\x_data_reg[56][15]_i_4_n_0 ),
         .O(\x_data_reg[40][15]_i_3_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[40][1]_i_1__0 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[41]_334 [1]),
         .I3(\x_data_reg[40][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -87137,7 +86858,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[40][2]_i_1__0 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[41]_334 [2]),
         .I3(\x_data_reg[40][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -87147,7 +86868,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[40][3]_i_1__0 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[41]_334 [3]),
         .I3(\x_data_reg[40][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -87157,7 +86878,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[40][4]_i_1__0 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[41]_334 [4]),
         .I3(\x_data_reg[40][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -87167,7 +86888,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[40][5]_i_1__0 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[41]_334 [5]),
         .I3(\x_data_reg[40][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -87177,7 +86898,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[40][6]_i_1__0 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[41]_334 [6]),
         .I3(\x_data_reg[40][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -87187,7 +86908,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[40][7]_i_1__0 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[41]_334 [7]),
         .I3(\x_data_reg[40][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -87197,7 +86918,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[40][8]_i_1__0 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[41]_334 [8]),
         .I3(\x_data_reg[40][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -87207,7 +86928,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[40][9]_i_1__0 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[41]_334 [9]),
         .I3(\x_data_reg[40][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -87217,7 +86938,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[41][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[42]_333 [0]),
         .I3(\x_data_reg[41][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -87227,7 +86948,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[41][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[42]_333 [10]),
         .I3(\x_data_reg[41][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -87237,7 +86958,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[41][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[42]_333 [11]),
         .I3(\x_data_reg[41][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -87247,7 +86968,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[41][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[42]_333 [12]),
         .I3(\x_data_reg[41][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -87257,7 +86978,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[41][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[42]_333 [13]),
         .I3(\x_data_reg[41][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -87267,38 +86988,38 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[41][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[42]_333 [14]),
         .I3(\x_data_reg[41][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[41]_151 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00100000)) 
     \x_data_reg[41][15]_i_1 
-       (.I0(uart_wvalid_INST_0_i_3_n_0),
-        .I1(uart_wvalid_INST_0_i_2_n_0),
+       (.I0(\x_data_reg[56][15]_i_4_n_0 ),
+        .I1(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I2(\x_data_reg[47][15]_i_3_n_0 ),
         .I3(x_num_q[4]),
         .I4(x_num_q[5]),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[41][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[41][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[42]_333 [15]),
         .I3(\x_data_reg[41][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[41]_151 [15]));
   LUT6 #(
     .INIT(64'h0002000000000000)) 
     \x_data_reg[41][15]_i_3 
        (.I0(x_num_q[5]),
         .I1(x_num_q[4]),
-        .I2(uart_wvalid_INST_0_i_2_n_0),
+        .I2(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I3(x_num_q[0]),
         .I4(x_num_q[3]),
         .I5(\x_data_reg[51][15]_i_3_n_0 ),
@@ -87307,7 +87028,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[41][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[42]_333 [1]),
         .I3(\x_data_reg[41][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -87317,7 +87038,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[41][2]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[42]_333 [2]),
         .I3(\x_data_reg[41][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -87327,7 +87048,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[41][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[42]_333 [3]),
         .I3(\x_data_reg[41][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -87337,7 +87058,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[41][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[42]_333 [4]),
         .I3(\x_data_reg[41][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -87347,7 +87068,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[41][5]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[42]_333 [5]),
         .I3(\x_data_reg[41][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -87357,7 +87078,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[41][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[42]_333 [6]),
         .I3(\x_data_reg[41][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -87367,7 +87088,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[41][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[42]_333 [7]),
         .I3(\x_data_reg[41][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -87377,7 +87098,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[41][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[42]_333 [8]),
         .I3(\x_data_reg[41][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -87387,7 +87108,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[41][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[42]_333 [9]),
         .I3(\x_data_reg[41][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -87397,7 +87118,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[42][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[43]_332 [0]),
         .I3(\x_data_reg[42][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -87407,7 +87128,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[42][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[43]_332 [10]),
         .I3(\x_data_reg[42][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -87417,7 +87138,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[42][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[43]_332 [11]),
         .I3(\x_data_reg[42][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -87427,7 +87148,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[42][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[43]_332 [12]),
         .I3(\x_data_reg[42][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -87437,7 +87158,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[42][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[43]_332 [13]),
         .I3(\x_data_reg[42][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -87447,11 +87168,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[42][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[43]_332 [14]),
         .I3(\x_data_reg[42][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[42]_152 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF20000000)) 
@@ -87461,17 +87182,17 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I2(output_valid),
         .I3(x_num_q3),
         .I4(\x_data_reg[51][15]_i_3_n_0 ),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[42][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[42][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[43]_332 [15]),
         .I3(\x_data_reg[42][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[42]_152 [15]));
   LUT6 #(
     .INIT(64'h0008000000000000)) 
@@ -87479,7 +87200,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
        (.I0(\x_data_reg[51][15]_i_3_n_0 ),
         .I1(x_num_q[5]),
         .I2(x_num_q[4]),
-        .I3(uart_wvalid_INST_0_i_2_n_0),
+        .I3(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I4(x_num_q[0]),
         .I5(x_num_q[3]),
         .O(\x_data_reg[42][15]_i_3_n_0 ));
@@ -87487,7 +87208,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[42][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[43]_332 [1]),
         .I3(\x_data_reg[42][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -87497,7 +87218,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[42][2]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[43]_332 [2]),
         .I3(\x_data_reg[42][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -87507,7 +87228,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[42][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[43]_332 [3]),
         .I3(\x_data_reg[42][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -87517,7 +87238,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[42][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[43]_332 [4]),
         .I3(\x_data_reg[42][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -87527,7 +87248,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[42][5]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[43]_332 [5]),
         .I3(\x_data_reg[42][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -87537,7 +87258,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[42][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[43]_332 [6]),
         .I3(\x_data_reg[42][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -87547,7 +87268,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[42][7]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[43]_332 [7]),
         .I3(\x_data_reg[42][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -87557,7 +87278,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[42][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[43]_332 [8]),
         .I3(\x_data_reg[42][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -87567,7 +87288,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[42][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[43]_332 [9]),
         .I3(\x_data_reg[42][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -87577,7 +87298,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[43][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[44]_331 [0]),
         .I3(\x_data_reg[43][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -87587,7 +87308,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[43][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[44]_331 [10]),
         .I3(\x_data_reg[43][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -87597,7 +87318,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[43][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[44]_331 [11]),
         .I3(\x_data_reg[43][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -87607,7 +87328,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[43][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[44]_331 [12]),
         .I3(\x_data_reg[43][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -87617,7 +87338,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[43][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[44]_331 [13]),
         .I3(\x_data_reg[43][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -87627,11 +87348,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[43][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[44]_331 [14]),
         .I3(\x_data_reg[43][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[43]_153 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00004000)) 
@@ -87640,25 +87361,25 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(x_num_q[5]),
         .I2(\x_data_reg[51][15]_i_3_n_0 ),
         .I3(\x_data_reg[47][15]_i_3_n_0 ),
-        .I4(uart_wvalid_INST_0_i_2_n_0),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I4(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[43][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[43][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[44]_331 [15]),
         .I3(\x_data_reg[43][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[43]_153 [15]));
   LUT6 #(
     .INIT(64'h0002000000000000)) 
     \x_data_reg[43][15]_i_3 
        (.I0(x_num_q[5]),
         .I1(x_num_q[4]),
-        .I2(uart_wvalid_INST_0_i_2_n_0),
+        .I2(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I3(x_num_q[0]),
         .I4(x_num_q[3]),
         .I5(\x_data_reg[53][15]_i_3_n_0 ),
@@ -87667,7 +87388,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[43][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[44]_331 [1]),
         .I3(\x_data_reg[43][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -87677,7 +87398,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[43][2]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[44]_331 [2]),
         .I3(\x_data_reg[43][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -87687,7 +87408,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[43][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[44]_331 [3]),
         .I3(\x_data_reg[43][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -87697,7 +87418,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[43][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[44]_331 [4]),
         .I3(\x_data_reg[43][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -87707,7 +87428,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[43][5]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[44]_331 [5]),
         .I3(\x_data_reg[43][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -87717,7 +87438,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[43][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[44]_331 [6]),
         .I3(\x_data_reg[43][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -87727,7 +87448,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[43][7]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[44]_331 [7]),
         .I3(\x_data_reg[43][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -87737,7 +87458,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[43][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[44]_331 [8]),
         .I3(\x_data_reg[43][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -87747,7 +87468,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[43][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[44]_331 [9]),
         .I3(\x_data_reg[43][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -87757,7 +87478,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[44][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[45]_330 [0]),
         .I3(\x_data_reg[44][15]_i_5_n_0 ),
         .I4(p_6_out),
@@ -87767,7 +87488,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[44][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[45]_330 [10]),
         .I3(\x_data_reg[44][15]_i_5_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -87777,7 +87498,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[44][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[45]_330 [11]),
         .I3(\x_data_reg[44][15]_i_5_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -87787,7 +87508,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[44][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[45]_330 [12]),
         .I3(\x_data_reg[44][15]_i_5_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -87797,7 +87518,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[44][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[45]_330 [13]),
         .I3(\x_data_reg[44][15]_i_5_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -87807,11 +87528,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[44][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[45]_330 [14]),
         .I3(\x_data_reg[44][15]_i_5_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[44]_154 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF20000000)) 
@@ -87821,47 +87542,47 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I2(output_valid),
         .I3(x_num_q3),
         .I4(\x_data_reg[53][15]_i_3_n_0 ),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[44][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'h9009000000009009)) 
     \x_data_reg[44][15]_i_10 
        (.I0(last_p_next_inc[6]),
-        .I1(D[6]),
+        .I1(p_next_inc[6]),
         .I2(last_p_next_inc[7]),
-        .I3(D[7]),
-        .I4(D[8]),
+        .I3(p_next_inc[7]),
+        .I4(p_next_inc[8]),
         .I5(last_p_next_inc[8]),
         .O(\x_data_reg[44][15]_i_10_n_0 ));
   LUT6 #(
     .INIT(64'h9009000000009009)) 
     \x_data_reg[44][15]_i_11 
        (.I0(last_p_next_inc[3]),
-        .I1(D[3]),
+        .I1(p_next_inc[3]),
         .I2(last_p_next_inc[4]),
-        .I3(D[4]),
-        .I4(D[5]),
+        .I3(p_next_inc[4]),
+        .I4(p_next_inc[5]),
         .I5(last_p_next_inc[5]),
         .O(\x_data_reg[44][15]_i_11_n_0 ));
   LUT6 #(
     .INIT(64'h9009000000009009)) 
     \x_data_reg[44][15]_i_12 
        (.I0(last_p_next_inc[0]),
-        .I1(D[0]),
+        .I1(p_next_inc[0]),
         .I2(last_p_next_inc[1]),
-        .I3(D[1]),
-        .I4(D[2]),
+        .I3(p_next_inc[1]),
+        .I4(p_next_inc[2]),
         .I5(last_p_next_inc[2]),
         .O(\x_data_reg[44][15]_i_12_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[44][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[45]_330 [15]),
         .I3(\x_data_reg[44][15]_i_5_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[44]_154 [15]));
   LUT6 #(
     .INIT(64'h0000000200000000)) 
@@ -87879,7 +87600,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
        (.I0(\x_data_reg[53][15]_i_3_n_0 ),
         .I1(x_num_q[5]),
         .I2(x_num_q[4]),
-        .I3(uart_wvalid_INST_0_i_2_n_0),
+        .I3(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I4(x_num_q[0]),
         .I5(x_num_q[3]),
         .O(\x_data_reg[44][15]_i_5_n_0 ));
@@ -87887,27 +87608,27 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'h9009000000009009)) 
     \x_data_reg[44][15]_i_8 
        (.I0(last_p_next_inc[12]),
-        .I1(D[12]),
+        .I1(p_next_inc[12]),
         .I2(last_p_next_inc[13]),
-        .I3(D[13]),
-        .I4(D[14]),
+        .I3(p_next_inc[13]),
+        .I4(p_next_inc[14]),
         .I5(last_p_next_inc[14]),
         .O(\x_data_reg[44][15]_i_8_n_0 ));
   LUT6 #(
     .INIT(64'h9009000000009009)) 
     \x_data_reg[44][15]_i_9 
        (.I0(last_p_next_inc[9]),
-        .I1(D[9]),
+        .I1(p_next_inc[9]),
         .I2(last_p_next_inc[10]),
-        .I3(D[10]),
-        .I4(D[11]),
+        .I3(p_next_inc[10]),
+        .I4(p_next_inc[11]),
         .I5(last_p_next_inc[11]),
         .O(\x_data_reg[44][15]_i_9_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[44][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[45]_330 [1]),
         .I3(\x_data_reg[44][15]_i_5_n_0 ),
         .I4(p_6_out),
@@ -87917,7 +87638,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[44][2]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[45]_330 [2]),
         .I3(\x_data_reg[44][15]_i_5_n_0 ),
         .I4(p_6_out),
@@ -87927,7 +87648,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[44][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[45]_330 [3]),
         .I3(\x_data_reg[44][15]_i_5_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -87937,7 +87658,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[44][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[45]_330 [4]),
         .I3(\x_data_reg[44][15]_i_5_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -87947,7 +87668,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[44][5]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[45]_330 [5]),
         .I3(\x_data_reg[44][15]_i_5_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -87957,7 +87678,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[44][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[45]_330 [6]),
         .I3(\x_data_reg[44][15]_i_5_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -87967,7 +87688,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[44][7]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[45]_330 [7]),
         .I3(\x_data_reg[44][15]_i_5_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -87977,7 +87698,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[44][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[45]_330 [8]),
         .I3(\x_data_reg[44][15]_i_5_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -87987,7 +87708,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[44][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[45]_330 [9]),
         .I3(\x_data_reg[44][15]_i_5_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -87997,7 +87718,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[45][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[46]_329 [0]),
         .I3(\x_data_reg[45][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -88007,7 +87728,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[45][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[46]_329 [10]),
         .I3(\x_data_reg[45][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -88017,7 +87738,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[45][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[46]_329 [11]),
         .I3(\x_data_reg[45][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -88027,7 +87748,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[45][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[46]_329 [12]),
         .I3(\x_data_reg[45][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -88037,7 +87758,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[45][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[46]_329 [13]),
         .I3(\x_data_reg[45][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -88047,11 +87768,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[45][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[46]_329 [14]),
         .I3(\x_data_reg[45][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[45]_155 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00004000)) 
@@ -88060,25 +87781,25 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(x_num_q[5]),
         .I2(\x_data_reg[53][15]_i_3_n_0 ),
         .I3(\x_data_reg[47][15]_i_3_n_0 ),
-        .I4(uart_wvalid_INST_0_i_2_n_0),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I4(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[45][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[45][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[46]_329 [15]),
         .I3(\x_data_reg[45][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[45]_155 [15]));
   LUT6 #(
     .INIT(64'h0002000000000000)) 
     \x_data_reg[45][15]_i_3 
        (.I0(x_num_q[5]),
         .I1(x_num_q[4]),
-        .I2(uart_wvalid_INST_0_i_2_n_0),
+        .I2(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I3(x_num_q[0]),
         .I4(x_num_q[3]),
         .I5(\x_data_reg[55][15]_i_4_n_0 ),
@@ -88087,7 +87808,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[45][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[46]_329 [1]),
         .I3(\x_data_reg[45][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -88097,7 +87818,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[45][2]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[46]_329 [2]),
         .I3(\x_data_reg[45][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -88107,7 +87828,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[45][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[46]_329 [3]),
         .I3(\x_data_reg[45][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -88117,7 +87838,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[45][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[46]_329 [4]),
         .I3(\x_data_reg[45][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -88127,7 +87848,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[45][5]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[46]_329 [5]),
         .I3(\x_data_reg[45][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -88137,7 +87858,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[45][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[46]_329 [6]),
         .I3(\x_data_reg[45][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -88147,7 +87868,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[45][7]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[46]_329 [7]),
         .I3(\x_data_reg[45][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -88157,7 +87878,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[45][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[46]_329 [8]),
         .I3(\x_data_reg[45][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -88167,7 +87888,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[45][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[46]_329 [9]),
         .I3(\x_data_reg[45][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -88177,7 +87898,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[46][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[47]_328 [0]),
         .I3(\x_data_reg[46][15]_i_4_n_0 ),
         .I4(p_6_out),
@@ -88187,7 +87908,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[46][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[47]_328 [10]),
         .I3(\x_data_reg[46][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -88197,7 +87918,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[46][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[47]_328 [11]),
         .I3(\x_data_reg[46][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -88207,7 +87928,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[46][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[47]_328 [12]),
         .I3(\x_data_reg[46][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -88217,7 +87938,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[46][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[47]_328 [13]),
         .I3(\x_data_reg[46][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -88227,33 +87948,33 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[46][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[47]_328 [14]),
         .I3(\x_data_reg[46][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[46]_156 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00200000)) 
     \x_data_reg[46][15]_i_1 
        (.I0(\x_data_reg[55][15]_i_4_n_0 ),
-        .I1(uart_wvalid_INST_0_i_2_n_0),
+        .I1(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I2(\x_data_reg[46][15]_i_3_n_0 ),
         .I3(x_num_q[4]),
         .I4(x_num_q[5]),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[46][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[46][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[47]_328 [15]),
         .I3(\x_data_reg[46][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[46]_156 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair168" *) 
+  (* SOFT_HLUTNM = "soft_lutpair2" *) 
   LUT5 #(
     .INIT(32'h04000000)) 
     \x_data_reg[46][15]_i_3 
@@ -88270,14 +87991,14 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(x_num_q[3]),
         .I2(x_num_q[5]),
         .I3(x_num_q[4]),
-        .I4(uart_wvalid_INST_0_i_2_n_0),
+        .I4(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I5(\x_data_reg[55][15]_i_4_n_0 ),
         .O(\x_data_reg[46][15]_i_4_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[46][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[47]_328 [1]),
         .I3(\x_data_reg[46][15]_i_4_n_0 ),
         .I4(p_6_out),
@@ -88287,7 +88008,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[46][2]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[47]_328 [2]),
         .I3(\x_data_reg[46][15]_i_4_n_0 ),
         .I4(p_6_out),
@@ -88297,7 +88018,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[46][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[47]_328 [3]),
         .I3(\x_data_reg[46][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -88307,7 +88028,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[46][4]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[47]_328 [4]),
         .I3(\x_data_reg[46][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -88317,7 +88038,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[46][5]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[47]_328 [5]),
         .I3(\x_data_reg[46][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -88327,7 +88048,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[46][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[47]_328 [6]),
         .I3(\x_data_reg[46][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -88337,7 +88058,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[46][7]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[47]_328 [7]),
         .I3(\x_data_reg[46][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -88347,7 +88068,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[46][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[47]_328 [8]),
         .I3(\x_data_reg[46][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -88357,7 +88078,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[46][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[47]_328 [9]),
         .I3(\x_data_reg[46][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -88367,7 +88088,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[47][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[48]_327 [0]),
         .I3(\x_data_reg[47][15]_i_4_n_0 ),
         .I4(p_6_out),
@@ -88377,7 +88098,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[47][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[48]_327 [10]),
         .I3(\x_data_reg[47][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -88387,7 +88108,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[47][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[48]_327 [11]),
         .I3(\x_data_reg[47][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -88397,7 +88118,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[47][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[48]_327 [12]),
         .I3(\x_data_reg[47][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -88407,7 +88128,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[47][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[48]_327 [13]),
         .I3(\x_data_reg[47][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -88417,33 +88138,33 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[47][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[48]_327 [14]),
         .I3(\x_data_reg[47][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[47]_157 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00200000)) 
     \x_data_reg[47][15]_i_1 
        (.I0(\x_data_reg[55][15]_i_4_n_0 ),
-        .I1(uart_wvalid_INST_0_i_2_n_0),
+        .I1(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I2(\x_data_reg[47][15]_i_3_n_0 ),
         .I3(x_num_q[4]),
         .I4(x_num_q[5]),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[47][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[47][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[48]_327 [15]),
         .I3(\x_data_reg[47][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[47]_157 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair168" *) 
+  (* SOFT_HLUTNM = "soft_lutpair2" *) 
   LUT5 #(
     .INIT(32'h08000000)) 
     \x_data_reg[47][15]_i_3 
@@ -88456,18 +88177,18 @@ module design_1_cpu_io_top_0_0_axi_core_mig
   LUT6 #(
     .INIT(64'h0000000000000040)) 
     \x_data_reg[47][15]_i_4 
-       (.I0(uart_wvalid_INST_0_i_3_n_0),
+       (.I0(\x_data_reg[56][15]_i_4_n_0 ),
         .I1(x_num_q[5]),
         .I2(x_num_q[4]),
         .I3(x_num_q[3]),
         .I4(x_num_q[0]),
-        .I5(uart_wvalid_INST_0_i_2_n_0),
+        .I5(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .O(\x_data_reg[47][15]_i_4_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[47][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[48]_327 [1]),
         .I3(\x_data_reg[47][15]_i_4_n_0 ),
         .I4(p_6_out),
@@ -88477,7 +88198,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[47][2]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[48]_327 [2]),
         .I3(\x_data_reg[47][15]_i_4_n_0 ),
         .I4(p_6_out),
@@ -88487,7 +88208,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[47][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[48]_327 [3]),
         .I3(\x_data_reg[47][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -88497,7 +88218,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[47][4]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[48]_327 [4]),
         .I3(\x_data_reg[47][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -88507,7 +88228,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[47][5]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[48]_327 [5]),
         .I3(\x_data_reg[47][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -88517,7 +88238,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[47][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[48]_327 [6]),
         .I3(\x_data_reg[47][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -88527,7 +88248,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[47][7]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[48]_327 [7]),
         .I3(\x_data_reg[47][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -88537,7 +88258,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[47][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[48]_327 [8]),
         .I3(\x_data_reg[47][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -88547,7 +88268,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[47][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[48]_327 [9]),
         .I3(\x_data_reg[47][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -88557,7 +88278,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[48][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[49]_326 [0]),
         .I3(\x_data_reg[48][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -88567,7 +88288,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[48][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[49]_326 [10]),
         .I3(\x_data_reg[48][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -88577,7 +88298,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[48][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[49]_326 [11]),
         .I3(\x_data_reg[48][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -88587,7 +88308,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[48][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[49]_326 [12]),
         .I3(\x_data_reg[48][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -88597,7 +88318,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[48][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[49]_326 [13]),
         .I3(\x_data_reg[48][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -88607,11 +88328,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[48][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[49]_326 [14]),
         .I3(\x_data_reg[48][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[48]_158 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00000080)) 
@@ -88621,17 +88342,17 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I2(x_num_q[5]),
         .I3(x_num_q[2]),
         .I4(x_num_q[1]),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[48][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[48][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[49]_326 [15]),
         .I3(\x_data_reg[48][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[48]_158 [15]));
   LUT6 #(
     .INIT(64'h0000000000000080)) 
@@ -88640,14 +88361,14 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(x_num_q[4]),
         .I2(x_num_q[0]),
         .I3(x_num_q[3]),
-        .I4(uart_wvalid_INST_0_i_2_n_0),
-        .I5(uart_wvalid_INST_0_i_3_n_0),
+        .I4(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
+        .I5(\x_data_reg[56][15]_i_4_n_0 ),
         .O(\x_data_reg[48][15]_i_3_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[48][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[49]_326 [1]),
         .I3(\x_data_reg[48][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -88657,7 +88378,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[48][2]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[49]_326 [2]),
         .I3(\x_data_reg[48][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -88667,7 +88388,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[48][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[49]_326 [3]),
         .I3(\x_data_reg[48][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -88677,7 +88398,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[48][4]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[49]_326 [4]),
         .I3(\x_data_reg[48][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -88687,7 +88408,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[48][5]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[49]_326 [5]),
         .I3(\x_data_reg[48][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -88697,7 +88418,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[48][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[49]_326 [6]),
         .I3(\x_data_reg[48][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -88707,7 +88428,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[48][7]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[49]_326 [7]),
         .I3(\x_data_reg[48][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -88717,7 +88438,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[48][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[49]_326 [8]),
         .I3(\x_data_reg[48][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -88727,7 +88448,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[48][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[49]_326 [9]),
         .I3(\x_data_reg[48][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -88737,7 +88458,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[49][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[50]_325 [0]),
         .I3(\x_data_reg[49][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -88747,7 +88468,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[49][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[50]_325 [10]),
         .I3(\x_data_reg[49][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -88757,7 +88478,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[49][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[50]_325 [11]),
         .I3(\x_data_reg[49][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -88767,7 +88488,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[49][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[50]_325 [12]),
         .I3(\x_data_reg[49][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -88777,7 +88498,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[49][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[50]_325 [13]),
         .I3(\x_data_reg[49][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -88787,31 +88508,31 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[49][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[50]_325 [14]),
         .I3(\x_data_reg[49][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[49]_159 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF02000000)) 
     \x_data_reg[49][15]_i_1 
        (.I0(\x_data_reg[55][15]_i_3_n_0 ),
-        .I1(uart_wvalid_INST_0_i_2_n_0),
-        .I2(uart_wvalid_INST_0_i_3_n_0),
+        .I1(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
+        .I2(\x_data_reg[56][15]_i_4_n_0 ),
         .I3(x_num_q[4]),
         .I4(x_num_q[5]),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[49][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[49][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[50]_325 [15]),
         .I3(\x_data_reg[49][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[49]_159 [15]));
   LUT6 #(
     .INIT(64'h0000000000000080)) 
@@ -88821,13 +88542,13 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I2(\x_data_reg[51][15]_i_3_n_0 ),
         .I3(x_num_q[3]),
         .I4(x_num_q[0]),
-        .I5(uart_wvalid_INST_0_i_2_n_0),
+        .I5(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .O(\x_data_reg[49][15]_i_3_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[49][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[50]_325 [1]),
         .I3(\x_data_reg[49][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -88837,7 +88558,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[49][2]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[50]_325 [2]),
         .I3(\x_data_reg[49][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -88847,7 +88568,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[49][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[50]_325 [3]),
         .I3(\x_data_reg[49][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -88857,7 +88578,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[49][4]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[50]_325 [4]),
         .I3(\x_data_reg[49][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -88867,7 +88588,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[49][5]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[50]_325 [5]),
         .I3(\x_data_reg[49][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -88877,7 +88598,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[49][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[50]_325 [6]),
         .I3(\x_data_reg[49][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -88887,7 +88608,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[49][7]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[50]_325 [7]),
         .I3(\x_data_reg[49][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -88897,7 +88618,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[49][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[50]_325 [8]),
         .I3(\x_data_reg[49][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -88907,7 +88628,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[49][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[50]_325 [9]),
         .I3(\x_data_reg[49][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -88917,7 +88638,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[4][0]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[5]_370 [0]),
         .I3(\x_data_reg[4][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -88927,7 +88648,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[4][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[5]_370 [10]),
         .I3(\x_data_reg[4][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -88937,7 +88658,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[4][11]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[5]_370 [11]),
         .I3(\x_data_reg[4][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -88947,7 +88668,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[4][12]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[5]_370 [12]),
         .I3(\x_data_reg[4][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -88957,7 +88678,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[4][13]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[5]_370 [13]),
         .I3(\x_data_reg[4][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -88967,11 +88688,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[4][14]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[5]_370 [14]),
         .I3(\x_data_reg[4][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[4]_114 [14]));
   LUT5 #(
     .INIT(32'hFFFF0020)) 
@@ -88980,19 +88701,19 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(x_num_q[1]),
         .I2(x_num_q[2]),
         .I3(\x_data_reg[14][15]_i_3_n_0 ),
-        .I4(\x_data_reg[56][15]_i_5_n_0 ),
+        .I4(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[4][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[4][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[5]_370 [15]),
         .I3(\x_data_reg[4][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[4]_114 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair175" *) 
+  (* SOFT_HLUTNM = "soft_lutpair9" *) 
   LUT5 #(
     .INIT(32'h00040000)) 
     \x_data_reg[4][15]_i_3 
@@ -89006,7 +88727,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[4][1]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[5]_370 [1]),
         .I3(\x_data_reg[4][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -89016,7 +88737,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[4][2]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[5]_370 [2]),
         .I3(\x_data_reg[4][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -89026,7 +88747,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[4][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[5]_370 [3]),
         .I3(\x_data_reg[4][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -89036,7 +88757,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[4][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[5]_370 [4]),
         .I3(\x_data_reg[4][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -89046,7 +88767,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[4][5]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[5]_370 [5]),
         .I3(\x_data_reg[4][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -89056,27 +88777,27 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[4][6]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[5]_370 [6]),
         .I3(\x_data_reg[4][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[4]_114 [6]));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[4][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[5]_370 [7]),
         .I3(\x_data_reg[4][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[4]_114 [7]));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[4][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[5]_370 [8]),
         .I3(\x_data_reg[4][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -89086,7 +88807,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[4][9]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[5]_370 [9]),
         .I3(\x_data_reg[4][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -89096,7 +88817,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[50][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[51]_324 [0]),
         .I3(\x_data_reg[50][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -89106,7 +88827,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[50][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[51]_324 [10]),
         .I3(\x_data_reg[50][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -89116,7 +88837,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[50][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[51]_324 [11]),
         .I3(\x_data_reg[50][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -89126,7 +88847,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[50][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[51]_324 [12]),
         .I3(\x_data_reg[50][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -89136,7 +88857,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[50][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[51]_324 [13]),
         .I3(\x_data_reg[50][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -89146,11 +88867,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[50][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[51]_324 [14]),
         .I3(\x_data_reg[50][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[50]_160 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF20000000)) 
@@ -89160,22 +88881,22 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I2(x_num_q[1]),
         .I3(x_num_q[4]),
         .I4(x_num_q[5]),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[50][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[50][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[51]_324 [15]),
         .I3(\x_data_reg[50][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[50]_160 [15]));
   LUT6 #(
     .INIT(64'h1000000000000000)) 
     \x_data_reg[50][15]_i_3 
-       (.I0(uart_wvalid_INST_0_i_2_n_0),
+       (.I0(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I1(x_num_q[3]),
         .I2(x_num_q[0]),
         .I3(\x_data_reg[51][15]_i_3_n_0 ),
@@ -89186,7 +88907,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[50][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[51]_324 [1]),
         .I3(\x_data_reg[50][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -89196,7 +88917,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[50][2]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[51]_324 [2]),
         .I3(\x_data_reg[50][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -89206,7 +88927,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[50][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[51]_324 [3]),
         .I3(\x_data_reg[50][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -89216,7 +88937,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[50][4]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[51]_324 [4]),
         .I3(\x_data_reg[50][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -89226,7 +88947,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[50][5]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[51]_324 [5]),
         .I3(\x_data_reg[50][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -89236,7 +88957,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[50][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[51]_324 [6]),
         .I3(\x_data_reg[50][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -89246,7 +88967,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[50][7]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[51]_324 [7]),
         .I3(\x_data_reg[50][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -89256,7 +88977,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[50][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[51]_324 [8]),
         .I3(\x_data_reg[50][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -89266,7 +88987,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[50][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[51]_324 [9]),
         .I3(\x_data_reg[50][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -89276,7 +88997,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[51][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[52]_323 [0]),
         .I3(\x_data_reg[51][15]_i_4_n_0 ),
         .I4(p_6_out),
@@ -89286,7 +89007,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[51][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[52]_323 [10]),
         .I3(\x_data_reg[51][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -89296,7 +89017,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[51][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[52]_323 [11]),
         .I3(\x_data_reg[51][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -89306,7 +89027,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[51][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[52]_323 [12]),
         .I3(\x_data_reg[51][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -89316,7 +89037,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[51][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[52]_323 [13]),
         .I3(\x_data_reg[51][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -89326,11 +89047,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[51][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[52]_323 [14]),
         .I3(\x_data_reg[51][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[51]_161 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00008000)) 
@@ -89339,20 +89060,20 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(x_num_q[5]),
         .I2(x_num_q[4]),
         .I3(\x_data_reg[51][15]_i_3_n_0 ),
-        .I4(uart_wvalid_INST_0_i_2_n_0),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I4(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[51][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[51][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[52]_323 [15]),
         .I3(\x_data_reg[51][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[51]_161 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair220" *) 
+  (* SOFT_HLUTNM = "soft_lutpair13" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \x_data_reg[51][15]_i_3 
@@ -89367,13 +89088,13 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I2(\x_data_reg[53][15]_i_3_n_0 ),
         .I3(x_num_q[3]),
         .I4(x_num_q[0]),
-        .I5(uart_wvalid_INST_0_i_2_n_0),
+        .I5(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .O(\x_data_reg[51][15]_i_4_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[51][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[52]_323 [1]),
         .I3(\x_data_reg[51][15]_i_4_n_0 ),
         .I4(p_6_out),
@@ -89383,7 +89104,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[51][2]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[52]_323 [2]),
         .I3(\x_data_reg[51][15]_i_4_n_0 ),
         .I4(p_6_out),
@@ -89393,7 +89114,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[51][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[52]_323 [3]),
         .I3(\x_data_reg[51][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -89403,7 +89124,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[51][4]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[52]_323 [4]),
         .I3(\x_data_reg[51][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -89413,7 +89134,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[51][5]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[52]_323 [5]),
         .I3(\x_data_reg[51][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -89423,7 +89144,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[51][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[52]_323 [6]),
         .I3(\x_data_reg[51][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -89433,7 +89154,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[51][7]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[52]_323 [7]),
         .I3(\x_data_reg[51][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -89443,7 +89164,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[51][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[52]_323 [8]),
         .I3(\x_data_reg[51][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -89453,7 +89174,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[51][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[52]_323 [9]),
         .I3(\x_data_reg[51][15]_i_4_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -89463,27 +89184,27 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[52][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[53]_322 [0]),
         .I3(\x_data_reg[52][15]_i_5_n_0 ),
         .I4(p_6_out),
         .I5(\x_data_reg[56][2]_i_2_n_0 ),
         .O(\next_x_data_reg[52]_162 [0]));
   LUT6 #(
-    .INIT(64'h0000100000000000)) 
+    .INIT(64'h0200000000000000)) 
     \x_data_reg[52][0]_i_2 
-       (.I0(uart_bresp[0]),
+       (.I0(uart_bvalid),
         .I1(uart_bresp[1]),
-        .I2(Tx_concat),
-        .I3(uart_bvalid),
-        .I4(uart_wvalid_INST_0_i_4_n_0),
-        .I5(state[0]),
+        .I2(uart_bresp[0]),
+        .I3(Tx_concat),
+        .I4(state[2]),
+        .I5(Tx_concat_i_2_n_0),
         .O(\x_data_reg[52][0]_i_2_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[52][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[53]_322 [10]),
         .I3(\x_data_reg[52][15]_i_5_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -89500,41 +89221,41 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[52][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[53]_322 [11]),
         .I3(\x_data_reg[52][15]_i_5_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
         .I5(\x_data_reg[56][11]_i_2_n_0 ),
         .O(\next_x_data_reg[52]_162 [11]));
   LUT6 #(
-    .INIT(64'h0000100000000000)) 
+    .INIT(64'h0200000000000000)) 
     \x_data_reg[52][11]_i_2 
-       (.I0(uart_bresp[0]),
+       (.I0(uart_bvalid),
         .I1(uart_bresp[1]),
-        .I2(Tx_concat),
-        .I3(uart_bvalid),
-        .I4(uart_wvalid_INST_0_i_4_n_0),
-        .I5(state[0]),
+        .I2(uart_bresp[0]),
+        .I3(Tx_concat),
+        .I4(state[2]),
+        .I5(Tx_concat_i_2_n_0),
         .O(\x_data_reg[52][11]_i_2_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[52][12]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[53]_322 [12]),
         .I3(\x_data_reg[52][15]_i_5_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
         .I5(\x_data_reg[56][13]_i_2_n_0 ),
         .O(\next_x_data_reg[52]_162 [12]));
   LUT6 #(
-    .INIT(64'h0000100000000000)) 
+    .INIT(64'h0200000000000000)) 
     \x_data_reg[52][12]_i_2 
-       (.I0(uart_bresp[0]),
+       (.I0(uart_bvalid),
         .I1(uart_bresp[1]),
-        .I2(Tx_concat),
-        .I3(uart_bvalid),
-        .I4(uart_wvalid_INST_0_i_4_n_0),
-        .I5(state[0]),
+        .I2(uart_bresp[0]),
+        .I3(Tx_concat),
+        .I4(state[2]),
+        .I5(Tx_concat_i_2_n_0),
         .O(\x_data_reg[52][12]_i_2_n_0 ));
   LUT3 #(
     .INIT(8'h80)) 
@@ -89547,31 +89268,31 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[52][13]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[53]_322 [13]),
         .I3(\x_data_reg[52][15]_i_5_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
         .I5(\x_data_reg[56][13]_i_2_n_0 ),
         .O(\next_x_data_reg[52]_162 [13]));
   LUT6 #(
-    .INIT(64'h0000100000000000)) 
+    .INIT(64'h0200000000000000)) 
     \x_data_reg[52][13]_i_2 
-       (.I0(uart_bresp[0]),
+       (.I0(uart_bvalid),
         .I1(uart_bresp[1]),
-        .I2(Tx_concat),
-        .I3(uart_bvalid),
-        .I4(uart_wvalid_INST_0_i_4_n_0),
-        .I5(state[0]),
+        .I2(uart_bresp[0]),
+        .I3(Tx_concat),
+        .I4(state[2]),
+        .I5(Tx_concat_i_2_n_0),
         .O(\x_data_reg[52][13]_i_2_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[52][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[53]_322 [14]),
         .I3(\x_data_reg[52][15]_i_5_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[52]_162 [14]));
   LUT3 #(
     .INIT(8'h80)) 
@@ -89588,22 +89309,22 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I2(x_num_q[2]),
         .I3(x_num_q[4]),
         .I4(x_num_q[5]),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[52][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[52][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[53]_322 [15]),
         .I3(\x_data_reg[52][15]_i_5_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[52]_162 [15]));
   LUT6 #(
     .INIT(64'h0000000001000000)) 
     \x_data_reg[52][15]_i_3 
-       (.I0(uart_wvalid_INST_0_i_2_n_0),
+       (.I0(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I1(x_num_q[0]),
         .I2(x_num_q[3]),
         .I3(x_num_q3),
@@ -89611,19 +89332,19 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I5(reset),
         .O(\x_data_reg[52][15]_i_3_n_0 ));
   LUT6 #(
-    .INIT(64'h0000100000000000)) 
+    .INIT(64'h0200000000000000)) 
     \x_data_reg[52][15]_i_4 
-       (.I0(uart_bresp[0]),
+       (.I0(uart_bvalid),
         .I1(uart_bresp[1]),
-        .I2(Tx_concat),
-        .I3(uart_bvalid),
-        .I4(uart_wvalid_INST_0_i_4_n_0),
-        .I5(state[0]),
+        .I2(uart_bresp[0]),
+        .I3(Tx_concat),
+        .I4(state[2]),
+        .I5(Tx_concat_i_2_n_0),
         .O(\x_data_reg[52][15]_i_4_n_0 ));
   LUT6 #(
     .INIT(64'h1000000000000000)) 
     \x_data_reg[52][15]_i_5 
-       (.I0(uart_wvalid_INST_0_i_2_n_0),
+       (.I0(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I1(x_num_q[3]),
         .I2(x_num_q[0]),
         .I3(\x_data_reg[53][15]_i_3_n_0 ),
@@ -89641,7 +89362,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[52][1]_i_1 
        (.I0(buffer_decrease),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[53]_322 [1]),
         .I3(\x_data_reg[52][15]_i_5_n_0 ),
         .I4(p_6_out),
@@ -89651,21 +89372,21 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[52][2]_i_1 
        (.I0(buffer_decrease),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[53]_322 [2]),
         .I3(\x_data_reg[52][15]_i_5_n_0 ),
         .I4(p_6_out),
         .I5(\x_data_reg[56][2]_i_2_n_0 ),
         .O(\next_x_data_reg[52]_162 [2]));
   LUT6 #(
-    .INIT(64'h0000100000000000)) 
+    .INIT(64'h0200000000000000)) 
     \x_data_reg[52][2]_i_2 
-       (.I0(uart_bresp[0]),
+       (.I0(uart_bvalid),
         .I1(uart_bresp[1]),
-        .I2(Tx_concat),
-        .I3(uart_bvalid),
-        .I4(uart_wvalid_INST_0_i_4_n_0),
-        .I5(state[0]),
+        .I2(uart_bresp[0]),
+        .I3(Tx_concat),
+        .I4(state[2]),
+        .I5(Tx_concat_i_2_n_0),
         .O(buffer_decrease));
   LUT3 #(
     .INIT(8'h80)) 
@@ -89678,7 +89399,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[52][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[53]_322 [3]),
         .I3(\x_data_reg[52][15]_i_5_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -89688,7 +89409,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[52][4]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[53]_322 [4]),
         .I3(\x_data_reg[52][15]_i_5_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -89698,7 +89419,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[52][5]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[53]_322 [5]),
         .I3(\x_data_reg[52][15]_i_5_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -89715,7 +89436,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[52][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[53]_322 [6]),
         .I3(\x_data_reg[52][15]_i_5_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -89725,7 +89446,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[52][7]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[53]_322 [7]),
         .I3(\x_data_reg[52][15]_i_5_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -89742,7 +89463,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[52][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[53]_322 [8]),
         .I3(\x_data_reg[52][15]_i_5_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -89752,27 +89473,27 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[52][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[53]_322 [9]),
         .I3(\x_data_reg[52][15]_i_5_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
         .I5(\x_data_reg[56][9]_i_2_n_0 ),
         .O(\next_x_data_reg[52]_162 [9]));
   LUT6 #(
-    .INIT(64'h0000100000000000)) 
+    .INIT(64'h0200000000000000)) 
     \x_data_reg[52][9]_i_2 
-       (.I0(uart_bresp[0]),
+       (.I0(uart_bvalid),
         .I1(uart_bresp[1]),
-        .I2(Tx_concat),
-        .I3(uart_bvalid),
-        .I4(uart_wvalid_INST_0_i_4_n_0),
-        .I5(state[0]),
+        .I2(uart_bresp[0]),
+        .I3(Tx_concat),
+        .I4(state[2]),
+        .I5(Tx_concat_i_2_n_0),
         .O(\x_data_reg[52][9]_i_2_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[53][0]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[54]_321 [0]),
         .I3(\x_data_reg[53][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -89782,7 +89503,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[53][10]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[54]_321 [10]),
         .I3(\x_data_reg[53][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -89792,7 +89513,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[53][11]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[54]_321 [11]),
         .I3(\x_data_reg[53][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -89802,7 +89523,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[53][12]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[54]_321 [12]),
         .I3(\x_data_reg[53][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -89812,7 +89533,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[53][13]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[54]_321 [13]),
         .I3(\x_data_reg[53][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -89822,11 +89543,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[53][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[54]_321 [14]),
         .I3(\x_data_reg[53][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[53]_163 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF00008000)) 
@@ -89835,20 +89556,20 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(x_num_q[5]),
         .I2(x_num_q[4]),
         .I3(\x_data_reg[53][15]_i_3_n_0 ),
-        .I4(uart_wvalid_INST_0_i_2_n_0),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I4(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[53][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[53][15]_i_2 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[54]_321 [15]),
         .I3(\x_data_reg[53][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[53]_163 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair220" *) 
+  (* SOFT_HLUTNM = "soft_lutpair53" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \x_data_reg[53][15]_i_3 
@@ -89863,13 +89584,13 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I2(\x_data_reg[55][15]_i_4_n_0 ),
         .I3(x_num_q[3]),
         .I4(x_num_q[0]),
-        .I5(uart_wvalid_INST_0_i_2_n_0),
+        .I5(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .O(\x_data_reg[53][15]_i_4_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[53][1]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[54]_321 [1]),
         .I3(\x_data_reg[53][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -89879,7 +89600,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[53][2]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[54]_321 [2]),
         .I3(\x_data_reg[53][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -89889,7 +89610,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[53][3]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[54]_321 [3]),
         .I3(\x_data_reg[53][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -89899,7 +89620,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[53][4]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[54]_321 [4]),
         .I3(\x_data_reg[53][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -89909,7 +89630,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[53][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[54]_321 [5]),
         .I3(\x_data_reg[53][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -89919,7 +89640,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[53][6]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[54]_321 [6]),
         .I3(\x_data_reg[53][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -89929,7 +89650,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[53][7]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[54]_321 [7]),
         .I3(\x_data_reg[53][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -89939,7 +89660,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[53][8]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[54]_321 [8]),
         .I3(\x_data_reg[53][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -89949,7 +89670,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[53][9]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[54]_321 [9]),
         .I3(\x_data_reg[53][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -89959,7 +89680,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[54][0]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[55]_320 [0]),
         .I3(\x_data_reg[54][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -89969,7 +89690,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[54][10]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[55]_320 [10]),
         .I3(\x_data_reg[54][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -89979,7 +89700,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[54][11]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[55]_320 [11]),
         .I3(\x_data_reg[54][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -89989,7 +89710,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[54][12]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[55]_320 [12]),
         .I3(\x_data_reg[54][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -89999,7 +89720,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[54][13]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[55]_320 [13]),
         .I3(\x_data_reg[54][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -90009,33 +89730,33 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[54][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[55]_320 [14]),
         .I3(\x_data_reg[54][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[54]_164 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF20000000)) 
     \x_data_reg[54][15]_i_1 
        (.I0(\x_data_reg[54][15]_i_3_n_0 ),
-        .I1(uart_wvalid_INST_0_i_2_n_0),
+        .I1(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I2(\x_data_reg[55][15]_i_4_n_0 ),
         .I3(x_num_q[4]),
         .I4(x_num_q[5]),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[54][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[54][15]_i_2 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[55]_320 [15]),
         .I3(\x_data_reg[54][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[54]_164 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair169" *) 
+  (* SOFT_HLUTNM = "soft_lutpair3" *) 
   LUT5 #(
     .INIT(32'h00000040)) 
     \x_data_reg[54][15]_i_3 
@@ -90051,7 +89772,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
        (.I0(x_num_q[0]),
         .I1(x_num_q[3]),
         .I2(\x_data_reg[55][15]_i_4_n_0 ),
-        .I3(uart_wvalid_INST_0_i_2_n_0),
+        .I3(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I4(x_num_q[4]),
         .I5(x_num_q[5]),
         .O(\x_data_reg[54][15]_i_4_n_0 ));
@@ -90059,7 +89780,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[54][1]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[55]_320 [1]),
         .I3(\x_data_reg[54][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -90069,7 +89790,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[54][2]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[55]_320 [2]),
         .I3(\x_data_reg[54][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -90079,7 +89800,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[54][3]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[55]_320 [3]),
         .I3(\x_data_reg[54][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -90089,7 +89810,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[54][4]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[55]_320 [4]),
         .I3(\x_data_reg[54][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -90099,7 +89820,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[54][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[55]_320 [5]),
         .I3(\x_data_reg[54][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -90109,7 +89830,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[54][6]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[55]_320 [6]),
         .I3(\x_data_reg[54][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -90119,7 +89840,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[54][7]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[55]_320 [7]),
         .I3(\x_data_reg[54][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -90129,7 +89850,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[54][8]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[55]_320 [8]),
         .I3(\x_data_reg[54][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -90139,7 +89860,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[54][9]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[55]_320 [9]),
         .I3(\x_data_reg[54][15]_i_4_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -90149,7 +89870,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[55][0]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[56]_319 [0]),
         .I3(\x_data_reg[55][15]_i_5_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -90159,7 +89880,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[55][10]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[56]_319 [10]),
         .I3(\x_data_reg[55][15]_i_5_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -90169,7 +89890,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[55][11]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[56]_319 [11]),
         .I3(\x_data_reg[55][15]_i_5_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -90179,7 +89900,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[55][12]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[56]_319 [12]),
         .I3(\x_data_reg[55][15]_i_5_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -90189,7 +89910,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[55][13]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[56]_319 [13]),
         .I3(\x_data_reg[55][15]_i_5_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -90199,33 +89920,33 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[55][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[56]_319 [14]),
         .I3(\x_data_reg[55][15]_i_5_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[55]_165 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF20000000)) 
     \x_data_reg[55][15]_i_1 
        (.I0(\x_data_reg[55][15]_i_3_n_0 ),
-        .I1(uart_wvalid_INST_0_i_2_n_0),
+        .I1(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I2(\x_data_reg[55][15]_i_4_n_0 ),
         .I3(x_num_q[4]),
         .I4(x_num_q[5]),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[55][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[55][15]_i_2 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[56]_319 [15]),
         .I3(\x_data_reg[55][15]_i_5_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[55]_165 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair169" *) 
+  (* SOFT_HLUTNM = "soft_lutpair3" *) 
   LUT5 #(
     .INIT(32'h00400000)) 
     \x_data_reg[55][15]_i_3 
@@ -90235,6 +89956,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I3(reset),
         .I4(x_num_q[0]),
         .O(\x_data_reg[55][15]_i_3_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair53" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \x_data_reg[55][15]_i_4 
@@ -90246,16 +89968,16 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     \x_data_reg[55][15]_i_5 
        (.I0(x_num_q[5]),
         .I1(x_num_q[4]),
-        .I2(uart_wvalid_INST_0_i_3_n_0),
+        .I2(\x_data_reg[56][15]_i_4_n_0 ),
         .I3(x_num_q[3]),
         .I4(x_num_q[0]),
-        .I5(uart_wvalid_INST_0_i_2_n_0),
+        .I5(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .O(\x_data_reg[55][15]_i_5_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[55][1]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[56]_319 [1]),
         .I3(\x_data_reg[55][15]_i_5_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -90265,7 +89987,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[55][2]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[56]_319 [2]),
         .I3(\x_data_reg[55][15]_i_5_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -90275,7 +89997,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[55][3]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[56]_319 [3]),
         .I3(\x_data_reg[55][15]_i_5_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -90285,7 +90007,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[55][4]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[56]_319 [4]),
         .I3(\x_data_reg[55][15]_i_5_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -90295,7 +90017,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[55][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[56]_319 [5]),
         .I3(\x_data_reg[55][15]_i_5_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -90305,7 +90027,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[55][6]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[56]_319 [6]),
         .I3(\x_data_reg[55][15]_i_5_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -90315,7 +90037,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[55][7]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[56]_319 [7]),
         .I3(\x_data_reg[55][15]_i_5_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -90325,7 +90047,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[55][8]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[56]_319 [8]),
         .I3(\x_data_reg[55][15]_i_5_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -90335,7 +90057,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[55][9]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[56]_319 [9]),
         .I3(\x_data_reg[55][15]_i_5_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
@@ -90345,9 +90067,9 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[56][0]_i_1__0 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[57]_318 [0]),
-        .I3(\x_data_reg[56][15]_i_6_n_0 ),
+        .I3(\x_data_reg[56][15]_i_7_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
         .I5(\x_data_reg[56][2]_i_2_n_0 ),
         .O(\next_x_data_reg[56]_166 [0]));
@@ -90355,9 +90077,9 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[56][10]_i_1__0 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[57]_318 [10]),
-        .I3(\x_data_reg[56][15]_i_6_n_0 ),
+        .I3(\x_data_reg[56][15]_i_7_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
         .I5(\x_data_reg[56][11]_i_2_n_0 ),
         .O(\next_x_data_reg[56]_166 [10]));
@@ -90365,9 +90087,9 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[56][11]_i_1__0 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[57]_318 [11]),
-        .I3(\x_data_reg[56][15]_i_6_n_0 ),
+        .I3(\x_data_reg[56][15]_i_7_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
         .I5(\x_data_reg[56][11]_i_2_n_0 ),
         .O(\next_x_data_reg[56]_166 [11]));
@@ -90382,9 +90104,9 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[56][12]_i_1__0 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[57]_318 [12]),
-        .I3(\x_data_reg[56][15]_i_6_n_0 ),
+        .I3(\x_data_reg[56][15]_i_7_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
         .I5(\x_data_reg[56][13]_i_2_n_0 ),
         .O(\next_x_data_reg[56]_166 [12]));
@@ -90392,9 +90114,9 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[56][13]_i_1__0 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[57]_318 [13]),
-        .I3(\x_data_reg[56][15]_i_6_n_0 ),
+        .I3(\x_data_reg[56][15]_i_7_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
         .I5(\x_data_reg[56][13]_i_2_n_0 ),
         .O(\next_x_data_reg[56]_166 [13]));
@@ -90409,31 +90131,31 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[56][14]_i_1__0 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[57]_318 [14]),
-        .I3(\x_data_reg[56][15]_i_6_n_0 ),
+        .I3(\x_data_reg[56][15]_i_7_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[56]_166 [14]));
   LUT6 #(
     .INIT(64'hFFFFFFFF20000000)) 
     \x_data_reg[56][15]_i_1__0 
        (.I0(\x_data_reg[56][15]_i_3_n_0 ),
-        .I1(uart_wvalid_INST_0_i_3_n_0),
+        .I1(\x_data_reg[56][15]_i_4_n_0 ),
         .I2(x_num_q[5]),
         .I3(x_num_q[4]),
-        .I4(\x_data_reg[56][15]_i_4_n_0 ),
-        .I5(\x_data_reg[56][15]_i_5_n_0 ),
+        .I4(\x_data_reg[56][15]_i_5_n_0 ),
+        .I5(\x_data_reg[56][15]_i_6_n_0 ),
         .O(x_data_reg));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[56][15]_i_2 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[57]_318 [15]),
-        .I3(\x_data_reg[56][15]_i_6_n_0 ),
+        .I3(\x_data_reg[56][15]_i_7_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[56]_166 [15]));
   LUT4 #(
     .INIT(16'h0100)) 
@@ -90443,43 +90165,50 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I2(x_num_q[0]),
         .I3(x_num_q[3]),
         .O(\x_data_reg[56][15]_i_3_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair11" *) 
+  LUT2 #(
+    .INIT(4'hE)) 
+    \x_data_reg[56][15]_i_4 
+       (.I0(x_num_q[1]),
+        .I1(x_num_q[2]),
+        .O(\x_data_reg[56][15]_i_4_n_0 ));
   LUT3 #(
     .INIT(8'h08)) 
-    \x_data_reg[56][15]_i_4 
+    \x_data_reg[56][15]_i_5 
        (.I0(x_num_q3),
         .I1(output_valid),
         .I2(reset),
-        .O(\x_data_reg[56][15]_i_4_n_0 ));
+        .O(\x_data_reg[56][15]_i_5_n_0 ));
   LUT2 #(
     .INIT(4'h2)) 
-    \x_data_reg[56][15]_i_5 
+    \x_data_reg[56][15]_i_6 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
         .I1(reset),
-        .O(\x_data_reg[56][15]_i_5_n_0 ));
+        .O(\x_data_reg[56][15]_i_6_n_0 ));
   LUT6 #(
     .INIT(64'h0040000000000000)) 
-    \x_data_reg[56][15]_i_6 
-       (.I0(uart_wvalid_INST_0_i_2_n_0),
+    \x_data_reg[56][15]_i_7 
+       (.I0(\next_x_data_reg_reg[57][15]_i_8_n_0 ),
         .I1(x_num_q[0]),
         .I2(x_num_q[3]),
-        .I3(uart_wvalid_INST_0_i_3_n_0),
+        .I3(\x_data_reg[56][15]_i_4_n_0 ),
         .I4(x_num_q[5]),
         .I5(x_num_q[4]),
-        .O(\x_data_reg[56][15]_i_6_n_0 ));
+        .O(\x_data_reg[56][15]_i_7_n_0 ));
   LUT3 #(
     .INIT(8'h70)) 
-    \x_data_reg[56][15]_i_7 
+    \x_data_reg[56][15]_i_8 
        (.I0(output_valid),
         .I1(x_num_q3),
         .I2(\x_data_reg[52][15]_i_4_n_0 ),
-        .O(\x_data_reg[56][15]_i_7_n_0 ));
+        .O(\x_data_reg[56][15]_i_8_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[56][1]_i_1__0 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[57]_318 [1]),
-        .I3(\x_data_reg[56][15]_i_6_n_0 ),
+        .I3(\x_data_reg[56][15]_i_7_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
         .I5(\x_data_reg[56][2]_i_2_n_0 ),
         .O(\next_x_data_reg[56]_166 [1]));
@@ -90487,9 +90216,9 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[56][2]_i_1__0 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[57]_318 [2]),
-        .I3(\x_data_reg[56][15]_i_6_n_0 ),
+        .I3(\x_data_reg[56][15]_i_7_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
         .I5(\x_data_reg[56][2]_i_2_n_0 ),
         .O(\next_x_data_reg[56]_166 [2]));
@@ -90504,9 +90233,9 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[56][3]_i_1__0 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[57]_318 [3]),
-        .I3(\x_data_reg[56][15]_i_6_n_0 ),
+        .I3(\x_data_reg[56][15]_i_7_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
         .I5(\x_data_reg[56][5]_i_3_n_0 ),
         .O(\next_x_data_reg[56]_166 [3]));
@@ -90514,9 +90243,9 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[56][4]_i_1__0 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[57]_318 [4]),
-        .I3(\x_data_reg[56][15]_i_6_n_0 ),
+        .I3(\x_data_reg[56][15]_i_7_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
         .I5(\x_data_reg[56][5]_i_3_n_0 ),
         .O(\next_x_data_reg[56]_166 [4]));
@@ -90524,21 +90253,21 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[56][5]_i_1__0 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[57]_318 [5]),
-        .I3(\x_data_reg[56][15]_i_6_n_0 ),
+        .I3(\x_data_reg[56][15]_i_7_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
         .I5(\x_data_reg[56][5]_i_3_n_0 ),
         .O(\next_x_data_reg[56]_166 [5]));
   LUT6 #(
-    .INIT(64'h0000100000000000)) 
+    .INIT(64'h0200000000000000)) 
     \x_data_reg[56][5]_i_2 
-       (.I0(uart_bresp[0]),
+       (.I0(uart_bvalid),
         .I1(uart_bresp[1]),
-        .I2(Tx_concat),
-        .I3(uart_bvalid),
-        .I4(uart_wvalid_INST_0_i_4_n_0),
-        .I5(state[0]),
+        .I2(uart_bresp[0]),
+        .I3(Tx_concat),
+        .I4(state[2]),
+        .I5(Tx_concat_i_2_n_0),
         .O(\x_data_reg[56][5]_i_2_n_0 ));
   LUT3 #(
     .INIT(8'h70)) 
@@ -90551,9 +90280,9 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[56][6]_i_1__0 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[57]_318 [6]),
-        .I3(\x_data_reg[56][15]_i_6_n_0 ),
+        .I3(\x_data_reg[56][15]_i_7_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
         .I5(\x_data_reg[56][7]_i_2_n_0 ),
         .O(\next_x_data_reg[56]_166 [6]));
@@ -90561,9 +90290,9 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[56][7]_i_1__0 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[57]_318 [7]),
-        .I3(\x_data_reg[56][15]_i_6_n_0 ),
+        .I3(\x_data_reg[56][15]_i_7_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
         .I5(\x_data_reg[56][7]_i_2_n_0 ),
         .O(\next_x_data_reg[56]_166 [7]));
@@ -90578,9 +90307,9 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[56][8]_i_1__0 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[57]_318 [8]),
-        .I3(\x_data_reg[56][15]_i_6_n_0 ),
+        .I3(\x_data_reg[56][15]_i_7_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
         .I5(\x_data_reg[56][9]_i_2_n_0 ),
         .O(\next_x_data_reg[56]_166 [8]));
@@ -90588,9 +90317,9 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[56][9]_i_1__0 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[57]_318 [9]),
-        .I3(\x_data_reg[56][15]_i_6_n_0 ),
+        .I3(\x_data_reg[56][15]_i_7_n_0 ),
         .I4(\next_x_data_reg_reg[57][15]_i_3_n_0 ),
         .I5(\x_data_reg[56][9]_i_2_n_0 ),
         .O(\next_x_data_reg[56]_166 [9]));
@@ -90605,7 +90334,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[5][0]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[6]_369 [0]),
         .I3(\x_data_reg[5][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -90615,7 +90344,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[5][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[6]_369 [10]),
         .I3(\x_data_reg[5][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -90625,7 +90354,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[5][11]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[6]_369 [11]),
         .I3(\x_data_reg[5][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -90635,7 +90364,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[5][12]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[6]_369 [12]),
         .I3(\x_data_reg[5][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -90645,7 +90374,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[5][13]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[6]_369 [13]),
         .I3(\x_data_reg[5][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -90655,11 +90384,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[5][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[6]_369 [14]),
         .I3(\x_data_reg[5][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[5]_115 [14]));
   LUT5 #(
     .INIT(32'hFFFF0020)) 
@@ -90668,19 +90397,19 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(x_num_q[1]),
         .I2(x_num_q[2]),
         .I3(\x_data_reg[14][15]_i_3_n_0 ),
-        .I4(\x_data_reg[56][15]_i_5_n_0 ),
+        .I4(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[5][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[5][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[6]_369 [15]),
         .I3(\x_data_reg[5][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[5]_115 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair176" *) 
+  (* SOFT_HLUTNM = "soft_lutpair10" *) 
   LUT5 #(
     .INIT(32'h00001000)) 
     \x_data_reg[5][15]_i_3 
@@ -90694,7 +90423,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[5][1]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[6]_369 [1]),
         .I3(\x_data_reg[5][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -90704,7 +90433,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[5][2]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[6]_369 [2]),
         .I3(\x_data_reg[5][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -90714,7 +90443,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[5][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[6]_369 [3]),
         .I3(\x_data_reg[5][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -90724,7 +90453,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[5][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[6]_369 [4]),
         .I3(\x_data_reg[5][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -90734,7 +90463,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[5][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[6]_369 [5]),
         .I3(\x_data_reg[5][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -90744,27 +90473,27 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[5][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[6]_369 [6]),
         .I3(\x_data_reg[5][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[5]_115 [6]));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[5][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[6]_369 [7]),
         .I3(\x_data_reg[5][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[5]_115 [7]));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[5][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[6]_369 [8]),
         .I3(\x_data_reg[5][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -90774,7 +90503,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[5][9]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[6]_369 [9]),
         .I3(\x_data_reg[5][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -90784,7 +90513,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[6][0]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[7]_368 [0]),
         .I3(\x_data_reg[6][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -90794,7 +90523,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[6][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[7]_368 [10]),
         .I3(\x_data_reg[6][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -90804,7 +90533,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[6][11]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[7]_368 [11]),
         .I3(\x_data_reg[6][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -90814,7 +90543,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[6][12]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[7]_368 [12]),
         .I3(\x_data_reg[6][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -90824,7 +90553,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[6][13]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[7]_368 [13]),
         .I3(\x_data_reg[6][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -90834,11 +90563,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[6][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[7]_368 [14]),
         .I3(\x_data_reg[6][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[6]_116 [14]));
   LUT5 #(
     .INIT(32'hFFFF0080)) 
@@ -90847,19 +90576,19 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(x_num_q[2]),
         .I2(x_num_q[1]),
         .I3(\x_data_reg[14][15]_i_3_n_0 ),
-        .I4(\x_data_reg[56][15]_i_5_n_0 ),
+        .I4(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[6][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[6][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[7]_368 [15]),
         .I3(\x_data_reg[6][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[6]_116 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair175" *) 
+  (* SOFT_HLUTNM = "soft_lutpair9" *) 
   LUT5 #(
     .INIT(32'h04000000)) 
     \x_data_reg[6][15]_i_3 
@@ -90873,7 +90602,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[6][1]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[7]_368 [1]),
         .I3(\x_data_reg[6][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -90883,7 +90612,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[6][2]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[7]_368 [2]),
         .I3(\x_data_reg[6][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -90893,7 +90622,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[6][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[7]_368 [3]),
         .I3(\x_data_reg[6][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -90903,7 +90632,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[6][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[7]_368 [4]),
         .I3(\x_data_reg[6][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -90913,7 +90642,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[6][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[7]_368 [5]),
         .I3(\x_data_reg[6][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -90923,27 +90652,27 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[6][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[7]_368 [6]),
         .I3(\x_data_reg[6][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[6]_116 [6]));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[6][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[7]_368 [7]),
         .I3(\x_data_reg[6][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[6]_116 [7]));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[6][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[7]_368 [8]),
         .I3(\x_data_reg[6][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -90953,7 +90682,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[6][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[7]_368 [9]),
         .I3(\x_data_reg[6][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -90963,7 +90692,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[7][0]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[8]_367 [0]),
         .I3(\x_data_reg[7][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -90973,7 +90702,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[7][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[8]_367 [10]),
         .I3(\x_data_reg[7][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -90983,7 +90712,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[7][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[8]_367 [11]),
         .I3(\x_data_reg[7][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -90993,7 +90722,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[7][12]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[8]_367 [12]),
         .I3(\x_data_reg[7][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -91003,7 +90732,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[7][13]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[8]_367 [13]),
         .I3(\x_data_reg[7][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -91013,11 +90742,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[7][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[8]_367 [14]),
         .I3(\x_data_reg[7][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[7]_117 [14]));
   LUT5 #(
     .INIT(32'hFFFF0080)) 
@@ -91026,19 +90755,19 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(x_num_q[2]),
         .I2(x_num_q[1]),
         .I3(\x_data_reg[14][15]_i_3_n_0 ),
-        .I4(\x_data_reg[56][15]_i_5_n_0 ),
+        .I4(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[7][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[7][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[8]_367 [15]),
         .I3(\x_data_reg[7][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[7]_117 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair170" *) 
+  (* SOFT_HLUTNM = "soft_lutpair4" *) 
   LUT5 #(
     .INIT(32'h00000004)) 
     \x_data_reg[7][15]_i_3 
@@ -91052,7 +90781,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[7][1]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[8]_367 [1]),
         .I3(\x_data_reg[7][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -91062,7 +90791,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[7][2]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[8]_367 [2]),
         .I3(\x_data_reg[7][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -91072,7 +90801,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[7][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[8]_367 [3]),
         .I3(\x_data_reg[7][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -91082,7 +90811,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[7][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[8]_367 [4]),
         .I3(\x_data_reg[7][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -91092,7 +90821,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[7][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[8]_367 [5]),
         .I3(\x_data_reg[7][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -91102,27 +90831,27 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[7][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[8]_367 [6]),
         .I3(\x_data_reg[7][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[7]_117 [6]));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[7][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[8]_367 [7]),
         .I3(\x_data_reg[7][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[7]_117 [7]));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[7][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[8]_367 [8]),
         .I3(\x_data_reg[7][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -91132,7 +90861,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[7][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[8]_367 [9]),
         .I3(\x_data_reg[7][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -91142,7 +90871,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[8][0]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[9]_366 [0]),
         .I3(\x_data_reg[8][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -91152,7 +90881,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[8][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[9]_366 [10]),
         .I3(\x_data_reg[8][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -91162,7 +90891,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[8][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[9]_366 [11]),
         .I3(\x_data_reg[8][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -91172,7 +90901,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[8][12]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[9]_366 [12]),
         .I3(\x_data_reg[8][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -91182,7 +90911,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[8][13]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[9]_366 [13]),
         .I3(\x_data_reg[8][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -91192,11 +90921,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[8][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[9]_366 [14]),
         .I3(\x_data_reg[8][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[8]_118 [14]));
   LUT5 #(
     .INIT(32'hFFFF0002)) 
@@ -91205,19 +90934,19 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(\x_data_reg[14][15]_i_3_n_0 ),
         .I2(x_num_q[2]),
         .I3(x_num_q[1]),
-        .I4(\x_data_reg[56][15]_i_5_n_0 ),
+        .I4(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[8][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[8][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[9]_366 [15]),
         .I3(\x_data_reg[8][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[8]_118 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair171" *) 
+  (* SOFT_HLUTNM = "soft_lutpair5" *) 
   LUT5 #(
     .INIT(32'h00000040)) 
     \x_data_reg[8][15]_i_3 
@@ -91231,7 +90960,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[8][1]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[9]_366 [1]),
         .I3(\x_data_reg[8][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -91241,7 +90970,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[8][2]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[9]_366 [2]),
         .I3(\x_data_reg[8][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -91251,7 +90980,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[8][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[9]_366 [3]),
         .I3(\x_data_reg[8][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -91261,7 +90990,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[8][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[9]_366 [4]),
         .I3(\x_data_reg[8][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -91271,7 +91000,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[8][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[9]_366 [5]),
         .I3(\x_data_reg[8][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -91281,27 +91010,27 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[8][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[9]_366 [6]),
         .I3(\x_data_reg[8][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[8]_118 [6]));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[8][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[9]_366 [7]),
         .I3(\x_data_reg[8][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[8]_118 [7]));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[8][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[9]_366 [8]),
         .I3(\x_data_reg[8][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -91311,7 +91040,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[8][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[9]_366 [9]),
         .I3(\x_data_reg[8][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -91321,7 +91050,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[9][0]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [0]),
+        .I1(output_port[0]),
         .I2(\x_data_reg_reg[10]_365 [0]),
         .I3(\x_data_reg[9][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -91331,7 +91060,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[9][10]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [10]),
+        .I1(output_port[10]),
         .I2(\x_data_reg_reg[10]_365 [10]),
         .I3(\x_data_reg[9][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -91341,7 +91070,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[9][11]_i_1 
        (.I0(\x_data_reg[52][11]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [11]),
+        .I1(output_port[11]),
         .I2(\x_data_reg_reg[10]_365 [11]),
         .I3(\x_data_reg[9][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][12]_i_3_n_0 ),
@@ -91351,7 +91080,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[9][12]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [12]),
+        .I1(output_port[12]),
         .I2(\x_data_reg_reg[10]_365 [12]),
         .I3(\x_data_reg[9][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -91361,7 +91090,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[9][13]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [13]),
+        .I1(output_port[13]),
         .I2(\x_data_reg_reg[10]_365 [13]),
         .I3(\x_data_reg[9][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
@@ -91371,11 +91100,11 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[9][14]_i_1 
        (.I0(\next_x_data_reg_reg[57][15]_i_7_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [14]),
+        .I1(output_port[14]),
         .I2(\x_data_reg_reg[10]_365 [14]),
         .I3(\x_data_reg[9][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][14]_i_2_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[9]_119 [14]));
   LUT5 #(
     .INIT(32'hFFFF0002)) 
@@ -91384,19 +91113,19 @@ module design_1_cpu_io_top_0_0_axi_core_mig
         .I1(\x_data_reg[14][15]_i_3_n_0 ),
         .I2(x_num_q[2]),
         .I3(x_num_q[1]),
-        .I4(\x_data_reg[56][15]_i_5_n_0 ),
+        .I4(\x_data_reg[56][15]_i_6_n_0 ),
         .O(\x_data_reg[9][15]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[9][15]_i_2 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [15]),
+        .I1(output_port[15]),
         .I2(\x_data_reg_reg[10]_365 [15]),
         .I3(\x_data_reg[9][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][15]_i_6_n_0 ),
-        .I5(\x_data_reg[56][15]_i_7_n_0 ),
+        .I5(\x_data_reg[56][15]_i_8_n_0 ),
         .O(\next_x_data_reg[9]_119 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair173" *) 
+  (* SOFT_HLUTNM = "soft_lutpair7" *) 
   LUT5 #(
     .INIT(32'h00040000)) 
     \x_data_reg[9][15]_i_3 
@@ -91410,7 +91139,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[9][1]_i_1 
        (.I0(\x_data_reg[52][0]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [1]),
+        .I1(output_port[1]),
         .I2(\x_data_reg_reg[10]_365 [1]),
         .I3(\x_data_reg[9][15]_i_3_n_0 ),
         .I4(p_6_out),
@@ -91420,7 +91149,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[9][2]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [2]),
+        .I1(output_port[2]),
         .I2(\x_data_reg_reg[10]_365 [2]),
         .I3(\x_data_reg[9][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -91430,7 +91159,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[9][3]_i_1 
        (.I0(\x_data_reg[52][12]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [3]),
+        .I1(output_port[3]),
         .I2(\x_data_reg_reg[10]_365 [3]),
         .I3(\x_data_reg[9][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -91440,7 +91169,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[9][4]_i_1 
        (.I0(\x_data_reg[52][13]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [4]),
+        .I1(output_port[4]),
         .I2(\x_data_reg_reg[10]_365 [4]),
         .I3(\x_data_reg[9][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][5]_i_2_n_0 ),
@@ -91450,7 +91179,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[9][5]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [5]),
+        .I1(output_port[5]),
         .I2(\x_data_reg_reg[10]_365 [5]),
         .I3(\x_data_reg[9][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -91460,7 +91189,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[9][6]_i_1 
        (.I0(\x_data_reg[56][5]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [6]),
+        .I1(output_port[6]),
         .I2(\x_data_reg_reg[10]_365 [6]),
         .I3(\x_data_reg[9][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -91470,7 +91199,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[9][7]_i_1 
        (.I0(\x_data_reg[52][15]_i_4_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [7]),
+        .I1(output_port[7]),
         .I2(\x_data_reg_reg[10]_365 [7]),
         .I3(\x_data_reg[9][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][7]_i_2_n_0 ),
@@ -91480,7 +91209,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[9][8]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [8]),
+        .I1(output_port[8]),
         .I2(\x_data_reg_reg[10]_365 [8]),
         .I3(\x_data_reg[9][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -91490,7 +91219,7 @@ module design_1_cpu_io_top_0_0_axi_core_mig
     .INIT(64'hFCF4F4F4CCF44444)) 
     \x_data_reg[9][9]_i_1 
        (.I0(\x_data_reg[52][9]_i_2_n_0 ),
-        .I1(\x_data_reg_reg[0][15]_0 [9]),
+        .I1(output_port[9]),
         .I2(\x_data_reg_reg[10]_365 [9]),
         .I3(\x_data_reg[9][15]_i_3_n_0 ),
         .I4(\x_data_reg[52][10]_i_2_n_0 ),
@@ -97460,7 +97189,7 @@ module design_1_cpu_io_top_0_0_cache
         .I4(c_d_readM),
         .I5(\EX_rt_data_reg[15] ),
         .O(r_mem_ready_reg));
-  (* SOFT_HLUTNM = "soft_lutpair140" *) 
+  (* SOFT_HLUTNM = "soft_lutpair195" *) 
   LUT5 #(
     .INIT(32'h000010FF)) 
     ID_is_halted_i_1
@@ -97479,7 +97208,7 @@ module design_1_cpu_io_top_0_0_cache
         .I3(Q[0]),
         .I4(Q[1]),
         .O(MEM_is_halted_reg_0));
-  (* SOFT_HLUTNM = "soft_lutpair143" *) 
+  (* SOFT_HLUTNM = "soft_lutpair198" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \IR[15]_i_1 
@@ -97646,7 +97375,7 @@ module design_1_cpu_io_top_0_0_cache
         .I4(\address_reg_n_0_[1] ),
         .I5(data_line[57]),
         .O(\data_bank_reg[1][31]_0 [9]));
-  (* SOFT_HLUTNM = "soft_lutpair140" *) 
+  (* SOFT_HLUTNM = "soft_lutpair195" *) 
   LUT5 #(
     .INIT(32'hFFFF555D)) 
     MEM_RegWrite_i_2
@@ -99211,7 +98940,7 @@ module design_1_cpu_io_top_0_0_cache
         .G(\address_reg[15]_i_2__0_n_0 ),
         .GE(1'b1),
         .Q(tag[10]));
-  (* SOFT_HLUTNM = "soft_lutpair136" *) 
+  (* SOFT_HLUTNM = "soft_lutpair191" *) 
   LUT5 #(
     .INIT(32'hFFFE0002)) 
     \address_reg[14]_i_1__0 
@@ -99231,7 +98960,7 @@ module design_1_cpu_io_top_0_0_cache
         .G(\address_reg[15]_i_2__0_n_0 ),
         .GE(1'b1),
         .Q(tag[11]));
-  (* SOFT_HLUTNM = "soft_lutpair135" *) 
+  (* SOFT_HLUTNM = "soft_lutpair190" *) 
   LUT5 #(
     .INIT(32'hFFFE0002)) 
     \address_reg[15]_i_1__0 
@@ -99241,7 +98970,7 @@ module design_1_cpu_io_top_0_0_cache
         .I3(num_q[2]),
         .I4(\addr_store_reg[0]_298 [15]),
         .O(\address_reg[15]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair139" *) 
+  (* SOFT_HLUTNM = "soft_lutpair194" *) 
   LUT5 #(
     .INIT(32'h55555554)) 
     \address_reg[15]_i_2__0 
@@ -99528,7 +99257,7 @@ module design_1_cpu_io_top_0_0_cache
         .I4(\data_bank[3][15]_i_3__0_n_0 ),
         .I5(data[15]),
         .O(next_data_bank[15]));
-  (* SOFT_HLUTNM = "soft_lutpair134" *) 
+  (* SOFT_HLUTNM = "soft_lutpair189" *) 
   LUT5 #(
     .INIT(32'h00020000)) 
     \data_bank[3][15]_i_2__0 
@@ -99538,7 +99267,7 @@ module design_1_cpu_io_top_0_0_cache
         .I3(Q[1]),
         .I4(Q[0]),
         .O(\data_bank[3][15]_i_2__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair137" *) 
+  (* SOFT_HLUTNM = "soft_lutpair192" *) 
   LUT5 #(
     .INIT(32'hFEFFFFFF)) 
     \data_bank[3][15]_i_3__0 
@@ -99728,7 +99457,7 @@ module design_1_cpu_io_top_0_0_cache
         .I4(\data_bank[3][31]_i_3__0_n_0 ),
         .I5(data[15]),
         .O(next_data_bank[31]));
-  (* SOFT_HLUTNM = "soft_lutpair134" *) 
+  (* SOFT_HLUTNM = "soft_lutpair189" *) 
   LUT5 #(
     .INIT(32'h00200000)) 
     \data_bank[3][31]_i_2__0 
@@ -99738,7 +99467,7 @@ module design_1_cpu_io_top_0_0_cache
         .I3(Q[1]),
         .I4(Q[0]),
         .O(\data_bank[3][31]_i_2__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair137" *) 
+  (* SOFT_HLUTNM = "soft_lutpair192" *) 
   LUT5 #(
     .INIT(32'hFBFFFFFF)) 
     \data_bank[3][31]_i_3__0 
@@ -99917,7 +99646,7 @@ module design_1_cpu_io_top_0_0_cache
         .I4(\data_bank[3][47]_i_3__0_n_0 ),
         .I5(data[15]),
         .O(next_data_bank[47]));
-  (* SOFT_HLUTNM = "soft_lutpair133" *) 
+  (* SOFT_HLUTNM = "soft_lutpair188" *) 
   LUT5 #(
     .INIT(32'h00200000)) 
     \data_bank[3][47]_i_2__0 
@@ -99927,7 +99656,7 @@ module design_1_cpu_io_top_0_0_cache
         .I3(Q[1]),
         .I4(Q[0]),
         .O(\data_bank[3][47]_i_2__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair138" *) 
+  (* SOFT_HLUTNM = "soft_lutpair193" *) 
   LUT5 #(
     .INIT(32'hFBFFFFFF)) 
     \data_bank[3][47]_i_3__0 
@@ -100124,7 +99853,7 @@ module design_1_cpu_io_top_0_0_cache
         .I4(\data_bank[3][63]_i_4__0_n_0 ),
         .I5(data[15]),
         .O(next_data_bank[63]));
-  (* SOFT_HLUTNM = "soft_lutpair133" *) 
+  (* SOFT_HLUTNM = "soft_lutpair188" *) 
   LUT5 #(
     .INIT(32'h00800000)) 
     \data_bank[3][63]_i_3__0 
@@ -100134,7 +99863,7 @@ module design_1_cpu_io_top_0_0_cache
         .I3(Q[1]),
         .I4(Q[0]),
         .O(\data_bank[3][63]_i_3__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair138" *) 
+  (* SOFT_HLUTNM = "soft_lutpair193" *) 
   LUT5 #(
     .INIT(32'hF7FFFFFF)) 
     \data_bank[3][63]_i_4__0 
@@ -101790,7 +101519,7 @@ module design_1_cpu_io_top_0_0_cache
         .G(\data_reg[15]_i_1_n_0 ),
         .GE(1'b1),
         .Q(data[15]));
-  (* SOFT_HLUTNM = "soft_lutpair142" *) 
+  (* SOFT_HLUTNM = "soft_lutpair197" *) 
   LUT4 #(
     .INIT(16'h5554)) 
     \data_reg[15]_i_1 
@@ -103230,7 +102959,7 @@ module design_1_cpu_io_top_0_0_cache
         .G(block),
         .GE(1'b1),
         .Q(Q[0]));
-  (* SOFT_HLUTNM = "soft_lutpair135" *) 
+  (* SOFT_HLUTNM = "soft_lutpair190" *) 
   LUT3 #(
     .INIT(8'hFE)) 
     \ls_reg[0]_i_1__0 
@@ -103250,7 +102979,7 @@ module design_1_cpu_io_top_0_0_cache
         .G(block),
         .GE(1'b1),
         .Q(Q[1]));
-  (* SOFT_HLUTNM = "soft_lutpair139" *) 
+  (* SOFT_HLUTNM = "soft_lutpair194" *) 
   LUT4 #(
     .INIT(16'h0001)) 
     \ls_reg[1]_i_1__0 
@@ -104622,7 +104351,7 @@ module design_1_cpu_io_top_0_0_cache
         .I4(\num_q[0]_i_2_n_0 ),
         .I5(num_q[0]),
         .O(\num_q[0]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair136" *) 
+  (* SOFT_HLUTNM = "soft_lutpair191" *) 
   LUT3 #(
     .INIT(8'h01)) 
     \num_q[0]_i_2 
@@ -104630,7 +104359,7 @@ module design_1_cpu_io_top_0_0_cache
         .I1(num_q[0]),
         .I2(num_q[2]),
         .O(\num_q[0]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair141" *) 
+  (* SOFT_HLUTNM = "soft_lutpair196" *) 
   LUT4 #(
     .INIT(16'h7E81)) 
     \num_q[1]_i_1__0 
@@ -104639,7 +104368,7 @@ module design_1_cpu_io_top_0_0_cache
         .I2(\num_q[2]_i_2__0_n_0 ),
         .I3(num_q[1]),
         .O(\num_q[1]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair141" *) 
+  (* SOFT_HLUTNM = "soft_lutpair196" *) 
   LUT5 #(
     .INIT(32'h7FFE8001)) 
     \num_q[2]_i_1__0 
@@ -104687,7 +104416,7 @@ module design_1_cpu_io_top_0_0_cache
         .I4(\EX_rt_data_reg[15] ),
         .I5(dataStall),
         .O(pc[0]));
-  (* SOFT_HLUTNM = "soft_lutpair143" *) 
+  (* SOFT_HLUTNM = "soft_lutpair198" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \pc[15]_i_1 
@@ -105999,7 +105728,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .I2(\num_q_reg[1]_0 [0]),
         .I3(p_14_in),
         .O(\pc_reg[0] ));
-  (* SOFT_HLUTNM = "soft_lutpair144" *) 
+  (* SOFT_HLUTNM = "soft_lutpair199" *) 
   LUT3 #(
     .INIT(8'h02)) 
     \IF_valid[0]_i_4 
@@ -106177,7 +105906,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .G(\address_reg[15]_i_2_n_0 ),
         .GE(1'b1),
         .Q(\address_reg_n_0_[0] ));
-  (* SOFT_HLUTNM = "soft_lutpair148" *) 
+  (* SOFT_HLUTNM = "soft_lutpair203" *) 
   LUT4 #(
     .INIT(16'h0002)) 
     \address_reg[0]_i_1 
@@ -106196,7 +105925,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .G(\address_reg[15]_i_2_n_0 ),
         .GE(1'b1),
         .Q(tag[6]));
-  (* SOFT_HLUTNM = "soft_lutpair153" *) 
+  (* SOFT_HLUTNM = "soft_lutpair208" *) 
   LUT4 #(
     .INIT(16'h0002)) 
     \address_reg[10]_i_1 
@@ -106215,7 +105944,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .G(\address_reg[15]_i_2_n_0 ),
         .GE(1'b1),
         .Q(tag[7]));
-  (* SOFT_HLUTNM = "soft_lutpair153" *) 
+  (* SOFT_HLUTNM = "soft_lutpair208" *) 
   LUT4 #(
     .INIT(16'h0002)) 
     \address_reg[11]_i_1 
@@ -106234,7 +105963,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .G(\address_reg[15]_i_2_n_0 ),
         .GE(1'b1),
         .Q(tag[8]));
-  (* SOFT_HLUTNM = "soft_lutpair154" *) 
+  (* SOFT_HLUTNM = "soft_lutpair209" *) 
   LUT4 #(
     .INIT(16'h0002)) 
     \address_reg[12]_i_1 
@@ -106253,7 +105982,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .G(\address_reg[15]_i_2_n_0 ),
         .GE(1'b1),
         .Q(tag[9]));
-  (* SOFT_HLUTNM = "soft_lutpair154" *) 
+  (* SOFT_HLUTNM = "soft_lutpair209" *) 
   LUT4 #(
     .INIT(16'h0002)) 
     \address_reg[13]_i_1 
@@ -106272,7 +106001,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .G(\address_reg[15]_i_2_n_0 ),
         .GE(1'b1),
         .Q(tag[10]));
-  (* SOFT_HLUTNM = "soft_lutpair155" *) 
+  (* SOFT_HLUTNM = "soft_lutpair210" *) 
   LUT4 #(
     .INIT(16'h0002)) 
     \address_reg[14]_i_1 
@@ -106291,7 +106020,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .G(\address_reg[15]_i_2_n_0 ),
         .GE(1'b1),
         .Q(tag[11]));
-  (* SOFT_HLUTNM = "soft_lutpair155" *) 
+  (* SOFT_HLUTNM = "soft_lutpair210" *) 
   LUT4 #(
     .INIT(16'h0002)) 
     \address_reg[15]_i_1 
@@ -106300,7 +106029,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .I2(num_q[0]),
         .I3(num_q[2]),
         .O(\address_reg[15]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair147" *) 
+  (* SOFT_HLUTNM = "soft_lutpair202" *) 
   LUT5 #(
     .INIT(32'h55555554)) 
     \address_reg[15]_i_2 
@@ -106320,7 +106049,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .G(\address_reg[15]_i_2_n_0 ),
         .GE(1'b1),
         .Q(\address_reg_n_0_[1] ));
-  (* SOFT_HLUTNM = "soft_lutpair148" *) 
+  (* SOFT_HLUTNM = "soft_lutpair203" *) 
   LUT4 #(
     .INIT(16'h0002)) 
     \address_reg[1]_i_1 
@@ -106339,7 +106068,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .G(\address_reg[15]_i_2_n_0 ),
         .GE(1'b1),
         .Q(Q[0]));
-  (* SOFT_HLUTNM = "soft_lutpair149" *) 
+  (* SOFT_HLUTNM = "soft_lutpair204" *) 
   LUT4 #(
     .INIT(16'h0002)) 
     \address_reg[2]_i_1 
@@ -106358,7 +106087,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .G(\address_reg[15]_i_2_n_0 ),
         .GE(1'b1),
         .Q(Q[1]));
-  (* SOFT_HLUTNM = "soft_lutpair149" *) 
+  (* SOFT_HLUTNM = "soft_lutpair204" *) 
   LUT4 #(
     .INIT(16'h0002)) 
     \address_reg[3]_i_1 
@@ -106377,7 +106106,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .G(\address_reg[15]_i_2_n_0 ),
         .GE(1'b1),
         .Q(tag[0]));
-  (* SOFT_HLUTNM = "soft_lutpair150" *) 
+  (* SOFT_HLUTNM = "soft_lutpair205" *) 
   LUT4 #(
     .INIT(16'h0002)) 
     \address_reg[4]_i_1 
@@ -106396,7 +106125,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .G(\address_reg[15]_i_2_n_0 ),
         .GE(1'b1),
         .Q(tag[1]));
-  (* SOFT_HLUTNM = "soft_lutpair150" *) 
+  (* SOFT_HLUTNM = "soft_lutpair205" *) 
   LUT4 #(
     .INIT(16'h0002)) 
     \address_reg[5]_i_1 
@@ -106415,7 +106144,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .G(\address_reg[15]_i_2_n_0 ),
         .GE(1'b1),
         .Q(tag[2]));
-  (* SOFT_HLUTNM = "soft_lutpair151" *) 
+  (* SOFT_HLUTNM = "soft_lutpair206" *) 
   LUT4 #(
     .INIT(16'h0002)) 
     \address_reg[6]_i_1 
@@ -106434,7 +106163,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .G(\address_reg[15]_i_2_n_0 ),
         .GE(1'b1),
         .Q(tag[3]));
-  (* SOFT_HLUTNM = "soft_lutpair151" *) 
+  (* SOFT_HLUTNM = "soft_lutpair206" *) 
   LUT4 #(
     .INIT(16'h0002)) 
     \address_reg[7]_i_1 
@@ -106453,7 +106182,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .G(\address_reg[15]_i_2_n_0 ),
         .GE(1'b1),
         .Q(tag[4]));
-  (* SOFT_HLUTNM = "soft_lutpair152" *) 
+  (* SOFT_HLUTNM = "soft_lutpair207" *) 
   LUT4 #(
     .INIT(16'h0002)) 
     \address_reg[8]_i_1 
@@ -106472,7 +106201,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .G(\address_reg[15]_i_2_n_0 ),
         .GE(1'b1),
         .Q(tag[5]));
-  (* SOFT_HLUTNM = "soft_lutpair152" *) 
+  (* SOFT_HLUTNM = "soft_lutpair207" *) 
   LUT4 #(
     .INIT(16'h0002)) 
     \address_reg[9]_i_1 
@@ -106588,7 +106317,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .I4(Q[0]),
         .I5(\data_bank_reg[3]_285 [15]),
         .O(\data_bank_reg[0][15]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair145" *) 
+  (* SOFT_HLUTNM = "soft_lutpair200" *) 
   LUT5 #(
     .INIT(32'hFEFFFFFF)) 
     \data_bank[3][15]_i_3 
@@ -106778,7 +106507,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .I4(Q[0]),
         .I5(\data_bank_reg[3]_285 [31]),
         .O(\data_bank_reg[0][31]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair145" *) 
+  (* SOFT_HLUTNM = "soft_lutpair200" *) 
   LUT5 #(
     .INIT(32'hFDFFFFFF)) 
     \data_bank[3][31]_i_3 
@@ -106958,7 +106687,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .I4(Q[1]),
         .I5(\data_bank_reg[3]_285 [47]),
         .O(\data_bank_reg[1][47]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair146" *) 
+  (* SOFT_HLUTNM = "soft_lutpair201" *) 
   LUT5 #(
     .INIT(32'hFDFFFFFF)) 
     \data_bank[3][47]_i_3 
@@ -107155,7 +106884,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .I4(Q[0]),
         .I5(\data_bank_reg[3]_285 [63]),
         .O(\data_bank_reg[0][63]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair146" *) 
+  (* SOFT_HLUTNM = "soft_lutpair201" *) 
   LUT5 #(
     .INIT(32'hF7FFFFFF)) 
     \data_bank[3][63]_i_4 
@@ -108741,7 +108470,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .D(D[9]),
         .Q(\data_bank_reg[3]_285 [9]),
         .R(1'b0));
-  (* SOFT_HLUTNM = "soft_lutpair144" *) 
+  (* SOFT_HLUTNM = "soft_lutpair199" *) 
   LUT5 #(
     .INIT(32'h40504440)) 
     \dirty[3]_i_2 
@@ -108806,7 +108535,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .G(block),
         .GE(1'b1),
         .Q(\num_q_reg[1]_0 [1]));
-  (* SOFT_HLUTNM = "soft_lutpair147" *) 
+  (* SOFT_HLUTNM = "soft_lutpair202" *) 
   LUT4 #(
     .INIT(16'h0001)) 
     \ls_reg[1]_i_1 
@@ -108863,7 +108592,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .D(\num_q[2]_i_2_n_0 ),
         .Q(num_q[2]),
         .R(SR));
-  (* SOFT_HLUTNM = "soft_lutpair159" *) 
+  (* SOFT_HLUTNM = "soft_lutpair214" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \r_araddr_reg[10]_i_1 
@@ -108871,7 +108600,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .I1(\mig_araddr[3] ),
         .I2(\mig_araddr[16] [7]),
         .O(\r_t_mem_address_reg[15]_0 [7]));
-  (* SOFT_HLUTNM = "soft_lutpair158" *) 
+  (* SOFT_HLUTNM = "soft_lutpair213" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \r_araddr_reg[11]_i_1 
@@ -108879,7 +108608,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .I1(\mig_araddr[3] ),
         .I2(\mig_araddr[16] [8]),
         .O(\r_t_mem_address_reg[15]_0 [8]));
-  (* SOFT_HLUTNM = "soft_lutpair158" *) 
+  (* SOFT_HLUTNM = "soft_lutpair213" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \r_araddr_reg[12]_i_1 
@@ -108887,7 +108616,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .I1(\mig_araddr[3] ),
         .I2(\mig_araddr[16] [9]),
         .O(\r_t_mem_address_reg[15]_0 [9]));
-  (* SOFT_HLUTNM = "soft_lutpair157" *) 
+  (* SOFT_HLUTNM = "soft_lutpair212" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \r_araddr_reg[13]_i_1 
@@ -108895,7 +108624,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .I1(\mig_araddr[3] ),
         .I2(\mig_araddr[16] [10]),
         .O(\r_t_mem_address_reg[15]_0 [10]));
-  (* SOFT_HLUTNM = "soft_lutpair157" *) 
+  (* SOFT_HLUTNM = "soft_lutpair212" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \r_araddr_reg[14]_i_1 
@@ -108903,7 +108632,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .I1(\mig_araddr[3] ),
         .I2(\mig_araddr[16] [11]),
         .O(\r_t_mem_address_reg[15]_0 [11]));
-  (* SOFT_HLUTNM = "soft_lutpair156" *) 
+  (* SOFT_HLUTNM = "soft_lutpair211" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \r_araddr_reg[15]_i_1 
@@ -108911,7 +108640,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .I1(\mig_araddr[3] ),
         .I2(\mig_araddr[16] [12]),
         .O(\r_t_mem_address_reg[15]_0 [12]));
-  (* SOFT_HLUTNM = "soft_lutpair156" *) 
+  (* SOFT_HLUTNM = "soft_lutpair211" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \r_araddr_reg[16]_i_1 
@@ -108919,7 +108648,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .I1(\mig_araddr[3] ),
         .I2(\mig_araddr[16] [13]),
         .O(\r_t_mem_address_reg[15]_0 [13]));
-  (* SOFT_HLUTNM = "soft_lutpair162" *) 
+  (* SOFT_HLUTNM = "soft_lutpair217" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \r_araddr_reg[3]_i_1 
@@ -108927,7 +108656,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .I1(\mig_araddr[3] ),
         .I2(\mig_araddr[16] [0]),
         .O(\r_t_mem_address_reg[15]_0 [0]));
-  (* SOFT_HLUTNM = "soft_lutpair162" *) 
+  (* SOFT_HLUTNM = "soft_lutpair217" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \r_araddr_reg[4]_i_1 
@@ -108935,7 +108664,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .I1(\mig_araddr[3] ),
         .I2(\mig_araddr[16] [1]),
         .O(\r_t_mem_address_reg[15]_0 [1]));
-  (* SOFT_HLUTNM = "soft_lutpair161" *) 
+  (* SOFT_HLUTNM = "soft_lutpair216" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \r_araddr_reg[5]_i_1 
@@ -108943,7 +108672,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .I1(\mig_araddr[3] ),
         .I2(\mig_araddr[16] [2]),
         .O(\r_t_mem_address_reg[15]_0 [2]));
-  (* SOFT_HLUTNM = "soft_lutpair161" *) 
+  (* SOFT_HLUTNM = "soft_lutpair216" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \r_araddr_reg[6]_i_1 
@@ -108951,7 +108680,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .I1(\mig_araddr[3] ),
         .I2(\mig_araddr[16] [3]),
         .O(\r_t_mem_address_reg[15]_0 [3]));
-  (* SOFT_HLUTNM = "soft_lutpair160" *) 
+  (* SOFT_HLUTNM = "soft_lutpair215" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \r_araddr_reg[7]_i_1 
@@ -108959,7 +108688,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .I1(\mig_araddr[3] ),
         .I2(\mig_araddr[16] [4]),
         .O(\r_t_mem_address_reg[15]_0 [4]));
-  (* SOFT_HLUTNM = "soft_lutpair160" *) 
+  (* SOFT_HLUTNM = "soft_lutpair215" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \r_araddr_reg[8]_i_1 
@@ -108967,7 +108696,7 @@ module design_1_cpu_io_top_0_0_cache_0
         .I1(\mig_araddr[3] ),
         .I2(\mig_araddr[16] [5]),
         .O(\r_t_mem_address_reg[15]_0 [5]));
-  (* SOFT_HLUTNM = "soft_lutpair159" *) 
+  (* SOFT_HLUTNM = "soft_lutpair214" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \r_araddr_reg[9]_i_1 
@@ -110247,7 +109976,7 @@ module design_1_cpu_io_top_0_0_cpu
         .\r_t_mem_address[15]_i_2_3 (\r_t_mem_address[15]_i_2_2 ),
         .\r_t_mem_address_reg[15]_0 (\r_t_mem_address_reg[15] ),
         .\valid_reg[0]_0 (\valid_reg[0] ));
-  (* SOFT_HLUTNM = "soft_lutpair163" *) 
+  (* SOFT_HLUTNM = "soft_lutpair218" *) 
   LUT4 #(
     .INIT(16'hFE02)) 
     \dirty[0]_i_1 
@@ -110256,7 +109985,7 @@ module design_1_cpu_io_top_0_0_cpu
         .I2(idx_3[3]),
         .I3(I_CACHE_n_4),
         .O(\dirty[0]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair165" *) 
+  (* SOFT_HLUTNM = "soft_lutpair220" *) 
   LUT4 #(
     .INIT(16'hFE02)) 
     \dirty[0]_i_1__0 
@@ -110265,7 +109994,7 @@ module design_1_cpu_io_top_0_0_cpu
         .I2(idx[3]),
         .I3(D_CACHE_n_4),
         .O(\dirty[0]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair163" *) 
+  (* SOFT_HLUTNM = "soft_lutpair218" *) 
   LUT4 #(
     .INIT(16'hFB08)) 
     \dirty[1]_i_1 
@@ -110274,7 +110003,7 @@ module design_1_cpu_io_top_0_0_cpu
         .I2(idx_3[3]),
         .I3(I_CACHE_n_3),
         .O(\dirty[1]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair165" *) 
+  (* SOFT_HLUTNM = "soft_lutpair220" *) 
   LUT4 #(
     .INIT(16'hFB08)) 
     \dirty[1]_i_1__0 
@@ -110283,7 +110012,7 @@ module design_1_cpu_io_top_0_0_cpu
         .I2(idx[3]),
         .I3(D_CACHE_n_3),
         .O(\dirty[1]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair164" *) 
+  (* SOFT_HLUTNM = "soft_lutpair219" *) 
   LUT4 #(
     .INIT(16'hFB08)) 
     \dirty[2]_i_1 
@@ -110292,7 +110021,7 @@ module design_1_cpu_io_top_0_0_cpu
         .I2(idx_3[2]),
         .I3(I_CACHE_n_2),
         .O(\dirty[2]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair166" *) 
+  (* SOFT_HLUTNM = "soft_lutpair221" *) 
   LUT4 #(
     .INIT(16'hFB08)) 
     \dirty[2]_i_1__0 
@@ -110301,7 +110030,7 @@ module design_1_cpu_io_top_0_0_cpu
         .I2(idx[2]),
         .I3(D_CACHE_n_2),
         .O(\dirty[2]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair164" *) 
+  (* SOFT_HLUTNM = "soft_lutpair219" *) 
   LUT4 #(
     .INIT(16'hBF80)) 
     \dirty[3]_i_1 
@@ -110310,7 +110039,7 @@ module design_1_cpu_io_top_0_0_cpu
         .I2(idx_3[3]),
         .I3(I_CACHE_n_1),
         .O(\dirty[3]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair166" *) 
+  (* SOFT_HLUTNM = "soft_lutpair221" *) 
   LUT4 #(
     .INIT(16'hBF80)) 
     \dirty[3]_i_1__0 
@@ -110353,13 +110082,12 @@ module design_1_cpu_io_top_0_0_cpu_io_top
     mig_awaddr,
     mig_wdata,
     uart_arvalid,
+    uart_araddr,
+    uart_awvalid,
     uart_rready,
     uart_wvalid,
-    uart_awvalid,
-    uart_araddr,
     uart_wdata,
     reset,
-    uart_rvalid,
     clk,
     mig_rdata,
     mig_rresp,
@@ -110369,12 +110097,13 @@ module design_1_cpu_io_top_0_0_cpu_io_top
     mig_bresp,
     mig_bvalid,
     mig_arready,
-    uart_arready,
     uart_rdata,
-    uart_wready,
+    uart_arready,
     uart_awready,
-    uart_bvalid,
+    uart_wready,
+    uart_rvalid,
     uart_bresp,
+    uart_bvalid,
     uart_rresp);
   output mig_awvalid;
   output mig_wlast;
@@ -110386,13 +110115,12 @@ module design_1_cpu_io_top_0_0_cpu_io_top
   output [13:0]mig_awaddr;
   output [63:0]mig_wdata;
   output uart_arvalid;
+  output [1:0]uart_araddr;
+  output uart_awvalid;
   output uart_rready;
   output uart_wvalid;
-  output uart_awvalid;
-  output [0:0]uart_araddr;
   output [7:0]uart_wdata;
   input reset;
-  input uart_rvalid;
   input clk;
   input [63:0]mig_rdata;
   input [1:0]mig_rresp;
@@ -110402,12 +110130,13 @@ module design_1_cpu_io_top_0_0_cpu_io_top
   input [1:0]mig_bresp;
   input mig_bvalid;
   input mig_arready;
-  input uart_arready;
   input [7:0]uart_rdata;
-  input uart_wready;
+  input uart_arready;
   input uart_awready;
-  input uart_bvalid;
+  input uart_wready;
+  input uart_rvalid;
   input [1:0]uart_bresp;
+  input uart_bvalid;
   input [1:0]uart_rresp;
 
   wire \D_CACHE/p_0_in ;
@@ -110531,7 +110260,7 @@ module design_1_cpu_io_top_0_0_cpu_io_top
   wire reset;
   wire reset_n;
   wire [63:0]t_cpu_d_data;
-  wire [0:0]uart_araddr;
+  wire [1:0]uart_araddr;
   wire uart_arready;
   wire uart_arvalid;
   wire uart_awready;
@@ -110547,6 +110276,33 @@ module design_1_cpu_io_top_0_0_cpu_io_top
   wire uart_wvalid;
   wire w_mem_data_valid;
 
+  design_1_cpu_io_top_0_0_axi_core_mig AXI_CORE
+       (.D(next_mem_data),
+        .E(reset_n),
+        .\FSM_sequential_state_reg[0]_0 (uart_araddr[1]),
+        .Q(last_p_next_inc),
+        .S(UUT_n_100),
+        .clk(clk),
+        .out_d_data(f_cpu_d_data),
+        .output_port(output_port),
+        .output_valid(output_valid),
+        .p_next_inc(p_next_inc),
+        .reset(reset),
+        .uart_araddr(uart_araddr[0]),
+        .uart_arready(uart_arready),
+        .uart_arvalid(uart_arvalid),
+        .uart_awready(uart_awready),
+        .uart_awvalid(uart_awvalid),
+        .uart_bresp(uart_bresp),
+        .uart_bvalid(uart_bvalid),
+        .uart_rdata(uart_rdata),
+        .uart_rready(uart_rready),
+        .uart_rresp(uart_rresp),
+        .uart_rvalid(uart_rvalid),
+        .uart_wdata(uart_wdata),
+        .uart_wready(uart_wready),
+        .uart_wvalid(uart_wvalid),
+        .w_mem_data_valid(w_mem_data_valid));
   design_1_cpu_io_top_0_0_Memory_axi NUUT
        (.D(\I_CACHE/next_data_bank ),
         .E(reset_n),
@@ -110741,32 +110497,6 @@ module design_1_cpu_io_top_0_0_cpu_io_top
         .\valid_reg[0] (NUUT_n_72),
         .\valid_reg[0]_0 (NUUT_n_74),
         .\x_data_reg_reg[44][15]_i_4 (last_p_next_inc));
-  design_1_cpu_io_top_0_0_axi_core_mig nolabel_line136
-       (.D(p_next_inc),
-        .E(reset_n),
-        .Q(last_p_next_inc),
-        .S(UUT_n_100),
-        .clk(clk),
-        .\mem_data_reg[63] (f_cpu_d_data),
-        .output_valid(output_valid),
-        .reset(reset),
-        .uart_araddr(uart_araddr),
-        .uart_arready(uart_arready),
-        .uart_arvalid(uart_arvalid),
-        .uart_awready(uart_awready),
-        .uart_awvalid(uart_awvalid),
-        .uart_bresp(uart_bresp),
-        .uart_bvalid(uart_bvalid),
-        .uart_rdata(uart_rdata),
-        .uart_rready(uart_rready),
-        .uart_rresp(uart_rresp),
-        .uart_rvalid(uart_rvalid),
-        .uart_wdata(uart_wdata),
-        .uart_wready(uart_wready),
-        .uart_wvalid(uart_wvalid),
-        .\w_mem_data_reg[15]_0 (next_mem_data),
-        .w_mem_data_valid(w_mem_data_valid),
-        .\x_data_reg_reg[0][15]_0 (output_port));
 endmodule
 
 (* ORIG_REF_NAME = "datapath" *) 
@@ -111787,7 +111517,7 @@ module design_1_cpu_io_top_0_0_datapath
         .I4(opcode[3]),
         .I5(opcode[2]),
         .O(ID_RegWrite));
-  (* SOFT_HLUTNM = "soft_lutpair121" *) 
+  (* SOFT_HLUTNM = "soft_lutpair176" *) 
   LUT4 #(
     .INIT(16'h0054)) 
     ID_RegWrite_i_2
@@ -111879,7 +111609,7 @@ module design_1_cpu_io_top_0_0_datapath
         .I3(rs[0]),
         .I4(EX_w_addr[0]),
         .O(ID_is_halted_i_10_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair118" *) 
+  (* SOFT_HLUTNM = "soft_lutpair173" *) 
   LUT3 #(
     .INIT(8'hDF)) 
     ID_is_halted_i_11
@@ -111964,7 +111694,7 @@ module design_1_cpu_io_top_0_0_datapath
         .I4(ID_is_halted_i_9_n_0),
         .I5(ID_is_halted_i_10_n_0),
         .O(dataStall));
-  (* SOFT_HLUTNM = "soft_lutpair122" *) 
+  (* SOFT_HLUTNM = "soft_lutpair177" *) 
   LUT5 #(
     .INIT(32'hEFFFFFFF)) 
     ID_is_halted_i_4
@@ -111994,7 +111724,7 @@ module design_1_cpu_io_top_0_0_datapath
         .I4(RegWrite3),
         .I5(ID_is_halted_i_12_n_0),
         .O(ID_is_halted_i_6_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair130" *) 
+  (* SOFT_HLUTNM = "soft_lutpair185" *) 
   LUT4 #(
     .INIT(16'h0015)) 
     ID_is_halted_i_7
@@ -112158,7 +111888,7 @@ module design_1_cpu_io_top_0_0_datapath
         .I4(next_ID_valid1__0),
         .I5(dataStall),
         .O(\ID_valid[0]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair121" *) 
+  (* SOFT_HLUTNM = "soft_lutpair176" *) 
   LUT5 #(
     .INIT(32'h00000008)) 
     \ID_valid[0]_i_3 
@@ -112334,7 +112064,7 @@ module design_1_cpu_io_top_0_0_datapath
         .I4(opcode[0]),
         .I5(opcode[3]),
         .O(\IF_valid[0]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair120" *) 
+  (* SOFT_HLUTNM = "soft_lutpair175" *) 
   LUT5 #(
     .INIT(32'h80000080)) 
     \IF_valid[0]_i_5 
@@ -112921,7 +112651,7 @@ module design_1_cpu_io_top_0_0_datapath
         .G(\in_writeData_reg[15]_i_2_n_0 ),
         .GE(1'b1),
         .Q(in_writeData[0]));
-  (* SOFT_HLUTNM = "soft_lutpair125" *) 
+  (* SOFT_HLUTNM = "soft_lutpair180" *) 
   LUT5 #(
     .INIT(32'hAAAACFC0)) 
     \in_writeData_reg[0]_i_1 
@@ -113045,7 +112775,7 @@ module design_1_cpu_io_top_0_0_datapath
         .I3(MEM_ALUOut[15]),
         .I4(MEM_whichtoReg[1]),
         .O(\in_writeData_reg[15]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair125" *) 
+  (* SOFT_HLUTNM = "soft_lutpair180" *) 
   LUT2 #(
     .INIT(4'h7)) 
     \in_writeData_reg[15]_i_2 
@@ -113352,7 +113082,7 @@ module design_1_cpu_io_top_0_0_datapath
         .G(\next_EX_w_addr_reg[1]_i_2_n_0 ),
         .GE(1'b1),
         .Q(writeReg1[1]));
-  (* SOFT_HLUTNM = "soft_lutpair131" *) 
+  (* SOFT_HLUTNM = "soft_lutpair186" *) 
   LUT4 #(
     .INIT(16'hFEAE)) 
     \next_EX_w_addr_reg[1]_i_1 
@@ -113361,7 +113091,7 @@ module design_1_cpu_io_top_0_0_datapath
         .I2(ID_RegDest[0]),
         .I3(ID_rd[1]),
         .O(\next_EX_w_addr_reg[1]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair131" *) 
+  (* SOFT_HLUTNM = "soft_lutpair186" *) 
   LUT2 #(
     .INIT(4'h7)) 
     \next_EX_w_addr_reg[1]_i_2 
@@ -113410,7 +113140,7 @@ module design_1_cpu_io_top_0_0_datapath
         .G(next_inc),
         .GE(1'b1),
         .Q(\MEM_valid_reg[0]_0 [0]));
-  (* SOFT_HLUTNM = "soft_lutpair126" *) 
+  (* SOFT_HLUTNM = "soft_lutpair181" *) 
   LUT3 #(
     .INIT(8'h1E)) 
     \next_inc_reg[0]_i_1 
@@ -113536,7 +113266,7 @@ module design_1_cpu_io_top_0_0_datapath
         .G(next_inc),
         .GE(1'b1),
         .Q(\MEM_valid_reg[0]_0 [1]));
-  (* SOFT_HLUTNM = "soft_lutpair126" *) 
+  (* SOFT_HLUTNM = "soft_lutpair181" *) 
   LUT4 #(
     .INIT(16'hABA8)) 
     \next_inc_reg[1]_i_1 
@@ -113555,7 +113285,7 @@ module design_1_cpu_io_top_0_0_datapath
         .G(next_inc),
         .GE(1'b1),
         .Q(\MEM_valid_reg[0]_0 [2]));
-  (* SOFT_HLUTNM = "soft_lutpair127" *) 
+  (* SOFT_HLUTNM = "soft_lutpair182" *) 
   LUT4 #(
     .INIT(16'hABA8)) 
     \next_inc_reg[2]_i_1 
@@ -113574,7 +113304,7 @@ module design_1_cpu_io_top_0_0_datapath
         .G(next_inc),
         .GE(1'b1),
         .Q(\MEM_valid_reg[0]_0 [3]));
-  (* SOFT_HLUTNM = "soft_lutpair128" *) 
+  (* SOFT_HLUTNM = "soft_lutpair183" *) 
   LUT4 #(
     .INIT(16'hABA8)) 
     \next_inc_reg[3]_i_1 
@@ -113824,7 +113554,7 @@ module design_1_cpu_io_top_0_0_datapath
        (.I0(IF_pc[0]),
         .I1(\IR_reg_n_0_[0] ),
         .O(next_pc0_carry_i_4_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair129" *) 
+  (* SOFT_HLUTNM = "soft_lutpair184" *) 
   LUT4 #(
     .INIT(16'h7D00)) 
     \pc[15]_i_10 
@@ -113843,7 +113573,7 @@ module design_1_cpu_io_top_0_0_datapath
         .I4(\IR_reg_n_0_[1] ),
         .I5(\IR_reg_n_0_[0] ),
         .O(\pc[15]_i_11_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair122" *) 
+  (* SOFT_HLUTNM = "soft_lutpair177" *) 
   LUT3 #(
     .INIT(8'hF7)) 
     \pc[15]_i_12 
@@ -113977,7 +113707,7 @@ module design_1_cpu_io_top_0_0_datapath
         .I4(opcode[0]),
         .I5(\r_ALUOperation_reg[1]_i_3_n_0 ),
         .O(D[0]));
-  (* SOFT_HLUTNM = "soft_lutpair123" *) 
+  (* SOFT_HLUTNM = "soft_lutpair178" *) 
   LUT5 #(
     .INIT(32'hDFFFFFFF)) 
     \r_ALUOperation_reg[0]_i_2 
@@ -113987,7 +113717,7 @@ module design_1_cpu_io_top_0_0_datapath
         .I3(opcode[1]),
         .I4(opcode[0]),
         .O(\r_ALUOperation_reg[0]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair118" *) 
+  (* SOFT_HLUTNM = "soft_lutpair173" *) 
   LUT5 #(
     .INIT(32'hB4FFFFFF)) 
     \r_ALUOperation_reg[0]_i_3 
@@ -114007,7 +113737,7 @@ module design_1_cpu_io_top_0_0_datapath
         .I4(\r_ALUOperation_reg[1]_i_3_n_0 ),
         .I5(\r_ALUOperation_reg[1]_i_4_n_0 ),
         .O(D[1]));
-  (* SOFT_HLUTNM = "soft_lutpair124" *) 
+  (* SOFT_HLUTNM = "soft_lutpair179" *) 
   LUT5 #(
     .INIT(32'h00000040)) 
     \r_ALUOperation_reg[1]_i_2 
@@ -114017,14 +113747,14 @@ module design_1_cpu_io_top_0_0_datapath
         .I3(\IR_reg_n_0_[4] ),
         .I4(\IR_reg_n_0_[3] ),
         .O(\r_ALUOperation_reg[1]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair132" *) 
+  (* SOFT_HLUTNM = "soft_lutpair187" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \r_ALUOperation_reg[1]_i_3 
        (.I0(opcode[2]),
         .I1(opcode[3]),
         .O(\r_ALUOperation_reg[1]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair132" *) 
+  (* SOFT_HLUTNM = "soft_lutpair187" *) 
   LUT3 #(
     .INIT(8'hD0)) 
     \r_ALUOperation_reg[1]_i_4 
@@ -114042,7 +113772,7 @@ module design_1_cpu_io_top_0_0_datapath
         .I4(opcode[2]),
         .I5(opcode[3]),
         .O(D[2]));
-  (* SOFT_HLUTNM = "soft_lutpair119" *) 
+  (* SOFT_HLUTNM = "soft_lutpair174" *) 
   LUT5 #(
     .INIT(32'h01010100)) 
     \r_ALUOperation_reg[2]_i_2 
@@ -114062,7 +113792,7 @@ module design_1_cpu_io_top_0_0_datapath
         .I4(opcode[1]),
         .I5(opcode[3]),
         .O(D[3]));
-  (* SOFT_HLUTNM = "soft_lutpair124" *) 
+  (* SOFT_HLUTNM = "soft_lutpair179" *) 
   LUT2 #(
     .INIT(4'h1)) 
     \r_ALUOperation_reg[3]_i_2 
@@ -114089,7 +113819,7 @@ module design_1_cpu_io_top_0_0_datapath
         .I4(opcode[0]),
         .I5(\r_ALUOperation_reg[4]_i_2_n_0 ),
         .O(D[4]));
-  (* SOFT_HLUTNM = "soft_lutpair119" *) 
+  (* SOFT_HLUTNM = "soft_lutpair174" *) 
   LUT5 #(
     .INIT(32'h00100000)) 
     \r_ALUOperation_reg[4]_i_2 
@@ -114099,7 +113829,7 @@ module design_1_cpu_io_top_0_0_datapath
         .I3(\IR_reg_n_0_[1] ),
         .I4(\IR_reg_n_0_[0] ),
         .O(\r_ALUOperation_reg[4]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair130" *) 
+  (* SOFT_HLUTNM = "soft_lutpair185" *) 
   LUT4 #(
     .INIT(16'h7FF0)) 
     \r_ALUSrc_reg[0]_i_1 
@@ -114118,7 +113848,7 @@ module design_1_cpu_io_top_0_0_datapath
         .I4(\r_RegDest_reg[0]_i_2_n_0 ),
         .I5(\r_RegDest_reg[0]_i_3_n_0 ),
         .O(\IR_reg[4]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair120" *) 
+  (* SOFT_HLUTNM = "soft_lutpair175" *) 
   LUT3 #(
     .INIT(8'h7F)) 
     \r_RegDest_reg[0]_i_2 
@@ -114126,7 +113856,7 @@ module design_1_cpu_io_top_0_0_datapath
         .I1(opcode[1]),
         .I2(opcode[2]),
         .O(\r_RegDest_reg[0]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair129" *) 
+  (* SOFT_HLUTNM = "soft_lutpair184" *) 
   LUT3 #(
     .INIT(8'hEF)) 
     \r_RegDest_reg[0]_i_3 
@@ -114386,7 +114116,7 @@ module design_1_cpu_io_top_0_0_datapath
         .G(\r_output_port_reg[15]_i_1_n_0 ),
         .GE(1'b1),
         .Q(\MEM_rs_data_reg[15]_0 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair128" *) 
+  (* SOFT_HLUTNM = "soft_lutpair183" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \r_output_port_reg[15]_i_1 
@@ -114493,14 +114223,14 @@ module design_1_cpu_io_top_0_0_datapath
         .G(next_inc),
         .GE(1'b1),
         .Q(output_valid));
-  (* SOFT_HLUTNM = "soft_lutpair127" *) 
+  (* SOFT_HLUTNM = "soft_lutpair182" *) 
   LUT2 #(
     .INIT(4'h7)) 
     r_output_valid_reg_i_1
        (.I0(\MEM_valid_reg_n_0_[0] ),
         .I1(\MEM_valid_reg_n_0_[1] ),
         .O(next_inc));
-  (* SOFT_HLUTNM = "soft_lutpair123" *) 
+  (* SOFT_HLUTNM = "soft_lutpair178" *) 
   LUT4 #(
     .INIT(16'h0080)) 
     \r_whichtoReg_reg[0]_i_1 
