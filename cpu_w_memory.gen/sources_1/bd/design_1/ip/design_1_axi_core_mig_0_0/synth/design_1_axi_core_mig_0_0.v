@@ -111,35 +111,7 @@ module design_1_axi_core_mig_0_0 (
   mig_rdata,
   mig_rresp,
   mig_rlast,
-  mig_rvalid,
-  p_w_mem_data,
-  p_w_mem_data_valid,
-  p_x_num_q,
-  p_state,
-  p_buffer_decrease,
-  p_append,
-  p_mem_data,
-  p_mem_ready,
-  p_i_readM,
-  p_fill,
-  pp_w_mem_data_valid,
-  p_four_word,
-  p_rburst_num,
-  p_i_data,
-  p_d_data,
-  p_i_data_valid,
-  p_d_data_valid,
-  p_ls,
-  p_hit,
-  p_data_bank,
-  p_block,
-  p_c_i_address,
-  p_c_t_cpu_i_data,
-  p_c_i_data_valid,
-  p_d_address,
-  p_f_cpu_d_data,
-  p_d_writeM,
-  p_d_readM
+  mig_rvalid
 );
 
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 uart ARADDR" *)
@@ -261,34 +233,6 @@ input wire mig_rlast;
 ADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 mig RVALID" *)
 input wire mig_rvalid;
-output wire [15 : 0] p_w_mem_data;
-output wire p_w_mem_data_valid;
-output wire [15 : 0] p_x_num_q;
-output wire [2 : 0] p_state;
-output wire p_buffer_decrease;
-output wire p_append;
-output wire [63 : 0] p_mem_data;
-output wire p_mem_ready;
-output wire p_i_readM;
-output wire [15 : 0] p_fill;
-output wire pp_w_mem_data_valid;
-output wire [1 : 0] p_four_word;
-output wire [1 : 0] p_rburst_num;
-output wire [63 : 0] p_i_data;
-output wire [63 : 0] p_d_data;
-output wire p_i_data_valid;
-output wire p_d_data_valid;
-output wire [1 : 0] p_ls;
-output wire p_hit;
-output wire [255 : 0] p_data_bank;
-output wire p_block;
-output wire [15 : 0] p_c_i_address;
-output wire [15 : 0] p_c_t_cpu_i_data;
-output wire p_c_i_data_valid;
-output wire [15 : 0] p_d_address;
-output wire [63 : 0] p_f_cpu_d_data;
-output wire p_d_writeM;
-output wire p_d_readM;
 
   axi_core_mig #(
     .READ_STAT_ADDR_Rx(3'B000),
@@ -355,34 +299,6 @@ output wire p_d_readM;
     .mig_rdata(mig_rdata),
     .mig_rresp(mig_rresp),
     .mig_rlast(mig_rlast),
-    .mig_rvalid(mig_rvalid),
-    .p_w_mem_data(p_w_mem_data),
-    .p_w_mem_data_valid(p_w_mem_data_valid),
-    .p_x_num_q(p_x_num_q),
-    .p_state(p_state),
-    .p_buffer_decrease(p_buffer_decrease),
-    .p_append(p_append),
-    .p_mem_data(p_mem_data),
-    .p_mem_ready(p_mem_ready),
-    .p_i_readM(p_i_readM),
-    .p_fill(p_fill),
-    .pp_w_mem_data_valid(pp_w_mem_data_valid),
-    .p_four_word(p_four_word),
-    .p_rburst_num(p_rburst_num),
-    .p_i_data(p_i_data),
-    .p_d_data(p_d_data),
-    .p_i_data_valid(p_i_data_valid),
-    .p_d_data_valid(p_d_data_valid),
-    .p_ls(p_ls),
-    .p_hit(p_hit),
-    .p_data_bank(p_data_bank),
-    .p_block(p_block),
-    .p_c_i_address(p_c_i_address),
-    .p_c_t_cpu_i_data(p_c_t_cpu_i_data),
-    .p_c_i_data_valid(p_c_i_data_valid),
-    .p_d_address(p_d_address),
-    .p_f_cpu_d_data(p_f_cpu_d_data),
-    .p_d_writeM(p_d_writeM),
-    .p_d_readM(p_d_readM)
+    .mig_rvalid(mig_rvalid)
   );
 endmodule

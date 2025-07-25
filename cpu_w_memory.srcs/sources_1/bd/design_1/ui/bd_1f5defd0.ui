@@ -1,65 +1,35 @@
 {
    "ActiveEmotionalView":"Default View",
-   "Default View_ScaleFactor":"0.980377",
-   "Default View_TopLeft":"35,71",
+   "Default View_ScaleFactor":"0.905028",
+   "Default View_TopLeft":"-182,0",
    "ExpandedHierarchyInLayout":"",
    "guistr":"# # String gsaved with Nlview 7.5.8 2022-09-21 7111 VDI=41 GEI=38 GUI=JA:10.0 TLS
 #  -string -flagsOSRD
-preplace port ddr3_sdram -pg 1 -lvl 4 -x 1170 -y 480 -defaultsOSRD
-preplace port port-id_reset_0 -pg 1 -lvl 0 -x 0 -y 490 -defaultsOSRD
-preplace port port-id_rx_0 -pg 1 -lvl 0 -x 0 -y 760 -defaultsOSRD
-preplace port port-id_tx_0 -pg 1 -lvl 4 -x 1170 -y 860 -defaultsOSRD
-preplace port port-id_clk_0 -pg 1 -lvl 0 -x 0 -y 560 -defaultsOSRD
-preplace inst axi_core_mig_0 -pg 1 -lvl 2 -x 410 -y 210 -defaultsOSRD
-preplace inst mig_7series_0 -pg 1 -lvl 3 -x 990 -y 660 -defaultsOSRD
-preplace inst axi_uartlite_0 -pg 1 -lvl 3 -x 990 -y 960 -defaultsOSRD
-preplace inst clk_wiz_0 -pg 1 -lvl 2 -x 410 -y 620 -defaultsOSRD
-preplace inst buffer_0 -pg 1 -lvl 1 -x 120 -y 560 -defaultsOSRD
-preplace inst ila_0 -pg 1 -lvl 3 -x 990 -y 820 -defaultsOSRD
-preplace inst ila_1 -pg 1 -lvl 3 -x 990 -y 230 -defaultsOSRD
-preplace netloc axi_core_mig_0_reset_n 1 2 1 790 -50n
-preplace netloc axi_uartlite_0_tx 1 3 1 1150J 860n
-preplace netloc buffer_0_buf_clk1 1 1 2 230 690 830J
-preplace netloc buffer_0_buf_clk2 1 1 1 220 570n
-preplace netloc clk_0_1 1 0 1 NJ 560
-preplace netloc clk_wiz_0_clk_out1 1 2 1 800 610n
-preplace netloc mig_7series_0_ui_clk 1 1 3 250 720 840 -130 1130
-preplace netloc mig_7series_0_ui_clk_sync_rst 1 1 3 260 700 560J -110 1120
-preplace netloc reset_0_1 1 0 3 NJ 490 240 710 850J
-preplace netloc rx_0_1 1 0 4 NJ 760 NJ 760 820J -120 1140
-preplace netloc axi_core_mig_0_p_w_mem_data 1 2 1 N -30
-preplace netloc axi_core_mig_0_p_w_mem_data_valid 1 2 1 N -10
-preplace netloc axi_core_mig_0_p_x_num_q 1 2 1 N 10
-preplace netloc axi_core_mig_0_p_state 1 2 1 N 30
-preplace netloc axi_core_mig_0_p_buffer_decrease 1 2 1 N 50
-preplace netloc axi_core_mig_0_p_append 1 2 1 N 70
-preplace netloc axi_core_mig_0_p_mem_data 1 2 1 N 90
-preplace netloc axi_core_mig_0_p_mem_ready 1 2 1 N 110
-preplace netloc axi_core_mig_0_p_i_readM 1 2 1 N 130
-preplace netloc axi_core_mig_0_p_fill 1 2 1 N 150
-preplace netloc axi_core_mig_0_pp_w_mem_data_valid 1 2 1 N 170
-preplace netloc axi_core_mig_0_p_four_word 1 2 1 N 190
-preplace netloc axi_core_mig_0_p_rburst_num 1 2 1 N 210
-preplace netloc axi_core_mig_0_p_i_data 1 2 1 N 230
-preplace netloc axi_core_mig_0_p_d_data 1 2 1 N 250
-preplace netloc axi_core_mig_0_p_i_data_valid 1 2 1 N 270
-preplace netloc axi_core_mig_0_p_d_data_valid 1 2 1 N 290
-preplace netloc axi_core_mig_0_p_ls 1 2 1 N 310
-preplace netloc axi_core_mig_0_p_hit 1 2 1 N 330
-preplace netloc axi_core_mig_0_p_data_bank 1 2 1 N 350
-preplace netloc axi_core_mig_0_p_block 1 2 1 N 370
-preplace netloc axi_core_mig_0_p_c_i_address 1 2 1 N 390
-preplace netloc axi_core_mig_0_p_c_t_cpu_i_data 1 2 1 N 410
-preplace netloc axi_core_mig_0_p_c_i_data_valid 1 2 1 N 430
-preplace netloc axi_core_mig_0_p_d_address 1 2 1 N 450
-preplace netloc axi_core_mig_0_p_d_writeM 1 2 1 N 490
-preplace netloc axi_core_mig_0_p_f_cpu_data 1 2 1 N 470
-preplace netloc axi_core_mig_0_p_d_readM 1 2 1 N 510
-preplace netloc axi_core_mig_0_mig 1 2 1 860 -90n
-preplace netloc axi_core_mig_0_uart 1 2 1 810 -70n
-preplace netloc mig_7series_0_DDR3 1 3 1 1150J 480n
-levelinfo -pg 1 0 120 410 990 1170
-pagesize -pg 1 -db -bbox -sgen -110 -150 1310 1050
+preplace port ddr3_sdram -pg 1 -lvl 5 -x 820 -y 80 -defaultsOSRD
+preplace port port-id_reset_0 -pg 1 -lvl 0 -x 0 -y 210 -defaultsOSRD
+preplace port port-id_rx_0 -pg 1 -lvl 0 -x 0 -y 360 -defaultsOSRD
+preplace port port-id_tx_0 -pg 1 -lvl 5 -x 820 -y 460 -defaultsOSRD
+preplace port port-id_clk_0 -pg 1 -lvl 0 -x 0 -y 280 -defaultsOSRD
+preplace inst axi_core_mig_0 -pg 1 -lvl 2 -x 330 -y 110 -defaultsOSRD
+preplace inst mig_7series_0 -pg 1 -lvl 3 -x 620 -y 130 -defaultsOSRD
+preplace inst axi_uartlite_0 -pg 1 -lvl 3 -x 620 -y 450 -defaultsOSRD
+preplace inst clk_wiz_0 -pg 1 -lvl 2 -x 330 -y 280 -defaultsOSRD
+preplace inst buffer_0 -pg 1 -lvl 1 -x 120 -y 280 -defaultsOSRD
+preplace netloc axi_core_mig_0_reset_n 1 2 1 440 130n
+preplace netloc axi_uartlite_0_tx 1 3 2 NJ 460 N
+preplace netloc buffer_0_buf_clk1 1 1 2 220 190 470J
+preplace netloc buffer_0_buf_clk2 1 1 1 N 290
+preplace netloc clk_0_1 1 0 1 NJ 280
+preplace netloc clk_wiz_0_clk_out1 1 2 1 490 130n
+preplace netloc mig_7series_0_ui_clk 1 1 3 230 30 480 20 760
+preplace netloc mig_7series_0_ui_clk_sync_rst 1 1 3 220 10 NJ 10 750
+preplace netloc reset_0_1 1 0 3 NJ 210 230 200 460J
+preplace netloc rx_0_1 1 0 4 NJ 360 NJ 360 NJ 360 750
+preplace netloc axi_core_mig_0_mig 1 2 1 N 90
+preplace netloc axi_core_mig_0_uart 1 2 1 450 110n
+preplace netloc mig_7series_0_DDR3 1 3 2 NJ 80 N
+levelinfo -pg 1 0 120 330 620 780 820
+pagesize -pg 1 -db -bbox -sgen -110 0 960 540
 "
 }
 0

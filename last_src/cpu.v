@@ -27,14 +27,7 @@ module cpu(
         output [`WORD_SIZE-1:0] output_port, 
         output output_valid,
         output is_halted,      
-        output [15:0] p_next_inc,
-        output [1:0] p_ls,
-        output p_hit,
-        output [16*`WORD_SIZE - 1:0] p_data_bank,
-        output p_block,
-        output [`WORD_SIZE-1:0] p_c_i_address,
-        output [`WORD_SIZE-1:0] p_c_t_cpu_i_data,
-        output p_c_i_data_valid
+        output [15:0] p_next_inc
 );
     // Datapath - control Unit
     wire [3:0] opcode;
@@ -72,11 +65,6 @@ module cpu(
     wire c_i_data_valid;
     wire c_d_data_valid;
     wire [1:0] IF_valid;
-    
-    assign p_c_i_address = c_i_address;
-    assign p_c_t_cpu_i_data = c_t_cpu_i_data;
-    assign p_c_i_data_valid = c_i_data_valid;
-    
     
  control_unit Control(
 
@@ -183,11 +171,7 @@ module cpu(
             .t_cpu_data_valid(c_i_data_valid),
             .f_mem_data(in_i_data),   
             .t_mem_data(out_i_data),  
-            .mem_data_valid(i_data_valid),
-            .p_ls(p_ls),
-            .p_hit(p_hit),
-            .p_data_bank(p_data_bank),
-            .p_block(p_block)
+            .mem_data_valid(i_data_valid)
         );
     cache 
         D_CACHE(

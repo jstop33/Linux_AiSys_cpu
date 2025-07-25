@@ -90,36 +90,7 @@ module axi_core_mig (
     input [63:0] mig_rdata,             
     input [1:0] mig_rresp,
     input mig_rlast, 
-    input mig_rvalid,
-    
-    output [15:0] p_w_mem_data,
-    output p_w_mem_data_valid,
-    output [15:0] p_x_num_q,
-    output [2:0] p_state,
-    output p_buffer_decrease,
-    output p_append,
-    output [63:0] p_mem_data,
-    output p_mem_ready,
-    output p_i_readM,
-    output [15:0] p_fill,
-    output pp_w_mem_data_valid,
-    output [1:0] p_four_word,
-    output [1:0] p_rburst_num,
-    output [63:0] p_i_data,
-    output [63:0] p_d_data,
-    output p_i_data_valid,
-    output p_d_data_valid,
-    output [1:0] p_ls,
-    output p_hit,
-    output [16*`WORD_SIZE - 1:0] p_data_bank,
-    output p_block, 
-    output [`WORD_SIZE-1:0] p_c_i_address,
-    output [`WORD_SIZE-1:0] p_c_t_cpu_i_data,
-    output p_c_i_data_valid,
-    output [`WORD_SIZE-1:0] p_d_address,
-    output [4*`WORD_SIZE - 1:0] p_f_cpu_d_data,
-    output p_d_writeM,
-    output p_d_readM
+    input mig_rvalid
         );
     
     
@@ -198,7 +169,7 @@ module axi_core_mig (
 
 	// instantiate the unit under test
 	cpu UUT (clk, mem_ready, i_readM, i_writeM, i_address, t_cpu_i_data, f_cpu_i_data, i_data_valid, d_readM, d_writeM, d_address, t_cpu_d_data,f_cpu_d_data, 
-	d_data_valid, num_inst, output_port,output_valid, is_halted,  p_next_inc, p_ls,p_hit,p_data_bank,p_block,p_c_i_address,p_c_t_cpu_i_data,p_c_i_data_valid);
+	d_data_valid, num_inst, output_port,output_valid, is_halted,  p_next_inc);
 	
 	
 	Memory_axi NUUT(clk, reset_n, i_readM, i_writeM, i_address, f_cpu_i_data, t_cpu_i_data, i_data_valid, d_readM, d_writeM, d_address, 
@@ -207,7 +178,7 @@ module axi_core_mig (
 	mig_wdata,mig_wstrb, mig_wlast,mig_wvalid,mig_wready,
     mig_bready,mig_bid,mig_bresp,mig_bvalid,
     mig_arid,mig_araddr,mig_arlen,mig_arsize,mig_arburst,mig_arlock,mig_arcache,mig_arprot,mig_arvalid,
-    mig_rready,mig_arready,mig_rid,mig_rdata, mig_rresp,mig_rlast,mig_rvalid,p_x_num_q,p_state,p_buffer_decrease,p_append,p_mem_data, p_fill, pp_w_mem_data_valid, p_four_word, p_rburst_num);	
+    mig_rready,mig_arready,mig_rid,mig_rdata, mig_rresp,mig_rlast,mig_rvalid);	
 
     
     
@@ -231,19 +202,6 @@ module axi_core_mig (
     assign uart_wstrb = r_wstrb;
     assign uart_araddr = r_araddr;
     assign uart_rready = r_rready;
-    
-    assign p_w_mem_data = w_mem_data;
-    assign p_w_mem_data_valid = w_mem_data_valid;
-    assign p_mem_ready = mem_ready;
-    assign p_i_readM = i_readM; 
-    assign p_i_data = t_cpu_i_data;
-    assign p_d_data = t_cpu_d_data;
-    assign p_i_data_valid = i_data_valid;
-    assign p_d_data_valid = d_data_valid;
-    assign p_d_address = d_address;
-    assign p_f_cpu_d_data = f_cpu_d_data;
-    assign p_d_writeM = d_writeM;
-    assign p_d_readM = d_readM;
     
     always @(*) begin // next_state and buffer for next edge
         buffer_decrease = 0;

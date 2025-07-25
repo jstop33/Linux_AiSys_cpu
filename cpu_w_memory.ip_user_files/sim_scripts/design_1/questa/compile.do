@@ -17,14 +17,13 @@ vmap lib_srl_fifo_v1_0_3 questa_lib/msim/lib_srl_fifo_v1_0_3
 vmap lib_cdc_v1_0_2 questa_lib/msim/lib_cdc_v1_0_2
 vmap axi_uartlite_v2_0_33 questa_lib/msim/axi_uartlite_v2_0_33
 
-vlog -work xpm -64 -incr -mfcu  -sv "+incdir+../../../../cpu_w_memory.gen/sources_1/bd/design_1/ipshared/c2c6" "+incdir+../../../../cpu_w_memory.gen/sources_1/bd/design_1/ipshared/e2ba/hdl/verilog" "+incdir+../../../../cpu_w_memory.gen/sources_1/bd/design_1/ipshared/a29c/hdl/verilog" "+incdir+../../../../cpu_w_memory.gen/sources_1/bd/design_1/ipshared/ae90/hdl/verilog" "+incdir+../../../../cpu_w_memory.gen/sources_1/bd/design_1/ipshared/0e59/hdl/verilog" \
+vlog -work xpm -64 -incr -mfcu  -sv "+incdir+../../../../cpu_w_memory.gen/sources_1/bd/design_1/ipshared/c2c6" \
 "/tools/Xilinx/Vivado/2023.2/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv" \
-"/tools/Xilinx/Vivado/2023.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv" \
 
 vcom -work xpm -64 -93  \
 "/tools/Xilinx/Vivado/2023.2/data/ip/xpm/xpm_VCOMP.vhd" \
 
-vlog -work xil_defaultlib -64 -incr -mfcu  "+incdir+../../../../cpu_w_memory.gen/sources_1/bd/design_1/ipshared/c2c6" "+incdir+../../../../cpu_w_memory.gen/sources_1/bd/design_1/ipshared/e2ba/hdl/verilog" "+incdir+../../../../cpu_w_memory.gen/sources_1/bd/design_1/ipshared/a29c/hdl/verilog" "+incdir+../../../../cpu_w_memory.gen/sources_1/bd/design_1/ipshared/ae90/hdl/verilog" "+incdir+../../../../cpu_w_memory.gen/sources_1/bd/design_1/ipshared/0e59/hdl/verilog" \
+vlog -work xil_defaultlib -64 -incr -mfcu  "+incdir+../../../../cpu_w_memory.gen/sources_1/bd/design_1/ipshared/c2c6" \
 "../../../bd/design_1/ip/design_1_axi_core_mig_0_0/sim/design_1_axi_core_mig_0_0.v" \
 "../../../bd/design_1/ip/design_1_mig_7series_0_0/design_1_mig_7series_0_0/user_design/rtl/ecc/mig_7series_v4_2_ecc_gen.v" \
 "../../../bd/design_1/ip/design_1_mig_7series_0_0/design_1_mig_7series_0_0/user_design/rtl/ecc/mig_7series_v4_2_fi_xor.v" \
@@ -146,12 +145,10 @@ vcom -work axi_uartlite_v2_0_33 -64 -93  \
 vcom -work xil_defaultlib -64 -93  \
 "../../../bd/design_1/ip/design_1_axi_uartlite_0_0/sim/design_1_axi_uartlite_0_0.vhd" \
 
-vlog -work xil_defaultlib -64 -incr -mfcu  "+incdir+../../../../cpu_w_memory.gen/sources_1/bd/design_1/ipshared/c2c6" "+incdir+../../../../cpu_w_memory.gen/sources_1/bd/design_1/ipshared/e2ba/hdl/verilog" "+incdir+../../../../cpu_w_memory.gen/sources_1/bd/design_1/ipshared/a29c/hdl/verilog" "+incdir+../../../../cpu_w_memory.gen/sources_1/bd/design_1/ipshared/ae90/hdl/verilog" "+incdir+../../../../cpu_w_memory.gen/sources_1/bd/design_1/ipshared/0e59/hdl/verilog" \
+vlog -work xil_defaultlib -64 -incr -mfcu  "+incdir+../../../../cpu_w_memory.gen/sources_1/bd/design_1/ipshared/c2c6" \
 "../../../bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1_clk_wiz.v" \
 "../../../bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1.v" \
 "../../../bd/design_1/ip/design_1_buffer_0_0/sim/design_1_buffer_0_0.v" \
-"../../../bd/design_1/ip/design_1_ila_0_0/sim/design_1_ila_0_0.v" \
-"../../../bd/design_1/ip/design_1_ila_1_0/sim/design_1_ila_1_0.v" \
 "../../../bd/design_1/sim/design_1.v" \
 
 vlog -work xil_defaultlib \

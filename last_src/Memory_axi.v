@@ -67,17 +67,7 @@ module Memory_axi (input clk,
               input [63:0] rdata,             
               input [1:0] rresp,
               input rlast, 
-              input rvalid,
-              
-              output [15:0] p_x_num_q,
-              output [2:0] p_state,
-              output p_buffer_decrease,
-              output p_append,
-              output [63:0] p_mem_data,
-              output [15:0] p_fill,
-              output pp_w_mem_data_valid,
-              output [1:0] p_four_word,
-              output [1:0] p_rburst_num
+              input rvalid
               );	
 	reg [`WORD_SIZE-1:0] memory [0:`MEMORY_SIZE-1];
 	reg [4*`WORD_SIZE-1:0] i_outputData;
@@ -101,7 +91,6 @@ module Memory_axi (input clk,
 	assign d_data_valid = r_d_data_valid;
 	assign i_data_valid = r_i_data_valid;
 	assign mem_ready = r_mem_ready;
-    assign p_fill = fill;
     
 	
     reg [2:0] state;
@@ -228,16 +217,7 @@ module Memory_axi (input clk,
     assign arvalid = r_arvalid;             
               // read
     assign rready = r_rready;
-    
-    // todo: which_one_first?
-    assign p_x_num_q = x_num_q;
-    assign p_state = state;
-    assign p_buffer_decrease = buffer_decrease;
-    assign p_append = append;
-    assign p_mem_data = mem_data;
-    assign pp_w_mem_data_valid = w_mem_data_valid;
-    assign p_four_word = four_word;
-    assign p_rburst_num = rburst_num;
+
     
     always @(*) begin // next_state and buffer for next edge
         buffer_decrease = 0;
