@@ -91,7 +91,16 @@
         "mig_rdata": [ { "direction": "in", "size_left": "63", "size_right": "0", "driver_value": "0" } ],
         "mig_rresp": [ { "direction": "in", "size_left": "1", "size_right": "0", "driver_value": "0" } ],
         "mig_rlast": [ { "direction": "in", "driver_value": "0" } ],
-        "mig_rvalid": [ { "direction": "in", "driver_value": "0" } ]
+        "mig_rvalid": [ { "direction": "in", "driver_value": "0" } ],
+        "p_mem_ready": [ { "direction": "out" } ],
+        "p_DMA_data_valid": [ { "direction": "out" } ],
+        "p_DMA_address": [ { "direction": "out", "size_left": "15", "size_right": "0" } ],
+        "p_DMA_data": [ { "direction": "out", "size_left": "63", "size_right": "0" } ],
+        "p_write_commit": [ { "direction": "out" } ],
+        "p_mem_boot_cnt": [ { "direction": "out", "size_left": "15", "size_right": "0" } ],
+        "p_length": [ { "direction": "out", "size_left": "15", "size_right": "0" } ],
+        "p_boot": [ { "direction": "out" } ],
+        "p_length_valid": [ { "direction": "out" } ]
       },
       "interfaces": {
         "mig": {

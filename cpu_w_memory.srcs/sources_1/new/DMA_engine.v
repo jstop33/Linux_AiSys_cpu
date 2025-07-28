@@ -32,7 +32,12 @@ module DMA_engine(
     output [`WORD_SIZE-1:0] DMA_address, 
     output [4*`WORD_SIZE-1:0] DMA_data, 
     output DMA_data_valid,
-    output mem_ready
+    output mem_ready,
+    
+    output [`WORD_SIZE-1:0] p_mem_boot_cnt,
+    output [`WORD_SIZE-1:0] p_length,
+    output p_boot,
+    output p_length_valid
     );
     
     reg [1:0] four_word;
@@ -68,10 +73,19 @@ module DMA_engine(
     assign DMA_address = r_DMA_address;
     assign mem_ready = r_mem_ready;
     
+    assign p_mem_boot_cnt = mem_boot_cnt;
+    assign p_boot = boot;
+    assign p_length = length;
+    assign p_length_valid = length_valid;
+    
     always @(*) begin 
         next_length_valid = length_valid;
         next_length = length;
         next_r_DMA_data_valid = 0;
+        next_boot = boot;
+        next_fill = fill;
+        next_four_word = four_word;
+        next_r_DMA_data = r_DMA_data;
         if(host_data_valid) begin 
           if(!length_valid) begin 
              next_length_valid= 1;
@@ -80,19 +94,19 @@ module DMA_engine(
           else begin
               case(four_word) 
                   2'b00: begin
-                     next_r_DMA_data[`WORD_SIZE - 1: 0] = {`WORD_SIZE'b0,`WORD_SIZE'b0,`WORD_SIZE'b0, host_data};                    
+                     next_r_DMA_data = {`WORD_SIZE'b0,`WORD_SIZE'b0,`WORD_SIZE'b0, host_data};                    
                   end
                   2'b01: begin 
-                     next_r_DMA_data[2*`WORD_SIZE - 1: `WORD_SIZE] = {`WORD_SIZE'b0,`WORD_SIZE'b0, host_data, r_DMA_data[`WORD_SIZE - 1: 0]};             
+                     next_r_DMA_data = {`WORD_SIZE'b0,`WORD_SIZE'b0, host_data, r_DMA_data[`WORD_SIZE - 1: 0]};             
                   end
                   2'b10: begin 
-                     next_r_DMA_data[3*`WORD_SIZE - 1: 2*`WORD_SIZE] =  {`WORD_SIZE'b0, host_data, r_DMA_data[2*`WORD_SIZE - 1: 0]}; 
+                     next_r_DMA_data = {`WORD_SIZE'b0, host_data, r_DMA_data[2*`WORD_SIZE - 1: 0]}; 
                   end
                   2'b11: begin 
-                     next_r_DMA_data[4*`WORD_SIZE - 1: 3*`WORD_SIZE] = {host_data, r_DMA_data[3*`WORD_SIZE - 1: 0]}; 
+                     next_r_DMA_data = {host_data, r_DMA_data[3*`WORD_SIZE - 1: 0]}; 
                   end
               endcase
-              if(fill + four_word <= length - 1) begin 
+              if(fill + four_word < length - 1) begin 
                  if(four_word == 2'b11) begin 
                     next_four_word = 2'b00; 
                     next_fill = fill + 1;
@@ -129,15 +143,16 @@ module DMA_engine(
     always @(*) begin
         next_r_mem_ready = r_mem_ready;
         next_mem_boot_cnt = mem_boot_cnt;
-        if(!r_mem_ready && length_valid) begin 
-           if(write_commit) begin 
-              if(mem_boot_cnt < length) begin 
+        if(!r_mem_ready) begin             
+           if(write_commit) begin
+              if(mem_boot_cnt < (length >> 2) - 1) begin 
+                 next_r_mem_ready = 0;
                  next_mem_boot_cnt = mem_boot_cnt + 1;
-              end 
-              else begin 
-                 next_mem_boot_cnt = 16'b0;
-                 next_r_mem_ready = 1;
               end
+              else begin 
+                 next_r_mem_ready = 1;
+                 next_mem_boot_cnt = 16'b0;
+              end      
            end
         end
     end
@@ -147,7 +162,7 @@ module DMA_engine(
           mem_boot_cnt <= 16'b0; 
           length <= 16'b0;
           length_valid <= 0;
-          boot <= 0;
+          boot <= 1;
           fill <= 16'b0;
           four_word <= 2'b00;
           r_DMA_data_valid <= 0;

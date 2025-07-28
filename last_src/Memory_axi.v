@@ -72,7 +72,7 @@ module Memory_axi (input clk,
               input rlast, 
               input rvalid
               );	
-	reg [`WORD_SIZE-1:0] memory [0:`MEMORY_SIZE-1];
+
 	reg [4*`WORD_SIZE-1:0] i_outputData;
 	reg [4*`WORD_SIZE-1:0] d_outputData;
 	reg [4*`WORD_SIZE-1:0] next_i_outputData;
@@ -86,8 +86,6 @@ module Memory_axi (input clk,
 	reg next_r_d_data_valid;
 	reg next_r_i_data_valid;
 	
-	reg r_mem_ready;
-	reg next_r_mem_ready;
 	reg [`WORD_SIZE - 1:0] fill;
 	reg [`WORD_SIZE - 1:0] next_fill;
 	
@@ -117,10 +115,6 @@ module Memory_axi (input clk,
     wire [15:0] num_inst;
     wire output_valid;
     
-    reg [1:0] wburst_num;
-    reg [1:0] next_wburst_num;
-    reg [1:0] rburst_num;
-    reg [1:0] next_rburst_num;
     integer i;
     
               // write address
@@ -226,8 +220,6 @@ module Memory_axi (input clk,
         next_d_outputData = d_outputData;
         next_r_d_data_valid = 0;
         next_r_i_data_valid = 0;
-        next_wburst_num = wburst_num;
-        next_rburst_num = rburst_num;
         
         
         case(state) 
@@ -277,8 +269,7 @@ module Memory_axi (input clk,
             end
         end
         OUTPUT_DATA: begin 
-            if(wready) begin         
-                    next_wburst_num = 2'b00;
+            if(wready) begin 
                     next_state = OUTPUT_RESP;  
             end     
         end
@@ -428,9 +419,6 @@ module Memory_axi (input clk,
             state <= IDLE; 
             x_num_q <= 8'd0; 
             fill <= 16'b0;
-            wburst_num <= 2'b00;
-            rburst_num <= 2'b00;
-            r_mem_ready <= 0;
         end
         else begin 
             state <= next_state;
@@ -446,9 +434,6 @@ module Memory_axi (input clk,
             r_i_data_valid <= next_r_i_data_valid;
             r_d_data_valid <= next_r_d_data_valid;
             fill <= next_fill;
-            wburst_num <= next_wburst_num;
-            rburst_num <= next_rburst_num;
-            r_mem_ready <= next_r_mem_ready;
             i_read_cont <= next_i_read_cont;
             d_read_cont <= next_d_read_cont;
         end  

@@ -11,11 +11,11 @@
    <zoom_setting>
       <ZoomStartTime time="0"></ZoomStartTime>
       <ZoomEndTime time="6"></ZoomEndTime>
-      <Cursor1Time time="107"></Cursor1Time>
+      <Cursor1Time time="0"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="315"></NameColumnWidth>
-      <ValueColumnWidth column_width="234"></ValueColumnWidth>
+      <ValueColumnWidth column_width="226"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="40" />
    <wvobject type="logic" fp_name="design_1_i/axi_core_mig_0_mig_WREADY">

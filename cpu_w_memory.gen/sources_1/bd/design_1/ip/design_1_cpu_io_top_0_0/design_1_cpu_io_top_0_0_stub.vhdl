@@ -2,7 +2,7 @@
 -- Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
--- Date        : Mon Jul 28 12:41:55 2025
+-- Date        : Mon Jul 28 14:14:00 2025
 -- Host        : fpgatest running 64-bit Ubuntu 20.04.6 LTS
 -- Command     : write_vhdl -force -mode synth_stub
 --               /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_cpu_io_top_0_0/design_1_cpu_io_top_0_0_stub.vhdl
@@ -70,7 +70,16 @@ entity design_1_cpu_io_top_0_0 is
     mig_rdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
     mig_rresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
     mig_rlast : in STD_LOGIC;
-    mig_rvalid : in STD_LOGIC
+    mig_rvalid : in STD_LOGIC;
+    p_mem_ready : out STD_LOGIC;
+    p_DMA_data_valid : out STD_LOGIC;
+    p_DMA_address : out STD_LOGIC_VECTOR ( 15 downto 0 );
+    p_DMA_data : out STD_LOGIC_VECTOR ( 63 downto 0 );
+    p_write_commit : out STD_LOGIC;
+    p_mem_boot_cnt : out STD_LOGIC_VECTOR ( 15 downto 0 );
+    p_length : out STD_LOGIC_VECTOR ( 15 downto 0 );
+    p_boot : out STD_LOGIC;
+    p_length_valid : out STD_LOGIC
   );
 
 end design_1_cpu_io_top_0_0;
@@ -79,7 +88,7 @@ architecture stub of design_1_cpu_io_top_0_0 is
 attribute syn_black_box : boolean;
 attribute black_box_pad_pin : string;
 attribute syn_black_box of stub : architecture is true;
-attribute black_box_pad_pin of stub : architecture is "uart_araddr[31:0],uart_arready,uart_arvalid,uart_awaddr[31:0],uart_awready,uart_awvalid,uart_bready,uart_bresp[1:0],uart_bvalid,uart_rdata[31:0],uart_rready,uart_rresp[1:0],uart_rvalid,uart_wdata[31:0],uart_wready,uart_wstrb[3:0],uart_wvalid,clk,reset,reset_n,mig_awid[3:0],mig_awaddr[27:0],mig_awlen[7:0],mig_awsize[2:0],mig_awburst[1:0],mig_awlock,mig_awcache[3:0],mig_awprot[2:0],mig_awqos[3:0],mig_awvalid,mig_awready,mig_wdata[63:0],mig_wstrb[7:0],mig_wlast,mig_wvalid,mig_wready,mig_bready,mig_bid[3:0],mig_bresp[1:0],mig_bvalid,mig_arid[3:0],mig_araddr[27:0],mig_arlen[7:0],mig_arsize[2:0],mig_arburst[1:0],mig_arlock,mig_arcache[3:0],mig_arprot[2:0],mig_arvalid,mig_rready,mig_arready,mig_rid[3:0],mig_rdata[63:0],mig_rresp[1:0],mig_rlast,mig_rvalid";
+attribute black_box_pad_pin of stub : architecture is "uart_araddr[31:0],uart_arready,uart_arvalid,uart_awaddr[31:0],uart_awready,uart_awvalid,uart_bready,uart_bresp[1:0],uart_bvalid,uart_rdata[31:0],uart_rready,uart_rresp[1:0],uart_rvalid,uart_wdata[31:0],uart_wready,uart_wstrb[3:0],uart_wvalid,clk,reset,reset_n,mig_awid[3:0],mig_awaddr[27:0],mig_awlen[7:0],mig_awsize[2:0],mig_awburst[1:0],mig_awlock,mig_awcache[3:0],mig_awprot[2:0],mig_awqos[3:0],mig_awvalid,mig_awready,mig_wdata[63:0],mig_wstrb[7:0],mig_wlast,mig_wvalid,mig_wready,mig_bready,mig_bid[3:0],mig_bresp[1:0],mig_bvalid,mig_arid[3:0],mig_araddr[27:0],mig_arlen[7:0],mig_arsize[2:0],mig_arburst[1:0],mig_arlock,mig_arcache[3:0],mig_arprot[2:0],mig_arvalid,mig_rready,mig_arready,mig_rid[3:0],mig_rdata[63:0],mig_rresp[1:0],mig_rlast,mig_rvalid,p_mem_ready,p_DMA_data_valid,p_DMA_address[15:0],p_DMA_data[63:0],p_write_commit,p_mem_boot_cnt[15:0],p_length[15:0],p_boot,p_length_valid";
 attribute X_CORE_INFO : string;
 attribute X_CORE_INFO of stub : architecture is "cpu_io_top,Vivado 2023.2";
 begin

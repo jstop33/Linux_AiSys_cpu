@@ -20,7 +20,7 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
-module cpu_io_top(
+module cpu_io_top( 
     output [31:0] uart_araddr,
     input uart_arready, 
     output uart_arvalid,
@@ -87,10 +87,20 @@ module cpu_io_top(
     input [63:0] mig_rdata,             
     input [1:0] mig_rresp,
     input mig_rlast, 
-    input mig_rvalid
+    input mig_rvalid,
+    output p_mem_ready,
+    output p_DMA_data_valid,
+    output [15:0] p_DMA_address,
+    output [63:0] p_DMA_data,
+    output p_write_commit,
+    
+    output [`WORD_SIZE-1:0] p_mem_boot_cnt,
+    output [`WORD_SIZE-1:0] p_length,
+    output p_boot,
+    output p_length_valid
         );
         
-    wire i_readM;
+    wire i_readM;  
 	wire i_writeM;
 	wire [`WORD_SIZE-1:0] i_address;
 	wire [4*`WORD_SIZE-1:0] f_cpu_i_data;		
@@ -106,10 +116,7 @@ module cpu_io_top(
     wire d_data_valid;  
     wire mem_ready;  
     
-	// for debuging purpose
-	//wire [`WORD_SIZE-1:0] num_inst;		// number of instruction during execution
-	//wire [`WORD_SIZE-1:0] output_port;	// this will be used for a "WWD" instruction
-	wire is_halted;				// set if the cpu is halted
+	wire is_halted;				// set if the cpu is halted 
 	wire host_data_valid;
 	wire [`WORD_SIZE-1:0] host_data;  
 	
@@ -117,14 +124,19 @@ module cpu_io_top(
 	wire [`WORD_SIZE-1:0] DMA_address;
 	wire [4*`WORD_SIZE-1:0] DMA_data;  
 	 
-	wire [`WORD_SIZE-1:0] output_port; 
+	wire [`WORD_SIZE-1:0] output_port;  
 	wire output_valid;
-	
+	 
 	wire [15:0] num_inst;
     
     wire [`WORD_SIZE- 1:0] p_next_inc;
     wire write_commit;
-
+    
+    assign p_DMA_address = DMA_address;
+    assign p_DMA_data = DMA_data;
+    assign p_DMA_data_valid = DMA_data_valid;
+    assign p_write_commit = write_commit;
+    assign p_mem_ready = mem_ready;
         
     cpu MAIN_CPU (clk, mem_ready, i_readM, i_writeM, i_address, t_cpu_i_data, f_cpu_i_data, i_data_valid, d_readM, d_writeM, d_address, t_cpu_d_data,f_cpu_d_data, 
 	d_data_valid, num_inst, output_port,output_valid, is_halted,  p_next_inc);
@@ -133,8 +145,8 @@ module cpu_io_top(
     uart_rresp,uart_rvalid,uart_wdata,uart_wready,uart_wstrb,uart_wvalid,clk,reset,reset_n, output_port, output_valid, p_next_inc, host_data, host_data_valid
         );
         
-    DMA_engine DMA_ENGINE( clk, reset_n,host_data, host_data_valid,write_commit,DMA_address,DMA_data,DMA_data_valid,mem_ready
-    );
+    DMA_engine DMA_ENGINE( clk, reset_n,host_data, host_data_valid,write_commit,DMA_address,DMA_data,DMA_data_valid,mem_ready, p_mem_boot_cnt,p_length,p_boot,
+    p_length_valid);
 	
 	Memory_axi MEMORY_INTERFACE (clk, reset_n, i_readM, i_writeM, i_address, f_cpu_i_data, t_cpu_i_data, i_data_valid, d_readM, d_writeM, d_address, 
 	f_cpu_d_data, t_cpu_d_data, d_data_valid, DMA_address, DMA_data, DMA_data_valid, write_commit,

@@ -3,8 +3,8 @@
 # SW Build 4029153 on Fri Oct 13 20:13:54 MDT 2023
 # IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
 # SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
-# Start of session at: Mon Jul 28 12:40:40 2025
-# Process ID: 135800
+# Start of session at: Mon Jul 28 14:12:51 2025
+# Process ID: 239776
 # Current directory: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/design_1_cpu_io_top_0_0_synth_1
 # Command line: vivado -log design_1_cpu_io_top_0_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_cpu_io_top_0_0.tcl
 # Log file: /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/design_1_cpu_io_top_0_0_synth_1/design_1_cpu_io_top_0_0.vds
@@ -23,9 +23,9 @@ INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a100
 INFO: [Device 21-403] Loading part xc7a100tcsg324-1
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 135927
+INFO: [Synth 8-7075] Helper process launched with PID 239904
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2105.211 ; gain = 405.684 ; free physical = 6361 ; free virtual = 8120
+Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2102.949 ; gain = 403.746 ; free physical = 6295 ; free virtual = 8432
 ---------------------------------------------------------------------------------
 WARNING: [Synth 8-10940] macro 'WORD_SIZE' is redefined [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:4]
 WARNING: [Synth 8-10940] macro 'WORD_SIZE' is redefined [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:22]
@@ -68,18 +68,15 @@ INFO: [Synth 8-6155] done synthesizing module 'axi_core_mig' (0#1) [/home/jstop3
 INFO: [Synth 8-6157] synthesizing module 'DMA_engine' [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:24]
 INFO: [Synth 8-6155] done synthesizing module 'DMA_engine' (0#1) [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:24]
 INFO: [Synth 8-6157] synthesizing module 'Memory_axi' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:9]
-INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:233]
-INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:359]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:225]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:350]
 INFO: [Synth 8-6155] done synthesizing module 'Memory_axi' (0#1) [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:9]
 INFO: [Synth 8-6155] done synthesizing module 'cpu_io_top' (0#1) [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/cpu_io_top.v:23]
 INFO: [Synth 8-6155] done synthesizing module 'design_1_cpu_io_top_0_0' (0#1) [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_cpu_io_top_0_0/synth/design_1_cpu_io_top_0_0.v:53]
 WARNING: [Synth 8-6014] Unused sequential element num_miss_reg was removed.  [/home/jstop33/Desktop/cpu_w_memory/last_src/cache.v:278]
 WARNING: [Synth 8-6014] Unused sequential element num_access_reg was removed.  [/home/jstop33/Desktop/cpu_w_memory/last_src/cache.v:279]
 WARNING: [Synth 8-6014] Unused sequential element num_output_reg was removed.  [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:370]
-WARNING: [Synth 8-6014] Unused sequential element fill_reg was removed.  [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
-WARNING: [Synth 8-6014] Unused sequential element wburst_num_reg was removed.  [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:431]
-WARNING: [Synth 8-6014] Unused sequential element rburst_num_reg was removed.  [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:432]
-WARNING: [Synth 8-6014] Unused sequential element r_mem_ready_reg was removed.  [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:433]
+WARNING: [Synth 8-6014] Unused sequential element fill_reg was removed.  [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:421]
 WARNING: [Synth 8-7129] Port i_writeM in module Memory_axi is either unconnected or has no load
 WARNING: [Synth 8-7129] Port in_i_data[63] in module Memory_axi is either unconnected or has no load
 WARNING: [Synth 8-7129] Port in_i_data[62] in module Memory_axi is either unconnected or has no load
@@ -179,45 +176,45 @@ WARNING: [Synth 8-7129] Port uart_rdata[10] in module axi_core_mig is either unc
 WARNING: [Synth 8-7129] Port uart_rdata[9] in module axi_core_mig is either unconnected or has no load
 WARNING: [Synth 8-7129] Port uart_rdata[8] in module axi_core_mig is either unconnected or has no load
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2267.180 ; gain = 567.652 ; free physical = 5956 ; free virtual = 7718
+Finished RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2268.918 ; gain = 569.715 ; free physical = 5920 ; free virtual = 8058
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 2279.055 ; gain = 579.527 ; free physical = 5932 ; free virtual = 7693
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 2274.855 ; gain = 575.652 ; free physical = 5919 ; free virtual = 8058
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 2279.055 ; gain = 579.527 ; free physical = 5931 ; free virtual = 7693
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 2274.855 ; gain = 575.652 ; free physical = 5919 ; free virtual = 8058
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00.09 ; elapsed = 00:00:00.09 . Memory (MB): peak = 2279.055 ; gain = 0.000 ; free physical = 5900 ; free virtual = 7658
+Netlist sorting complete. Time (s): cpu = 00:00:00.08 ; elapsed = 00:00:00.08 . Memory (MB): peak = 2274.855 ; gain = 0.000 ; free physical = 5883 ; free virtual = 8022
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
 Initializing timing engine
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2411.836 ; gain = 0.000 ; free physical = 5783 ; free virtual = 7541
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2410.699 ; gain = 0.000 ; free physical = 5777 ; free virtual = 7916
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00.29 ; elapsed = 00:00:00.07 . Memory (MB): peak = 2411.871 ; gain = 0.000 ; free physical = 5808 ; free virtual = 7565
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.26 ; elapsed = 00:00:00.07 . Memory (MB): peak = 2410.734 ; gain = 0.000 ; free physical = 5769 ; free virtual = 7908
 INFO: [Designutils 20-5008] Incremental synthesis strategy off
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2411.871 ; gain = 712.344 ; free physical = 5775 ; free virtual = 7535
+Finished Constraint Validation : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2410.734 ; gain = 711.531 ; free physical = 5731 ; free virtual = 7874
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7a100tcsg324-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2411.871 ; gain = 712.344 ; free physical = 5775 ; free virtual = 7535
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2410.734 ; gain = 711.531 ; free physical = 5731 ; free virtual = 7874
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2411.871 ; gain = 712.344 ; free physical = 5775 ; free virtual = 7535
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2410.734 ; gain = 711.531 ; free physical = 5731 ; free virtual = 7874
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'axi_core_mig'
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'Memory_axi'
@@ -256,11 +253,7 @@ WARNING: [Synth 8-327] inferring latch for variable 'r_bready_reg' [/home/jstop3
 WARNING: [Synth 8-327] inferring latch for variable 'r_rready_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:131]
 WARNING: [Synth 8-327] inferring latch for variable 'next_x_data_reg_reg[57]' [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:244]
 WARNING: [Synth 8-327] inferring latch for variable 'r_wvalid_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:123]
-WARNING: [Synth 8-327] inferring latch for variable 'next_r_DMA_address_reg' [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:101]
-WARNING: [Synth 8-327] inferring latch for variable 'next_r_DMA_data_reg' [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:83]
-WARNING: [Synth 8-327] inferring latch for variable 'next_four_word_reg' [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:97]
-WARNING: [Synth 8-327] inferring latch for variable 'next_fill_reg' [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:98]
-WARNING: [Synth 8-327] inferring latch for variable 'next_boot_reg' [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:119]
+WARNING: [Synth 8-327] inferring latch for variable 'next_r_DMA_address_reg' [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:115]
 ---------------------------------------------------------------------------------------------------
                    State |                     New Encoding |                Previous Encoding 
 ---------------------------------------------------------------------------------------------------
@@ -273,27 +266,28 @@ WARNING: [Synth 8-327] inferring latch for variable 'next_boot_reg' [/home/jstop
              INPUT_VALID |                              110 |                              011
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'Memory_axi'
-WARNING: [Synth 8-327] inferring latch for variable 'next_x_addr_reg_reg[57]' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:300]
-WARNING: [Synth 8-327] inferring latch for variable 'r_awvalid_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:193]
-WARNING: [Synth 8-327] inferring latch for variable 'next_x_data_reg_reg[57]' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:299]
-WARNING: [Synth 8-327] inferring latch for variable 'r_wvalid_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:197]
-WARNING: [Synth 8-327] inferring latch for variable 'r_bready_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:202]
-WARNING: [Synth 8-327] inferring latch for variable 'r_araddr_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:206]
-WARNING: [Synth 8-327] inferring latch for variable 'r_arvalid_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:213]
-WARNING: [Synth 8-327] inferring latch for variable 'r_rready_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:215]
+WARNING: [Synth 8-327] inferring latch for variable 'next_x_addr_reg_reg[57]' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:291]
+WARNING: [Synth 8-327] inferring latch for variable 'r_awvalid_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:187]
+WARNING: [Synth 8-327] inferring latch for variable 'next_x_data_reg_reg[57]' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:290]
+WARNING: [Synth 8-327] inferring latch for variable 'r_wvalid_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:191]
+WARNING: [Synth 8-327] inferring latch for variable 'r_bready_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:196]
+WARNING: [Synth 8-327] inferring latch for variable 'r_araddr_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:200]
+WARNING: [Synth 8-327] inferring latch for variable 'r_arvalid_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:207]
+WARNING: [Synth 8-327] inferring latch for variable 'r_rready_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:209]
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:18 ; elapsed = 00:00:17 . Memory (MB): peak = 2444.266 ; gain = 744.738 ; free physical = 5670 ; free virtual = 7428
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:17 ; elapsed = 00:00:17 . Memory (MB): peak = 2443.020 ; gain = 743.816 ; free physical = 5584 ; free virtual = 7734
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
 ---------------------------------------------------------------------------------
 Detailed RTL Component Info : 
 +---Adders : 
+	   4 Input   33 Bit       Adders := 1     
 	   3 Input   32 Bit       Adders := 1     
-	   2 Input   32 Bit       Adders := 1     
+	   2 Input   32 Bit       Adders := 2     
 	   4 Input   18 Bit       Adders := 2     
 	   3 Input   17 Bit       Adders := 2     
-	   2 Input   17 Bit       Adders := 3     
+	   2 Input   17 Bit       Adders := 2     
 	   4 Input   17 Bit       Adders := 2     
 	   2 Input   16 Bit       Adders := 5     
 	   5 Input    8 Bit       Adders := 1     
@@ -306,7 +300,7 @@ Detailed RTL Component Info :
 +---Registers : 
 	               64 Bit    Registers := 71    
 	               28 Bit    Registers := 58    
-	               16 Bit    Registers := 111   
+	               16 Bit    Registers := 109   
 	                8 Bit    Registers := 1     
 	                5 Bit    Registers := 1     
 	                3 Bit    Registers := 2     
@@ -315,15 +309,15 @@ Detailed RTL Component Info :
 +---RAMs : 
 	               48 Bit	(4 X 12 bit)          RAMs := 2     
 +---Muxes : 
-	   2 Input   64 Bit        Muxes := 266   
-	   4 Input   64 Bit        Muxes := 5     
+	   2 Input   64 Bit        Muxes := 267   
+	   4 Input   64 Bit        Muxes := 6     
 	   9 Input   31 Bit        Muxes := 1     
 	   2 Input   28 Bit        Muxes := 348   
 	   2 Input   18 Bit        Muxes := 1     
 	  23 Input   17 Bit        Muxes := 4     
 	   4 Input   16 Bit        Muxes := 9     
 	   7 Input   16 Bit        Muxes := 1     
-	   2 Input   16 Bit        Muxes := 265   
+	   2 Input   16 Bit        Muxes := 264   
 	   9 Input   16 Bit        Muxes := 1     
 	   2 Input    8 Bit        Muxes := 2     
 	  17 Input    5 Bit        Muxes := 1     
@@ -332,7 +326,7 @@ Detailed RTL Component Info :
 	   7 Input    3 Bit        Muxes := 2     
 	   2 Input    3 Bit        Muxes := 1     
 	   5 Input    2 Bit        Muxes := 2     
-	   2 Input    2 Bit        Muxes := 20    
+	   2 Input    2 Bit        Muxes := 19    
 	   4 Input    2 Bit        Muxes := 2     
 	   3 Input    2 Bit        Muxes := 2     
 	   2 Input    1 Bit        Muxes := 587   
@@ -423,42 +417,42 @@ INFO: [Synth 8-3917] design design_1_cpu_io_top_0_0 has port mig_arprot[0] drive
 WARNING: [Synth 8-7129] Port mig_bid[3] in module design_1_cpu_io_top_0_0 is either unconnected or has no load
 WARNING: [Synth 8-7129] Port mig_bid[2] in module design_1_cpu_io_top_0_0 is either unconnected or has no load
 INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[0]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[1]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[2]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[3]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[4]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[5]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[6]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[7]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[8]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[9]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[10]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[11]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[12]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[13]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[14]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[15]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[16]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[17]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[18]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[19]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[20]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[21]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[22]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[23]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[24]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[25]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[26]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[27]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[28]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[29]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[30]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[31]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[32]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[33]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[34]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
-WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[35]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:442]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[0]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[1]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[2]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[3]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[4]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[5]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[6]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[7]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[8]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[9]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[10]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[11]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[12]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[13]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[14]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[15]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[16]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[17]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[18]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[19]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[20]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[21]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[22]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[23]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[24]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[25]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[26]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[27]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[28]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[29]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[30]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[31]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[32]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[33]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[34]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
+WARNING: [Synth 8-3936] Found unconnected internal register 'x_addr_reg_reg[35]' and it is trimmed from '28' to '27' bits. [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:430]
 INFO: [Synth 8-3886] merging instance 'r_araddr_reg[0]' (LD) to 'r_araddr_reg[17]'
 INFO: [Synth 8-3333] propagating constant 0 across sequential element (\r_araddr_reg[17] )
 INFO: [Synth 8-3886] merging instance 'r_araddr_reg[18]' (LDC) to 'r_araddr_reg[27]'
@@ -474,7 +468,8 @@ INFO: [Synth 8-3333] propagating constant 0 across sequential element (\r_araddr
 INFO: [Synth 8-5546] ROM "DP/alu/r_C" won't be mapped to RAM because it is too sparse
 INFO: [Synth 8-5546] ROM "DP/branch_alu/r_C" won't be mapped to RAM because it is too sparse
 INFO: [Synth 8-5544] ROM "uart_araddr2" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
-INFO: [Synth 8-4471] merging register 'fill_reg[15:0]' into 'fill_reg[15:0]' [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:151]
+INFO: [Synth 8-4471] merging register 'fill_reg[15:0]' into 'fill_reg[15:0]' [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:166]
+INFO: [Synth 8-4471] merging register 'fill_reg[15:0]' into 'fill_reg[15:0]' [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:166]
 INFO: [Synth 8-5544] ROM "next_r_DMA_data" won't be mapped to Block RAM because address size (2) smaller than threshold (5)
 INFO: [Synth 8-3886] merging instance 'MAIN_CPU/DP/ID_immediate_reg[15]' (FDE) to 'MAIN_CPU/DP/ID_immediate_reg[7]'
 INFO: [Synth 8-3886] merging instance 'MAIN_CPU/DP/ID_immediate_reg[13]' (FDE) to 'MAIN_CPU/DP/ID_immediate_reg[7]'
@@ -649,7 +644,7 @@ WARNING: [Synth 8-3332] Sequential element (DP/next_r_num_inst_reg[1]) is unused
 WARNING: [Synth 8-3332] Sequential element (DP/next_r_num_inst_reg[0]) is unused and will be removed from module cpu.
 WARNING: [Synth 8-3332] Sequential element (data_reg[15]) is unused and will be removed from module cache__1.
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:30 ; elapsed = 00:00:47 . Memory (MB): peak = 2514.453 ; gain = 814.926 ; free physical = 224 ; free virtual = 1737
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:29 ; elapsed = 00:00:46 . Memory (MB): peak = 2519.191 ; gain = 819.988 ; free physical = 249 ; free virtual = 1902
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -671,7 +666,7 @@ Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:32 ; elapsed = 00:00:50 . Memory (MB): peak = 2527.531 ; gain = 828.004 ; free physical = 199 ; free virtual = 1714
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:31 ; elapsed = 00:00:49 . Memory (MB): peak = 2526.270 ; gain = 827.066 ; free physical = 233 ; free virtual = 1819
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
@@ -742,7 +737,7 @@ WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[1]) is unused an
 WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[0]) is unused and will be removed from module cache__1.
 INFO: [Common 17-14] Message 'Synth 8-3332' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:32 ; elapsed = 00:00:50 . Memory (MB): peak = 2530.531 ; gain = 831.004 ; free physical = 201 ; free virtual = 1637
+Finished Timing Optimization : Time (s): cpu = 00:00:32 ; elapsed = 00:00:49 . Memory (MB): peak = 2530.270 ; gain = 831.066 ; free physical = 229 ; free virtual = 1815
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -763,7 +758,7 @@ Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:34 ; elapsed = 00:00:53 . Memory (MB): peak = 2580.496 ; gain = 880.969 ; free physical = 197 ; free virtual = 1399
+Finished Technology Mapping : Time (s): cpu = 00:00:33 ; elapsed = 00:00:52 . Memory (MB): peak = 2588.242 ; gain = 889.039 ; free physical = 289 ; free virtual = 1586
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -781,37 +776,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:38 ; elapsed = 00:00:57 . Memory (MB): peak = 2582.520 ; gain = 882.992 ; free physical = 200 ; free virtual = 1266
+Finished IO Insertion : Time (s): cpu = 00:00:36 ; elapsed = 00:00:56 . Memory (MB): peak = 2588.242 ; gain = 889.039 ; free physical = 212 ; free virtual = 1446
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:38 ; elapsed = 00:00:58 . Memory (MB): peak = 2582.520 ; gain = 882.992 ; free physical = 200 ; free virtual = 1266
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:36 ; elapsed = 00:00:56 . Memory (MB): peak = 2588.242 ; gain = 889.039 ; free physical = 212 ; free virtual = 1446
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:38 ; elapsed = 00:00:58 . Memory (MB): peak = 2582.520 ; gain = 882.992 ; free physical = 201 ; free virtual = 1267
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:37 ; elapsed = 00:00:56 . Memory (MB): peak = 2588.242 ; gain = 889.039 ; free physical = 211 ; free virtual = 1446
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:38 ; elapsed = 00:00:58 . Memory (MB): peak = 2582.520 ; gain = 882.992 ; free physical = 201 ; free virtual = 1267
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:37 ; elapsed = 00:00:56 . Memory (MB): peak = 2588.242 ; gain = 889.039 ; free physical = 211 ; free virtual = 1446
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:39 ; elapsed = 00:00:59 . Memory (MB): peak = 2582.520 ; gain = 882.992 ; free physical = 201 ; free virtual = 1267
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:38 ; elapsed = 00:00:57 . Memory (MB): peak = 2588.242 ; gain = 889.039 ; free physical = 211 ; free virtual = 1446
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:39 ; elapsed = 00:00:59 . Memory (MB): peak = 2582.520 ; gain = 882.992 ; free physical = 201 ; free virtual = 1267
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:38 ; elapsed = 00:00:57 . Memory (MB): peak = 2588.242 ; gain = 889.039 ; free physical = 211 ; free virtual = 1446
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -827,49 +822,50 @@ Report Cell Usage:
 +------+---------+------+
 |      |Cell     |Count |
 +------+---------+------+
-|1     |CARRY4   |    59|
-|2     |LUT1     |    48|
-|3     |LUT2     |   317|
-|4     |LUT3     |  1358|
-|5     |LUT4     |   856|
-|6     |LUT5     |  3484|
-|7     |LUT6     |  9057|
+|1     |CARRY4   |    64|
+|2     |LUT1     |    61|
+|3     |LUT2     |   311|
+|4     |LUT3     |  1361|
+|5     |LUT4     |   852|
+|6     |LUT5     |  3490|
+|7     |LUT6     |  9058|
 |8     |MUXF7    |  1312|
 |9     |RAM16X1S |    24|
-|10    |FDRE     |  7458|
-|11    |LD       |   423|
+|10    |FDRE     |  7457|
+|11    |FDSE     |     1|
+|12    |LD       |   340|
 +------+---------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:39 ; elapsed = 00:00:59 . Memory (MB): peak = 2582.520 ; gain = 882.992 ; free physical = 200 ; free virtual = 1267
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:38 ; elapsed = 00:00:57 . Memory (MB): peak = 2588.242 ; gain = 889.039 ; free physical = 211 ; free virtual = 1446
 ---------------------------------------------------------------------------------
-Synthesis finished with 0 errors, 0 critical warnings and 203 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:39 ; elapsed = 00:01:03 . Memory (MB): peak = 2586.430 ; gain = 754.086 ; free physical = 6365 ; free virtual = 7449
-Synthesis Optimization Complete : Time (s): cpu = 00:00:41 ; elapsed = 00:01:04 . Memory (MB): peak = 2586.430 ; gain = 886.902 ; free physical = 6365 ; free virtual = 7450
+Synthesis finished with 0 errors, 0 critical warnings and 199 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:37 ; elapsed = 00:00:57 . Memory (MB): peak = 2588.242 ; gain = 753.160 ; free physical = 6393 ; free virtual = 7628
+Synthesis Optimization Complete : Time (s): cpu = 00:00:39 ; elapsed = 00:00:59 . Memory (MB): peak = 2588.242 ; gain = 889.039 ; free physical = 6400 ; free virtual = 7630
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00.08 ; elapsed = 00:00:00.09 . Memory (MB): peak = 2586.430 ; gain = 0.000 ; free physical = 6362 ; free virtual = 7448
-INFO: [Netlist 29-17] Analyzing 1818 Unisim elements for replacement
+Netlist sorting complete. Time (s): cpu = 00:00:00.08 ; elapsed = 00:00:00.08 . Memory (MB): peak = 2588.242 ; gain = 0.000 ; free physical = 6399 ; free virtual = 7630
+INFO: [Netlist 29-17] Analyzing 1740 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 2 inverter(s) to 4 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2636.480 ; gain = 0.000 ; free physical = 6317 ; free virtual = 7422
+Netlist sorting complete. Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00 . Memory (MB): peak = 2635.320 ; gain = 0.000 ; free physical = 6397 ; free virtual = 7627
 INFO: [Project 1-111] Unisim Transformation Summary:
-  A total of 447 instances were transformed.
-  LD => LDCE: 419 instances
+  A total of 364 instances were transformed.
+  LD => LDCE: 336 instances
   LD => LDCE (inverted pins: G): 4 instances
   RAM16X1S => RAM32X1S (RAMS32): 24 instances
 
-Synth Design complete | Checksum: 61c0d5dd
+Synth Design complete | Checksum: e8c17021
 INFO: [Common 17-83] Releasing license: Synthesis
-282 Infos, 281 Warnings, 0 Critical Warnings and 0 Errors encountered.
+283 Infos, 274 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:44 ; elapsed = 00:01:07 . Memory (MB): peak = 2636.516 ; gain = 1281.027 ; free physical = 6315 ; free virtual = 7421
-INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 7979.342; main = 1781.700; forked = 6276.089
-INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 12942.156; main = 2636.484; forked = 10374.566
-Write ShapeDB Complete: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2660.492 ; gain = 0.000 ; free physical = 6313 ; free virtual = 7421
+synth_design: Time (s): cpu = 00:00:43 ; elapsed = 00:01:02 . Memory (MB): peak = 2635.355 ; gain = 1279.160 ; free physical = 6396 ; free virtual = 7627
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 7962.749; main = 1757.090; forked = 6250.881
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 12984.812; main = 2635.324; forked = 10400.477
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2659.332 ; gain = 0.000 ; free physical = 6396 ; free virtual = 7628
 INFO: [Common 17-1381] The checkpoint '/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/design_1_cpu_io_top_0_0_synth_1/design_1_cpu_io_top_0_0.dcp' has been generated.
-INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP design_1_cpu_io_top_0_0, cache-ID = 1e69dca38f87c73e
+INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP design_1_cpu_io_top_0_0, cache-ID = 9c253d2b371558b9
 INFO: [Coretcl 2-1174] Renamed 11 cell refs.
-Write ShapeDB Complete: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2660.492 ; gain = 0.000 ; free physical = 6282 ; free virtual = 7421
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2659.332 ; gain = 0.000 ; free physical = 6374 ; free virtual = 7629
 INFO: [Common 17-1381] The checkpoint '/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/design_1_cpu_io_top_0_0_synth_1/design_1_cpu_io_top_0_0.dcp' has been generated.
 INFO: [runtcl-4] Executing : report_utilization -file design_1_cpu_io_top_0_0_utilization_synth.rpt -pb design_1_cpu_io_top_0_0_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Mon Jul 28 12:41:56 2025...
+INFO: [Common 17-206] Exiting Vivado at Mon Jul 28 14:14:01 2025...
