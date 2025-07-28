@@ -20,9 +20,12 @@ module Memory_axi (input clk,
               input [4*`WORD_SIZE-1:0] in_d_data, 
               output [4*`WORD_SIZE-1:0] out_d_data, 
               output d_data_valid, 
-              input [`WORD_SIZE-1:0] w_mem_data, 
-              input w_mem_data_valid, 
-              output mem_ready,
+              // DMA
+              input [`WORD_SIZE-1:0] DMA_address,
+              input [4*`WORD_SIZE-1:0] DMA_data,
+              input DMA_data_valid,
+                           
+              output write_commit,
               
               // write address
               output [3:0] awid,
@@ -90,7 +93,7 @@ module Memory_axi (input clk,
 	
 	assign d_data_valid = r_d_data_valid;
 	assign i_data_valid = r_i_data_valid;
-	assign mem_ready = r_mem_ready;
+	
     
 	
     reg [2:0] state;
@@ -155,14 +158,7 @@ module Memory_axi (input clk,
               // read
     reg r_rready;
 
-    reg append;
-    reg next_append;
-    reg [1:0] four_word;
-    reg [1:0] next_four_word;
-    reg [4*`WORD_SIZE-1:0] mem_data;
-    reg [4*`WORD_SIZE-1:0] next_mem_data;
-    reg [`WORD_SIZE-1:0] mem_addr;
-    reg [`WORD_SIZE-1:0] next_mem_addr;
+
     reg i_read_cont; 
     reg next_i_read_cont;
     reg d_read_cont;
@@ -217,6 +213,8 @@ module Memory_axi (input clk,
     assign arvalid = r_arvalid;             
               // read
     assign rready = r_rready;
+    // write commit
+    assign write_commit = buffer_decrease;
 
     
     always @(*) begin // next_state and buffer for next edge
@@ -295,87 +293,35 @@ module Memory_axi (input clk,
         endcase
         
         // buffer decrease edit
-       next_r_mem_ready = r_mem_ready;
-       next_mem_data = mem_data;
-       next_mem_addr = mem_addr;
-       if(w_mem_data_valid) begin 
-          case(four_word) 
-             2'b00: begin
-                next_mem_data[`WORD_SIZE - 1: 0] = w_mem_data;
-                next_four_word = 2'b01;
-                next_append = 0;
-                next_fill = fill;
-             end
-             2'b01: begin 
-                next_mem_data[2*`WORD_SIZE - 1: `WORD_SIZE] = w_mem_data;
-                next_four_word = 2'b10;
-                next_append = 0;
-                next_fill = fill;
-             end
-             2'b10: begin 
-                next_mem_data[3*`WORD_SIZE - 1: 2*`WORD_SIZE] = w_mem_data;
-                next_four_word = 2'b11;
-                next_append = 0;
-                next_fill = fill;
-             end
-             2'b11: begin 
-                next_mem_data[4*`WORD_SIZE - 1: 3*`WORD_SIZE] = w_mem_data;
-                next_four_word = 2'b00;
-                next_append = 1;
-                if (fill < `FILL_MAX - 1) begin 
-                    next_fill = fill + 1;                  
-                end
-                else begin 
-                    next_r_mem_ready = 1;
-                    next_fill = 16'h0;
-                end                
-                next_mem_addr = 4*fill;
-             end
-          endcase
-       end
-       else if(d_writeM) begin // during write, add to buffer
-           next_mem_data = in_d_data;
-           next_mem_addr = d_address;
-           next_append = 1;
-           next_four_word = four_word;
-           next_fill = fill;
-       end     
-       else begin 
-           next_four_word = four_word;
-           next_append = 0;
-           next_fill = fill;
-       end
-       
-       next_x_num_q = x_num_q + append - buffer_decrease;
-       
-       if(buffer_decrease && append) begin 
-           for (i = 0; i < `NUM_TEST - 1; i = i + 1) begin 
+       next_x_num_q = x_num_q + DMA_data_valid + d_writeM - buffer_decrease;
+       if(buffer_decrease) begin 
+          for (i = 0; i < `NUM_TEST - 1; i = i + 1) begin 
                 next_x_data_reg[i] = x_data_reg[i+1];
-                next_x_addr_reg[i] = x_addr_reg[i+1];
-           end
-           next_x_data_reg[x_num_q - 1] = mem_data;      
-           next_x_addr_reg[x_num_q - 1] = mem_addr;      
-       end
-       else if (buffer_decrease) begin 
-           for (i = 0; i < `NUM_TEST - 1; i = i + 1) begin 
-                next_x_data_reg[i] = x_data_reg[i+1];
-                next_x_addr_reg[i] = x_addr_reg[i+1];
-           end
-       end
-       else if(append) begin 
-           for (i = 0; i < `NUM_TEST; i = i + 1) begin 
-                next_x_data_reg[i] = x_data_reg[i];
-                next_x_addr_reg[i] = x_addr_reg[i];
-           end
-           next_x_data_reg[x_num_q] = mem_data;  
-           next_x_addr_reg[x_num_q] = mem_addr;  
+                next_x_addr_reg[i] = x_addr_reg[i+1];         
+          end
        end
        else begin 
-           for (i = 0; i < `NUM_TEST; i = i + 1) begin 
+          for (i = 0; i < `NUM_TEST; i = i + 1) begin 
                 next_x_data_reg[i] = x_data_reg[i];
                 next_x_addr_reg[i] = x_addr_reg[i];
-           end
+          end
        end
+
+       if(DMA_data_valid && d_writeM) begin
+          next_x_data_reg[x_num_q - buffer_decrease] = DMA_data;      
+          next_x_addr_reg[x_num_q - buffer_decrease] = DMA_address;    
+          next_x_data_reg[x_num_q - buffer_decrease + 1] = in_d_data;      
+          next_x_addr_reg[x_num_q - buffer_decrease + 1] = d_address;         
+       end
+       else if(DMA_data_valid) begin
+          next_x_data_reg[x_num_q - buffer_decrease] = DMA_data;      
+          next_x_addr_reg[x_num_q - buffer_decrease] = DMA_address;   
+       end
+       else if(d_writeM) begin 
+          next_x_data_reg[x_num_q - buffer_decrease] = in_d_data;      
+          next_x_addr_reg[x_num_q - buffer_decrease] = d_address;   
+       end
+       
    end
 
    // output decode
@@ -481,19 +427,14 @@ module Memory_axi (input clk,
         if(!reset_n) begin 
             state <= IDLE; 
             x_num_q <= 8'd0; 
-            append <= 0;
             fill <= 16'b0;
             wburst_num <= 2'b00;
             rburst_num <= 2'b00;
             r_mem_ready <= 0;
-            four_word <= 2'b00; 
         end
         else begin 
             state <= next_state;
             x_num_q <= next_x_num_q;
-            append <= next_append;
-            mem_data <= next_mem_data;
-            four_word <= next_four_word;
             for (i = 0; i < `NUM_TEST; i = i + 1) begin 
                 x_data_reg[i] <= next_x_data_reg[i];
             end
@@ -510,7 +451,6 @@ module Memory_axi (input clk,
             r_mem_ready <= next_r_mem_ready;
             i_read_cont <= next_i_read_cont;
             d_read_cont <= next_d_read_cont;
-            mem_addr <= next_mem_addr;
         end  
     end
 endmodule

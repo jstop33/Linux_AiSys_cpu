@@ -71,7 +71,6 @@ proc create_report { reportName command } {
 }
 OPTRACE "design_1_cpu_io_top_0_0_synth_1" START { ROLLUP_AUTO }
 set_param chipscope.maxJobs 5
-set_param xicom.use_bs_reader 1
 set_msg_config -id {HDL-1065} -limit 10000
 set_msg_config  -id {Place 30-172}  -suppress 
 set_param project.vivado.isBlockSynthRun true
@@ -103,6 +102,7 @@ set_property file_type "Verilog Header" [get_files /home/jstop33/Desktop/cpu_w_m
 set_property file_type "Verilog Header" [get_files /home/jstop33/Desktop/cpu_w_memory/last_src/opcodes.v]
 read_verilog -library xil_defaultlib {
   /home/jstop33/Desktop/cpu_w_memory/last_src/ALU.v
+  /home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v
   /home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v
   /home/jstop33/Desktop/cpu_w_memory/last_src/RF.v
   /home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v

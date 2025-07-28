@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-| Date             : Fri Jul 25 17:09:38 2025
+| Date             : Mon Jul 28 12:44:04 2025
 | Host             : fpgatest running 64-bit Ubuntu 20.04.6 LTS
 | Command          : report_power -file design_1_wrapper_power_routed.rpt -pb design_1_wrapper_power_summary_routed.pb -rpx design_1_wrapper_power_routed.rpx
 | Design           : design_1_wrapper
@@ -30,14 +30,14 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 0.721        |
+| Total On-Chip Power (W)  | 0.876        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 0.617        |
+| Dynamic (W)              | 0.771        |
 | Device Static (W)        | 0.105        |
 | Effective TJA (C/W)      | 4.6          |
-| Max Ambient (C)          | 81.7         |
-| Junction Temperature (C) | 28.3         |
+| Max Ambient (C)          | 81.0         |
+| Junction Temperature (C) | 29.0         |
 | Confidence Level         | Low          |
 | Setting File             | ---          |
 | Simulation Activity File | ---          |
@@ -53,24 +53,24 @@ Table of Contents
 | On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
 +--------------------------+-----------+----------+-----------+-----------------+
 | Clocks                   |     0.005 |        5 |       --- |             --- |
-| Slice Logic              |     0.044 |    27128 |       --- |             --- |
-|   LUT as Logic           |     0.040 |    11569 |     63400 |           18.25 |
-|   Register               |     0.002 |    12337 |    126800 |            9.73 |
-|   LUT as Distributed RAM |     0.001 |      474 |     19000 |            2.49 |
-|   CARRY4                 |    <0.001 |      183 |     15850 |            1.15 |
-|   LUT as Shift Register  |    <0.001 |      194 |     19000 |            1.02 |
+| Slice Logic              |     0.111 |    36354 |       --- |             --- |
+|   LUT as Logic           |     0.109 |    18460 |     63400 |           29.12 |
+|   Register               |     0.001 |    12567 |    126800 |            9.91 |
+|   LUT as Distributed RAM |    <0.001 |      474 |     19000 |            2.49 |
+|   CARRY4                 |    <0.001 |      214 |     15850 |            1.35 |
+|   LUT as Shift Register  |    <0.001 |      197 |     19000 |            1.04 |
 |   BUFG                   |    <0.001 |        3 |        32 |            9.38 |
-|   F7/F8 Muxes            |    <0.001 |       32 |     63400 |            0.05 |
-|   Others                 |    <0.001 |      316 |       --- |             --- |
+|   F7/F8 Muxes            |    <0.001 |     1342 |     63400 |            2.12 |
+|   Others                 |    <0.001 |      325 |       --- |             --- |
 |   BUFR                   |     0.000 |        1 |       120 |            0.83 |
-| Signals                  |     0.046 |    18341 |       --- |             --- |
+| Signals                  |     0.132 |    24848 |       --- |             --- |
 | MMCM                     |     0.165 |        2 |         6 |           33.33 |
 | PLL                      |     0.109 |        1 |         6 |           16.67 |
-| I/O                      |     0.234 |       52 |       210 |           24.76 |
+| I/O                      |     0.235 |       52 |       210 |           24.76 |
 | PHASER                   |     0.010 |       14 |       --- |             --- |
 | XADC                     |     0.004 |        1 |       --- |             --- |
 | Static Power             |     0.105 |          |           |                 |
-| Total                    |     0.721 |          |           |                 |
+| Total                    |     0.876 |          |           |                 |
 +--------------------------+-----------+----------+-----------+-----------------+
 
 
@@ -80,7 +80,7 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.122 |       0.106 |      0.017 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     0.277 |       0.260 |      0.017 |       NA    | Unspecified | NA         |
 | Vccaux    |       1.800 |     0.216 |       0.197 |      0.018 |       NA    | Unspecified | NA         |
 | Vcco33    |       3.300 |     0.004 |       0.000 |      0.004 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -151,14 +151,14 @@ Table of Contents
 +--------------------------------------+-----------+
 | Name                                 | Power (W) |
 +--------------------------------------+-----------+
-| design_1_wrapper                     |     0.617 |
-|   design_1_i                         |     0.617 |
+| design_1_wrapper                     |     0.771 |
+|   design_1_i                         |     0.771 |
 |     clk_wiz_0                        |     0.107 |
 |       inst                           |     0.107 |
-|     cpu_io_top_0                     |     0.049 |
-|       inst                           |     0.049 |
-|     mig_7series_0                    |     0.460 |
-|       u_design_1_mig_7series_0_0_mig |     0.459 |
+|     cpu_io_top_0                     |     0.207 |
+|       inst                           |     0.207 |
+|     mig_7series_0                    |     0.456 |
+|       u_design_1_mig_7series_0_0_mig |     0.456 |
 +--------------------------------------+-----------+
 
 

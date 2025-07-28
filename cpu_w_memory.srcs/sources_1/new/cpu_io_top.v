@@ -110,31 +110,40 @@ module cpu_io_top(
 	//wire [`WORD_SIZE-1:0] num_inst;		// number of instruction during execution
 	//wire [`WORD_SIZE-1:0] output_port;	// this will be used for a "WWD" instruction
 	wire is_halted;				// set if the cpu is halted
-	wire w_mem_data_valid;
-	wire [`WORD_SIZE-1:0] w_mem_data;  
+	wire host_data_valid;
+	wire [`WORD_SIZE-1:0] host_data;  
+	
+	wire DMA_data_valid; 
+	wire [`WORD_SIZE-1:0] DMA_address;
+	wire [4*`WORD_SIZE-1:0] DMA_data;  
 	 
-	wire [`WORD_SIZE-1:0] output_port;
+	wire [`WORD_SIZE-1:0] output_port; 
 	wire output_valid;
 	
 	wire [15:0] num_inst;
     
     wire [`WORD_SIZE- 1:0] p_next_inc;
+    wire write_commit;
 
         
-    cpu UUT (clk, mem_ready, i_readM, i_writeM, i_address, t_cpu_i_data, f_cpu_i_data, i_data_valid, d_readM, d_writeM, d_address, t_cpu_d_data,f_cpu_d_data, 
+    cpu MAIN_CPU (clk, mem_ready, i_readM, i_writeM, i_address, t_cpu_i_data, f_cpu_i_data, i_data_valid, d_readM, d_writeM, d_address, t_cpu_d_data,f_cpu_d_data, 
 	d_data_valid, num_inst, output_port,output_valid, is_halted,  p_next_inc);
 	
+	axi_core_mig UART_INTERFACE (uart_araddr,uart_arready, uart_arvalid,uart_awaddr,uart_awready,uart_awvalid,uart_bready,uart_bresp,uart_bvalid,uart_rdata,uart_rready,
+    uart_rresp,uart_rvalid,uart_wdata,uart_wready,uart_wstrb,uart_wvalid,clk,reset,reset_n, output_port, output_valid, p_next_inc, host_data, host_data_valid
+        );
+        
+    DMA_engine DMA_ENGINE( clk, reset_n,host_data, host_data_valid,write_commit,DMA_address,DMA_data,DMA_data_valid,mem_ready
+    );
 	
-	Memory_axi NUUT(clk, reset_n, i_readM, i_writeM, i_address, f_cpu_i_data, t_cpu_i_data, i_data_valid, d_readM, d_writeM, d_address, 
-	f_cpu_d_data, t_cpu_d_data, d_data_valid, w_mem_data, w_mem_data_valid, mem_ready,
+	Memory_axi MEMORY_INTERFACE (clk, reset_n, i_readM, i_writeM, i_address, f_cpu_i_data, t_cpu_i_data, i_data_valid, d_readM, d_writeM, d_address, 
+	f_cpu_d_data, t_cpu_d_data, d_data_valid, DMA_address, DMA_data, DMA_data_valid, write_commit,
 	mig_awid,mig_awaddr,mig_awlen,mig_awsize,mig_awburst,mig_awlock,mig_awcache,mig_awprot,mig_awqos,mig_awvalid,mig_awready,
 	mig_wdata,mig_wstrb, mig_wlast,mig_wvalid,mig_wready,
     mig_bready,mig_bid,mig_bresp,mig_bvalid,
     mig_arid,mig_araddr,mig_arlen,mig_arsize,mig_arburst,mig_arlock,mig_arcache,mig_arprot,mig_arvalid,
     mig_rready,mig_arready,mig_rid,mig_rdata, mig_rresp,mig_rlast,mig_rvalid);	
     
-    axi_core_mig AXI_CORE (uart_araddr,uart_arready, uart_arvalid,uart_awaddr,uart_awready,uart_awvalid,uart_bready,uart_bresp,uart_bvalid,uart_rdata,uart_rready,
-    uart_rresp,uart_rvalid,uart_wdata,uart_wready,uart_wstrb,uart_wvalid,clk,reset,reset_n, output_port, output_valid, p_next_inc, w_mem_data, w_mem_data_valid
-        );
+    
        
 endmodule
