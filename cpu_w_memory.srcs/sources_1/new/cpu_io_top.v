@@ -6,7 +6,7 @@
 // Create Date: 07/25/2025 03:34:44 PM
 // Design Name: 
 // Module Name: cpu_io_top
-// Project Name: 
+// Project Name:  
 // Target Devices: 
 // Tool Versions: 
 // Description: 
@@ -20,7 +20,7 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
-module cpu_io_top( 
+module cpu_io_top(  
     output [31:0] uart_araddr,
     input uart_arready, 
     output uart_arvalid,
@@ -86,19 +86,33 @@ module cpu_io_top(
     input [3:0] mig_rid,
     input [63:0] mig_rdata,             
     input [1:0] mig_rresp,
-    input mig_rlast, 
+    input mig_rlast,   
     input mig_rvalid,
     output p_mem_ready,
     output p_DMA_data_valid,
     output [15:0] p_DMA_address,
-    output [63:0] p_DMA_data,
+    output [63:0] p_DMA_data, 
     output p_write_commit,
     
     output [`WORD_SIZE-1:0] p_mem_boot_cnt,
     output [`WORD_SIZE-1:0] p_length,
     output p_boot,
-    output p_length_valid
-        );
+    output p_length_valid,
+    output p_d_readM,
+	output p_d_writeM,
+	output [`WORD_SIZE-1:0] p_d_address,
+	output [4*`WORD_SIZE-1:0] p_f_cpu_d_data,
+	output [4*`WORD_SIZE-1:0] p_t_cpu_d_data,
+    output p_d_data_valid,
+    output [`WORD_SIZE-1:0] p_i_address,
+	output [4*`WORD_SIZE-1:0] p_t_cpu_i_data,
+    output p_i_data_valid,
+    output p_i_readM,
+    output p_is_halted,
+    output [15:0] p_p_next_inc,
+    output [`WORD_SIZE-1:0] p_output_port,
+    output p_output_valid
+        ); 
         
     wire i_readM;  
 	wire i_writeM;
@@ -131,12 +145,27 @@ module cpu_io_top(
     
     wire [`WORD_SIZE- 1:0] p_next_inc;
     wire write_commit;
-    
+     
     assign p_DMA_address = DMA_address;
     assign p_DMA_data = DMA_data;
     assign p_DMA_data_valid = DMA_data_valid;
     assign p_write_commit = write_commit;
     assign p_mem_ready = mem_ready;
+    assign p_d_writeM = d_writeM;
+    assign p_d_readM = d_readM; 
+    assign p_f_cpu_d_data = f_cpu_d_data;
+    assign p_t_cpu_d_data = t_cpu_d_data;
+    assign p_d_address = d_address;
+    assign p_d_data_valid = d_data_valid;
+    assign p_t_cpu_i_data = t_cpu_i_data;
+    assign p_i_data_valid = i_data_valid;
+    assign p_i_address = i_address; 
+    assign p_i_readM = i_readM;
+    assign p_is_halted = is_halted; 
+    assign p_p_next_inc = p_next_inc;
+    assign p_output_port = output_port; 
+    assign p_output_valid = output_valid;
+    
         
     cpu MAIN_CPU (clk, mem_ready, i_readM, i_writeM, i_address, t_cpu_i_data, f_cpu_i_data, i_data_valid, d_readM, d_writeM, d_address, t_cpu_d_data,f_cpu_d_data, 
 	d_data_valid, num_inst, output_port,output_valid, is_halted,  p_next_inc);

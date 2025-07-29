@@ -94,8 +94,10 @@ module Memory_axi (input clk,
 	
     
 	
-    reg [2:0] state;
-    reg [2:0] next_state;
+    reg [3:0] state;
+    reg [3:0] next_state;
+    
+    reg [15:0] offset;
        
     reg cpu_rx_valid;
     reg [7:0] data_to_xmit; // treat it as output for core
@@ -158,20 +160,30 @@ module Memory_axi (input clk,
     reg d_read_cont;
     reg next_d_read_cont;
     
+    reg [3:0] flags;
+    reg [3:0] next_flags; // flag per wordline
+    
     
     
     parameter IDLE = 3'd0;  
 
-    parameter INPUT_ADDR = 3'd1;
-    parameter INPUT_DATA = 3'd2;
-    parameter INPUT_VALID = 3'd3;
+    parameter INPUT_ADDR = 4'd1;
+    parameter INPUT_DATA = 4'd2;
+    parameter INPUT_VALID = 4'd3;
 
-    parameter OUTPUT_ADDR= 3'd4;
-    parameter OUTPUT_DATA= 3'd5;
-    parameter OUTPUT_RESP = 3'd6;
+    parameter OUTPUT_ADDR= 4'd4;
+    parameter OUTPUT_DATA= 4'd5;
+    parameter OUTPUT_RESP = 4'd6;
+    
+    parameter FLAG_READ = 4'd7;
+    parameter FLAG_WRITE = 4'd8;
+    parameter DMA_FLAG_WRITE = 4'd9;
     
     
     parameter BASE_ADDR = 28'h0; 
+    
+    parameter DMA_ADDR_OFFSET = 16'h100; 
+    parameter DMA_STAT_OFFSET = 16'h120; 
     
     
              // write address
@@ -220,17 +232,27 @@ module Memory_axi (input clk,
         next_d_outputData = d_outputData;
         next_r_d_data_valid = 0;
         next_r_i_data_valid = 0;
-        
-        
+        next_flags = flags;
+                
         case(state) 
         IDLE: begin // split from here
             if(x_num_q >=  8'd1) begin // write first
-                next_state = OUTPUT_ADDR;   
+                if(x_addr_reg[0] >= DMA_STAT_OFFSET) begin 
+                    next_state = FLAG_WRITE;
+                end
+                else begin
+                    next_state = OUTPUT_ADDR;   
+                end
             end
             else begin // then Read
                 if (d_readM) begin 
-                   next_d_read_cont = 1;
-                   next_state = INPUT_ADDR; 
+                   if(d_address >= DMA_STAT_OFFSET) begin
+                       next_state = FLAG_READ; 
+                   end
+                   else begin
+                       next_d_read_cont = 1;
+                       next_state = INPUT_ADDR; 
+                   end
                 end
                 else if(i_readM) begin 
                    next_i_read_cont = 1;
@@ -265,21 +287,58 @@ module Memory_axi (input clk,
         end
         OUTPUT_ADDR: begin 
             if(awready) begin
-                next_state = OUTPUT_DATA;   
+               next_state = OUTPUT_DATA;   
             end
         end
         OUTPUT_DATA: begin 
             if(wready) begin 
-                    next_state = OUTPUT_RESP;  
+               next_state = OUTPUT_RESP;  
             end     
         end
         OUTPUT_RESP: begin 
            if(bvalid) begin // ended well
               if(bresp == 2'b00 ) begin
-                 next_state = IDLE;
-                 buffer_decrease = 1;
+                 if(x_addr_reg[0] >= DMA_ADDR_OFFSET) begin
+                    next_state = DMA_FLAG_WRITE;
+                 end
+                 else begin 
+                    next_state = IDLE;
+                    buffer_decrease = 1;
+                 end
               end       
            end     
+        end
+        FLAG_READ: begin      
+            offset = (d_address - DMA_STAT_OFFSET);
+            next_r_d_data_valid = 1;
+            case(offset[3:2])
+                2'b00: next_d_outputData = {15'b0, flags[0], 15'b0, flags[0], 15'b0, flags[0],15'b0, flags[0]};
+                2'b01: next_d_outputData = {15'b0, flags[1], 15'b0, flags[1], 15'b0, flags[1],15'b0, flags[1]};
+                2'b10: next_d_outputData = {15'b0, flags[2], 15'b0, flags[2], 15'b0, flags[2],15'b0, flags[2]};
+                2'b11: next_d_outputData = {15'b0, flags[3], 15'b0, flags[3], 15'b0, flags[3],15'b0, flags[3]};            
+            endcase
+            next_state = IDLE;
+        end
+        FLAG_WRITE: begin 
+            offset = (d_address - DMA_STAT_OFFSET);
+            case(offset[3:2])
+                2'b00: next_flags[0] = in_d_data[0];
+                2'b01: next_flags[1] = in_d_data[1];
+                2'b10: next_flags[2] = in_d_data[2];
+                2'b11: next_flags[3] = in_d_data[3];        
+            endcase
+            next_state = IDLE;
+        end
+        DMA_FLAG_WRITE: begin 
+            offset = (x_addr_reg[0] - DMA_STAT_OFFSET);
+            case(offset[3:2])
+                2'b00: next_flags[0] = 1;
+                2'b01: next_flags[1] = 1;
+                2'b10: next_flags[2] = 1;
+                2'b11: next_flags[3] = 1;        
+            endcase
+            next_state = IDLE;    
+            buffer_decrease = 1;
         end
         endcase
         
@@ -349,14 +408,13 @@ module Memory_axi (input clk,
       
       case(state)
       // read transactions
-          IDLE: begin                   
+          IDLE, FLAG_READ, FLAG_WRITE, DMA_FLAG_WRITE: begin                   
               r_bready = 0;
               r_arvalid = 0;  
               r_awvalid = 0;    
               r_rready = 0;   
               r_wvalid = 0;  
-              r_wlast = 0; 
-              
+              r_wlast = 0;              
           end
           INPUT_ADDR: begin 
               r_bready = 0;  
@@ -419,6 +477,7 @@ module Memory_axi (input clk,
             state <= IDLE; 
             x_num_q <= 8'd0; 
             fill <= 16'b0;
+            flags <= 4'b0;
         end
         else begin 
             state <= next_state;
@@ -436,6 +495,7 @@ module Memory_axi (input clk,
             fill <= next_fill;
             i_read_cont <= next_i_read_cont;
             d_read_cont <= next_d_read_cont;
+            flags <= next_flags;
         end  
     end
 endmodule

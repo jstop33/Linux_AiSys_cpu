@@ -1,0 +1,115 @@
+$date
+        2025-Jul-29 11:35:07
+$end
+$version
+        Vivado v2023.2 (64-bit)
+$end
+$timescale
+        1ps
+$end
+$scope module dut $end
+$var reg 1 " design_1_i/cpu_io_top_0_p_mem_ready $end
+$var reg 1 # design_1_i/cpu_io_top_0_p_DMA_data_valid $end
+$var reg 16 $ design_1_i/cpu_io_top_0_p_DMA_address [15:0] $end
+$var reg 64 4 design_1_i/cpu_io_top_0_p_DMA_data [63:0] $end
+$var reg 1 t design_1_i/cpu_io_top_0_p_write_commit $end
+$var reg 16 u design_1_i/cpu_io_top_0_p_mem_boot_cnt [15:0] $end
+$var reg 16 '" design_1_i/cpu_io_top_0_p_length [15:0] $end
+$var reg 1 7" design_1_i/cpu_io_top_0_p_boot $end
+$var reg 1 8" design_1_i/cpu_io_top_0_p_length_valid $end
+$var reg 1 9" design_1_i/cpu_io_top_0_p_d_readM $end
+$var reg 1 :" design_1_i/cpu_io_top_0_p_d_writeM $end
+$var reg 16 ;" design_1_i/cpu_io_top_0_p_d_address [15:0] $end
+$var reg 64 K" design_1_i/cpu_io_top_0_p_f_cpu_d_data [63:0] $end
+$var reg 64 -# design_1_i/cpu_io_top_0_p_t_cpu_d_data [63:0] $end
+$var reg 1 m# design_1_i/cpu_io_top_0_p_d_data_valid $end
+$var reg 1 n# _TRIGGER $end
+$var reg 1 o# _WINDOW $end
+$var reg 1 p# _GAP $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+1"
+0#
+b11010100 $
+b110000000000000111101000001110000101100111110000100111111111111 4
+0t
+b0 u
+b11010110 '"
+17"
+18"
+09"
+0:"
+b0 ;"
+b11000001000000000000001100000000110100010000000000000111 K"
+b0 -#
+0m#
+0n#
+1o#
+0p#
+$end
+#1
+b1100 ;"
+#2
+1:"
+b0 ;"
+b10101100000000000000000111111111111111111001000000100011 K"
+1n#
+#3
+19"
+0:"
+b10000 ;"
+#4
+09"
+b100 ;"
+b11000001000000000000100100000000110000010000000000000010 K"
+0o#
+#6
+1:"
+b10000 ;"
+b1 K"
+0n#
+#7
+19"
+0:"
+b0 ;"
+#8
+09"
+b10101100000000000000000111111111111111111001000000100011 -#
+1o#
+#10
+1:"
+b1100 ;"
+b11000001000000000000000100000000110000010000000000000010 K"
+1n#
+#11
+19"
+0:"
+b11100 ;"
+#12
+09"
+b0 -#
+0o#
+#14
+1:"
+b100 ;"
+b11000001000000000000100000000000110000010000000000001101 K"
+0n#
+#15
+19"
+0:"
+b10100 ;"
+#16
+09"
+b1111111110110100 ;"
+1o#
+#17
+1m#
+#18
+1:"
+b1110000 ;"
+0m#
+1n#
+#19
+0:"

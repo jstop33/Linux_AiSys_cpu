@@ -23,7 +23,7 @@
 `define READ_MAX 216
 
     
-module axi_core_mig (
+module axi_core_mig ( 
     output [31:0] uart_araddr,
     input uart_arready, 
     output uart_arvalid,

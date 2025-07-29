@@ -880,6 +880,62 @@
           },
           "p_length_valid": {
             "direction": "O"
+          },
+          "p_d_readM": {
+            "direction": "O"
+          },
+          "p_d_writeM": {
+            "direction": "O"
+          },
+          "p_d_address": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          },
+          "p_f_cpu_d_data": {
+            "direction": "O",
+            "left": "63",
+            "right": "0"
+          },
+          "p_t_cpu_d_data": {
+            "direction": "O",
+            "left": "63",
+            "right": "0"
+          },
+          "p_d_data_valid": {
+            "direction": "O"
+          },
+          "p_i_address": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          },
+          "p_t_cpu_i_data": {
+            "direction": "O",
+            "left": "63",
+            "right": "0"
+          },
+          "p_i_data_valid": {
+            "direction": "O"
+          },
+          "p_i_readM": {
+            "direction": "O"
+          },
+          "p_is_halted": {
+            "direction": "O"
+          },
+          "p_p_next_inc": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          },
+          "p_output_port": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          },
+          "p_output_valid": {
+            "direction": "O"
           }
         },
         "addressing": {
@@ -913,7 +969,28 @@
             "value": "Native"
           },
           "C_NUM_OF_PROBES": {
-            "value": "9"
+            "value": "23"
+          },
+          "C_PROBE11_WIDTH": {
+            "value": "16"
+          },
+          "C_PROBE12_WIDTH": {
+            "value": "64"
+          },
+          "C_PROBE13_WIDTH": {
+            "value": "64"
+          },
+          "C_PROBE15_WIDTH": {
+            "value": "16"
+          },
+          "C_PROBE16_WIDTH": {
+            "value": "64"
+          },
+          "C_PROBE20_WIDTH": {
+            "value": "16"
+          },
+          "C_PROBE21_WIDTH": {
+            "value": "16"
           },
           "C_PROBE2_WIDTH": {
             "value": "16"
@@ -1013,6 +1090,60 @@
           "ila_1/probe7"
         ]
       },
+      "cpu_io_top_0_p_d_address": {
+        "ports": [
+          "cpu_io_top_0/p_d_address",
+          "ila_1/probe11"
+        ]
+      },
+      "cpu_io_top_0_p_d_data_valid": {
+        "ports": [
+          "cpu_io_top_0/p_d_data_valid",
+          "ila_1/probe14"
+        ]
+      },
+      "cpu_io_top_0_p_d_readM": {
+        "ports": [
+          "cpu_io_top_0/p_d_readM",
+          "ila_1/probe9"
+        ]
+      },
+      "cpu_io_top_0_p_d_writeM": {
+        "ports": [
+          "cpu_io_top_0/p_d_writeM",
+          "ila_1/probe10"
+        ]
+      },
+      "cpu_io_top_0_p_f_cpu_d_data": {
+        "ports": [
+          "cpu_io_top_0/p_f_cpu_d_data",
+          "ila_1/probe12"
+        ]
+      },
+      "cpu_io_top_0_p_i_address": {
+        "ports": [
+          "cpu_io_top_0/p_i_address",
+          "ila_1/probe15"
+        ]
+      },
+      "cpu_io_top_0_p_i_data_valid": {
+        "ports": [
+          "cpu_io_top_0/p_i_data_valid",
+          "ila_1/probe17"
+        ]
+      },
+      "cpu_io_top_0_p_i_readM": {
+        "ports": [
+          "cpu_io_top_0/p_i_readM",
+          "ila_1/probe18"
+        ]
+      },
+      "cpu_io_top_0_p_is_halted": {
+        "ports": [
+          "cpu_io_top_0/p_is_halted",
+          "ila_1/probe19"
+        ]
+      },
       "cpu_io_top_0_p_length": {
         "ports": [
           "cpu_io_top_0/p_length",
@@ -1035,6 +1166,36 @@
         "ports": [
           "cpu_io_top_0/p_mem_ready",
           "ila_1/probe0"
+        ]
+      },
+      "cpu_io_top_0_p_output_port": {
+        "ports": [
+          "cpu_io_top_0/p_output_port",
+          "ila_1/probe21"
+        ]
+      },
+      "cpu_io_top_0_p_output_valid": {
+        "ports": [
+          "cpu_io_top_0/p_output_valid",
+          "ila_1/probe22"
+        ]
+      },
+      "cpu_io_top_0_p_p_next_inc": {
+        "ports": [
+          "cpu_io_top_0/p_p_next_inc",
+          "ila_1/probe20"
+        ]
+      },
+      "cpu_io_top_0_p_t_cpu_d_data": {
+        "ports": [
+          "cpu_io_top_0/p_t_cpu_d_data",
+          "ila_1/probe13"
+        ]
+      },
+      "cpu_io_top_0_p_t_cpu_i_data": {
+        "ports": [
+          "cpu_io_top_0/p_t_cpu_i_data",
+          "ila_1/probe16"
         ]
       },
       "cpu_io_top_0_p_write_commit": {

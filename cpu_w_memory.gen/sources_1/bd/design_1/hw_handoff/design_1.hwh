@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Mon Jul 28 14:12:45 2025" VIVADOVERSION="2023.2">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Tue Jul 29 16:22:49 2025" VIVADOVERSION="2023.2">
 
   <SYSTEMINFO ARCH="artix7" BOARD="digilentinc.com:arty-a7-100:part0:1.1" DEVICE="7a100t" NAME="design_1" PACKAGE="csg324" SPEEDGRADE="-1"/>
 
@@ -1166,6 +1166,51 @@
             <CONNECTION INSTANCE="ila_1" PORT="probe7"/>
           </CONNECTIONS>
         </PORT>
+        <PORT DIR="O" LEFT="15" NAME="p_d_address" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_p_d_address">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ila_1" PORT="probe11"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="p_d_data_valid" SIGIS="undef" SIGNAME="cpu_io_top_0_p_d_data_valid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ila_1" PORT="probe14"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="p_d_readM" SIGIS="undef" SIGNAME="cpu_io_top_0_p_d_readM">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ila_1" PORT="probe9"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="p_d_writeM" SIGIS="undef" SIGNAME="cpu_io_top_0_p_d_writeM">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ila_1" PORT="probe10"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="63" NAME="p_f_cpu_d_data" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_p_f_cpu_d_data">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ila_1" PORT="probe12"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="15" NAME="p_i_address" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_p_i_address">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ila_1" PORT="probe15"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="p_i_data_valid" SIGIS="undef" SIGNAME="cpu_io_top_0_p_i_data_valid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ila_1" PORT="probe17"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="p_i_readM" SIGIS="undef" SIGNAME="cpu_io_top_0_p_i_readM">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ila_1" PORT="probe18"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="p_is_halted" SIGIS="undef" SIGNAME="cpu_io_top_0_p_is_halted">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ila_1" PORT="probe19"/>
+          </CONNECTIONS>
+        </PORT>
         <PORT DIR="O" LEFT="15" NAME="p_length" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_p_length">
           <CONNECTIONS>
             <CONNECTION INSTANCE="ila_1" PORT="probe6"/>
@@ -1184,6 +1229,31 @@
         <PORT DIR="O" NAME="p_mem_ready" SIGIS="undef" SIGNAME="cpu_io_top_0_p_mem_ready">
           <CONNECTIONS>
             <CONNECTION INSTANCE="ila_1" PORT="probe0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="15" NAME="p_output_port" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_p_output_port">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ila_1" PORT="probe21"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="p_output_valid" SIGIS="undef" SIGNAME="cpu_io_top_0_p_output_valid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ila_1" PORT="probe22"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="15" NAME="p_p_next_inc" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_p_p_next_inc">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ila_1" PORT="probe20"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="63" NAME="p_t_cpu_d_data" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_p_t_cpu_d_data">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ila_1" PORT="probe13"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="63" NAME="p_t_cpu_i_data" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_p_t_cpu_i_data">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ila_1" PORT="probe16"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" NAME="p_write_commit" SIGIS="undef" SIGNAME="cpu_io_top_0_p_write_commit">
@@ -4711,7 +4781,7 @@
         <PARAMETER NAME="C_MU_TYPE" VALUE="0"/>
         <PARAMETER NAME="C_NEXT_SLAVE" VALUE="0"/>
         <PARAMETER NAME="C_NUM_MONITOR_SLOTS" VALUE="1"/>
-        <PARAMETER NAME="C_NUM_OF_PROBES" VALUE="9"/>
+        <PARAMETER NAME="C_NUM_OF_PROBES" VALUE="23"/>
         <PARAMETER NAME="C_PIPE_IFACE" VALUE="1"/>
         <PARAMETER NAME="C_PROBE0_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE0_TYPE" VALUE="0"/>
@@ -4853,7 +4923,7 @@
         <PARAMETER NAME="C_PROBE119_WIDTH" VALUE="1"/>
         <PARAMETER NAME="C_PROBE11_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE11_TYPE" VALUE="0"/>
-        <PARAMETER NAME="C_PROBE11_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="C_PROBE11_WIDTH" VALUE="16"/>
         <PARAMETER NAME="C_PROBE120_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE120_TYPE" VALUE="0"/>
         <PARAMETER NAME="C_PROBE120_WIDTH" VALUE="1"/>
@@ -4886,7 +4956,7 @@
         <PARAMETER NAME="C_PROBE129_WIDTH" VALUE="1"/>
         <PARAMETER NAME="C_PROBE12_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE12_TYPE" VALUE="0"/>
-        <PARAMETER NAME="C_PROBE12_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="C_PROBE12_WIDTH" VALUE="64"/>
         <PARAMETER NAME="C_PROBE130_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE130_TYPE" VALUE="0"/>
         <PARAMETER NAME="C_PROBE130_WIDTH" VALUE="1"/>
@@ -4919,7 +4989,7 @@
         <PARAMETER NAME="C_PROBE139_WIDTH" VALUE="1"/>
         <PARAMETER NAME="C_PROBE13_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE13_TYPE" VALUE="0"/>
-        <PARAMETER NAME="C_PROBE13_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="C_PROBE13_WIDTH" VALUE="64"/>
         <PARAMETER NAME="C_PROBE140_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE140_TYPE" VALUE="0"/>
         <PARAMETER NAME="C_PROBE140_WIDTH" VALUE="1"/>
@@ -4985,7 +5055,7 @@
         <PARAMETER NAME="C_PROBE159_WIDTH" VALUE="1"/>
         <PARAMETER NAME="C_PROBE15_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE15_TYPE" VALUE="0"/>
-        <PARAMETER NAME="C_PROBE15_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="C_PROBE15_WIDTH" VALUE="16"/>
         <PARAMETER NAME="C_PROBE160_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE160_TYPE" VALUE="0"/>
         <PARAMETER NAME="C_PROBE160_WIDTH" VALUE="1"/>
@@ -5018,7 +5088,7 @@
         <PARAMETER NAME="C_PROBE169_WIDTH" VALUE="1"/>
         <PARAMETER NAME="C_PROBE16_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE16_TYPE" VALUE="0"/>
-        <PARAMETER NAME="C_PROBE16_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="C_PROBE16_WIDTH" VALUE="64"/>
         <PARAMETER NAME="C_PROBE170_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE170_TYPE" VALUE="0"/>
         <PARAMETER NAME="C_PROBE170_WIDTH" VALUE="1"/>
@@ -5153,7 +5223,7 @@
         <PARAMETER NAME="C_PROBE209_WIDTH" VALUE="1"/>
         <PARAMETER NAME="C_PROBE20_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE20_TYPE" VALUE="0"/>
-        <PARAMETER NAME="C_PROBE20_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="C_PROBE20_WIDTH" VALUE="16"/>
         <PARAMETER NAME="C_PROBE210_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE210_TYPE" VALUE="0"/>
         <PARAMETER NAME="C_PROBE210_WIDTH" VALUE="1"/>
@@ -5186,7 +5256,7 @@
         <PARAMETER NAME="C_PROBE219_WIDTH" VALUE="1"/>
         <PARAMETER NAME="C_PROBE21_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE21_TYPE" VALUE="0"/>
-        <PARAMETER NAME="C_PROBE21_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="C_PROBE21_WIDTH" VALUE="16"/>
         <PARAMETER NAME="C_PROBE220_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE220_TYPE" VALUE="0"/>
         <PARAMETER NAME="C_PROBE220_WIDTH" VALUE="1"/>
@@ -7867,6 +7937,76 @@
         <PORT DIR="I" LEFT="0" NAME="probe8" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_p_length_valid">
           <CONNECTIONS>
             <CONNECTION INSTANCE="cpu_io_top_0" PORT="p_length_valid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="probe9" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_p_d_readM">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="p_d_readM"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="probe10" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_p_d_writeM">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="p_d_writeM"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="15" NAME="probe11" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_p_d_address">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="p_d_address"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="63" NAME="probe12" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_p_f_cpu_d_data">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="p_f_cpu_d_data"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="63" NAME="probe13" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_p_t_cpu_d_data">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="p_t_cpu_d_data"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="probe14" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_p_d_data_valid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="p_d_data_valid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="15" NAME="probe15" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_p_i_address">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="p_i_address"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="63" NAME="probe16" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_p_t_cpu_i_data">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="p_t_cpu_i_data"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="probe17" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_p_i_data_valid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="p_i_data_valid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="probe18" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_p_i_readM">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="p_i_readM"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="probe19" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_p_is_halted">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="p_is_halted"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="15" NAME="probe20" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_p_p_next_inc">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="p_p_next_inc"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="15" NAME="probe21" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_p_output_port">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="p_output_port"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="probe22" RIGHT="0" SIGIS="undef" SIGNAME="cpu_io_top_0_p_output_valid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="cpu_io_top_0" PORT="p_output_valid"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>

@@ -44,6 +44,7 @@ module DMA_engine(
     reg [1:0] next_four_word;
     reg length_valid;
     reg next_length_valid;
+    
     reg boot;
     reg next_boot;
     reg [`WORD_SIZE-1:0] mem_boot_cnt;
@@ -62,11 +63,12 @@ module DMA_engine(
 
     reg [`WORD_SIZE-1:0] length;
     reg [`WORD_SIZE-1:0] next_length;
+
     
     reg r_mem_ready;
     reg next_r_mem_ready;
     
-    parameter DMA_ADDR_OFFSET = 16'hd8; 
+    parameter DMA_ADDR_OFFSET = 16'h100; 
     
     assign DMA_data = r_DMA_data;
     assign DMA_data_valid = r_DMA_data_valid;
@@ -106,10 +108,9 @@ module DMA_engine(
                      next_r_DMA_data = {host_data, r_DMA_data[3*`WORD_SIZE - 1: 0]}; 
                   end
               endcase
-              if(fill + four_word < length - 1) begin 
+              if(4*fill + four_word < length - 1) begin 
                  if(four_word == 2'b11) begin 
-                    next_four_word = 2'b00; 
-                    next_fill = fill + 1;
+                    next_four_word = 2'b00;                   
                     next_r_DMA_data_valid = 1;
                     if(boot) begin 
                        next_r_DMA_address = 4*fill;
@@ -117,11 +118,12 @@ module DMA_engine(
                     else begin 
                        next_r_DMA_address = DMA_ADDR_OFFSET + 4*fill;
                     end
+                    next_fill = fill + 1;
                  end
-                 else begin 
+                 else begin                    
                     next_four_word = four_word + 1;
                     next_fill = fill;
-                 end
+                 end                 
               end
               else begin 
                  next_length_valid = 0;
@@ -145,17 +147,30 @@ module DMA_engine(
         next_mem_boot_cnt = mem_boot_cnt;
         if(!r_mem_ready) begin             
            if(write_commit) begin
-              if(mem_boot_cnt < (length >> 2) - 1) begin 
-                 next_r_mem_ready = 0;
-                 next_mem_boot_cnt = mem_boot_cnt + 1;
-              end
+              if(length[1:0] == 2'b00) begin
+                  if(mem_boot_cnt < (length >> 2) - 1) begin 
+                     next_r_mem_ready = 0;
+                     next_mem_boot_cnt = mem_boot_cnt + 1;
+                  end
+                  else begin 
+                     next_r_mem_ready = 1;
+                     next_mem_boot_cnt = 16'b0;
+                  end 
+              end     
               else begin 
-                 next_r_mem_ready = 1;
-                 next_mem_boot_cnt = 16'b0;
-              end      
+                 if(mem_boot_cnt < (length >> 2)) begin 
+                     next_r_mem_ready = 0;
+                     next_mem_boot_cnt = mem_boot_cnt + 1;
+                  end
+                  else begin 
+                     next_r_mem_ready = 1;
+                     next_mem_boot_cnt = 16'b0;
+                  end   
+              end
            end
         end
     end
+
     always @(posedge clk) begin 
        if(!reset_n) begin 
           r_mem_ready <= 0;
