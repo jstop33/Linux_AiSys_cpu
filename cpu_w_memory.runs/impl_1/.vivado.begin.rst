@@ -1,70 +1,10 @@
 <?xml version="1.0"?>
 <ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="jstop33" Host="fpgatest" Pid="375519" HostCore="20" HostMemory="16050648">
+    <Process Command="vivado" Owner="jstop33" Host="fpgatest" Pid="75782" HostCore="20" HostMemory="16050648">
     </Process>
 </ProcessHandle>
 <?xml version="1.0"?>
 <ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="jstop33" Host="fpgatest" Pid="428721" HostCore="20" HostMemory="16050648">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="jstop33" Host="fpgatest" Pid="447313" HostCore="20" HostMemory="16050648">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="jstop33" Host="fpgatest" Pid="501183" HostCore="20" HostMemory="16050648">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="jstop33" Host="fpgatest" Pid="508191" HostCore="20" HostMemory="16050648">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="jstop33" Host="fpgatest" Pid="561361" HostCore="20" HostMemory="16050648">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="jstop33" Host="fpgatest" Pid="570364" HostCore="20" HostMemory="16050648">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="jstop33" Host="fpgatest" Pid="624023" HostCore="20" HostMemory="16050648">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="jstop33" Host="fpgatest" Pid="641117" HostCore="20" HostMemory="16050648">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="jstop33" Host="fpgatest" Pid="694665" HostCore="20" HostMemory="16050648">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="jstop33" Host="fpgatest" Pid="701271" HostCore="20" HostMemory="16050648">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="jstop33" Host="fpgatest" Pid="752992" HostCore="20" HostMemory="16050648">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="jstop33" Host="fpgatest" Pid="759924" HostCore="20" HostMemory="16050648">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="jstop33" Host="fpgatest" Pid="812425" HostCore="20" HostMemory="16050648">
+    <Process Command="vivado" Owner="jstop33" Host="fpgatest" Pid="130918" HostCore="20" HostMemory="16050648">
     </Process>
 </ProcessHandle>

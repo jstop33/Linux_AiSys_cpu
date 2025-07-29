@@ -2,7 +2,7 @@
 //Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-//Date        : Tue Jul 29 16:22:34 2025
+//Date        : Tue Jul 29 17:38:29 2025
 //Host        : fpgatest running 64-bit Ubuntu 20.04.6 LTS
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -10,7 +10,7 @@
 //--------------------------------------------------------------------------------
 `timescale 1 ps / 1 ps
 
-(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=7,numReposBlks=7,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=2,numPkgbdBlks=0,bdsource=USER,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
+(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=6,numReposBlks=6,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=2,numPkgbdBlks=0,bdsource=USER,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
 module design_1
    (clk_0,
     ddr3_sdram_addr,
@@ -93,29 +93,6 @@ module design_1
   wire buffer_0_buf_clk2;
   wire clk_0_1;
   wire clk_wiz_0_clk_out1;
-  wire [15:0]cpu_io_top_0_p_DMA_address;
-  wire [63:0]cpu_io_top_0_p_DMA_data;
-  wire cpu_io_top_0_p_DMA_data_valid;
-  wire cpu_io_top_0_p_boot;
-  wire [15:0]cpu_io_top_0_p_d_address;
-  wire cpu_io_top_0_p_d_data_valid;
-  wire cpu_io_top_0_p_d_readM;
-  wire cpu_io_top_0_p_d_writeM;
-  wire [63:0]cpu_io_top_0_p_f_cpu_d_data;
-  wire [15:0]cpu_io_top_0_p_i_address;
-  wire cpu_io_top_0_p_i_data_valid;
-  wire cpu_io_top_0_p_i_readM;
-  wire cpu_io_top_0_p_is_halted;
-  wire [15:0]cpu_io_top_0_p_length;
-  wire cpu_io_top_0_p_length_valid;
-  wire [15:0]cpu_io_top_0_p_mem_boot_cnt;
-  wire cpu_io_top_0_p_mem_ready;
-  wire [15:0]cpu_io_top_0_p_output_port;
-  wire cpu_io_top_0_p_output_valid;
-  wire [15:0]cpu_io_top_0_p_p_next_inc;
-  wire [63:0]cpu_io_top_0_p_t_cpu_d_data;
-  wire [63:0]cpu_io_top_0_p_t_cpu_i_data;
-  wire cpu_io_top_0_p_write_commit;
   wire [31:0]cpu_io_top_0_uart_ARADDR;
   wire cpu_io_top_0_uart_ARREADY;
   wire cpu_io_top_0_uart_ARVALID;
@@ -237,29 +214,6 @@ module design_1
         .mig_wready(axi_core_mig_0_mig_WREADY),
         .mig_wstrb(axi_core_mig_0_mig_WSTRB),
         .mig_wvalid(axi_core_mig_0_mig_WVALID),
-        .p_DMA_address(cpu_io_top_0_p_DMA_address),
-        .p_DMA_data(cpu_io_top_0_p_DMA_data),
-        .p_DMA_data_valid(cpu_io_top_0_p_DMA_data_valid),
-        .p_boot(cpu_io_top_0_p_boot),
-        .p_d_address(cpu_io_top_0_p_d_address),
-        .p_d_data_valid(cpu_io_top_0_p_d_data_valid),
-        .p_d_readM(cpu_io_top_0_p_d_readM),
-        .p_d_writeM(cpu_io_top_0_p_d_writeM),
-        .p_f_cpu_d_data(cpu_io_top_0_p_f_cpu_d_data),
-        .p_i_address(cpu_io_top_0_p_i_address),
-        .p_i_data_valid(cpu_io_top_0_p_i_data_valid),
-        .p_i_readM(cpu_io_top_0_p_i_readM),
-        .p_is_halted(cpu_io_top_0_p_is_halted),
-        .p_length(cpu_io_top_0_p_length),
-        .p_length_valid(cpu_io_top_0_p_length_valid),
-        .p_mem_boot_cnt(cpu_io_top_0_p_mem_boot_cnt),
-        .p_mem_ready(cpu_io_top_0_p_mem_ready),
-        .p_output_port(cpu_io_top_0_p_output_port),
-        .p_output_valid(cpu_io_top_0_p_output_valid),
-        .p_p_next_inc(cpu_io_top_0_p_p_next_inc),
-        .p_t_cpu_d_data(cpu_io_top_0_p_t_cpu_d_data),
-        .p_t_cpu_i_data(cpu_io_top_0_p_t_cpu_i_data),
-        .p_write_commit(cpu_io_top_0_p_write_commit),
         .reset(mig_7series_0_ui_clk_sync_rst),
         .reset_n(axi_core_mig_0_reset_n),
         .uart_araddr(cpu_io_top_0_uart_ARADDR),
@@ -325,31 +279,6 @@ module design_1
         .probe7(axi_core_mig_0_mig_WVALID),
         .probe8(axi_core_mig_0_mig_ARVALID),
         .probe9(axi_core_mig_0_mig_ARREADY));
-  design_1_ila_1_0 ila_1
-       (.clk(mig_7series_0_ui_clk),
-        .probe0(cpu_io_top_0_p_mem_ready),
-        .probe1(cpu_io_top_0_p_DMA_data_valid),
-        .probe10(cpu_io_top_0_p_d_writeM),
-        .probe11(cpu_io_top_0_p_d_address),
-        .probe12(cpu_io_top_0_p_f_cpu_d_data),
-        .probe13(cpu_io_top_0_p_t_cpu_d_data),
-        .probe14(cpu_io_top_0_p_d_data_valid),
-        .probe15(cpu_io_top_0_p_i_address),
-        .probe16(cpu_io_top_0_p_t_cpu_i_data),
-        .probe17(cpu_io_top_0_p_i_data_valid),
-        .probe18(cpu_io_top_0_p_i_readM),
-        .probe19(cpu_io_top_0_p_is_halted),
-        .probe2(cpu_io_top_0_p_DMA_address),
-        .probe20(cpu_io_top_0_p_p_next_inc),
-        .probe21(cpu_io_top_0_p_output_port),
-        .probe22(cpu_io_top_0_p_output_valid),
-        .probe3(cpu_io_top_0_p_DMA_data),
-        .probe4(cpu_io_top_0_p_write_commit),
-        .probe5(cpu_io_top_0_p_mem_boot_cnt),
-        .probe6(cpu_io_top_0_p_length),
-        .probe7(cpu_io_top_0_p_boot),
-        .probe8(cpu_io_top_0_p_length_valid),
-        .probe9(cpu_io_top_0_p_d_readM));
   design_1_mig_7series_0_0 mig_7series_0
        (.aresetn(axi_core_mig_0_reset_n),
         .clk_ref_i(clk_wiz_0_clk_out1),

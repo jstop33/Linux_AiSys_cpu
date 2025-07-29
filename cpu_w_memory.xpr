@@ -68,13 +68,13 @@
     <Option Name="WTVcsLaunchSim" Val="0"/>
     <Option Name="WTRivieraLaunchSim" Val="0"/>
     <Option Name="WTActivehdlLaunchSim" Val="0"/>
-    <Option Name="WTXSimExportSim" Val="128"/>
-    <Option Name="WTModelSimExportSim" Val="128"/>
-    <Option Name="WTQuestaExportSim" Val="128"/>
+    <Option Name="WTXSimExportSim" Val="133"/>
+    <Option Name="WTModelSimExportSim" Val="133"/>
+    <Option Name="WTQuestaExportSim" Val="133"/>
     <Option Name="WTIesExportSim" Val="0"/>
-    <Option Name="WTVcsExportSim" Val="128"/>
-    <Option Name="WTRivieraExportSim" Val="128"/>
-    <Option Name="WTActivehdlExportSim" Val="128"/>
+    <Option Name="WTVcsExportSim" Val="133"/>
+    <Option Name="WTRivieraExportSim" Val="133"/>
+    <Option Name="WTActivehdlExportSim" Val="133"/>
     <Option Name="GenerateIPUpgradeLog" Val="TRUE"/>
     <Option Name="XSimRadix" Val="hex"/>
     <Option Name="XSimTimeUnit" Val="ns"/>

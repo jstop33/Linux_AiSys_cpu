@@ -32,12 +32,7 @@ module DMA_engine(
     output [`WORD_SIZE-1:0] DMA_address, 
     output [4*`WORD_SIZE-1:0] DMA_data, 
     output DMA_data_valid,
-    output mem_ready,
-    
-    output [`WORD_SIZE-1:0] p_mem_boot_cnt,
-    output [`WORD_SIZE-1:0] p_length,
-    output p_boot,
-    output p_length_valid
+    output mem_ready
     );
     
     reg [1:0] four_word;
@@ -110,15 +105,15 @@ module DMA_engine(
               endcase
               if(4*fill + four_word < length - 1) begin 
                  if(four_word == 2'b11) begin 
-                    next_four_word = 2'b00;                   
+                    next_four_word = 2'b00;         
+                    next_fill = fill + 1;          
                     next_r_DMA_data_valid = 1;
                     if(boot) begin 
                        next_r_DMA_address = 4*fill;
                     end
                     else begin 
                        next_r_DMA_address = DMA_ADDR_OFFSET + 4*fill;
-                    end
-                    next_fill = fill + 1;
+                    end                   
                  end
                  else begin                    
                     next_four_word = four_word + 1;

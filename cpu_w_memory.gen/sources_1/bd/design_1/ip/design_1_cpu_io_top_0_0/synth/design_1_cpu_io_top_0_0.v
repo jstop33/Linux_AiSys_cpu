@@ -111,30 +111,7 @@ module design_1_cpu_io_top_0_0 (
   mig_rdata,
   mig_rresp,
   mig_rlast,
-  mig_rvalid,
-  p_mem_ready,
-  p_DMA_data_valid,
-  p_DMA_address,
-  p_DMA_data,
-  p_write_commit,
-  p_mem_boot_cnt,
-  p_length,
-  p_boot,
-  p_length_valid,
-  p_d_readM,
-  p_d_writeM,
-  p_d_address,
-  p_f_cpu_d_data,
-  p_t_cpu_d_data,
-  p_d_data_valid,
-  p_i_address,
-  p_t_cpu_i_data,
-  p_i_data_valid,
-  p_i_readM,
-  p_is_halted,
-  p_p_next_inc,
-  p_output_port,
-  p_output_valid
+  mig_rvalid
 );
 
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 uart ARADDR" *)
@@ -256,29 +233,6 @@ input wire mig_rlast;
 ADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 mig RVALID" *)
 input wire mig_rvalid;
-output wire p_mem_ready;
-output wire p_DMA_data_valid;
-output wire [15 : 0] p_DMA_address;
-output wire [63 : 0] p_DMA_data;
-output wire p_write_commit;
-output wire [15 : 0] p_mem_boot_cnt;
-output wire [15 : 0] p_length;
-output wire p_boot;
-output wire p_length_valid;
-output wire p_d_readM;
-output wire p_d_writeM;
-output wire [15 : 0] p_d_address;
-output wire [63 : 0] p_f_cpu_d_data;
-output wire [63 : 0] p_t_cpu_d_data;
-output wire p_d_data_valid;
-output wire [15 : 0] p_i_address;
-output wire [63 : 0] p_t_cpu_i_data;
-output wire p_i_data_valid;
-output wire p_i_readM;
-output wire p_is_halted;
-output wire [15 : 0] p_p_next_inc;
-output wire [15 : 0] p_output_port;
-output wire p_output_valid;
 
   cpu_io_top inst (
     .uart_araddr(uart_araddr),
@@ -336,29 +290,6 @@ output wire p_output_valid;
     .mig_rdata(mig_rdata),
     .mig_rresp(mig_rresp),
     .mig_rlast(mig_rlast),
-    .mig_rvalid(mig_rvalid),
-    .p_mem_ready(p_mem_ready),
-    .p_DMA_data_valid(p_DMA_data_valid),
-    .p_DMA_address(p_DMA_address),
-    .p_DMA_data(p_DMA_data),
-    .p_write_commit(p_write_commit),
-    .p_mem_boot_cnt(p_mem_boot_cnt),
-    .p_length(p_length),
-    .p_boot(p_boot),
-    .p_length_valid(p_length_valid),
-    .p_d_readM(p_d_readM),
-    .p_d_writeM(p_d_writeM),
-    .p_d_address(p_d_address),
-    .p_f_cpu_d_data(p_f_cpu_d_data),
-    .p_t_cpu_d_data(p_t_cpu_d_data),
-    .p_d_data_valid(p_d_data_valid),
-    .p_i_address(p_i_address),
-    .p_t_cpu_i_data(p_t_cpu_i_data),
-    .p_i_data_valid(p_i_data_valid),
-    .p_i_readM(p_i_readM),
-    .p_is_halted(p_is_halted),
-    .p_p_next_inc(p_p_next_inc),
-    .p_output_port(p_output_port),
-    .p_output_valid(p_output_valid)
+    .mig_rvalid(mig_rvalid)
   );
 endmodule
