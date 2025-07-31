@@ -83,11 +83,22 @@ module cpu_io_top(
     // read
     output mig_rready,
     input mig_arready,
-    input [3:0] mig_rid,
+    input [3:0] mig_rid, 
     input [63:0] mig_rdata,             
     input [1:0] mig_rresp,
     input mig_rlast,   
-    input mig_rvalid
+    input mig_rvalid,
+    
+    output p_d_readM,
+    output [15:0] p_d_address,
+    output p_d_data_valid,
+    output [63:0] p_d_data,
+    output [15:0] p_cpu_d_address,
+    output [15:0] p_cpu_i_address, 
+    output [3:0] p_state,
+    output p_DMA_writing,
+    output [3:0] p_flags,
+    output [1:0] p_offset
         ); 
         
     wire i_readM;  
@@ -121,11 +132,16 @@ module cpu_io_top(
     
     wire [`WORD_SIZE- 1:0] p_next_inc;
     wire write_commit;
+    
+    assign p_d_readM = d_readM;
+    assign p_d_address = d_address;
+    assign p_d_data_valid = d_data_valid;
+    assign p_d_data = t_cpu_d_data;
 
     
         
     cpu MAIN_CPU (clk, mem_ready, i_readM, i_writeM, i_address, t_cpu_i_data, f_cpu_i_data, i_data_valid, d_readM, d_writeM, d_address, t_cpu_d_data,f_cpu_d_data, 
-	d_data_valid, num_inst, output_port,output_valid, is_halted,  p_next_inc);
+	d_data_valid, num_inst, output_port,output_valid, is_halted,  p_next_inc, p_cpu_d_address,p_cpu_i_address);
 	
 	axi_core_mig UART_INTERFACE (uart_araddr,uart_arready, uart_arvalid,uart_awaddr,uart_awready,uart_awvalid,uart_bready,uart_bresp,uart_bvalid,uart_rdata,uart_rready,
     uart_rresp,uart_rvalid,uart_wdata,uart_wready,uart_wstrb,uart_wvalid,clk,reset,reset_n, output_port, output_valid, p_next_inc, host_data, host_data_valid
@@ -139,7 +155,7 @@ module cpu_io_top(
 	mig_wdata,mig_wstrb, mig_wlast,mig_wvalid,mig_wready,
     mig_bready,mig_bid,mig_bresp,mig_bvalid,
     mig_arid,mig_araddr,mig_arlen,mig_arsize,mig_arburst,mig_arlock,mig_arcache,mig_arprot,mig_arvalid,
-    mig_rready,mig_arready,mig_rid,mig_rdata, mig_rresp,mig_rlast,mig_rvalid);	
+    mig_rready,mig_arready,mig_rid,mig_rdata, mig_rresp,mig_rlast,mig_rvalid, p_state, p_DMA_writing, p_flags, p_offset);	
     
     
        

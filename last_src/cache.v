@@ -326,7 +326,7 @@ module cache(
     end
    
     always @(*) begin // and do this for bypass READ
-        if(ls == LOAD || ls == BYPASS_SW) begin 
+        if(ls == LOAD || ls == BYPASS_LW) begin 
             r_t_cpu_data_valid = hit;  
         end
         else begin 

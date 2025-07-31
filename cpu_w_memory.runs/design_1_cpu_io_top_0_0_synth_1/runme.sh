@@ -21,7 +21,7 @@ else
 fi
 export LD_LIBRARY_PATH
 
-HD_PWD='/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/design_1_cpu_io_top_0_0_synth_1'
+HD_PWD='/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/design_1_cpu_io_top_0_0_synth_1'
 cd "$HD_PWD"
 
 HD_LOG=runme.log

@@ -1,4 +1,4 @@
-set_property SRC_FILE_INFO {cfile:/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/constrs_1/new/cpu.xdc rfile:../../../cpu_w_memory.srcs/constrs_1/new/cpu.xdc id:1} [current_design]
+set_property SRC_FILE_INFO {cfile:/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.srcs/constrs_1/new/cpu.xdc rfile:../../../cpu_w_memory.srcs/constrs_1/new/cpu.xdc id:1} [current_design]
 set_property src_info {type:XDC file:1 line:5 export:INPUT save:INPUT read:READ} [current_design]
 set_property PACKAGE_PIN D9 [get_ports reset_0]
 set_property src_info {type:XDC file:1 line:6 export:INPUT save:INPUT read:READ} [current_design]

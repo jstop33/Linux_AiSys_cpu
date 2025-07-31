@@ -22,62 +22,64 @@ INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a100
 INFO: [Device 21-403] Loading part xc7a100tcsg324-1
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 74512
+INFO: [Synth 8-7075] Helper process launched with PID 124857
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2102.727 ; gain = 403.746 ; free physical = 4375 ; free virtual = 9592
+Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2102.727 ; gain = 403.715 ; free physical = 5294 ; free virtual = 8435
 ---------------------------------------------------------------------------------
-INFO: [Synth 8-11241] undeclared symbol 'p_mem_boot_cnt', assumed default net type 'wire' [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:73]
-INFO: [Synth 8-11241] undeclared symbol 'p_boot', assumed default net type 'wire' [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:74]
-INFO: [Synth 8-11241] undeclared symbol 'p_length', assumed default net type 'wire' [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:75]
-INFO: [Synth 8-11241] undeclared symbol 'p_length_valid', assumed default net type 'wire' [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:76]
-WARNING: [Synth 8-10940] macro 'WORD_SIZE' is redefined [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:4]
-WARNING: [Synth 8-10940] macro 'WORD_SIZE' is redefined [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:22]
-WARNING: [Synth 8-10940] macro 'WORD_SIZE' is redefined [/home/jstop33/Desktop/cpu_w_memory/last_src/cache.v:2]
-INFO: [Synth 8-11241] undeclared symbol 'p_ls', assumed default net type 'wire' [/home/jstop33/Desktop/cpu_w_memory/last_src/cache.v:112]
-INFO: [Synth 8-11241] undeclared symbol 'p_hit', assumed default net type 'wire' [/home/jstop33/Desktop/cpu_w_memory/last_src/cache.v:113]
-INFO: [Synth 8-11241] undeclared symbol 'p_data_bank', assumed default net type 'wire' [/home/jstop33/Desktop/cpu_w_memory/last_src/cache.v:114]
-INFO: [Synth 8-11241] undeclared symbol 'p_block', assumed default net type 'wire' [/home/jstop33/Desktop/cpu_w_memory/last_src/cache.v:115]
-WARNING: [Synth 8-10940] macro 'WORD_SIZE' is redefined [/home/jstop33/Desktop/cpu_w_memory/last_src/cpu.v:2]
-INFO: [Synth 8-11241] undeclared symbol 'IFflush', assumed default net type 'wire' [/home/jstop33/Desktop/cpu_w_memory/last_src/cpu.v:78]
-INFO: [Synth 8-11241] undeclared symbol 'RegWrite', assumed default net type 'wire' [/home/jstop33/Desktop/cpu_w_memory/last_src/cpu.v:84]
-INFO: [Synth 8-6157] synthesizing module 'design_1_cpu_io_top_0_0' [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_cpu_io_top_0_0/synth/design_1_cpu_io_top_0_0.v:53]
-INFO: [Synth 8-6157] synthesizing module 'cpu_io_top' [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/cpu_io_top.v:23]
-INFO: [Synth 8-6157] synthesizing module 'cpu' [/home/jstop33/Desktop/cpu_w_memory/last_src/cpu.v:6]
-INFO: [Synth 8-6157] synthesizing module 'control_unit' [/home/jstop33/Desktop/cpu_w_memory/last_src/control_unit.v:5]
-INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/cpu_w_memory/last_src/control_unit.v:155]
-INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/cpu_w_memory/last_src/control_unit.v:171]
-INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/cpu_w_memory/last_src/control_unit.v:169]
-INFO: [Synth 8-6155] done synthesizing module 'control_unit' (0#1) [/home/jstop33/Desktop/cpu_w_memory/last_src/control_unit.v:5]
-INFO: [Synth 8-6157] synthesizing module 'datapath' [/home/jstop33/Desktop/cpu_w_memory/last_src/datapath.v:3]
+INFO: [Synth 8-11241] undeclared symbol 'p_mem_boot_cnt', assumed default net type 'wire' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:73]
+INFO: [Synth 8-11241] undeclared symbol 'p_boot', assumed default net type 'wire' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:74]
+INFO: [Synth 8-11241] undeclared symbol 'p_length', assumed default net type 'wire' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:75]
+INFO: [Synth 8-11241] undeclared symbol 'p_length_valid', assumed default net type 'wire' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:76]
+WARNING: [Synth 8-10940] macro 'WORD_SIZE' is redefined [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/Memory_axi.v:4]
+WARNING: [Synth 8-6901] identifier 'x_addr_reg' is used before its declaration [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/Memory_axi.v:99]
+WARNING: [Synth 8-6901] identifier 'DMA_ADDR_OFFSET' is used before its declaration [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/Memory_axi.v:99]
+WARNING: [Synth 8-10940] macro 'WORD_SIZE' is redefined [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/axi_core_mig.v:22]
+WARNING: [Synth 8-10940] macro 'WORD_SIZE' is redefined [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/cache.v:2]
+INFO: [Synth 8-11241] undeclared symbol 'p_ls', assumed default net type 'wire' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/cache.v:112]
+INFO: [Synth 8-11241] undeclared symbol 'p_hit', assumed default net type 'wire' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/cache.v:113]
+INFO: [Synth 8-11241] undeclared symbol 'p_data_bank', assumed default net type 'wire' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/cache.v:114]
+INFO: [Synth 8-11241] undeclared symbol 'p_block', assumed default net type 'wire' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/cache.v:115]
+WARNING: [Synth 8-10940] macro 'WORD_SIZE' is redefined [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/cpu.v:2]
+INFO: [Synth 8-11241] undeclared symbol 'IFflush', assumed default net type 'wire' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/cpu.v:84]
+INFO: [Synth 8-11241] undeclared symbol 'RegWrite', assumed default net type 'wire' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/cpu.v:90]
+INFO: [Synth 8-6157] synthesizing module 'design_1_cpu_io_top_0_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_cpu_io_top_0_0/synth/design_1_cpu_io_top_0_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'cpu_io_top' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/cpu_io_top.v:23]
+INFO: [Synth 8-6157] synthesizing module 'cpu' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/cpu.v:6]
+INFO: [Synth 8-6157] synthesizing module 'control_unit' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/control_unit.v:5]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/control_unit.v:155]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/control_unit.v:171]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/control_unit.v:169]
+INFO: [Synth 8-6155] done synthesizing module 'control_unit' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/control_unit.v:5]
+INFO: [Synth 8-6157] synthesizing module 'datapath' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/datapath.v:3]
 	Parameter WORD_SIZE bound to: 16 - type: integer 
-INFO: [Synth 8-6157] synthesizing module 'ALU' [/home/jstop33/Desktop/cpu_w_memory/last_src/ALU.v:3]
-INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/cpu_w_memory/last_src/ALU.v:24]
-INFO: [Synth 8-6155] done synthesizing module 'ALU' (0#1) [/home/jstop33/Desktop/cpu_w_memory/last_src/ALU.v:3]
-INFO: [Synth 8-6157] synthesizing module 'RF' [/home/jstop33/Desktop/cpu_w_memory/last_src/RF.v:23]
-INFO: [Synth 8-6155] done synthesizing module 'RF' (0#1) [/home/jstop33/Desktop/cpu_w_memory/last_src/RF.v:23]
-INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/cpu_w_memory/last_src/datapath.v:295]
-INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/cpu_w_memory/last_src/datapath.v:317]
-INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/cpu_w_memory/last_src/datapath.v:337]
-INFO: [Synth 8-6155] done synthesizing module 'datapath' (0#1) [/home/jstop33/Desktop/cpu_w_memory/last_src/datapath.v:3]
-INFO: [Synth 8-6157] synthesizing module 'datastall_unit' [/home/jstop33/Desktop/cpu_w_memory/last_src/datastall_unit.v:23]
-INFO: [Synth 8-6155] done synthesizing module 'datastall_unit' (0#1) [/home/jstop33/Desktop/cpu_w_memory/last_src/datastall_unit.v:23]
-INFO: [Synth 8-6157] synthesizing module 'cache' [/home/jstop33/Desktop/cpu_w_memory/last_src/cache.v:24]
-INFO: [Synth 8-6155] done synthesizing module 'cache' (0#1) [/home/jstop33/Desktop/cpu_w_memory/last_src/cache.v:24]
-INFO: [Synth 8-6155] done synthesizing module 'cpu' (0#1) [/home/jstop33/Desktop/cpu_w_memory/last_src/cpu.v:6]
-INFO: [Synth 8-6157] synthesizing module 'axi_core_mig' [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:26]
-INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:145]
-INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:278]
-INFO: [Synth 8-6155] done synthesizing module 'axi_core_mig' (0#1) [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:26]
-INFO: [Synth 8-6157] synthesizing module 'DMA_engine' [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:24]
-INFO: [Synth 8-6155] done synthesizing module 'DMA_engine' (0#1) [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:24]
-INFO: [Synth 8-6157] synthesizing module 'Memory_axi' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:9]
-INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:237]
-INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:409]
-INFO: [Synth 8-6155] done synthesizing module 'Memory_axi' (0#1) [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'cpu_io_top' (0#1) [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/cpu_io_top.v:23]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_cpu_io_top_0_0' (0#1) [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_cpu_io_top_0_0/synth/design_1_cpu_io_top_0_0.v:53]
-WARNING: [Synth 8-6014] Unused sequential element num_output_reg was removed.  [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:370]
-WARNING: [Synth 8-6014] Unused sequential element fill_reg was removed.  [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:479]
+INFO: [Synth 8-6157] synthesizing module 'ALU' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/ALU.v:3]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/ALU.v:24]
+INFO: [Synth 8-6155] done synthesizing module 'ALU' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/ALU.v:3]
+INFO: [Synth 8-6157] synthesizing module 'RF' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/RF.v:23]
+INFO: [Synth 8-6155] done synthesizing module 'RF' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/RF.v:23]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/datapath.v:295]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/datapath.v:317]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/datapath.v:337]
+INFO: [Synth 8-6155] done synthesizing module 'datapath' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/datapath.v:3]
+INFO: [Synth 8-6157] synthesizing module 'datastall_unit' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/datastall_unit.v:23]
+INFO: [Synth 8-6155] done synthesizing module 'datastall_unit' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/datastall_unit.v:23]
+INFO: [Synth 8-6157] synthesizing module 'cache' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/cache.v:24]
+INFO: [Synth 8-6155] done synthesizing module 'cache' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/cache.v:24]
+INFO: [Synth 8-6155] done synthesizing module 'cpu' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/cpu.v:6]
+INFO: [Synth 8-6157] synthesizing module 'axi_core_mig' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/axi_core_mig.v:26]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/axi_core_mig.v:145]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/axi_core_mig.v:278]
+INFO: [Synth 8-6155] done synthesizing module 'axi_core_mig' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/axi_core_mig.v:26]
+INFO: [Synth 8-6157] synthesizing module 'DMA_engine' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:24]
+INFO: [Synth 8-6155] done synthesizing module 'DMA_engine' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:24]
+INFO: [Synth 8-6157] synthesizing module 'Memory_axi' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/Memory_axi.v:9]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/Memory_axi.v:246]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/Memory_axi.v:418]
+INFO: [Synth 8-6155] done synthesizing module 'Memory_axi' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/Memory_axi.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'cpu_io_top' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/cpu_io_top.v:23]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_cpu_io_top_0_0' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_cpu_io_top_0_0/synth/design_1_cpu_io_top_0_0.v:53]
+WARNING: [Synth 8-6014] Unused sequential element num_output_reg was removed.  [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/axi_core_mig.v:370]
+WARNING: [Synth 8-6014] Unused sequential element fill_reg was removed.  [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/Memory_axi.v:488]
 WARNING: [Synth 8-7129] Port i_writeM in module Memory_axi is either unconnected or has no load
 WARNING: [Synth 8-7129] Port in_i_data[63] in module Memory_axi is either unconnected or has no load
 WARNING: [Synth 8-7129] Port in_i_data[62] in module Memory_axi is either unconnected or has no load
@@ -177,64 +179,64 @@ WARNING: [Synth 8-7129] Port uart_rdata[10] in module axi_core_mig is either unc
 WARNING: [Synth 8-7129] Port uart_rdata[9] in module axi_core_mig is either unconnected or has no load
 WARNING: [Synth 8-7129] Port uart_rdata[8] in module axi_core_mig is either unconnected or has no load
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2271.664 ; gain = 572.684 ; free physical = 3991 ; free virtual = 9210
+Finished RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 2271.664 ; gain = 572.652 ; free physical = 4835 ; free virtual = 7977
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 2277.602 ; gain = 578.621 ; free physical = 3989 ; free virtual = 9207
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2280.570 ; gain = 581.559 ; free physical = 4832 ; free virtual = 7975
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 2277.602 ; gain = 578.621 ; free physical = 3989 ; free virtual = 9207
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2280.570 ; gain = 581.559 ; free physical = 4832 ; free virtual = 7975
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00.09 ; elapsed = 00:00:00.08 . Memory (MB): peak = 2277.602 ; gain = 0.000 ; free physical = 3943 ; free virtual = 9164
+Netlist sorting complete. Time (s): cpu = 00:00:00.09 ; elapsed = 00:00:00.09 . Memory (MB): peak = 2280.570 ; gain = 0.000 ; free physical = 4800 ; free virtual = 7943
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
 Initializing timing engine
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2417.445 ; gain = 0.000 ; free physical = 3839 ; free virtual = 9060
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2419.320 ; gain = 0.000 ; free physical = 4573 ; free virtual = 7716
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00.17 ; elapsed = 00:00:00.04 . Memory (MB): peak = 2417.480 ; gain = 0.000 ; free physical = 3831 ; free virtual = 9052
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.19 ; elapsed = 00:00:00.05 . Memory (MB): peak = 2419.355 ; gain = 0.000 ; free physical = 4562 ; free virtual = 7705
 INFO: [Designutils 20-5008] Incremental synthesis strategy off
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2417.480 ; gain = 718.500 ; free physical = 3798 ; free virtual = 9022
+Finished Constraint Validation : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2419.355 ; gain = 720.344 ; free physical = 4360 ; free virtual = 7507
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7a100tcsg324-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2417.480 ; gain = 718.500 ; free physical = 3798 ; free virtual = 9022
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2419.355 ; gain = 720.344 ; free physical = 4360 ; free virtual = 7507
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2417.480 ; gain = 718.500 ; free physical = 3798 ; free virtual = 9022
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2419.355 ; gain = 720.344 ; free physical = 4359 ; free virtual = 7506
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'axi_core_mig'
-DSP Debug: swapped A/B pins for adder 0x3eab5860
-WARNING: [Synth 8-327] inferring latch for variable 'r_ALUOperation_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/control_unit.v:44]
-WARNING: [Synth 8-327] inferring latch for variable 'r_ALUSrc_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/control_unit.v:45]
-WARNING: [Synth 8-327] inferring latch for variable 'r_whichtoReg_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/control_unit.v:48]
-WARNING: [Synth 8-327] inferring latch for variable 'r_RegDest_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/control_unit.v:47]
-WARNING: [Synth 8-327] inferring latch for variable 'r_C_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/ALU.v:20]
-WARNING: [Synth 8-327] inferring latch for variable 'next_r_num_inst_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/datapath.v:160]
-WARNING: [Synth 8-327] inferring latch for variable 'r_output_port_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/datapath.v:161]
-WARNING: [Synth 8-327] inferring latch for variable 'r_output_valid_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/datapath.v:178]
-WARNING: [Synth 8-327] inferring latch for variable 'r_d_address_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/datapath.v:158]
-WARNING: [Synth 8-327] inferring latch for variable 'next_EX_w_addr_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/datapath.v:296]
-WARNING: [Synth 8-327] inferring latch for variable 'next_inc_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/datapath.v:180]
-WARNING: [Synth 8-327] inferring latch for variable 'in_writeData_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/datapath.v:221]
-WARNING: [Synth 8-327] inferring latch for variable 'address_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/cache.v:102]
-WARNING: [Synth 8-327] inferring latch for variable 'ls_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/cache.v:112]
-WARNING: [Synth 8-327] inferring latch for variable 'data_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/cache.v:135]
-WARNING: [Synth 8-327] inferring latch for variable 'next_r_mem_data_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/cache.v:272]
+DSP Debug: swapped A/B pins for adder 0x325ccc00
+WARNING: [Synth 8-327] inferring latch for variable 'r_ALUOperation_reg' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/control_unit.v:44]
+WARNING: [Synth 8-327] inferring latch for variable 'r_ALUSrc_reg' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/control_unit.v:45]
+WARNING: [Synth 8-327] inferring latch for variable 'r_whichtoReg_reg' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/control_unit.v:48]
+WARNING: [Synth 8-327] inferring latch for variable 'r_RegDest_reg' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/control_unit.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'r_C_reg' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/ALU.v:20]
+WARNING: [Synth 8-327] inferring latch for variable 'next_r_num_inst_reg' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/datapath.v:160]
+WARNING: [Synth 8-327] inferring latch for variable 'r_output_port_reg' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/datapath.v:161]
+WARNING: [Synth 8-327] inferring latch for variable 'r_output_valid_reg' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/datapath.v:178]
+WARNING: [Synth 8-327] inferring latch for variable 'r_d_address_reg' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/datapath.v:158]
+WARNING: [Synth 8-327] inferring latch for variable 'next_EX_w_addr_reg' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/datapath.v:296]
+WARNING: [Synth 8-327] inferring latch for variable 'next_inc_reg' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/datapath.v:180]
+WARNING: [Synth 8-327] inferring latch for variable 'in_writeData_reg' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/datapath.v:221]
+WARNING: [Synth 8-327] inferring latch for variable 'address_reg' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/cache.v:102]
+WARNING: [Synth 8-327] inferring latch for variable 'ls_reg' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/cache.v:112]
+WARNING: [Synth 8-327] inferring latch for variable 'data_reg' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/cache.v:135]
+WARNING: [Synth 8-327] inferring latch for variable 'next_r_mem_data_reg' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/cache.v:272]
 ---------------------------------------------------------------------------------------------------
                    State |                     New Encoding |                Previous Encoding 
 ---------------------------------------------------------------------------------------------------
@@ -249,22 +251,23 @@ WARNING: [Synth 8-327] inferring latch for variable 'next_r_mem_data_reg' [/home
               INPUT_DATA |                             1000 |                             1001
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'axi_core_mig'
-WARNING: [Synth 8-327] inferring latch for variable 'r_arvalid_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:127]
-WARNING: [Synth 8-327] inferring latch for variable 'r_bready_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:122]
-WARNING: [Synth 8-327] inferring latch for variable 'r_rready_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:131]
-WARNING: [Synth 8-327] inferring latch for variable 'next_x_data_reg_reg[57]' [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:244]
-WARNING: [Synth 8-327] inferring latch for variable 'r_wvalid_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/axi_core_mig.v:123]
-WARNING: [Synth 8-327] inferring latch for variable 'next_r_DMA_address_reg' [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:112]
-WARNING: [Synth 8-327] inferring latch for variable 'next_x_addr_reg_reg[57]' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:350]
-WARNING: [Synth 8-327] inferring latch for variable 'r_awvalid_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:199]
-WARNING: [Synth 8-327] inferring latch for variable 'next_x_data_reg_reg[57]' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:349]
-WARNING: [Synth 8-327] inferring latch for variable 'r_wvalid_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:203]
-WARNING: [Synth 8-327] inferring latch for variable 'r_bready_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:208]
-WARNING: [Synth 8-327] inferring latch for variable 'r_araddr_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:212]
-WARNING: [Synth 8-327] inferring latch for variable 'r_arvalid_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:219]
-WARNING: [Synth 8-327] inferring latch for variable 'r_rready_reg' [/home/jstop33/Desktop/cpu_w_memory/last_src/Memory_axi.v:221]
+WARNING: [Synth 8-327] inferring latch for variable 'r_arvalid_reg' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/axi_core_mig.v:127]
+WARNING: [Synth 8-327] inferring latch for variable 'r_bready_reg' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/axi_core_mig.v:122]
+WARNING: [Synth 8-327] inferring latch for variable 'r_rready_reg' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/axi_core_mig.v:131]
+WARNING: [Synth 8-327] inferring latch for variable 'next_x_data_reg_reg[57]' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/axi_core_mig.v:244]
+WARNING: [Synth 8-327] inferring latch for variable 'r_wvalid_reg' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/axi_core_mig.v:123]
+WARNING: [Synth 8-327] inferring latch for variable 'next_r_DMA_address_reg' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:112]
+WARNING: [Synth 8-327] inferring latch for variable 'next_x_addr_reg_reg[57]' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/Memory_axi.v:359]
+WARNING: [Synth 8-327] inferring latch for variable 'r_awvalid_reg' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/Memory_axi.v:205]
+WARNING: [Synth 8-327] inferring latch for variable 'next_x_data_reg_reg[57]' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/Memory_axi.v:358]
+WARNING: [Synth 8-327] inferring latch for variable 'r_wvalid_reg' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/Memory_axi.v:209]
+WARNING: [Synth 8-327] inferring latch for variable 'r_bready_reg' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/Memory_axi.v:214]
+WARNING: [Synth 8-327] inferring latch for variable 'r_araddr_reg' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/Memory_axi.v:218]
+WARNING: [Synth 8-327] inferring latch for variable 'r_arvalid_reg' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/Memory_axi.v:225]
+WARNING: [Synth 8-327] inferring latch for variable 'r_rready_reg' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/Memory_axi.v:227]
+WARNING: [Synth 8-327] inferring latch for variable 'offset_reg' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/last_src/Memory_axi.v:233]
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:16 ; elapsed = 00:00:15 . Memory (MB): peak = 2417.480 ; gain = 718.500 ; free physical = 3785 ; free virtual = 9017
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 2419.355 ; gain = 720.344 ; free physical = 4210 ; free virtual = 7362
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
@@ -278,7 +281,7 @@ Detailed RTL Component Info :
 	   3 Input   17 Bit       Adders := 2     
 	   2 Input   17 Bit       Adders := 2     
 	   4 Input   17 Bit       Adders := 2     
-	   2 Input   16 Bit       Adders := 5     
+	   2 Input   16 Bit       Adders := 7     
 	   3 Input    8 Bit       Adders := 1     
 	   5 Input    8 Bit       Adders := 1     
 	   4 Input    8 Bit       Adders := 1     
@@ -306,6 +309,7 @@ Detailed RTL Component Info :
 	   2 Input   28 Bit        Muxes := 348   
 	   2 Input   18 Bit        Muxes := 1     
 	  23 Input   17 Bit        Muxes := 4     
+	  11 Input   16 Bit        Muxes := 1     
 	   4 Input   16 Bit        Muxes := 11    
 	   7 Input   16 Bit        Muxes := 1     
 	   2 Input   16 Bit        Muxes := 266   
@@ -315,20 +319,20 @@ Detailed RTL Component Info :
 	   2 Input    8 Bit        Muxes := 1     
 	  17 Input    5 Bit        Muxes := 1     
 	  11 Input    4 Bit        Muxes := 3     
+	   4 Input    4 Bit        Muxes := 4     
 	   3 Input    4 Bit        Muxes := 1     
 	   2 Input    4 Bit        Muxes := 7     
-	   4 Input    4 Bit        Muxes := 4     
 	   9 Input    4 Bit        Muxes := 1     
-	  11 Input    3 Bit        Muxes := 1     
 	   2 Input    3 Bit        Muxes := 2     
+	  11 Input    3 Bit        Muxes := 1     
 	   3 Input    3 Bit        Muxes := 2     
 	   5 Input    2 Bit        Muxes := 2     
 	   2 Input    2 Bit        Muxes := 22    
 	   4 Input    2 Bit        Muxes := 2     
 	   3 Input    2 Bit        Muxes := 2     
-	   8 Input    1 Bit        Muxes := 7     
 	   2 Input    1 Bit        Muxes := 598   
-	  11 Input    1 Bit        Muxes := 9     
+	  11 Input    1 Bit        Muxes := 10    
+	   8 Input    1 Bit        Muxes := 7     
 	   5 Input    1 Bit        Muxes := 1     
 	   7 Input    1 Bit        Muxes := 2     
 	   3 Input    1 Bit        Muxes := 20    
@@ -416,6 +420,8 @@ INFO: [Synth 8-3917] design design_1_cpu_io_top_0_0 has port mig_arprot[0] drive
 WARNING: [Synth 8-7129] Port mig_bid[3] in module design_1_cpu_io_top_0_0 is either unconnected or has no load
 WARNING: [Synth 8-7129] Port mig_bid[2] in module design_1_cpu_io_top_0_0 is either unconnected or has no load
 INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Synth 8-5544] ROM "next_flags" won't be mapped to Block RAM because address size (2) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "next_flags" won't be mapped to Block RAM because address size (2) smaller than threshold (5)
 INFO: [Synth 8-3886] merging instance 'r_araddr_reg[0]' (LD) to 'r_araddr_reg[17]'
 INFO: [Synth 8-3333] propagating constant 0 across sequential element (\r_araddr_reg[17] )
 INFO: [Synth 8-3886] merging instance 'r_araddr_reg[18]' (LDC) to 'r_araddr_reg[27]'
@@ -431,9 +437,9 @@ INFO: [Synth 8-3333] propagating constant 0 across sequential element (\r_araddr
 INFO: [Synth 8-5546] ROM "DP/alu/r_C" won't be mapped to RAM because it is too sparse
 INFO: [Synth 8-5546] ROM "DP/branch_alu/r_C" won't be mapped to RAM because it is too sparse
 INFO: [Synth 8-5544] ROM "uart_araddr2" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
-INFO: [Synth 8-4471] merging register 'fill_reg[15:0]' into 'fill_reg[15:0]' [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:176]
-INFO: [Synth 8-4471] merging register 'fill_reg[15:0]' into 'fill_reg[15:0]' [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:176]
-INFO: [Synth 8-4471] merging register 'four_word_reg[1:0]' into 'four_word_reg[1:0]' [/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:177]
+INFO: [Synth 8-4471] merging register 'fill_reg[15:0]' into 'fill_reg[15:0]' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:176]
+INFO: [Synth 8-4471] merging register 'fill_reg[15:0]' into 'fill_reg[15:0]' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:176]
+INFO: [Synth 8-4471] merging register 'four_word_reg[1:0]' into 'four_word_reg[1:0]' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/DMA_engine.v:177]
 INFO: [Synth 8-5544] ROM "next_r_DMA_data" won't be mapped to Block RAM because address size (2) smaller than threshold (5)
 INFO: [Synth 8-3886] merging instance 'MAIN_CPU/DP/ID_immediate_reg[15]' (FDE) to 'MAIN_CPU/DP/ID_immediate_reg[7]'
 INFO: [Synth 8-3886] merging instance 'MAIN_CPU/DP/ID_immediate_reg[9]' (FDE) to 'MAIN_CPU/DP/ID_immediate_reg[7]'
@@ -610,7 +616,7 @@ WARNING: [Synth 8-3332] Sequential element (DP/next_r_num_inst_reg[0]) is unused
 WARNING: [Synth 8-3332] Sequential element (ls_reg[2]) is unused and will be removed from module cache__1.
 WARNING: [Synth 8-3332] Sequential element (data_reg[15]) is unused and will be removed from module cache__1.
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:25 ; elapsed = 00:00:46 . Memory (MB): peak = 2417.480 ; gain = 718.500 ; free physical = 168 ; free virtual = 3007
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:26 ; elapsed = 00:00:46 . Memory (MB): peak = 2419.355 ; gain = 720.344 ; free physical = 1045 ; free virtual = 3427
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -632,7 +638,7 @@ Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:28 ; elapsed = 00:00:49 . Memory (MB): peak = 2417.480 ; gain = 718.500 ; free physical = 160 ; free virtual = 2974
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:28 ; elapsed = 00:00:48 . Memory (MB): peak = 2419.355 ; gain = 720.344 ; free physical = 1015 ; free virtual = 3397
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
@@ -702,7 +708,7 @@ WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[2]) is unused an
 WARNING: [Synth 8-3332] Sequential element (next_r_mem_data_reg[1]) is unused and will be removed from module cache__1.
 INFO: [Common 17-14] Message 'Synth 8-3332' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:28 ; elapsed = 00:00:49 . Memory (MB): peak = 2417.480 ; gain = 718.500 ; free physical = 159 ; free virtual = 2974
+Finished Timing Optimization : Time (s): cpu = 00:00:28 ; elapsed = 00:00:49 . Memory (MB): peak = 2419.355 ; gain = 720.344 ; free physical = 1014 ; free virtual = 3397
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -723,7 +729,7 @@ Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:29 ; elapsed = 00:00:53 . Memory (MB): peak = 2417.480 ; gain = 718.500 ; free physical = 174 ; free virtual = 2738
+Finished Technology Mapping : Time (s): cpu = 00:00:30 ; elapsed = 00:00:52 . Memory (MB): peak = 2419.355 ; gain = 720.344 ; free physical = 772 ; free virtual = 3158
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -741,37 +747,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:32 ; elapsed = 00:00:56 . Memory (MB): peak = 2417.480 ; gain = 718.500 ; free physical = 186 ; free virtual = 2666
+Finished IO Insertion : Time (s): cpu = 00:00:33 ; elapsed = 00:00:56 . Memory (MB): peak = 2419.355 ; gain = 720.344 ; free physical = 693 ; free virtual = 3078
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:32 ; elapsed = 00:00:56 . Memory (MB): peak = 2417.480 ; gain = 718.500 ; free physical = 186 ; free virtual = 2666
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:33 ; elapsed = 00:00:56 . Memory (MB): peak = 2419.355 ; gain = 720.344 ; free physical = 693 ; free virtual = 3078
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:33 ; elapsed = 00:00:56 . Memory (MB): peak = 2417.480 ; gain = 718.500 ; free physical = 185 ; free virtual = 2667
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:33 ; elapsed = 00:00:56 . Memory (MB): peak = 2419.355 ; gain = 720.344 ; free physical = 692 ; free virtual = 3078
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:33 ; elapsed = 00:00:56 . Memory (MB): peak = 2417.480 ; gain = 718.500 ; free physical = 185 ; free virtual = 2668
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:33 ; elapsed = 00:00:56 . Memory (MB): peak = 2419.355 ; gain = 720.344 ; free physical = 692 ; free virtual = 3078
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:34 ; elapsed = 00:00:57 . Memory (MB): peak = 2417.480 ; gain = 718.500 ; free physical = 169 ; free virtual = 2596
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:35 ; elapsed = 00:00:57 . Memory (MB): peak = 2419.355 ; gain = 720.344 ; free physical = 691 ; free virtual = 3077
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:34 ; elapsed = 00:00:57 . Memory (MB): peak = 2417.480 ; gain = 718.500 ; free physical = 168 ; free virtual = 2596
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:35 ; elapsed = 00:00:57 . Memory (MB): peak = 2419.355 ; gain = 720.344 ; free physical = 691 ; free virtual = 3077
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -789,48 +795,48 @@ Report Cell Usage:
 +------+---------+------+
 |1     |CARRY4   |    65|
 |2     |LUT1     |    62|
-|3     |LUT2     |   341|
-|4     |LUT3     |  1855|
-|5     |LUT4     |  1443|
-|6     |LUT5     |  2804|
-|7     |LUT6     |  9800|
-|8     |MUXF7    |   334|
+|3     |LUT2     |   415|
+|4     |LUT3     |  1970|
+|5     |LUT4     |  1450|
+|6     |LUT5     |  2360|
+|7     |LUT6     |  8526|
+|8     |MUXF7    |   335|
 |9     |RAM16X1S |    24|
-|10    |FDRE     |  7663|
+|10    |FDRE     |  7078|
 |11    |FDSE     |     1|
-|12    |LD       |   340|
+|12    |LD       |   342|
 +------+---------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:34 ; elapsed = 00:00:57 . Memory (MB): peak = 2417.480 ; gain = 718.500 ; free physical = 168 ; free virtual = 2597
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:35 ; elapsed = 00:00:57 . Memory (MB): peak = 2419.355 ; gain = 720.344 ; free physical = 691 ; free virtual = 3077
 ---------------------------------------------------------------------------------
-Synthesis finished with 0 errors, 0 critical warnings and 164 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:34 ; elapsed = 00:00:57 . Memory (MB): peak = 2417.480 ; gain = 578.621 ; free physical = 6429 ; free virtual = 8864
-Synthesis Optimization Complete : Time (s): cpu = 00:00:36 ; elapsed = 00:00:59 . Memory (MB): peak = 2417.480 ; gain = 718.500 ; free physical = 6428 ; free virtual = 8864
+Synthesis finished with 0 errors, 0 critical warnings and 165 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:34 ; elapsed = 00:00:57 . Memory (MB): peak = 2419.355 ; gain = 581.559 ; free physical = 6886 ; free virtual = 9271
+Synthesis Optimization Complete : Time (s): cpu = 00:00:36 ; elapsed = 00:00:59 . Memory (MB): peak = 2419.355 ; gain = 720.344 ; free physical = 6893 ; free virtual = 9273
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00.09 ; elapsed = 00:00:00.08 . Memory (MB): peak = 2417.480 ; gain = 0.000 ; free physical = 6422 ; free virtual = 8878
-INFO: [Netlist 29-17] Analyzing 763 Unisim elements for replacement
+Netlist sorting complete. Time (s): cpu = 00:00:00.08 ; elapsed = 00:00:00.08 . Memory (MB): peak = 2419.355 ; gain = 0.000 ; free physical = 6893 ; free virtual = 9273
+INFO: [Netlist 29-17] Analyzing 766 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 2 inverter(s) to 5 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00 . Memory (MB): peak = 2441.457 ; gain = 0.000 ; free physical = 6402 ; free virtual = 8879
+Netlist sorting complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2443.332 ; gain = 0.000 ; free physical = 6893 ; free virtual = 9273
 INFO: [Project 1-111] Unisim Transformation Summary:
-  A total of 364 instances were transformed.
-  LD => LDCE: 335 instances
+  A total of 366 instances were transformed.
+  LD => LDCE: 337 instances
   LD => LDCE (inverted pins: G): 5 instances
   RAM16X1S => RAM32X1S (RAMS32): 24 instances
 
-Synth Design complete | Checksum: 86cdca86
+Synth Design complete | Checksum: 4e7c012a
 INFO: [Common 17-83] Releasing license: Synthesis
-287 Infos, 236 Warnings, 0 Critical Warnings and 0 Errors encountered.
+289 Infos, 239 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:39 ; elapsed = 00:01:02 . Memory (MB): peak = 2441.492 ; gain = 1083.551 ; free physical = 6400 ; free virtual = 8880
-INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 7703.458; main = 1513.087; forked = 6264.494
-INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 12889.164; main = 2441.461; forked = 10495.723
-Write ShapeDB Complete: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00 . Memory (MB): peak = 2465.469 ; gain = 0.000 ; free physical = 6399 ; free virtual = 8881
-INFO: [Common 17-1381] The checkpoint '/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/design_1_cpu_io_top_0_0_synth_1/design_1_cpu_io_top_0_0.dcp' has been generated.
-INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP design_1_cpu_io_top_0_0, cache-ID = 36ea51c6d0b71e45
+synth_design: Time (s): cpu = 00:00:40 ; elapsed = 00:01:02 . Memory (MB): peak = 2443.367 ; gain = 1087.363 ; free physical = 6893 ; free virtual = 9273
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 7848.771; main = 1551.294; forked = 6376.063
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 12892.168; main = 2443.336; forked = 10496.852
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 2467.344 ; gain = 0.000 ; free physical = 6893 ; free virtual = 9273
+INFO: [Common 17-1381] The checkpoint '/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/design_1_cpu_io_top_0_0_synth_1/design_1_cpu_io_top_0_0.dcp' has been generated.
+INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP design_1_cpu_io_top_0_0, cache-ID = 3634a3a4e4ea18c8
 INFO: [Coretcl 2-1174] Renamed 11 cell refs.
-Write ShapeDB Complete: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 2465.469 ; gain = 0.000 ; free physical = 6359 ; free virtual = 8877
-INFO: [Common 17-1381] The checkpoint '/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.runs/design_1_cpu_io_top_0_0_synth_1/design_1_cpu_io_top_0_0.dcp' has been generated.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2467.344 ; gain = 0.000 ; free physical = 6872 ; free virtual = 9272
+INFO: [Common 17-1381] The checkpoint '/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/design_1_cpu_io_top_0_0_synth_1/design_1_cpu_io_top_0_0.dcp' has been generated.
 INFO: [runtcl-4] Executing : report_utilization -file design_1_cpu_io_top_0_0_utilization_synth.rpt -pb design_1_cpu_io_top_0_0_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Tue Jul 29 17:39:57 2025...
+INFO: [Common 17-206] Exiting Vivado at Thu Jul 31 10:04:05 2025...

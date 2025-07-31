@@ -3,27 +3,36 @@
    <wave_state>
    </wave_state>
    <db_ref_list>
-      <db_ref path="/home/jstop33/Desktop/cpu_w_memory/cpu_w_memory.hw/hw_1/wave/hw_ila_data_2/hw_ila_data_2.wdb" id="1">
+      <db_ref path="/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.hw/hw_1/wave/hw_ila_data_2/hw_ila_data_2.wdb" id="1">
          <top_modules>
          </top_modules>
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="97"></ZoomStartTime>
-      <ZoomEndTime time="104"></ZoomEndTime>
-      <Cursor1Time time="103"></Cursor1Time>
+      <ZoomStartTime time="0"></ZoomStartTime>
+      <ZoomEndTime time="54"></ZoomEndTime>
+      <Cursor1Time time="70"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="301"></NameColumnWidth>
-      <ValueColumnWidth column_width="216"></ValueColumnWidth>
+      <NameColumnWidth column_width="394"></NameColumnWidth>
+      <ValueColumnWidth column_width="263"></ValueColumnWidth>
    </column_width_setting>
-   <WVObjectSize size="23" />
+   <WVObjectSize size="11" />
    <wave_markers>
    </wave_markers>
-   <wvobject type="logic" fp_name="design_1_i/cpu_io_top_0_p_boot">
+   <wvobject type="array" fp_name="design_1_i/cpu_io_top_0_p_cpu_d_address">
       <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_boot</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_boot</obj_property>
+      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_cpu_d_address[15:0]</obj_property>
+      <obj_property name="ObjectShortName">cpu_io_top_0_p_cpu_d_address[15:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="design_1_i/cpu_io_top_0_p_cpu_i_address">
+      <obj_property name="DisplayName">FullPathName</obj_property>
+      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_cpu_i_address[15:0]</obj_property>
+      <obj_property name="ObjectShortName">cpu_io_top_0_p_cpu_i_address[15:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>
@@ -31,6 +40,14 @@
       <obj_property name="DisplayName">FullPathName</obj_property>
       <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_d_address[15:0]</obj_property>
       <obj_property name="ObjectShortName">cpu_io_top_0_p_d_address[15:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="design_1_i/cpu_io_top_0_p_d_data">
+      <obj_property name="DisplayName">FullPathName</obj_property>
+      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_d_data[63:0]</obj_property>
+      <obj_property name="ObjectShortName">cpu_io_top_0_p_d_data[63:0]</obj_property>
       <obj_property name="Radix">HEXRADIX</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
@@ -49,146 +66,42 @@
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>
-   <wvobject type="logic" fp_name="design_1_i/cpu_io_top_0_p_d_writeM">
+   <wvobject type="array" fp_name="design_1_i/cpu_io_top_0_p_state">
       <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_d_writeM</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_d_writeM</obj_property>
-      <obj_property name="LABELRADIX">true</obj_property>
-      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="design_1_i/cpu_io_top_0_p_DMA_address">
-      <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_DMA_address[15:0]</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_DMA_address[15:0]</obj_property>
+      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_state[3:0]</obj_property>
+      <obj_property name="ObjectShortName">cpu_io_top_0_p_state[3:0]</obj_property>
       <obj_property name="Radix">HEXRADIX</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>
-   <wvobject type="array" fp_name="design_1_i/cpu_io_top_0_p_DMA_data">
+   <wvobject type="logic" fp_name="design_1_i/cpu_io_top_0_p_DMA_writing">
       <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_DMA_data[63:0]</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_DMA_data[63:0]</obj_property>
+      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_DMA_writing</obj_property>
+      <obj_property name="ObjectShortName">cpu_io_top_0_p_DMA_writing</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="design_1_i/cpu_io_top_0_p_d_address">
+      <obj_property name="DisplayName">FullPathName</obj_property>
+      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_d_address[15:0]</obj_property>
+      <obj_property name="ObjectShortName">cpu_io_top_0_p_d_address[15:0]</obj_property>
       <obj_property name="Radix">HEXRADIX</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>
-   <wvobject type="logic" fp_name="design_1_i/cpu_io_top_0_p_DMA_data_valid">
+   <wvobject type="array" fp_name="design_1_i/cpu_io_top_0_p_flags">
       <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_DMA_data_valid</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_DMA_data_valid</obj_property>
+      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_flags[3:0]</obj_property>
+      <obj_property name="ObjectShortName">cpu_io_top_0_p_flags[3:0]</obj_property>
+      <obj_property name="Radix">BINARYRADIX</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>
-   <wvobject type="array" fp_name="design_1_i/cpu_io_top_0_p_f_cpu_d_data">
+   <wvobject type="array" fp_name="design_1_i/cpu_io_top_0_p_offset">
       <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_f_cpu_d_data[63:0]</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_f_cpu_d_data[63:0]</obj_property>
+      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_offset[1:0]</obj_property>
+      <obj_property name="ObjectShortName">cpu_io_top_0_p_offset[1:0]</obj_property>
       <obj_property name="Radix">HEXRADIX</obj_property>
-      <obj_property name="LABELRADIX">true</obj_property>
-      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="design_1_i/cpu_io_top_0_p_i_address">
-      <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_i_address[15:0]</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_i_address[15:0]</obj_property>
-      <obj_property name="Radix">HEXRADIX</obj_property>
-      <obj_property name="LABELRADIX">true</obj_property>
-      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="design_1_i/cpu_io_top_0_p_i_data_valid">
-      <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_i_data_valid</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_i_data_valid</obj_property>
-      <obj_property name="LABELRADIX">true</obj_property>
-      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="design_1_i/cpu_io_top_0_p_i_readM">
-      <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_i_readM</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_i_readM</obj_property>
-      <obj_property name="LABELRADIX">true</obj_property>
-      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="design_1_i/cpu_io_top_0_p_is_halted">
-      <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_is_halted</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_is_halted</obj_property>
-      <obj_property name="LABELRADIX">true</obj_property>
-      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="design_1_i/cpu_io_top_0_p_length">
-      <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_length[15:0]</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_length[15:0]</obj_property>
-      <obj_property name="Radix">HEXRADIX</obj_property>
-      <obj_property name="LABELRADIX">true</obj_property>
-      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="design_1_i/cpu_io_top_0_p_length_valid">
-      <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_length_valid</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_length_valid</obj_property>
-      <obj_property name="LABELRADIX">true</obj_property>
-      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="design_1_i/cpu_io_top_0_p_mem_boot_cnt">
-      <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_mem_boot_cnt[15:0]</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_mem_boot_cnt[15:0]</obj_property>
-      <obj_property name="Radix">HEXRADIX</obj_property>
-      <obj_property name="LABELRADIX">true</obj_property>
-      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="design_1_i/cpu_io_top_0_p_mem_ready">
-      <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_mem_ready</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_mem_ready</obj_property>
-      <obj_property name="LABELRADIX">true</obj_property>
-      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="design_1_i/cpu_io_top_0_p_output_port">
-      <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_output_port[15:0]</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_output_port[15:0]</obj_property>
-      <obj_property name="Radix">HEXRADIX</obj_property>
-      <obj_property name="LABELRADIX">true</obj_property>
-      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="design_1_i/cpu_io_top_0_p_output_valid">
-      <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_output_valid</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_output_valid</obj_property>
-      <obj_property name="LABELRADIX">true</obj_property>
-      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="design_1_i/cpu_io_top_0_p_p_next_inc">
-      <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_p_next_inc[15:0]</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_p_next_inc[15:0]</obj_property>
-      <obj_property name="Radix">HEXRADIX</obj_property>
-      <obj_property name="LABELRADIX">true</obj_property>
-      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="design_1_i/cpu_io_top_0_p_t_cpu_d_data">
-      <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_t_cpu_d_data[63:0]</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_t_cpu_d_data[63:0]</obj_property>
-      <obj_property name="Radix">HEXRADIX</obj_property>
-      <obj_property name="LABELRADIX">true</obj_property>
-      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="design_1_i/cpu_io_top_0_p_t_cpu_i_data">
-      <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_t_cpu_i_data[63:0]</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_t_cpu_i_data[63:0]</obj_property>
-      <obj_property name="Radix">HEXRADIX</obj_property>
-      <obj_property name="LABELRADIX">true</obj_property>
-      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="design_1_i/cpu_io_top_0_p_write_commit">
-      <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_write_commit</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_write_commit</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>

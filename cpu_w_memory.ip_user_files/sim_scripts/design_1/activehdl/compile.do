@@ -154,6 +154,7 @@ vlog -work xil_defaultlib  -v2k5 "+incdir+../../../../cpu_w_memory.gen/sources_1
 "../../../bd/design_1/ip/design_1_buffer_0_0/sim/design_1_buffer_0_0.v" \
 "../../../bd/design_1/ip/design_1_cpu_io_top_0_0/sim/design_1_cpu_io_top_0_0.v" \
 "../../../bd/design_1/ip/design_1_ila_0_0/sim/design_1_ila_0_0.v" \
+"../../../bd/design_1/ip/design_1_ila_1_0/sim/design_1_ila_1_0.v" \
 "../../../bd/design_1/sim/design_1.v" \
 
 vlog -work xil_defaultlib \

@@ -110,7 +110,17 @@ module design_1_cpu_io_top_0_0 (
   mig_rdata,
   mig_rresp,
   mig_rlast,
-  mig_rvalid
+  mig_rvalid,
+  p_d_readM,
+  p_d_address,
+  p_d_data_valid,
+  p_d_data,
+  p_cpu_d_address,
+  p_cpu_i_address,
+  p_state,
+  p_DMA_writing,
+  p_flags,
+  p_offset
 );
 
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 uart ARADDR" *)
@@ -232,6 +242,16 @@ input wire mig_rlast;
 ADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 mig RVALID" *)
 input wire mig_rvalid;
+output wire p_d_readM;
+output wire [15 : 0] p_d_address;
+output wire p_d_data_valid;
+output wire [63 : 0] p_d_data;
+output wire [15 : 0] p_cpu_d_address;
+output wire [15 : 0] p_cpu_i_address;
+output wire [3 : 0] p_state;
+output wire p_DMA_writing;
+output wire [3 : 0] p_flags;
+output wire [1 : 0] p_offset;
 
   cpu_io_top inst (
     .uart_araddr(uart_araddr),
@@ -289,6 +309,16 @@ input wire mig_rvalid;
     .mig_rdata(mig_rdata),
     .mig_rresp(mig_rresp),
     .mig_rlast(mig_rlast),
-    .mig_rvalid(mig_rvalid)
+    .mig_rvalid(mig_rvalid),
+    .p_d_readM(p_d_readM),
+    .p_d_address(p_d_address),
+    .p_d_data_valid(p_d_data_valid),
+    .p_d_data(p_d_data),
+    .p_cpu_d_address(p_cpu_d_address),
+    .p_cpu_i_address(p_cpu_i_address),
+    .p_state(p_state),
+    .p_DMA_writing(p_DMA_writing),
+    .p_flags(p_flags),
+    .p_offset(p_offset)
   );
 endmodule
