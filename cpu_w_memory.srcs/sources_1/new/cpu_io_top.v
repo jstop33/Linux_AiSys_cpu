@@ -87,9 +87,36 @@ module cpu_io_top(
     input [63:0] mig_rdata,             
     input [1:0] mig_rresp,
     input mig_rlast,   
-    input mig_rvalid
+    input mig_rvalid,
+    output [12:0] d_data_addra,
+    output d_data_clka,
+    output [63:0] d_data_dina,
+    input [63:0] d_data_douta,
+    output d_data_ena,
+    output d_data_wea,
+    
+    output [12:0] d_tag_addra,
+    output d_tag_clka,
+    output [11:0] d_tag_dina,
+    input [11:0] d_tag_douta,
+    output d_tag_ena,
+    output d_tag_wea,
+       
+    output [12:0] i_data_addra,
+    output i_data_clka,
+    output [63:0] i_data_dina,
+    input [63:0] i_data_douta,
+    output i_data_ena,
+    output i_data_wea,
+    
+    output [12:0] i_tag_addra,
+    output i_tag_clka,
+    output [11:0] i_tag_dina,
+    input [11:0] i_tag_douta,
+    output i_tag_ena,
+    output i_tag_wea
         ); 
-        
+         
     wire i_readM;  
 	wire i_writeM;
 	wire [`WORD_SIZE-1:0] i_address;
@@ -97,21 +124,21 @@ module cpu_io_top(
 	wire [4*`WORD_SIZE-1:0] t_cpu_i_data;	
 	
 	// Data memory interface
-	wire d_readM;
+	wire d_readM; 
 	wire d_writeM;
 	wire [`WORD_SIZE-1:0] d_address;
-	wire [4*`WORD_SIZE-1:0] f_cpu_d_data;
+	wire [4*`WORD_SIZE-1:0] f_cpu_d_data; 
 	wire [4*`WORD_SIZE-1:0] t_cpu_d_data;
     wire i_data_valid;
-    wire d_data_valid;  
-    wire mem_ready;  
+    wire d_data_valid;    
+    wire mem_ready;    
     
 	wire is_halted;				// set if the cpu is halted 
 	wire host_data_valid;
-	wire [`WORD_SIZE-1:0] host_data;  
+	wire [`WORD_SIZE-1:0] host_data;   
 	
-	wire DMA_data_valid; 
-	wire [`WORD_SIZE-1:0] DMA_address;
+	wire DMA_data_valid;  
+	wire [`WORD_SIZE-1:0] DMA_address; 
 	wire [4*`WORD_SIZE-1:0] DMA_data;  
 	 
 	wire [`WORD_SIZE-1:0] output_port;  
@@ -125,7 +152,9 @@ module cpu_io_top(
     
         
     cpu MAIN_CPU (clk, mem_ready, i_readM, i_writeM, i_address, t_cpu_i_data, f_cpu_i_data, i_data_valid, d_readM, d_writeM, d_address, t_cpu_d_data,f_cpu_d_data, 
-	d_data_valid, num_inst, output_port,output_valid, is_halted,  p_next_inc);
+	d_data_valid, num_inst, output_port,output_valid, is_halted,  p_next_inc,d_data_addra,d_data_clka,d_data_dina,d_data_douta,d_data_ena,d_data_wea,
+    d_tag_addra,d_tag_clka,d_tag_dina,d_tag_douta,d_tag_ena,d_tag_wea,i_data_addra,i_data_clka, i_data_dina,i_data_douta,i_data_ena,i_data_wea,
+    i_tag_addra,i_tag_clka,i_tag_dina,i_tag_douta,i_tag_ena,i_tag_wea);
 	
 	axi_core_mig UART_INTERFACE (uart_araddr,uart_arready, uart_arvalid,uart_awaddr,uart_awready,uart_awvalid,uart_bready,uart_bresp,uart_bvalid,uart_rdata,uart_rready,
     uart_rresp,uart_rvalid,uart_wdata,uart_wready,uart_wstrb,uart_wvalid,clk,reset,reset_n, output_port, output_valid, p_next_inc, host_data, host_data_valid

@@ -11,6 +11,7 @@ vlib riviera/lib_pkg_v1_0_3
 vlib riviera/lib_srl_fifo_v1_0_3
 vlib riviera/lib_cdc_v1_0_2
 vlib riviera/axi_uartlite_v2_0_33
+vlib riviera/blk_mem_gen_v8_4_7
 
 vmap xpm riviera/xpm
 vmap xil_defaultlib riviera/xil_defaultlib
@@ -19,14 +20,16 @@ vmap lib_pkg_v1_0_3 riviera/lib_pkg_v1_0_3
 vmap lib_srl_fifo_v1_0_3 riviera/lib_srl_fifo_v1_0_3
 vmap lib_cdc_v1_0_2 riviera/lib_cdc_v1_0_2
 vmap axi_uartlite_v2_0_33 riviera/axi_uartlite_v2_0_33
+vmap blk_mem_gen_v8_4_7 riviera/blk_mem_gen_v8_4_7
 
-vlog -work xpm  -incr "+incdir+../../../../cpu_w_memory.gen/sources_1/bd/design_1/ipshared/c2c6" -l xpm -l xil_defaultlib -l axi_lite_ipif_v3_0_4 -l lib_pkg_v1_0_3 -l lib_srl_fifo_v1_0_3 -l lib_cdc_v1_0_2 -l axi_uartlite_v2_0_33 \
+vlog -work xpm  -incr "+incdir+../../../../cpu_w_memory.gen/sources_1/bd/design_1/ipshared/c2c6" -l xpm -l xil_defaultlib -l axi_lite_ipif_v3_0_4 -l lib_pkg_v1_0_3 -l lib_srl_fifo_v1_0_3 -l lib_cdc_v1_0_2 -l axi_uartlite_v2_0_33 -l blk_mem_gen_v8_4_7 \
 "/tools/Xilinx/Vivado/2023.2/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv" \
+"/tools/Xilinx/Vivado/2023.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv" \
 
 vcom -work xpm -93  -incr \
 "/tools/Xilinx/Vivado/2023.2/data/ip/xpm/xpm_VCOMP.vhd" \
 
-vlog -work xil_defaultlib  -incr -v2k5 "+incdir+../../../../cpu_w_memory.gen/sources_1/bd/design_1/ipshared/c2c6" -l xpm -l xil_defaultlib -l axi_lite_ipif_v3_0_4 -l lib_pkg_v1_0_3 -l lib_srl_fifo_v1_0_3 -l lib_cdc_v1_0_2 -l axi_uartlite_v2_0_33 \
+vlog -work xil_defaultlib  -incr -v2k5 "+incdir+../../../../cpu_w_memory.gen/sources_1/bd/design_1/ipshared/c2c6" -l xpm -l xil_defaultlib -l axi_lite_ipif_v3_0_4 -l lib_pkg_v1_0_3 -l lib_srl_fifo_v1_0_3 -l lib_cdc_v1_0_2 -l axi_uartlite_v2_0_33 -l blk_mem_gen_v8_4_7 \
 "../../../bd/design_1/ip/design_1_mig_7series_0_0/design_1_mig_7series_0_0/user_design/rtl/ecc/mig_7series_v4_2_ecc_gen.v" \
 "../../../bd/design_1/ip/design_1_mig_7series_0_0/design_1_mig_7series_0_0/user_design/rtl/ecc/mig_7series_v4_2_fi_xor.v" \
 "../../../bd/design_1/ip/design_1_mig_7series_0_0/design_1_mig_7series_0_0/user_design/rtl/ecc/mig_7series_v4_2_ecc_merge_enc.v" \
@@ -147,11 +150,20 @@ vcom -work axi_uartlite_v2_0_33 -93  -incr \
 vcom -work xil_defaultlib -93  -incr \
 "../../../bd/design_1/ip/design_1_axi_uartlite_0_0/sim/design_1_axi_uartlite_0_0.vhd" \
 
-vlog -work xil_defaultlib  -incr -v2k5 "+incdir+../../../../cpu_w_memory.gen/sources_1/bd/design_1/ipshared/c2c6" -l xpm -l xil_defaultlib -l axi_lite_ipif_v3_0_4 -l lib_pkg_v1_0_3 -l lib_srl_fifo_v1_0_3 -l lib_cdc_v1_0_2 -l axi_uartlite_v2_0_33 \
+vlog -work xil_defaultlib  -incr -v2k5 "+incdir+../../../../cpu_w_memory.gen/sources_1/bd/design_1/ipshared/c2c6" -l xpm -l xil_defaultlib -l axi_lite_ipif_v3_0_4 -l lib_pkg_v1_0_3 -l lib_srl_fifo_v1_0_3 -l lib_cdc_v1_0_2 -l axi_uartlite_v2_0_33 -l blk_mem_gen_v8_4_7 \
 "../../../bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1_clk_wiz.v" \
 "../../../bd/design_1/ip/design_1_clk_wiz_0_1/design_1_clk_wiz_0_1.v" \
 "../../../bd/design_1/ip/design_1_buffer_0_0/sim/design_1_buffer_0_0.v" \
 "../../../bd/design_1/ip/design_1_cpu_io_top_0_0/sim/design_1_cpu_io_top_0_0.v" \
+
+vlog -work blk_mem_gen_v8_4_7  -incr -v2k5 "+incdir+../../../../cpu_w_memory.gen/sources_1/bd/design_1/ipshared/c2c6" -l xpm -l xil_defaultlib -l axi_lite_ipif_v3_0_4 -l lib_pkg_v1_0_3 -l lib_srl_fifo_v1_0_3 -l lib_cdc_v1_0_2 -l axi_uartlite_v2_0_33 -l blk_mem_gen_v8_4_7 \
+"../../../../cpu_w_memory.gen/sources_1/bd/design_1/ipshared/3c0c/simulation/blk_mem_gen_v8_4.v" \
+
+vlog -work xil_defaultlib  -incr -v2k5 "+incdir+../../../../cpu_w_memory.gen/sources_1/bd/design_1/ipshared/c2c6" -l xpm -l xil_defaultlib -l axi_lite_ipif_v3_0_4 -l lib_pkg_v1_0_3 -l lib_srl_fifo_v1_0_3 -l lib_cdc_v1_0_2 -l axi_uartlite_v2_0_33 -l blk_mem_gen_v8_4_7 \
+"../../../bd/design_1/ip/design_1_blk_mem_gen_0_0/sim/design_1_blk_mem_gen_0_0.v" \
+"../../../bd/design_1/ip/design_1_blk_mem_gen_1_0/sim/design_1_blk_mem_gen_1_0.v" \
+"../../../bd/design_1/ip/design_1_blk_mem_gen_2_0/sim/design_1_blk_mem_gen_2_0.v" \
+"../../../bd/design_1/ip/design_1_blk_mem_gen_3_0/sim/design_1_blk_mem_gen_3_0.v" \
 "../../../bd/design_1/sim/design_1.v" \
 
 vlog -work xil_defaultlib \

@@ -36,7 +36,7 @@ module cpu_TB();
 	cpu UUT (clk, reset_n, i_readM, i_writeM, i_address, t_cpu_i_data, f_cpu_i_data, i_data_valid, d_readM, d_writeM, d_address, t_cpu_d_data,f_cpu_d_data, d_data_valid, num_inst, output_port, is_halted);
 	Memory NUUT(clk, reset_n, i_readM, i_writeM, i_address, f_cpu_i_data, t_cpu_i_data, i_data_valid, d_readM, d_writeM, d_address, f_cpu_d_data, t_cpu_d_data, d_data_valid);		   
     ***/
-    cpu_top dut(clk, reset_n, output_port, output_valid, num_inst);
+    cpu_top dut(clk, reset_n, output_port, output_valid, num_inst, is_halted);
 	// initialize inputs
 	initial begin
 		clk = 0;		   // set initial clock value	

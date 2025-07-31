@@ -37,20 +37,34 @@ module cache(
     output t_cpu_data_valid,
     input [4*`WORD_SIZE - 1:0] f_mem_data,
     output [4*`WORD_SIZE - 1:0] t_mem_data,
-    input mem_data_valid
+    input mem_data_valid,
+    
+    output [12:0] data_addra,
+    output data_clka,
+    output [63:0] data_dina,
+    input [63:0] data_douta,
+    output data_ena,
+    output data_wea,
+    
+    output [12:0] tag_addra,
+    output tag_clka,
+    output [11:0] tag_dina,
+    input [11:0] tag_douta,
+    output tag_ena,
+    output tag_wea
     );
     reg [15:0] addr_store [0:5];
     reg [15:0] data_store [0:5];
     
-    reg [11:0] tag_bank [0:3];
+    reg [11:0] tag_bank;
     reg valid [0:3];
     reg dirty [0:3];
-    reg [4*`WORD_SIZE-1:0] data_bank [0:3];
+    //reg [4*`WORD_SIZE-1:0] data_bank [0:3];
+    reg [4*`WORD_SIZE-1:0] data_bank;
     wire [3:2] idx;
     wire [11:0] tag;
     wire [1:0] bo;
     reg hit;
-    reg [4*`WORD_SIZE-1:0] data_line;
     
     reg r_t_mem_Read;
     reg r_t_mem_Write;
@@ -61,7 +75,7 @@ module cache(
     reg next_t_mem_Write;
     reg next_t_mem_Read;
     reg next_dirty;
-    reg [4*`WORD_SIZE - 1:0] next_data_bank;
+    //reg [4*`WORD_SIZE - 1:0] next_data_bank;
     reg [11:0] next_tag;
     reg [`WORD_SIZE - 1:0] r_t_mem_address;
     reg [`WORD_SIZE - 1:0] next_r_t_mem_address;
@@ -79,15 +93,14 @@ module cache(
     
     reg [2:0] ls; // 0 -> load, 1 -> store, 2 -> idle , 3-> bypass_lw 4-> bypass_sw
     //reg writeReady;
-    reg push;
-    reg append;
-    
-    reg [15:0] num_access;
-    reg [15:0] num_miss;
-    reg [15:0] next_num_access;
-    reg [15:0] next_num_miss;
     
     reg r_t_cpu_data_valid;
+    
+    reg r_data_wea;
+    reg  r_data_ena;
+    
+    reg r_tag_wea;
+    reg r_tag_ena;
     
     parameter LOAD = 3'b000;
     parameter STORE = 3'b001;
@@ -109,14 +122,20 @@ module cache(
     assign t_mem_Write = r_t_mem_Write;
     assign t_cpu_data_valid = r_t_cpu_data_valid;
     
-    assign p_ls = ls;
-    assign p_hit = hit;
-    assign p_data_bank = {data_bank[3], data_bank[2], data_bank[1], data_bank[0]};
-    assign p_block = block;
-
+    assign data_addra = {11'b0, idx};
+    assign data_clka = clk;
+    assign data_dina = data_bank;
+    assign data_wea = r_data_wea;
+    assign data_ena = r_data_ena;
     
-    always @(*) begin 
-        
+    assign tag_addra = {11'b0, idx};
+    assign tag_clka = clk;
+    assign tag_dina = tag_bank;
+    assign tag_wea = r_tag_wea;
+    assign tag_ena = r_tag_ena;
+    
+    // maybe change hit to initial hit only
+    always @(*) begin       
         if (block == 0) begin 
             ls = IDLE;
             if(num_q == 3'd0) begin 
@@ -147,7 +166,7 @@ module cache(
     
     always @(*) begin 
             if (ls == LOAD || ls == STORE ) begin 
-                hit = (tag_bank[idx] == tag) && valid[idx];
+                hit = (tag_dina == tag) && valid[idx];
             end
             else if (ls == BYPASS_SW) begin 
                 hit = t_mem_Write;
@@ -158,7 +177,6 @@ module cache(
             else begin 
                 hit = 0;
             end
-            data_line = data_bank[idx];
             if(ls == BYPASS_LW) begin 
                 case (bo)
                     2'b00: r_cpu_data = f_mem_data[`WORD_SIZE-1:0];
@@ -169,35 +187,55 @@ module cache(
             end
             else begin 
                 case (bo)
-                    2'b00: r_cpu_data = data_line[`WORD_SIZE-1:0];
-                    2'b01: r_cpu_data = data_line[2*`WORD_SIZE-1:`WORD_SIZE];
-                    2'b10: r_cpu_data = data_line[3*`WORD_SIZE-1:2*`WORD_SIZE];     
-                    2'b11: r_cpu_data = data_line[4*`WORD_SIZE-1:3*`WORD_SIZE];                 
+                    2'b00: r_cpu_data = data_dina[`WORD_SIZE-1:0];
+                    2'b01: r_cpu_data = data_dina[2*`WORD_SIZE-1:`WORD_SIZE];
+                    2'b10: r_cpu_data = data_dina[3*`WORD_SIZE-1:2*`WORD_SIZE];     
+                    2'b11: r_cpu_data = data_dina[4*`WORD_SIZE-1:3*`WORD_SIZE];                 
                 endcase
             end           
     end 
 
-    /***
+    always @(*) begin // bram output decode
+       // read think about it      
+       if(ls == LOAD || ls == STORE) begin 
+          r_tag_ena = 1;
+          r_data_ena = 1;
+       end
+       else begin 
+          r_tag_ena = 0;
+          r_data_ena = 0;
+       end
+       
+       r_data_wea = 0;                               
+       r_tag_wea = 0;
+       
+       if(t_mem_Read) begin  // write data that was read from cpu
+          if(mem_data_valid) begin
+             if (ls != BYPASS_LW) begin
+                 r_data_wea = 1;                               
+                 r_tag_wea = 1;
+                 data_bank = f_mem_data;
+             end
+          end
+       end    
+       
+       tag_bank = t_mem_address[15:4];
+      
+       if(hit && ls == STORE) begin
+          r_data_wea = 1;
+          case(bo)                  
+              2'b00: data_bank = {data_dina[4*`WORD_SIZE-1:`WORD_SIZE], data};
+              2'b01: data_bank = {data_dina[4*`WORD_SIZE-1:2*`WORD_SIZE], data, f_mem_data[`WORD_SIZE-1:0]};
+              2'b10: data_bank = {data_dina[4*`WORD_SIZE-1:3*`WORD_SIZE], data, f_mem_data[2*`WORD_SIZE-1:0]};
+              2'b11: data_bank = {data_dina, f_mem_data[3*`WORD_SIZE-1:0]};            
+           endcase         
+       end           
+    end
     always @(*) begin 
-        next_num_access = num_access;
-        if (hit == 1 ) begin
-            next_num_access = num_access + 1;
-        end 
-    end 
-    always @(*) begin 
-        next_num_miss = num_miss;
-        if (t_mem_Read && mem_data_valid) begin 
-            next_num_miss = num_miss + 1;
-        end 
-    end 
-    ***/
-    always @(*) begin 
-        next_data_bank = data_line;
         next_dirty = dirty[idx];
         next_t_mem_Write = 0;
         next_t_mem_Read = 0;
         next_valid = valid[idx];
-        next_tag = tag_bank[idx];
         next_r_t_mem_address = {address[15:2],2'b00};
         next_block = block;
         
@@ -217,13 +255,6 @@ module cache(
         if (hit) begin          
             if(ls == STORE) begin 
                 next_dirty = 1;  
-                next_data_bank = data_bank[idx];                             
-                case (bo)                  
-                    2'b00: next_data_bank[`WORD_SIZE-1:0] = data;
-                    2'b01: next_data_bank[2*`WORD_SIZE-1:`WORD_SIZE] = data;
-                    2'b10: next_data_bank[3*`WORD_SIZE-1:2*`WORD_SIZE] = data;     
-                    2'b11: next_data_bank[4*`WORD_SIZE-1:3*`WORD_SIZE] = data;                 
-                endcase
                 
                 if(num_q != 3'd0) begin 
                     next_data_store[0] = data_store[1];
@@ -311,9 +342,7 @@ module cache(
                     next_block = 0;  
                 end
                 else begin
-                    next_data_bank = f_mem_data;
                     next_dirty = 0;
-                    next_tag = t_mem_address[15:4];
                     next_valid = 1;
                     next_t_mem_Write = 0;
                     next_t_mem_Read = 0;
@@ -347,19 +376,13 @@ module cache(
             dirty[2'b11] <= 0;  
             block <= 0;
             num_q <= 3'd0; 
-            //num_miss <= 16'd0;
-            //num_access <= 16'd0;
             r_t_mem_Read <=  0;
             r_t_mem_Write <= 0;
         end
         else begin 
-                //num_access <= next_num_access;
-                //num_miss <= next_num_miss;
-                data_bank[idx] <= next_data_bank;
                 r_t_mem_Write <= next_t_mem_Write;
                 r_t_mem_Read <= next_t_mem_Read;
                 dirty[idx] <= next_dirty; // 
-                tag_bank[idx] <= next_tag;
                 r_mem_data <= next_r_mem_data;
                 valid[idx] <= next_valid;   
                 block <= next_block;

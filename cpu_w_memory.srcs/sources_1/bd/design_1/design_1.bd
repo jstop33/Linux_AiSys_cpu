@@ -15,7 +15,11 @@
       "axi_uartlite_0": "",
       "clk_wiz_0": "",
       "buffer_0": "",
-      "cpu_io_top_0": ""
+      "cpu_io_top_0": "",
+      "blk_mem_gen_0": "",
+      "blk_mem_gen_1": "",
+      "blk_mem_gen_2": "",
+      "blk_mem_gen_3": ""
     },
     "interface_ports": {
       "ddr3_sdram": {
@@ -259,7 +263,7 @@
         "xci_path": "ip/design_1_buffer_0_0/design_1_buffer_0_0.xci",
         "inst_hier_path": "buffer_0",
         "reference_info": {
-          "ref_type": "unknown",
+          "ref_type": "hdl",
           "ref_name": "buffer",
           "boundary_crc": "0x0"
         },
@@ -289,7 +293,7 @@
         "xci_path": "ip/design_1_cpu_io_top_0_0/design_1_cpu_io_top_0_0.xci",
         "inst_hier_path": "cpu_io_top_0",
         "reference_info": {
-          "ref_type": "unknown",
+          "ref_type": "hdl",
           "ref_name": "cpu_io_top",
           "boundary_crc": "0x0"
         },
@@ -843,6 +847,102 @@
           "reset_n": {
             "type": "rst",
             "direction": "O"
+          },
+          "d_data_addra": {
+            "direction": "O",
+            "left": "12",
+            "right": "0"
+          },
+          "d_data_clka": {
+            "direction": "O"
+          },
+          "d_data_dina": {
+            "direction": "O",
+            "left": "63",
+            "right": "0"
+          },
+          "d_data_douta": {
+            "direction": "I",
+            "left": "63",
+            "right": "0"
+          },
+          "d_data_ena": {
+            "direction": "O"
+          },
+          "d_data_wea": {
+            "direction": "O"
+          },
+          "d_tag_addra": {
+            "direction": "O",
+            "left": "12",
+            "right": "0"
+          },
+          "d_tag_clka": {
+            "direction": "O"
+          },
+          "d_tag_dina": {
+            "direction": "O",
+            "left": "11",
+            "right": "0"
+          },
+          "d_tag_douta": {
+            "direction": "I",
+            "left": "11",
+            "right": "0"
+          },
+          "d_tag_ena": {
+            "direction": "O"
+          },
+          "d_tag_wea": {
+            "direction": "O"
+          },
+          "i_data_addra": {
+            "direction": "O",
+            "left": "12",
+            "right": "0"
+          },
+          "i_data_clka": {
+            "direction": "O"
+          },
+          "i_data_dina": {
+            "direction": "O",
+            "left": "63",
+            "right": "0"
+          },
+          "i_data_douta": {
+            "direction": "I",
+            "left": "63",
+            "right": "0"
+          },
+          "i_data_ena": {
+            "direction": "O"
+          },
+          "i_data_wea": {
+            "direction": "O"
+          },
+          "i_tag_addra": {
+            "direction": "O",
+            "left": "12",
+            "right": "0"
+          },
+          "i_tag_clka": {
+            "direction": "O"
+          },
+          "i_tag_dina": {
+            "direction": "O",
+            "left": "11",
+            "right": "0"
+          },
+          "i_tag_douta": {
+            "direction": "I",
+            "left": "11",
+            "right": "0"
+          },
+          "i_tag_ena": {
+            "direction": "O"
+          },
+          "i_tag_wea": {
+            "direction": "O"
           }
         },
         "addressing": {
@@ -855,6 +955,75 @@
               "range": "4G",
               "width": "32"
             }
+          }
+        }
+      },
+      "blk_mem_gen_0": {
+        "vlnv": "xilinx.com:ip:blk_mem_gen:8.4",
+        "ip_revision": "7",
+        "xci_name": "design_1_blk_mem_gen_0_0",
+        "xci_path": "ip/design_1_blk_mem_gen_0_0/design_1_blk_mem_gen_0_0.xci",
+        "inst_hier_path": "blk_mem_gen_0",
+        "parameters": {
+          "Register_PortA_Output_of_Memory_Primitives": {
+            "value": "false"
+          },
+          "Write_Width_A": {
+            "value": "64"
+          },
+          "use_bram_block": {
+            "value": "Stand_Alone"
+          }
+        }
+      },
+      "blk_mem_gen_1": {
+        "vlnv": "xilinx.com:ip:blk_mem_gen:8.4",
+        "ip_revision": "7",
+        "xci_name": "design_1_blk_mem_gen_1_0",
+        "xci_path": "ip/design_1_blk_mem_gen_1_0/design_1_blk_mem_gen_1_0.xci",
+        "inst_hier_path": "blk_mem_gen_1",
+        "parameters": {
+          "Register_PortA_Output_of_Memory_Primitives": {
+            "value": "false"
+          },
+          "Write_Width_A": {
+            "value": "12"
+          },
+          "use_bram_block": {
+            "value": "Stand_Alone"
+          }
+        }
+      },
+      "blk_mem_gen_2": {
+        "vlnv": "xilinx.com:ip:blk_mem_gen:8.4",
+        "ip_revision": "7",
+        "xci_name": "design_1_blk_mem_gen_2_0",
+        "xci_path": "ip/design_1_blk_mem_gen_2_0/design_1_blk_mem_gen_2_0.xci",
+        "inst_hier_path": "blk_mem_gen_2",
+        "parameters": {
+          "Write_Width_A": {
+            "value": "64"
+          },
+          "use_bram_block": {
+            "value": "Stand_Alone"
+          }
+        }
+      },
+      "blk_mem_gen_3": {
+        "vlnv": "xilinx.com:ip:blk_mem_gen:8.4",
+        "ip_revision": "7",
+        "xci_name": "design_1_blk_mem_gen_3_0",
+        "xci_path": "ip/design_1_blk_mem_gen_3_0/design_1_blk_mem_gen_3_0.xci",
+        "inst_hier_path": "blk_mem_gen_3",
+        "parameters": {
+          "Register_PortA_Output_of_Memory_Primitives": {
+            "value": "false"
+          },
+          "Write_Width_A": {
+            "value": "12"
+          },
+          "use_bram_block": {
+            "value": "Stand_Alone"
           }
         }
       }
@@ -893,6 +1062,30 @@
           "tx_0"
         ]
       },
+      "blk_mem_gen_0_douta": {
+        "ports": [
+          "blk_mem_gen_0/douta",
+          "cpu_io_top_0/d_data_douta"
+        ]
+      },
+      "blk_mem_gen_1_douta": {
+        "ports": [
+          "blk_mem_gen_1/douta",
+          "cpu_io_top_0/d_tag_douta"
+        ]
+      },
+      "blk_mem_gen_2_douta": {
+        "ports": [
+          "blk_mem_gen_2/douta",
+          "cpu_io_top_0/i_data_douta"
+        ]
+      },
+      "blk_mem_gen_3_douta": {
+        "ports": [
+          "blk_mem_gen_3/douta",
+          "cpu_io_top_0/i_tag_douta"
+        ]
+      },
       "buffer_0_buf_clk1": {
         "ports": [
           "buffer_0/buf_clk1",
@@ -915,6 +1108,126 @@
         "ports": [
           "clk_wiz_0/clk_out1",
           "mig_7series_0/clk_ref_i"
+        ]
+      },
+      "cpu_io_top_0_d_data_addra": {
+        "ports": [
+          "cpu_io_top_0/d_data_addra",
+          "blk_mem_gen_0/addra"
+        ]
+      },
+      "cpu_io_top_0_d_data_clka": {
+        "ports": [
+          "cpu_io_top_0/d_data_clka",
+          "blk_mem_gen_0/clka"
+        ]
+      },
+      "cpu_io_top_0_d_data_dina": {
+        "ports": [
+          "cpu_io_top_0/d_data_dina",
+          "blk_mem_gen_0/dina"
+        ]
+      },
+      "cpu_io_top_0_d_data_ena": {
+        "ports": [
+          "cpu_io_top_0/d_data_ena",
+          "blk_mem_gen_0/ena"
+        ]
+      },
+      "cpu_io_top_0_d_data_wea": {
+        "ports": [
+          "cpu_io_top_0/d_data_wea",
+          "blk_mem_gen_0/wea"
+        ]
+      },
+      "cpu_io_top_0_d_tag_addra": {
+        "ports": [
+          "cpu_io_top_0/d_tag_addra",
+          "blk_mem_gen_1/addra"
+        ]
+      },
+      "cpu_io_top_0_d_tag_clka": {
+        "ports": [
+          "cpu_io_top_0/d_tag_clka",
+          "blk_mem_gen_1/clka"
+        ]
+      },
+      "cpu_io_top_0_d_tag_dina": {
+        "ports": [
+          "cpu_io_top_0/d_tag_dina",
+          "blk_mem_gen_1/dina"
+        ]
+      },
+      "cpu_io_top_0_d_tag_ena": {
+        "ports": [
+          "cpu_io_top_0/d_tag_ena",
+          "blk_mem_gen_1/ena"
+        ]
+      },
+      "cpu_io_top_0_d_tag_wea": {
+        "ports": [
+          "cpu_io_top_0/d_tag_wea",
+          "blk_mem_gen_1/wea"
+        ]
+      },
+      "cpu_io_top_0_i_data_addra": {
+        "ports": [
+          "cpu_io_top_0/i_data_addra",
+          "blk_mem_gen_2/addra"
+        ]
+      },
+      "cpu_io_top_0_i_data_clka": {
+        "ports": [
+          "cpu_io_top_0/i_data_clka",
+          "blk_mem_gen_2/clka"
+        ]
+      },
+      "cpu_io_top_0_i_data_dina": {
+        "ports": [
+          "cpu_io_top_0/i_data_dina",
+          "blk_mem_gen_2/dina"
+        ]
+      },
+      "cpu_io_top_0_i_data_ena": {
+        "ports": [
+          "cpu_io_top_0/i_data_ena",
+          "blk_mem_gen_2/ena"
+        ]
+      },
+      "cpu_io_top_0_i_data_wea": {
+        "ports": [
+          "cpu_io_top_0/i_data_wea",
+          "blk_mem_gen_2/wea"
+        ]
+      },
+      "cpu_io_top_0_i_tag_addra": {
+        "ports": [
+          "cpu_io_top_0/i_tag_addra",
+          "blk_mem_gen_3/addra"
+        ]
+      },
+      "cpu_io_top_0_i_tag_clka": {
+        "ports": [
+          "cpu_io_top_0/i_tag_clka",
+          "blk_mem_gen_3/clka"
+        ]
+      },
+      "cpu_io_top_0_i_tag_dina": {
+        "ports": [
+          "cpu_io_top_0/i_tag_dina",
+          "blk_mem_gen_3/dina"
+        ]
+      },
+      "cpu_io_top_0_i_tag_ena": {
+        "ports": [
+          "cpu_io_top_0/i_tag_ena",
+          "blk_mem_gen_3/ena"
+        ]
+      },
+      "cpu_io_top_0_i_tag_wea": {
+        "ports": [
+          "cpu_io_top_0/i_tag_wea",
+          "blk_mem_gen_3/wea"
         ]
       },
       "mig_7series_0_ui_clk": {

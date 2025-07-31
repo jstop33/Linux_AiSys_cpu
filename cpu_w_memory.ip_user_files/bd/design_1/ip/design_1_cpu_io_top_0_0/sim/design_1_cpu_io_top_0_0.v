@@ -110,7 +110,31 @@ module design_1_cpu_io_top_0_0 (
   mig_rdata,
   mig_rresp,
   mig_rlast,
-  mig_rvalid
+  mig_rvalid,
+  d_data_addra,
+  d_data_clka,
+  d_data_dina,
+  d_data_douta,
+  d_data_ena,
+  d_data_wea,
+  d_tag_addra,
+  d_tag_clka,
+  d_tag_dina,
+  d_tag_douta,
+  d_tag_ena,
+  d_tag_wea,
+  i_data_addra,
+  i_data_clka,
+  i_data_dina,
+  i_data_douta,
+  i_data_ena,
+  i_data_wea,
+  i_tag_addra,
+  i_tag_clka,
+  i_tag_dina,
+  i_tag_douta,
+  i_tag_ena,
+  i_tag_wea
 );
 
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 uart ARADDR" *)
@@ -232,6 +256,30 @@ input wire mig_rlast;
 ADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 mig RVALID" *)
 input wire mig_rvalid;
+output wire [12 : 0] d_data_addra;
+output wire d_data_clka;
+output wire [63 : 0] d_data_dina;
+input wire [63 : 0] d_data_douta;
+output wire d_data_ena;
+output wire d_data_wea;
+output wire [12 : 0] d_tag_addra;
+output wire d_tag_clka;
+output wire [11 : 0] d_tag_dina;
+input wire [11 : 0] d_tag_douta;
+output wire d_tag_ena;
+output wire d_tag_wea;
+output wire [12 : 0] i_data_addra;
+output wire i_data_clka;
+output wire [63 : 0] i_data_dina;
+input wire [63 : 0] i_data_douta;
+output wire i_data_ena;
+output wire i_data_wea;
+output wire [12 : 0] i_tag_addra;
+output wire i_tag_clka;
+output wire [11 : 0] i_tag_dina;
+input wire [11 : 0] i_tag_douta;
+output wire i_tag_ena;
+output wire i_tag_wea;
 
   cpu_io_top inst (
     .uart_araddr(uart_araddr),
@@ -289,6 +337,30 @@ input wire mig_rvalid;
     .mig_rdata(mig_rdata),
     .mig_rresp(mig_rresp),
     .mig_rlast(mig_rlast),
-    .mig_rvalid(mig_rvalid)
+    .mig_rvalid(mig_rvalid),
+    .d_data_addra(d_data_addra),
+    .d_data_clka(d_data_clka),
+    .d_data_dina(d_data_dina),
+    .d_data_douta(d_data_douta),
+    .d_data_ena(d_data_ena),
+    .d_data_wea(d_data_wea),
+    .d_tag_addra(d_tag_addra),
+    .d_tag_clka(d_tag_clka),
+    .d_tag_dina(d_tag_dina),
+    .d_tag_douta(d_tag_douta),
+    .d_tag_ena(d_tag_ena),
+    .d_tag_wea(d_tag_wea),
+    .i_data_addra(i_data_addra),
+    .i_data_clka(i_data_clka),
+    .i_data_dina(i_data_dina),
+    .i_data_douta(i_data_douta),
+    .i_data_ena(i_data_ena),
+    .i_data_wea(i_data_wea),
+    .i_tag_addra(i_tag_addra),
+    .i_tag_clka(i_tag_clka),
+    .i_tag_dina(i_tag_dina),
+    .i_tag_douta(i_tag_douta),
+    .i_tag_ena(i_tag_ena),
+    .i_tag_wea(i_tag_wea)
   );
 endmodule

@@ -8,3 +8,13 @@
     <Process Command="vivado" Owner="jstop33" Host="fpgatest" Pid="254617" HostCore="20" HostMemory="16050648">
     </Process>
 </ProcessHandle>
+<?xml version="1.0"?>
+<ProcessHandle Version="1" Minor="0">
+    <Process Command="vivado" Owner="jstop33" Host="fpgatest" Pid="401534" HostCore="20" HostMemory="16050648">
+    </Process>
+</ProcessHandle>
+<?xml version="1.0"?>
+<ProcessHandle Version="1" Minor="0">
+    <Process Command="vivado" Owner="jstop33" Host="fpgatest" Pid="450519" HostCore="20" HostMemory="16050648">
+    </Process>
+</ProcessHandle>

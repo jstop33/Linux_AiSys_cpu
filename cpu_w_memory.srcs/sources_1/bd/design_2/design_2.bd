@@ -1,0 +1,699 @@
+{
+  "design": {
+    "design_info": {
+      "boundary_crc": "0x837A8E26E14AAC8A",
+      "device": "xc7a100tcsg324-1",
+      "gen_directory": "../../../../cpu_w_memory.gen/sources_1/bd/design_2",
+      "name": "design_2",
+      "rev_ctrl_bd_flag": "RevCtrlBdOff",
+      "synth_flow_mode": "Hierarchical",
+      "tool_version": "2023.2",
+      "validated": "true"
+    },
+    "design_tree": {
+      "blk_mem_gen_1": "",
+      "blk_mem_gen_0": "",
+      "blk_mem_gen_2": "",
+      "blk_mem_gen_3": "",
+      "cpu_0": "",
+      "Memory_sim_0": ""
+    },
+    "ports": {
+      "Clk_0": {
+        "type": "clk",
+        "direction": "I",
+        "parameters": {
+          "CLK_DOMAIN": {
+            "value": "design_2_Clk_0",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "100000000",
+            "value_src": "default"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          }
+        }
+      },
+      "Reset_N_0": {
+        "type": "rst",
+        "direction": "I",
+        "parameters": {
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "POLARITY": {
+            "value": "ACTIVE_LOW",
+            "value_src": "default"
+          }
+        }
+      },
+      "num_inst_0": {
+        "direction": "O",
+        "left": "15",
+        "right": "0"
+      },
+      "output_port_0": {
+        "direction": "O",
+        "left": "15",
+        "right": "0"
+      },
+      "output_valid_0": {
+        "direction": "O"
+      },
+      "is_halted_0": {
+        "direction": "O"
+      },
+      "p_next_inc_0": {
+        "direction": "O",
+        "left": "15",
+        "right": "0"
+      }
+    },
+    "components": {
+      "blk_mem_gen_1": {
+        "vlnv": "xilinx.com:ip:blk_mem_gen:8.4",
+        "ip_revision": "7",
+        "xci_name": "design_2_blk_mem_gen_1_0",
+        "xci_path": "ip/design_2_blk_mem_gen_1_0/design_2_blk_mem_gen_1_0.xci",
+        "inst_hier_path": "blk_mem_gen_1",
+        "parameters": {
+          "Register_PortA_Output_of_Memory_Primitives": {
+            "value": "false"
+          },
+          "Write_Width_A": {
+            "value": "12"
+          },
+          "use_bram_block": {
+            "value": "Stand_Alone"
+          }
+        }
+      },
+      "blk_mem_gen_0": {
+        "vlnv": "xilinx.com:ip:blk_mem_gen:8.4",
+        "ip_revision": "7",
+        "xci_name": "design_2_blk_mem_gen_0_0",
+        "xci_path": "ip/design_2_blk_mem_gen_0_0/design_2_blk_mem_gen_0_0.xci",
+        "inst_hier_path": "blk_mem_gen_0",
+        "parameters": {
+          "Memory_Type": {
+            "value": "Single_Port_RAM"
+          },
+          "Read_Width_A": {
+            "value": "64"
+          },
+          "Register_PortA_Output_of_Memory_Primitives": {
+            "value": "false"
+          },
+          "Use_Byte_Write_Enable": {
+            "value": "false"
+          },
+          "Write_Width_A": {
+            "value": "64"
+          },
+          "use_bram_block": {
+            "value": "Stand_Alone"
+          }
+        }
+      },
+      "blk_mem_gen_2": {
+        "vlnv": "xilinx.com:ip:blk_mem_gen:8.4",
+        "ip_revision": "7",
+        "xci_name": "design_2_blk_mem_gen_2_0",
+        "xci_path": "ip/design_2_blk_mem_gen_2_0/design_2_blk_mem_gen_2_0.xci",
+        "inst_hier_path": "blk_mem_gen_2",
+        "parameters": {
+          "Register_PortA_Output_of_Memory_Primitives": {
+            "value": "false"
+          },
+          "Write_Width_A": {
+            "value": "64"
+          },
+          "use_bram_block": {
+            "value": "Stand_Alone"
+          }
+        }
+      },
+      "blk_mem_gen_3": {
+        "vlnv": "xilinx.com:ip:blk_mem_gen:8.4",
+        "ip_revision": "7",
+        "xci_name": "design_2_blk_mem_gen_3_0",
+        "xci_path": "ip/design_2_blk_mem_gen_3_0/design_2_blk_mem_gen_3_0.xci",
+        "inst_hier_path": "blk_mem_gen_3",
+        "parameters": {
+          "Register_PortA_Output_of_Memory_Primitives": {
+            "value": "false"
+          },
+          "Write_Width_A": {
+            "value": "12"
+          },
+          "use_bram_block": {
+            "value": "Stand_Alone"
+          }
+        }
+      },
+      "cpu_0": {
+        "vlnv": "xilinx.com:module_ref:cpu:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_2_cpu_0_0",
+        "xci_path": "ip/design_2_cpu_0_0/design_2_cpu_0_0.xci",
+        "inst_hier_path": "cpu_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "cpu",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "Clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "CLK_DOMAIN": {
+                "value": "design_2_Clk_0",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "Reset_N": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "i_readM": {
+            "direction": "O"
+          },
+          "i_writeM": {
+            "direction": "O"
+          },
+          "i_address": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          },
+          "in_i_data": {
+            "direction": "I",
+            "left": "63",
+            "right": "0"
+          },
+          "out_i_data": {
+            "direction": "O",
+            "left": "63",
+            "right": "0"
+          },
+          "i_data_valid": {
+            "direction": "I"
+          },
+          "d_readM": {
+            "direction": "O"
+          },
+          "d_writeM": {
+            "direction": "O"
+          },
+          "d_address": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          },
+          "in_d_data": {
+            "direction": "I",
+            "left": "63",
+            "right": "0"
+          },
+          "out_d_data": {
+            "direction": "O",
+            "left": "63",
+            "right": "0"
+          },
+          "d_data_valid": {
+            "direction": "I"
+          },
+          "num_inst": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          },
+          "output_port": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          },
+          "output_valid": {
+            "direction": "O"
+          },
+          "is_halted": {
+            "direction": "O"
+          },
+          "p_next_inc": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          },
+          "d_data_addra": {
+            "direction": "O",
+            "left": "12",
+            "right": "0"
+          },
+          "d_data_clka": {
+            "direction": "O"
+          },
+          "d_data_dina": {
+            "direction": "O",
+            "left": "63",
+            "right": "0"
+          },
+          "d_data_douta": {
+            "direction": "I",
+            "left": "63",
+            "right": "0"
+          },
+          "d_data_ena": {
+            "direction": "O"
+          },
+          "d_data_wea": {
+            "direction": "O"
+          },
+          "d_tag_addra": {
+            "direction": "O",
+            "left": "12",
+            "right": "0"
+          },
+          "d_tag_clka": {
+            "direction": "O"
+          },
+          "d_tag_dina": {
+            "direction": "O",
+            "left": "11",
+            "right": "0"
+          },
+          "d_tag_douta": {
+            "direction": "I",
+            "left": "11",
+            "right": "0"
+          },
+          "d_tag_ena": {
+            "direction": "O"
+          },
+          "d_tag_wea": {
+            "direction": "O"
+          },
+          "i_data_addra": {
+            "direction": "O",
+            "left": "12",
+            "right": "0"
+          },
+          "i_data_clka": {
+            "direction": "O"
+          },
+          "i_data_dina": {
+            "direction": "O",
+            "left": "63",
+            "right": "0"
+          },
+          "i_data_douta": {
+            "direction": "I",
+            "left": "63",
+            "right": "0"
+          },
+          "i_data_ena": {
+            "direction": "O"
+          },
+          "i_data_wea": {
+            "direction": "O"
+          },
+          "i_tag_addra": {
+            "direction": "O",
+            "left": "12",
+            "right": "0"
+          },
+          "i_tag_clka": {
+            "direction": "O"
+          },
+          "i_tag_dina": {
+            "direction": "O",
+            "left": "11",
+            "right": "0"
+          },
+          "i_tag_douta": {
+            "direction": "I",
+            "left": "11",
+            "right": "0"
+          },
+          "i_tag_ena": {
+            "direction": "O"
+          },
+          "i_tag_wea": {
+            "direction": "O"
+          }
+        }
+      },
+      "Memory_sim_0": {
+        "vlnv": "xilinx.com:module_ref:Memory_sim:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_2_Memory_sim_0_0",
+        "xci_path": "ip/design_2_Memory_sim_0_0/design_2_Memory_sim_0_0.xci",
+        "inst_hier_path": "Memory_sim_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "Memory_sim",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "CLK_DOMAIN": {
+                "value": "design_2_Clk_0",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "reset_n": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "i_readM": {
+            "direction": "I"
+          },
+          "i_writeM": {
+            "direction": "I"
+          },
+          "i_address": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "in_i_data": {
+            "direction": "I",
+            "left": "63",
+            "right": "0"
+          },
+          "out_i_data": {
+            "direction": "O",
+            "left": "63",
+            "right": "0"
+          },
+          "i_data_valid": {
+            "direction": "O"
+          },
+          "d_readM": {
+            "direction": "I"
+          },
+          "d_writeM": {
+            "direction": "I"
+          },
+          "d_address": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "in_d_data": {
+            "direction": "I",
+            "left": "63",
+            "right": "0"
+          },
+          "out_d_data": {
+            "direction": "O",
+            "left": "63",
+            "right": "0"
+          },
+          "d_data_valid": {
+            "direction": "O"
+          }
+        }
+      }
+    },
+    "nets": {
+      "Clk_0_1": {
+        "ports": [
+          "Clk_0",
+          "Memory_sim_0/clk",
+          "cpu_0/Clk"
+        ]
+      },
+      "Memory_sim_0_d_data_valid": {
+        "ports": [
+          "Memory_sim_0/d_data_valid",
+          "cpu_0/d_data_valid"
+        ]
+      },
+      "Memory_sim_0_i_data_valid": {
+        "ports": [
+          "Memory_sim_0/i_data_valid",
+          "cpu_0/i_data_valid"
+        ]
+      },
+      "Memory_sim_0_out_d_data": {
+        "ports": [
+          "Memory_sim_0/out_d_data",
+          "cpu_0/in_d_data"
+        ]
+      },
+      "Memory_sim_0_out_i_data": {
+        "ports": [
+          "Memory_sim_0/out_i_data",
+          "cpu_0/in_i_data"
+        ]
+      },
+      "Reset_N_0_1": {
+        "ports": [
+          "Reset_N_0",
+          "Memory_sim_0/reset_n",
+          "cpu_0/Reset_N"
+        ]
+      },
+      "blk_mem_gen_0_douta": {
+        "ports": [
+          "blk_mem_gen_0/douta",
+          "cpu_0/d_data_douta"
+        ]
+      },
+      "blk_mem_gen_1_douta": {
+        "ports": [
+          "blk_mem_gen_1/douta",
+          "cpu_0/d_tag_douta"
+        ]
+      },
+      "blk_mem_gen_2_douta": {
+        "ports": [
+          "blk_mem_gen_2/douta",
+          "cpu_0/i_data_douta"
+        ]
+      },
+      "blk_mem_gen_3_douta": {
+        "ports": [
+          "blk_mem_gen_3/douta",
+          "cpu_0/i_tag_douta"
+        ]
+      },
+      "cpu_0_d_address": {
+        "ports": [
+          "cpu_0/d_address",
+          "Memory_sim_0/d_address"
+        ]
+      },
+      "cpu_0_d_data_addra": {
+        "ports": [
+          "cpu_0/d_data_addra",
+          "blk_mem_gen_0/addra"
+        ]
+      },
+      "cpu_0_d_data_clka": {
+        "ports": [
+          "cpu_0/d_data_clka",
+          "blk_mem_gen_0/clka"
+        ]
+      },
+      "cpu_0_d_data_dina": {
+        "ports": [
+          "cpu_0/d_data_dina",
+          "blk_mem_gen_0/dina"
+        ]
+      },
+      "cpu_0_d_data_ena": {
+        "ports": [
+          "cpu_0/d_data_ena",
+          "blk_mem_gen_0/ena"
+        ]
+      },
+      "cpu_0_d_data_wea": {
+        "ports": [
+          "cpu_0/d_data_wea",
+          "blk_mem_gen_0/wea"
+        ]
+      },
+      "cpu_0_d_readM": {
+        "ports": [
+          "cpu_0/d_readM",
+          "Memory_sim_0/d_readM"
+        ]
+      },
+      "cpu_0_d_tag_addra": {
+        "ports": [
+          "cpu_0/d_tag_addra",
+          "blk_mem_gen_1/addra"
+        ]
+      },
+      "cpu_0_d_tag_clka": {
+        "ports": [
+          "cpu_0/d_tag_clka",
+          "blk_mem_gen_1/clka"
+        ]
+      },
+      "cpu_0_d_tag_dina": {
+        "ports": [
+          "cpu_0/d_tag_dina",
+          "blk_mem_gen_1/dina"
+        ]
+      },
+      "cpu_0_d_tag_ena": {
+        "ports": [
+          "cpu_0/d_tag_ena",
+          "blk_mem_gen_1/ena"
+        ]
+      },
+      "cpu_0_d_tag_wea": {
+        "ports": [
+          "cpu_0/d_tag_wea",
+          "blk_mem_gen_1/wea"
+        ]
+      },
+      "cpu_0_d_writeM": {
+        "ports": [
+          "cpu_0/d_writeM",
+          "Memory_sim_0/d_writeM"
+        ]
+      },
+      "cpu_0_i_address": {
+        "ports": [
+          "cpu_0/i_address",
+          "Memory_sim_0/i_address"
+        ]
+      },
+      "cpu_0_i_data_addra": {
+        "ports": [
+          "cpu_0/i_data_addra",
+          "blk_mem_gen_2/addra"
+        ]
+      },
+      "cpu_0_i_data_clka": {
+        "ports": [
+          "cpu_0/i_data_clka",
+          "blk_mem_gen_2/clka"
+        ]
+      },
+      "cpu_0_i_data_dina": {
+        "ports": [
+          "cpu_0/i_data_dina",
+          "blk_mem_gen_2/dina"
+        ]
+      },
+      "cpu_0_i_data_ena": {
+        "ports": [
+          "cpu_0/i_data_ena",
+          "blk_mem_gen_2/ena"
+        ]
+      },
+      "cpu_0_i_data_wea": {
+        "ports": [
+          "cpu_0/i_data_wea",
+          "blk_mem_gen_2/wea"
+        ]
+      },
+      "cpu_0_i_readM": {
+        "ports": [
+          "cpu_0/i_readM",
+          "Memory_sim_0/i_readM"
+        ]
+      },
+      "cpu_0_i_tag_addra": {
+        "ports": [
+          "cpu_0/i_tag_addra",
+          "blk_mem_gen_3/addra"
+        ]
+      },
+      "cpu_0_i_tag_clka": {
+        "ports": [
+          "cpu_0/i_tag_clka",
+          "blk_mem_gen_3/clka"
+        ]
+      },
+      "cpu_0_i_tag_dina": {
+        "ports": [
+          "cpu_0/i_tag_dina",
+          "blk_mem_gen_3/dina"
+        ]
+      },
+      "cpu_0_i_tag_ena": {
+        "ports": [
+          "cpu_0/i_tag_ena",
+          "blk_mem_gen_3/ena"
+        ]
+      },
+      "cpu_0_i_tag_wea": {
+        "ports": [
+          "cpu_0/i_tag_wea",
+          "blk_mem_gen_3/wea"
+        ]
+      },
+      "cpu_0_i_writeM": {
+        "ports": [
+          "cpu_0/i_writeM",
+          "Memory_sim_0/i_writeM"
+        ]
+      },
+      "cpu_0_is_halted": {
+        "ports": [
+          "cpu_0/is_halted",
+          "is_halted_0"
+        ]
+      },
+      "cpu_0_num_inst": {
+        "ports": [
+          "cpu_0/num_inst",
+          "num_inst_0"
+        ]
+      },
+      "cpu_0_out_d_data": {
+        "ports": [
+          "cpu_0/out_d_data",
+          "Memory_sim_0/in_d_data"
+        ]
+      },
+      "cpu_0_out_i_data": {
+        "ports": [
+          "cpu_0/out_i_data",
+          "Memory_sim_0/in_i_data"
+        ]
+      },
+      "cpu_0_output_port": {
+        "ports": [
+          "cpu_0/output_port",
+          "output_port_0"
+        ]
+      },
+      "cpu_0_output_valid": {
+        "ports": [
+          "cpu_0/output_valid",
+          "output_valid_0"
+        ]
+      },
+      "cpu_0_p_next_inc": {
+        "ports": [
+          "cpu_0/p_next_inc",
+          "p_next_inc_0"
+        ]
+      }
+    }
+  }
+}

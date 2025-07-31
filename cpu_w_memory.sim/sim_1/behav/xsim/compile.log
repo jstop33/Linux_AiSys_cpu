@@ -1,0 +1,37 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.srcs/sources_1/imports/last_src/ALU.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ALU
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.srcs/sources_1/imports/last_src/RF.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module RF
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.srcs/sources_1/imports/last_src/cache.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cache
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.srcs/sources_1/imports/last_src/control_unit.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module control_unit
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.srcs/sources_1/imports/last_src/datapath.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module datapath
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.srcs/sources_1/imports/last_src/datastall_unit.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module datastall_unit
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.srcs/sources_1/imports/last_src/cpu.v" into library xil_defaultlib
+WARNING: [VRFC 10-9157] macro 'WORD_SIZE' is redefined [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.srcs/sources_1/imports/last_src/cpu.v:2]
+INFO: [VRFC 10-311] analyzing module cpu
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/Memory_sim.v" into library xil_defaultlib
+WARNING: [VRFC 10-9157] macro 'WORD_SIZE' is redefined [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.srcs/sources_1/new/Memory_sim.v:4]
+INFO: [VRFC 10-311] analyzing module Memory_sim
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.ip_user_files/bd/design_2/ip/design_2_blk_mem_gen_1_0/sim/design_2_blk_mem_gen_1_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module design_2_blk_mem_gen_1_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.ip_user_files/bd/design_2/ip/design_2_blk_mem_gen_0_0/sim/design_2_blk_mem_gen_0_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module design_2_blk_mem_gen_0_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.ip_user_files/bd/design_2/ip/design_2_blk_mem_gen_2_0/sim/design_2_blk_mem_gen_2_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module design_2_blk_mem_gen_2_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.ip_user_files/bd/design_2/ip/design_2_blk_mem_gen_3_0/sim/design_2_blk_mem_gen_3_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module design_2_blk_mem_gen_3_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.ip_user_files/bd/design_2/ip/design_2_cpu_0_0/sim/design_2_cpu_0_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module design_2_cpu_0_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.ip_user_files/bd/design_2/ip/design_2_Memory_sim_0_0/sim/design_2_Memory_sim_0_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module design_2_Memory_sim_0_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.ip_user_files/bd/design_2/sim/design_2.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module design_2
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_2/hdl/design_2_wrapper.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module design_2_wrapper
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.srcs/sim_1/imports/last_src/cpu_TB.v" into library xil_defaultlib
+WARNING: [VRFC 10-9157] macro 'WORD_SIZE' is redefined [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.srcs/sim_1/imports/last_src/cpu_TB.v:3]
+INFO: [VRFC 10-311] analyzing module cpu_TB

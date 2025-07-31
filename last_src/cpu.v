@@ -27,7 +27,35 @@ module cpu(
         output [`WORD_SIZE-1:0] output_port, 
         output output_valid,
         output is_halted,      
-        output [15:0] p_next_inc
+        output [15:0] p_next_inc,
+        
+        output [12:0] d_data_addra,
+        output d_data_clka,
+        output [63:0] d_data_dina,
+        input [63:0] d_data_douta,
+        output d_data_ena,
+        output d_data_wea,
+    
+        output [12:0] d_tag_addra,
+        output d_tag_clka,
+        output [11:0] d_tag_dina,
+        input [11:0] d_tag_douta,
+        output d_tag_ena,
+        output d_tag_wea,
+        
+        output [12:0] i_data_addra,
+        output i_data_clka,
+        output [63:0] i_data_dina,
+        input [63:0] i_data_douta,
+        output i_data_ena,
+        output i_data_wea,
+    
+        output [12:0] i_tag_addra,
+        output i_tag_clka,
+        output [11:0] i_tag_dina,
+        input [11:0] i_tag_douta, 
+        output i_tag_ena,
+        output i_tag_wea
 );
     // Datapath - control Unit
     wire [3:0] opcode;
@@ -110,7 +138,7 @@ module cpu(
         .PCSource(PCSource),
         .RegDest(RegDest),
         .RegWrite(RegWrite),
-        .d_MemRead(d_MemRead),
+        .d_MemRead(d_MemRead), 
         .d_MemWrite(d_MemWrite),
         .isWWD(isWWD),
 
@@ -171,7 +199,21 @@ module cpu(
             .t_cpu_data_valid(c_i_data_valid),
             .f_mem_data(in_i_data),   
             .t_mem_data(out_i_data),  
-            .mem_data_valid(i_data_valid)
+            .mem_data_valid(i_data_valid),
+            
+            .data_addra(i_data_addra),
+            .data_clka(i_data_clka),
+            .data_dina(i_data_dina),
+            .data_douta(i_data_douta),
+            .data_ena(i_data_ena),
+            .data_wea(i_data_wea),
+    
+            .tag_addra(i_tag_addra),
+            .tag_clka(i_tag_clka),
+            .tag_dina(i_tag_dina),
+            .tag_douta(i_tag_douta),
+            .tag_ena(i_tag_ena),
+            .tag_wea(i_tag_wea)
         );
     cache 
         D_CACHE(
@@ -189,6 +231,20 @@ module cpu(
             .t_cpu_data_valid(c_d_data_valid),
             .f_mem_data(in_d_data),   
             .t_mem_data(out_d_data),   
-            .mem_data_valid(d_data_valid)
+            .mem_data_valid(d_data_valid),
+            
+            .data_addra(d_data_addra),
+            .data_clka(d_data_clka),
+            .data_dina(d_data_dina),
+            .data_douta(d_data_douta),
+            .data_ena(d_data_ena),
+            .data_wea(d_data_wea),
+    
+            .tag_addra(d_tag_addra),
+            .tag_clka(d_tag_clka),
+            .tag_dina(d_tag_dina),
+            .tag_douta(d_tag_douta),
+            .tag_ena(d_tag_ena),
+            .tag_wea(d_tag_wea)
         );
 endmodule

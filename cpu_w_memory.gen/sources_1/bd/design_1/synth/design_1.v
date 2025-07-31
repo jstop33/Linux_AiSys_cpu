@@ -2,7 +2,7 @@
 //Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-//Date        : Thu Jul 31 11:05:57 2025
+//Date        : Thu Jul 31 21:44:06 2025
 //Host        : fpgatest running 64-bit Ubuntu 20.04.6 LTS
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -10,7 +10,7 @@
 //--------------------------------------------------------------------------------
 `timescale 1 ps / 1 ps
 
-(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=5,numReposBlks=5,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=2,numPkgbdBlks=0,bdsource=USER,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
+(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=9,numReposBlks=9,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=2,numPkgbdBlks=0,bdsource=USER,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
 module design_1
    (clk_0,
     ddr3_sdram_addr,
@@ -89,10 +89,34 @@ module design_1
   wire axi_core_mig_0_mig_WVALID;
   wire axi_core_mig_0_reset_n;
   wire axi_uartlite_0_tx;
+  wire [63:0]blk_mem_gen_0_douta;
+  wire [11:0]blk_mem_gen_1_douta;
+  wire [63:0]blk_mem_gen_2_douta;
+  wire [11:0]blk_mem_gen_3_douta;
   wire buffer_0_buf_clk1;
   wire buffer_0_buf_clk2;
   wire clk_0_1;
   wire clk_wiz_0_clk_out1;
+  wire [12:0]cpu_io_top_0_d_data_addra;
+  wire cpu_io_top_0_d_data_clka;
+  wire [63:0]cpu_io_top_0_d_data_dina;
+  wire cpu_io_top_0_d_data_ena;
+  wire cpu_io_top_0_d_data_wea;
+  wire [12:0]cpu_io_top_0_d_tag_addra;
+  wire cpu_io_top_0_d_tag_clka;
+  wire [11:0]cpu_io_top_0_d_tag_dina;
+  wire cpu_io_top_0_d_tag_ena;
+  wire cpu_io_top_0_d_tag_wea;
+  wire [12:0]cpu_io_top_0_i_data_addra;
+  wire cpu_io_top_0_i_data_clka;
+  wire [63:0]cpu_io_top_0_i_data_dina;
+  wire cpu_io_top_0_i_data_ena;
+  wire cpu_io_top_0_i_data_wea;
+  wire [12:0]cpu_io_top_0_i_tag_addra;
+  wire cpu_io_top_0_i_tag_clka;
+  wire [11:0]cpu_io_top_0_i_tag_dina;
+  wire cpu_io_top_0_i_tag_ena;
+  wire cpu_io_top_0_i_tag_wea;
   wire [31:0]cpu_io_top_0_uart_ARADDR;
   wire cpu_io_top_0_uart_ARREADY;
   wire cpu_io_top_0_uart_ARVALID;
@@ -168,6 +192,34 @@ module design_1
         .s_axi_wstrb(cpu_io_top_0_uart_WSTRB),
         .s_axi_wvalid(cpu_io_top_0_uart_WVALID),
         .tx(axi_uartlite_0_tx));
+  design_1_blk_mem_gen_0_0 blk_mem_gen_0
+       (.addra(cpu_io_top_0_d_data_addra),
+        .clka(cpu_io_top_0_d_data_clka),
+        .dina(cpu_io_top_0_d_data_dina),
+        .douta(blk_mem_gen_0_douta),
+        .ena(cpu_io_top_0_d_data_ena),
+        .wea(cpu_io_top_0_d_data_wea));
+  design_1_blk_mem_gen_1_0 blk_mem_gen_1
+       (.addra(cpu_io_top_0_d_tag_addra),
+        .clka(cpu_io_top_0_d_tag_clka),
+        .dina(cpu_io_top_0_d_tag_dina),
+        .douta(blk_mem_gen_1_douta),
+        .ena(cpu_io_top_0_d_tag_ena),
+        .wea(cpu_io_top_0_d_tag_wea));
+  design_1_blk_mem_gen_2_0 blk_mem_gen_2
+       (.addra(cpu_io_top_0_i_data_addra),
+        .clka(cpu_io_top_0_i_data_clka),
+        .dina(cpu_io_top_0_i_data_dina),
+        .douta(blk_mem_gen_2_douta),
+        .ena(cpu_io_top_0_i_data_ena),
+        .wea(cpu_io_top_0_i_data_wea));
+  design_1_blk_mem_gen_3_0 blk_mem_gen_3
+       (.addra(cpu_io_top_0_i_tag_addra),
+        .clka(cpu_io_top_0_i_tag_clka),
+        .dina(cpu_io_top_0_i_tag_dina),
+        .douta(blk_mem_gen_3_douta),
+        .ena(cpu_io_top_0_i_tag_ena),
+        .wea(cpu_io_top_0_i_tag_wea));
   design_1_buffer_0_0 buffer_0
        (.buf_clk1(buffer_0_buf_clk1),
         .buf_clk2(buffer_0_buf_clk2),
@@ -178,6 +230,30 @@ module design_1
         .reset(reset_0_1));
   design_1_cpu_io_top_0_0 cpu_io_top_0
        (.clk(mig_7series_0_ui_clk),
+        .d_data_addra(cpu_io_top_0_d_data_addra),
+        .d_data_clka(cpu_io_top_0_d_data_clka),
+        .d_data_dina(cpu_io_top_0_d_data_dina),
+        .d_data_douta(blk_mem_gen_0_douta),
+        .d_data_ena(cpu_io_top_0_d_data_ena),
+        .d_data_wea(cpu_io_top_0_d_data_wea),
+        .d_tag_addra(cpu_io_top_0_d_tag_addra),
+        .d_tag_clka(cpu_io_top_0_d_tag_clka),
+        .d_tag_dina(cpu_io_top_0_d_tag_dina),
+        .d_tag_douta(blk_mem_gen_1_douta),
+        .d_tag_ena(cpu_io_top_0_d_tag_ena),
+        .d_tag_wea(cpu_io_top_0_d_tag_wea),
+        .i_data_addra(cpu_io_top_0_i_data_addra),
+        .i_data_clka(cpu_io_top_0_i_data_clka),
+        .i_data_dina(cpu_io_top_0_i_data_dina),
+        .i_data_douta(blk_mem_gen_2_douta),
+        .i_data_ena(cpu_io_top_0_i_data_ena),
+        .i_data_wea(cpu_io_top_0_i_data_wea),
+        .i_tag_addra(cpu_io_top_0_i_tag_addra),
+        .i_tag_clka(cpu_io_top_0_i_tag_clka),
+        .i_tag_dina(cpu_io_top_0_i_tag_dina),
+        .i_tag_douta(blk_mem_gen_3_douta),
+        .i_tag_ena(cpu_io_top_0_i_tag_ena),
+        .i_tag_wea(cpu_io_top_0_i_tag_wea),
         .mig_araddr(axi_core_mig_0_mig_ARADDR),
         .mig_arburst(axi_core_mig_0_mig_ARBURST),
         .mig_arcache(axi_core_mig_0_mig_ARCACHE),
