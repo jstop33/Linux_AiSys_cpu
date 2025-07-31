@@ -27,10 +27,7 @@ module cpu(
         output [`WORD_SIZE-1:0] output_port, 
         output output_valid,
         output is_halted,      
-        output [15:0] p_next_inc,
-        
-        output [15:0] p_d_address,
-        output [15:0] p_i_address
+        output [15:0] p_next_inc
 );
     // Datapath - control Unit
     wire [3:0] opcode;
@@ -68,9 +65,6 @@ module cpu(
     wire c_i_data_valid;
     wire c_d_data_valid;
     wire [1:0] IF_valid;
-    
-    assign p_d_address = d_address;
-    assign p_i_address = i_address;
     
  control_unit Control(
 

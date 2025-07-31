@@ -70,12 +70,7 @@ module Memory_axi (input clk,
               input [63:0] rdata,             
               input [1:0] rresp,
               input rlast, 
-              input rvalid,
-              
-              output [3:0] p_state,
-              output p_DMA_writing,
-              output [3:0] p_flags,
-              output [1:0] p_offset
+              input rvalid
               );	
 
 	reg [4*`WORD_SIZE-1:0] i_outputData;
@@ -96,7 +91,6 @@ module Memory_axi (input clk,
 	
 	assign d_data_valid = r_d_data_valid;
 	assign i_data_valid = r_i_data_valid;
-	assign p_DMA_writing = (x_addr_reg[0] >= DMA_ADDR_OFFSET);
 	
     
 	
@@ -227,10 +221,6 @@ module Memory_axi (input clk,
     assign rready = r_rready;
     // write commit
     assign write_commit = buffer_decrease;
-
-    assign p_state = state;
-    assign p_flags = flags;
-    assign p_offset = offset;
     
     always @(*) begin // next_state and buffer for next edge
         buffer_decrease = 0;

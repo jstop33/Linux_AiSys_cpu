@@ -2,7 +2,7 @@
 //Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-//Date        : Thu Jul 31 10:02:33 2025
+//Date        : Thu Jul 31 11:05:57 2025
 //Host        : fpgatest running 64-bit Ubuntu 20.04.6 LTS
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -10,7 +10,7 @@
 //--------------------------------------------------------------------------------
 `timescale 1 ps / 1 ps
 
-(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=7,numReposBlks=7,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=2,numPkgbdBlks=0,bdsource=USER,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
+(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=5,numReposBlks=5,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=2,numPkgbdBlks=0,bdsource=USER,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
 module design_1
    (clk_0,
     ddr3_sdram_addr,
@@ -93,16 +93,6 @@ module design_1
   wire buffer_0_buf_clk2;
   wire clk_0_1;
   wire clk_wiz_0_clk_out1;
-  wire cpu_io_top_0_p_DMA_writing;
-  wire [15:0]cpu_io_top_0_p_cpu_d_address;
-  wire [15:0]cpu_io_top_0_p_cpu_i_address;
-  wire [15:0]cpu_io_top_0_p_d_address;
-  wire [63:0]cpu_io_top_0_p_d_data;
-  wire cpu_io_top_0_p_d_data_valid;
-  wire cpu_io_top_0_p_d_readM;
-  wire [3:0]cpu_io_top_0_p_flags;
-  wire [1:0]cpu_io_top_0_p_offset;
-  wire [3:0]cpu_io_top_0_p_state;
   wire [31:0]cpu_io_top_0_uart_ARADDR;
   wire cpu_io_top_0_uart_ARREADY;
   wire cpu_io_top_0_uart_ARVALID;
@@ -224,16 +214,6 @@ module design_1
         .mig_wready(axi_core_mig_0_mig_WREADY),
         .mig_wstrb(axi_core_mig_0_mig_WSTRB),
         .mig_wvalid(axi_core_mig_0_mig_WVALID),
-        .p_DMA_writing(cpu_io_top_0_p_DMA_writing),
-        .p_cpu_d_address(cpu_io_top_0_p_cpu_d_address),
-        .p_cpu_i_address(cpu_io_top_0_p_cpu_i_address),
-        .p_d_address(cpu_io_top_0_p_d_address),
-        .p_d_data(cpu_io_top_0_p_d_data),
-        .p_d_data_valid(cpu_io_top_0_p_d_data_valid),
-        .p_d_readM(cpu_io_top_0_p_d_readM),
-        .p_flags(cpu_io_top_0_p_flags),
-        .p_offset(cpu_io_top_0_p_offset),
-        .p_state(cpu_io_top_0_p_state),
         .reset(mig_7series_0_ui_clk_sync_rst),
         .reset_n(axi_core_mig_0_reset_n),
         .uart_araddr(cpu_io_top_0_uart_ARADDR),
@@ -253,64 +233,6 @@ module design_1
         .uart_wready(cpu_io_top_0_uart_WREADY),
         .uart_wstrb(cpu_io_top_0_uart_WSTRB),
         .uart_wvalid(cpu_io_top_0_uart_WVALID));
-  design_1_ila_0_0 ila_0
-       (.clk(mig_7series_0_ui_clk),
-        .probe0(axi_core_mig_0_mig_WREADY),
-        .probe1(axi_core_mig_0_mig_AWADDR),
-        .probe10(axi_core_mig_0_mig_RDATA),
-        .probe11(axi_core_mig_0_mig_AWVALID),
-        .probe12(axi_core_mig_0_mig_AWREADY),
-        .probe13(axi_core_mig_0_mig_RRESP),
-        .probe14(axi_core_mig_0_mig_WDATA),
-        .probe15(axi_core_mig_0_mig_WSTRB),
-        .probe16(axi_core_mig_0_mig_RVALID),
-        .probe17(axi_core_mig_0_mig_ARPROT),
-        .probe18(axi_core_mig_0_mig_AWPROT),
-        .probe19(axi_core_mig_0_mig_AWID),
-        .probe2(axi_core_mig_0_mig_BRESP),
-        .probe20(axi_core_mig_0_mig_BID),
-        .probe21(axi_core_mig_0_mig_AWLEN),
-        .probe22(1'b0),
-        .probe23(axi_core_mig_0_mig_AWSIZE),
-        .probe24(axi_core_mig_0_mig_AWBURST),
-        .probe25(axi_core_mig_0_mig_ARID),
-        .probe26(axi_core_mig_0_mig_AWLOCK),
-        .probe27(axi_core_mig_0_mig_ARLEN),
-        .probe28(axi_core_mig_0_mig_ARSIZE),
-        .probe29(axi_core_mig_0_mig_ARBURST),
-        .probe3(axi_core_mig_0_mig_BVALID),
-        .probe30(axi_core_mig_0_mig_ARLOCK),
-        .probe31(axi_core_mig_0_mig_ARCACHE),
-        .probe32(axi_core_mig_0_mig_AWCACHE),
-        .probe33({1'b0,1'b0,1'b0,1'b0}),
-        .probe34({1'b0,1'b0,1'b0,1'b0}),
-        .probe35(1'b0),
-        .probe36({1'b0,1'b0,1'b0,1'b0}),
-        .probe37(axi_core_mig_0_mig_AWQOS),
-        .probe38(axi_core_mig_0_mig_RID),
-        .probe39(1'b0),
-        .probe4(axi_core_mig_0_mig_BREADY),
-        .probe40(axi_core_mig_0_mig_RLAST),
-        .probe41(1'b0),
-        .probe42(axi_core_mig_0_mig_WLAST),
-        .probe43(1'b0),
-        .probe5(axi_core_mig_0_mig_ARADDR),
-        .probe6(axi_core_mig_0_mig_RREADY),
-        .probe7(axi_core_mig_0_mig_WVALID),
-        .probe8(axi_core_mig_0_mig_ARVALID),
-        .probe9(axi_core_mig_0_mig_ARREADY));
-  design_1_ila_1_0 ila_1
-       (.clk(mig_7series_0_ui_clk),
-        .probe0(cpu_io_top_0_p_d_readM),
-        .probe1(cpu_io_top_0_p_d_address),
-        .probe2(cpu_io_top_0_p_d_data_valid),
-        .probe3(cpu_io_top_0_p_d_data),
-        .probe4(cpu_io_top_0_p_cpu_d_address),
-        .probe5(cpu_io_top_0_p_cpu_i_address),
-        .probe6(cpu_io_top_0_p_state),
-        .probe7(cpu_io_top_0_p_DMA_writing),
-        .probe8(cpu_io_top_0_p_flags),
-        .probe9(cpu_io_top_0_p_offset));
   design_1_mig_7series_0_0 mig_7series_0
        (.aresetn(axi_core_mig_0_reset_n),
         .clk_ref_i(clk_wiz_0_clk_out1),
