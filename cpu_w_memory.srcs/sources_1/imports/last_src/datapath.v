@@ -152,6 +152,8 @@ module datapath #(parameter WORD_SIZE = 16)(
     
     reg [15:0] inc;
     reg [15:0] next_inc;
+    
+    reg next_r_i_ReadM;
    
     assign out_i_data = 16'bz; // out_data�� ������
     assign out_d_data = EX_rt_data;  // out�� ���� �и�   
@@ -184,8 +186,7 @@ module datapath #(parameter WORD_SIZE = 16)(
     reg [WORD_SIZE-1:0] ALU_input1;
     reg [WORD_SIZE-1:0] ALU_input2;
     
-    reg this_IFflush;
-    reg next_this_IFflush;
+
     ALU alu(
         .A(ALU_input1),
         .B(ALU_input2), 
@@ -227,33 +228,40 @@ module datapath #(parameter WORD_SIZE = 16)(
             //r_d_address = ALUOut;       
             r_i_address = pc;
     end
+    always @(*) begin 
+        if(!reset_n || is_halted)
+            r_i_ReadM = 0;
+        else begin 
+            r_i_ReadM = !IFflush;
+        end
+    end
     // MDR ���� �׳� data �־��ֱ⸸ �ϸ� ��. 
     always @(*) begin // �״�� IR�� �־��ֱ⸸ �ϸ� ��.
 
         next_IF_valid = 2'b01;
-
-        if(i_data_valid && !this_IFflush) begin 
-            next_IR = in_i_data;            
-        end
-        else begin
+        next_IR = in_i_data;
+        
+        //if(IFflush) begin 
+           // next_IF_valid = 2'b00;
+        //end
+        if(!i_data_valid) begin 
             next_IF_valid = 2'b00;
-            next_IR = IR;        
         end
 
     end
     
     always @(*) begin // pc goes forward only if it fetched the right thing
         next_IF_pc = pc + 1;
-        if( !i_data_valid || this_IFflush) begin 
+        if( !i_data_valid) begin 
             next_IF_pc = pc;
         end
     end
-    always @(*) begin 
-        next_this_IFflush = this_IFflush;
-        if(IF_valid != 2'b00 || i_data_valid) begin // i_data_valid -> i_data_valid -> need of update
-            next_this_IFflush = IFflush;
-        end
-    end
+    //always @(*) begin 
+      //  next_this_IFflush = this_IFflush;
+        //if(IF_valid != 2'b00 || i_data_valid) begin // i_data_valid -> i_data_valid -> need of update
+          //  next_this_IFflush = IFflush;
+        //end
+    //end
     always @(*) begin 
         r_opcode = IR[15:12];
         r_func_code = IR[5:0];
@@ -391,18 +399,16 @@ module datapath #(parameter WORD_SIZE = 16)(
             MEM_valid <= 2'b00;
             
             //r_i_ReadM <= 1;
-            r_i_ReadM <= 0;
+            //r_i_ReadM <= 0;
             r_i_WriteM <= 0;
             inc <= 16'b0;
-            this_IFflush <= 0;
        end     
        else begin 
            // IF
-           r_i_ReadM <= 1;                  
+           //r_i_ReadM <= next_r_i_ReadM;                  
            if(!is_halted  ) begin
                if(((d_ReadM != 1 )|| (d_data_valid))) begin               
                    if(!dataStall) begin
-                       this_IFflush <= next_this_IFflush;
                        pc <= next_pc;                          
                        IF_valid <= next_IF_valid;
                        IR <= next_IR;

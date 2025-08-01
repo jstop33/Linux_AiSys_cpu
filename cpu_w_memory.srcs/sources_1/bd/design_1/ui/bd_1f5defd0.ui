@@ -1,63 +1,76 @@
 {
    "ActiveEmotionalView":"Default View",
-   "Default View_ScaleFactor":"0.393135",
-   "Default View_TopLeft":"-343,-407",
+   "Default View_ScaleFactor":"0.555977",
+   "Default View_TopLeft":"68,-156",
    "ExpandedHierarchyInLayout":"",
    "guistr":"# # String gsaved with Nlview 7.5.8 2022-09-21 7111 VDI=41 GEI=38 GUI=JA:10.0 TLS
 #  -string -flagsOSRD
-preplace port ddr3_sdram -pg 1 -lvl 4 -x 1490 -y 80 -defaultsOSRD
+preplace port ddr3_sdram -pg 1 -lvl 5 -x 1990 -y 80 -defaultsOSRD
 preplace port port-id_reset_0 -pg 1 -lvl 0 -x -30 -y 210 -defaultsOSRD
 preplace port port-id_rx_0 -pg 1 -lvl 0 -x -30 -y 360 -defaultsOSRD
-preplace port port-id_tx_0 -pg 1 -lvl 4 -x 1490 -y 460 -defaultsOSRD
+preplace port port-id_tx_0 -pg 1 -lvl 5 -x 1990 -y 460 -defaultsOSRD
 preplace port port-id_clk_0 -pg 1 -lvl 0 -x -30 -y 290 -defaultsOSRD
-preplace inst mig_7series_0 -pg 1 -lvl 3 -x 1290 -y 730 -defaultsOSRD
-preplace inst axi_uartlite_0 -pg 1 -lvl 3 -x 1290 -y 1050 -defaultsOSRD
-preplace inst clk_wiz_0 -pg 1 -lvl 2 -x 770 -y 440 -defaultsOSRD
+preplace inst mig_7series_0 -pg 1 -lvl 3 -x 1430 -y 730 -defaultsOSRD
+preplace inst axi_uartlite_0 -pg 1 -lvl 3 -x 1430 -y 1050 -defaultsOSRD
+preplace inst clk_wiz_0 -pg 1 -lvl 2 -x 800 -y 560 -defaultsOSRD
 preplace inst buffer_0 -pg 1 -lvl 1 -x 410 -y 290 -defaultsOSRD
-preplace inst cpu_io_top_0 -pg 1 -lvl 2 -x 770 -y 110 -defaultsOSRD
-preplace inst blk_mem_gen_0 -pg 1 -lvl 3 -x 1290 -y -290 -defaultsOSRD
-preplace inst blk_mem_gen_1 -pg 1 -lvl 3 -x 1290 -y -70 -defaultsOSRD
-preplace inst blk_mem_gen_2 -pg 1 -lvl 3 -x 1290 -y 170 -defaultsOSRD
-preplace inst blk_mem_gen_3 -pg 1 -lvl 3 -x 1290 -y 390 -defaultsOSRD
-preplace netloc axi_core_mig_0_reset_n 1 2 1 1030 -70n
-preplace netloc axi_uartlite_0_tx 1 3 1 1460J 460n
-preplace netloc blk_mem_gen_0_douta 1 1 2 580 -270 NJ
-preplace netloc blk_mem_gen_1_douta 1 1 2 530 -180 1160J
-preplace netloc blk_mem_gen_2_douta 1 1 2 550 -170 1150J
-preplace netloc blk_mem_gen_3_douta 1 1 2 580 510 1160
-preplace netloc buffer_0_buf_clk1 1 1 2 540 -190 1090J
-preplace netloc buffer_0_buf_clk2 1 1 1 540 300n
+preplace inst cpu_io_top_0 -pg 1 -lvl 2 -x 800 -y 110 -defaultsOSRD
+preplace inst blk_mem_gen_0 -pg 1 -lvl 3 -x 1430 -y -290 -defaultsOSRD
+preplace inst blk_mem_gen_1 -pg 1 -lvl 3 -x 1430 -y -70 -defaultsOSRD
+preplace inst blk_mem_gen_2 -pg 1 -lvl 3 -x 1430 -y 170 -defaultsOSRD
+preplace inst blk_mem_gen_3 -pg 1 -lvl 3 -x 1430 -y 390 -defaultsOSRD
+preplace inst ila_0 -pg 1 -lvl 4 -x 1870 -y 120 -defaultsOSRD
+preplace netloc axi_core_mig_0_reset_n 1 2 1 1130 -190n
+preplace netloc axi_uartlite_0_tx 1 3 2 NJ 1060 1970
+preplace netloc blk_mem_gen_0_douta 1 1 3 560 -290 1010J -460 1700
+preplace netloc blk_mem_gen_1_douta 1 1 3 600 630 1240J 610 1760
+preplace netloc blk_mem_gen_2_douta 1 1 2 590 640 1260J
+preplace netloc blk_mem_gen_3_douta 1 1 2 580 650 1290
+preplace netloc buffer_0_buf_clk1 1 1 2 520 700 1000J
+preplace netloc buffer_0_buf_clk2 1 1 1 550 300n
 preplace netloc clk_0_1 1 0 1 NJ 290
-preplace netloc clk_wiz_0_clk_out1 1 2 1 1000 430n
-preplace netloc cpu_io_top_0_d_data_addra 1 2 1 960 -330n
-preplace netloc cpu_io_top_0_d_data_clka 1 2 1 980 -310n
-preplace netloc cpu_io_top_0_d_data_dina 1 2 1 990 -290n
-preplace netloc cpu_io_top_0_d_data_ena 1 2 1 1000 -250n
-preplace netloc cpu_io_top_0_d_data_wea 1 2 1 1040 -230n
-preplace netloc cpu_io_top_0_d_tag_addra 1 2 1 1050 -110n
-preplace netloc cpu_io_top_0_d_tag_clka 1 2 1 1070 -90n
-preplace netloc cpu_io_top_0_d_tag_dina 1 2 1 1080 -70n
-preplace netloc cpu_io_top_0_d_tag_ena 1 2 1 1100 -30n
-preplace netloc cpu_io_top_0_d_tag_wea 1 2 1 1110 -10n
-preplace netloc cpu_io_top_0_i_data_addra 1 2 1 1120 130n
-preplace netloc cpu_io_top_0_i_data_clka 1 2 1 1130 150n
-preplace netloc cpu_io_top_0_i_data_dina 1 2 1 1140 170n
-preplace netloc cpu_io_top_0_i_data_ena 1 2 1 N 210
-preplace netloc cpu_io_top_0_i_data_wea 1 2 1 N 230
-preplace netloc cpu_io_top_0_i_tag_addra 1 2 1 1160 250n
-preplace netloc cpu_io_top_0_i_tag_clka 1 2 1 1080 270n
-preplace netloc cpu_io_top_0_i_tag_dina 1 2 1 1070 290n
-preplace netloc cpu_io_top_0_i_tag_ena 1 2 1 1050 310n
-preplace netloc cpu_io_top_0_i_tag_wea 1 2 1 1040 330n
-preplace netloc mig_7series_0_ui_clk 1 1 3 560 720 980 840 1420
-preplace netloc mig_7series_0_ui_clk_sync_rst 1 1 3 570 520 NJ 520 1440
-preplace netloc reset_0_1 1 0 3 NJ 210 530 710 NJ
-preplace netloc rx_0_1 1 0 4 NJ 360 510J 530 NJ 530 1430
-preplace netloc axi_core_mig_0_mig 1 2 1 970 -110n
-preplace netloc cpu_io_top_0_uart 1 2 1 1060 -90n
-preplace netloc mig_7series_0_DDR3 1 3 1 1450J 80n
-levelinfo -pg 1 -30 410 770 1290 1490
-pagesize -pg 1 -db -bbox -sgen -140 -540 1630 1140
+preplace netloc clk_wiz_0_clk_out1 1 2 1 1020 550n
+preplace netloc cpu_io_top_0_d_data_addra 1 2 2 1000 -520 1770
+preplace netloc cpu_io_top_0_d_data_clka 1 2 2 1020 -510 1760
+preplace netloc cpu_io_top_0_d_data_dina 1 2 2 1030 -500 1750
+preplace netloc cpu_io_top_0_d_data_ena 1 2 2 1050 -490 1740
+preplace netloc cpu_io_top_0_d_data_wea 1 2 2 1070 -480 1710
+preplace netloc cpu_io_top_0_d_tag_addra 1 2 2 1110 -470 1650
+preplace netloc cpu_io_top_0_d_tag_clka 1 2 2 1230 50 1580
+preplace netloc cpu_io_top_0_d_tag_dina 1 2 2 1140 -450 1610
+preplace netloc cpu_io_top_0_d_tag_ena 1 2 2 1160 -440 1600
+preplace netloc cpu_io_top_0_d_tag_wea 1 2 2 1170 -430 1590
+preplace netloc cpu_io_top_0_i_data_addra 1 2 1 1300 30n
+preplace netloc cpu_io_top_0_i_data_clka 1 2 1 1220 50n
+preplace netloc cpu_io_top_0_i_data_dina 1 2 1 1290 70n
+preplace netloc cpu_io_top_0_i_data_ena 1 2 1 1280 90n
+preplace netloc cpu_io_top_0_i_data_wea 1 2 1 1270 110n
+preplace netloc cpu_io_top_0_i_tag_addra 1 2 1 1250 130n
+preplace netloc cpu_io_top_0_i_tag_clka 1 2 1 1210 150n
+preplace netloc cpu_io_top_0_i_tag_dina 1 2 1 1200 170n
+preplace netloc cpu_io_top_0_i_tag_ena 1 2 1 1170 190n
+preplace netloc cpu_io_top_0_i_tag_wea 1 2 1 1160 210n
+preplace netloc mig_7series_0_ui_clk 1 1 3 570 840 1300 840 1720
+preplace netloc mig_7series_0_ui_clk_sync_rst 1 1 3 600 -530 NJ -530 1570
+preplace netloc reset_0_1 1 0 3 NJ 210 540 710 NJ
+preplace netloc rx_0_1 1 0 4 NJ 360 510J 660 1300J 620 1560
+preplace netloc cpu_io_top_0_p_d_writeM 1 2 2 1110J 580 1620
+preplace netloc cpu_io_top_0_p_d_readM 1 2 2 1070J 590 1670
+preplace netloc cpu_io_top_0_p_t_cpu_d_data 1 2 2 1190J -410 1680
+preplace netloc cpu_io_top_0_p_f_cpu_d_data 1 2 2 1180J -420 1690
+preplace netloc cpu_io_top_0_p_d_address 1 2 2 1100 570 1640J
+preplace netloc cpu_io_top_0_p_hit 1 2 2 1030J 600 1770
+preplace netloc cpu_io_top_0_p_ls 1 2 2 1120 530 1630J
+preplace netloc cpu_io_top_0_p_num_q 1 2 2 1090J 540 1700
+preplace netloc cpu_io_top_0_p_c_d_writeM 1 2 2 1050J 560 1740
+preplace netloc cpu_io_top_0_p_c_d_readM 1 2 2 1040 550 1750J
+preplace netloc cpu_io_top_0_cpu_p_f_cpu_d_data 1 2 2 1080J 510 1710
+preplace netloc cpu_io_top_0_cpu_p_t_cpu_d_data 1 2 2 1060J 520 1730
+preplace netloc axi_core_mig_0_mig 1 2 1 1010 -230n
+preplace netloc cpu_io_top_0_uart 1 2 1 1150 -210n
+preplace netloc mig_7series_0_DDR3 1 3 2 1660J -180 1970
+levelinfo -pg 1 -30 410 800 1430 1870 1990
+pagesize -pg 1 -db -bbox -sgen -140 -540 2130 1950
 "
 }
 0

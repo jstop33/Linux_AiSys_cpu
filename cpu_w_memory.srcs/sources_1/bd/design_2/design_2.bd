@@ -353,6 +353,35 @@
           },
           "i_tag_wea": {
             "direction": "O"
+          },
+          "p_hit": {
+            "direction": "O"
+          },
+          "p_ls": {
+            "direction": "O",
+            "left": "1",
+            "right": "0"
+          },
+          "p_num_q": {
+            "direction": "O",
+            "left": "2",
+            "right": "0"
+          },
+          "p_c_d_writeM": {
+            "direction": "O"
+          },
+          "p_c_d_readM": {
+            "direction": "O"
+          },
+          "p_f_cpu_d_data": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          },
+          "p_t_cpu_d_data": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
           }
         }
       },

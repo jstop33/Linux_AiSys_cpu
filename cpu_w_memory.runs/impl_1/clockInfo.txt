@@ -1,8 +1,8 @@
 -------------------------------------
 | Tool Version : Vivado v.2023.2
-| Date         : Fri Aug  1 13:00:06 2025
+| Date         : Fri Aug  1 15:54:51 2025
 | Host         : fpgatest
-| Design       : checkpoint_design_1_wrapper
+| Design       : design_1
 | Device       : xc7a100t-csg324-1--
 -------------------------------------
 

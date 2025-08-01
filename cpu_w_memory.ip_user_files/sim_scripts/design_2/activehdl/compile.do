@@ -13,6 +13,7 @@ vmap blk_mem_gen_v8_4_7 activehdl/blk_mem_gen_v8_4_7
 vmap xil_defaultlib activehdl/xil_defaultlib
 
 vlog -work xpm  -sv2k12 -l xpm -l blk_mem_gen_v8_4_7 -l xil_defaultlib \
+"/tools/Xilinx/Vivado/2023.2/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv" \
 "/tools/Xilinx/Vivado/2023.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv" \
 
 vcom -work xpm -  \

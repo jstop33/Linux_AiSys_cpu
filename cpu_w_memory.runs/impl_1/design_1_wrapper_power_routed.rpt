@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-| Date             : Fri Aug  1 13:00:55 2025
+| Date             : Fri Aug  1 15:55:49 2025
 | Host             : fpgatest running 64-bit Ubuntu 20.04.6 LTS
 | Command          : report_power -file design_1_wrapper_power_routed.rpt -pb design_1_wrapper_power_summary_routed.pb -rpx design_1_wrapper_power_routed.rpx
 | Design           : design_1_wrapper
@@ -30,14 +30,14 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 0.865        |
+| Total On-Chip Power (W)  | 0.891        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 0.759        |
-| Device Static (W)        | 0.106        |
+| Dynamic (W)              | 0.784        |
+| Device Static (W)        | 0.107        |
 | Effective TJA (C/W)      | 4.6          |
-| Max Ambient (C)          | 81.1         |
-| Junction Temperature (C) | 28.9         |
+| Max Ambient (C)          | 80.9         |
+| Junction Temperature (C) | 29.1         |
 | Confidence Level         | Low          |
 | Setting File             | ---          |
 | Simulation Activity File | ---          |
@@ -52,26 +52,26 @@ Table of Contents
 +--------------------------+-----------+----------+-----------+-----------------+
 | On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
 +--------------------------+-----------+----------+-----------+-----------------+
-| Clocks                   |     0.004 |        5 |       --- |             --- |
-| Slice Logic              |     0.104 |    35729 |       --- |             --- |
-|   LUT as Logic           |     0.102 |    18987 |     63400 |           29.95 |
-|   Register               |    <0.001 |    12067 |    126800 |            9.52 |
-|   LUT as Distributed RAM |    <0.001 |      450 |     19000 |            2.37 |
-|   CARRY4                 |    <0.001 |      217 |     15850 |            1.37 |
-|   F7/F8 Muxes            |    <0.001 |      364 |     63400 |            0.57 |
-|   LUT as Shift Register  |    <0.001 |      195 |     19000 |            1.03 |
+| Clocks                   |     0.005 |        6 |       --- |             --- |
+| Slice Logic              |     0.111 |    44411 |       --- |             --- |
+|   LUT as Logic           |     0.108 |    21089 |     63400 |           33.26 |
+|   Register               |     0.001 |    16382 |    126800 |           12.92 |
+|   LUT as Shift Register  |    <0.001 |      704 |     19000 |            3.71 |
+|   LUT as Distributed RAM |    <0.001 |      474 |     19000 |            2.49 |
+|   CARRY4                 |    <0.001 |      325 |     15850 |            2.05 |
+|   F7/F8 Muxes            |    <0.001 |      485 |     63400 |            0.76 |
 |   BUFG                   |    <0.001 |        5 |        32 |           15.63 |
-|   Others                 |    <0.001 |      384 |       --- |             --- |
+|   Others                 |    <0.001 |      921 |       --- |             --- |
 |   BUFR                   |     0.000 |        1 |       120 |            0.83 |
-| Signals                  |     0.124 |    26247 |       --- |             --- |
-| Block RAM                |     0.005 |       19 |       135 |           14.07 |
+| Signals                  |     0.139 |    32008 |       --- |             --- |
+| Block RAM                |     0.005 |     29.5 |       135 |           21.85 |
 | MMCM                     |     0.165 |        2 |         6 |           33.33 |
 | PLL                      |     0.109 |        1 |         6 |           16.67 |
 | I/O                      |     0.234 |       52 |       210 |           24.76 |
 | PHASER                   |     0.010 |       14 |       --- |             --- |
 | XADC                     |     0.004 |        1 |       --- |             --- |
-| Static Power             |     0.106 |          |           |                 |
-| Total                    |     0.865 |          |           |                 |
+| Static Power             |     0.107 |          |           |                 |
+| Total                    |     0.891 |          |           |                 |
 +--------------------------+-----------+----------+-----------+-----------------+
 
 
@@ -81,7 +81,7 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.265 |       0.247 |      0.018 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     0.290 |       0.272 |      0.018 |       NA    | Unspecified | NA         |
 | Vccaux    |       1.800 |     0.216 |       0.197 |      0.018 |       NA    | Unspecified | NA         |
 | Vcco33    |       3.300 |     0.004 |       0.000 |      0.004 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -134,13 +134,14 @@ Table of Contents
 2.2 Clock Constraints
 ---------------------
 
-+-----------------------------------+---------------------------------------------------------+-----------------+
-| Clock                             | Domain                                                  | Constraint (ns) |
-+-----------------------------------+---------------------------------------------------------+-----------------+
-| clk_out1_design_1_clk_wiz_0_1     | design_1_i/clk_wiz_0/inst/clk_out1_design_1_clk_wiz_0_1 |             5.0 |
-| clkfbout_design_1_clk_wiz_0_1     | design_1_i/clk_wiz_0/inst/clkfbout_design_1_clk_wiz_0_1 |            10.0 |
-| design_1_i/clk_wiz_0/inst/clk_in1 | design_1_i/buffer_0/inst/buf_clk2                       |            10.0 |
-+-----------------------------------+---------------------------------------------------------+-----------------+
++--------------------------------------------------------------------------------------------+-------------------------------------------------------------------+-----------------+
+| Clock                                                                                      | Domain                                                            | Constraint (ns) |
++--------------------------------------------------------------------------------------------+-------------------------------------------------------------------+-----------------+
+| clk_out1_design_1_clk_wiz_0_1                                                              | design_1_i/clk_wiz_0/inst/clk_out1_design_1_clk_wiz_0_1           |             5.0 |
+| clkfbout_design_1_clk_wiz_0_1                                                              | design_1_i/clk_wiz_0/inst/clkfbout_design_1_clk_wiz_0_1           |            10.0 |
+| dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK | dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/TCK |            33.0 |
+| design_1_i/clk_wiz_0/inst/clk_in1                                                          | design_1_i/buffer_0/inst/buf_clk2                                 |            10.0 |
++--------------------------------------------------------------------------------------------+-------------------------------------------------------------------+-----------------+
 
 
 3. Detailed Reports
@@ -152,18 +153,23 @@ Table of Contents
 +--------------------------------------+-----------+
 | Name                                 | Power (W) |
 +--------------------------------------+-----------+
-| design_1_wrapper                     |     0.759 |
-|   design_1_i                         |     0.759 |
+| design_1_wrapper                     |     0.784 |
+|   dbg_hub                            |     0.002 |
+|     inst                             |     0.002 |
+|       BSCANID.u_xsdbm_id             |     0.002 |
+|   design_1_i                         |     0.781 |
 |     blk_mem_gen_0                    |     0.003 |
 |       U0                             |     0.003 |
 |     blk_mem_gen_2                    |     0.003 |
 |       U0                             |     0.003 |
 |     clk_wiz_0                        |     0.107 |
 |       inst                           |     0.107 |
-|     cpu_io_top_0                     |     0.188 |
-|       inst                           |     0.188 |
-|     mig_7series_0                    |     0.456 |
-|       u_design_1_mig_7series_0_0_mig |     0.455 |
+|     cpu_io_top_0                     |     0.201 |
+|       inst                           |     0.201 |
+|     ila_0                            |     0.008 |
+|       inst                           |     0.008 |
+|     mig_7series_0                    |     0.458 |
+|       u_design_1_mig_7series_0_0_mig |     0.458 |
 +--------------------------------------+-----------+
 
 

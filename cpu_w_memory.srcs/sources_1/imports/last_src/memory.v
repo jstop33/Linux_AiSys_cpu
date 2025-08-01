@@ -45,11 +45,11 @@ module Memory(clk, reset_n, i_readM, i_writeM, i_address, in_i_data, out_i_data,
 	
 	assign out_i_data =  i_outputData;
 	assign out_d_data =  d_outputData;
-	reg [1:0] i_mem_latency;
-	reg [1:0] next_i_mem_latency;
+	reg [2:0] i_mem_latency;
+	reg [2:0] next_i_mem_latency;
 	
-	reg [1:0] d_mem_latency;
-	reg [1:0] next_d_mem_latency;
+	reg [2:0] d_mem_latency;
+	reg [2:0] next_d_mem_latency;
 	reg r_d_data_valid;
 	reg r_i_data_valid;
 	
@@ -64,29 +64,29 @@ module Memory(clk, reset_n, i_readM, i_writeM, i_address, in_i_data, out_i_data,
 	
 	always @(*) begin
 	   if(i_readM || i_writeM) begin 
-           if(i_mem_latency < 2'b11) begin 
+           if(i_mem_latency < 3'b111) begin 
                next_i_mem_latency = i_mem_latency + 1;        
            end
            else begin 
-               next_i_mem_latency = 2'b00;
+               next_i_mem_latency = 3'b00;
            end 
        end 
        else begin 
-            next_i_mem_latency = 2'b00;
+            next_i_mem_latency = 3'b00;
        end 
 	end 	
 	
 	always @(*) begin
 	   if(d_readM || d_writeM) begin 
-           if(d_mem_latency < 2'b11) begin 
+           if(d_mem_latency < 3'b111) begin 
                next_d_mem_latency = d_mem_latency + 1;        
            end
            else begin 
-               next_d_mem_latency = 2'b00;
+               next_d_mem_latency = 3'b00;
            end 
        end
        else begin 
-            next_d_mem_latency = 2'b00;
+            next_d_mem_latency = 3'b000;
        end 
 	end 
 	
@@ -117,7 +117,7 @@ module Memory(clk, reset_n, i_readM, i_writeM, i_address, in_i_data, out_i_data,
 			    i_mem_latency <= next_i_mem_latency;
 			    d_mem_latency <= next_d_mem_latency;
 			    
-				if(i_mem_latency == 2'b10) begin 
+				if(i_mem_latency == 3'b110) begin 
 				    r_i_data_valid <= 1;
 				    i_outputData[`WORD_SIZE-1:0]  <= memory[i_address];
 				    i_outputData[2*`WORD_SIZE-1:`WORD_SIZE]  <= memory[i_address + 1];
@@ -134,7 +134,7 @@ module Memory(clk, reset_n, i_readM, i_writeM, i_address, in_i_data, out_i_data,
 				    memory[i_address+2] <= in_i_data[3*`WORD_SIZE-1:2*`WORD_SIZE];
 				    memory[i_address+3] <= in_i_data[4*`WORD_SIZE-1:3*`WORD_SIZE];
 				end 
-				if(d_mem_latency == 2'b10) begin 
+				if(d_mem_latency == 3'b110) begin 
 				    r_d_data_valid <= 1;
 				    d_outputData[`WORD_SIZE-1:0]  <= memory[d_address];
 				    d_outputData[2*`WORD_SIZE-1:`WORD_SIZE]  <= memory[d_address + 1];

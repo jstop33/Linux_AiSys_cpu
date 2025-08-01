@@ -70,6 +70,9 @@ proc create_report { reportName command } {
   }
 }
 OPTRACE "synth_1" START { ROLLUP_AUTO }
+set_param tcl.collectionResultDisplayLimit 0
+set_param chipscope.maxJobs 5
+set_param xicom.use_bs_reader 1
 set_msg_config -id {HDL-1065} -limit 10000
 set_msg_config  -id {Place 30-172}  -suppress 
 OPTRACE "Creating in-memory project" START { }
@@ -104,6 +107,10 @@ set_property used_in_implementation false [get_files -all /home/jstop33/Desktop/
 set_property used_in_implementation false [get_files -all /home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_blk_mem_gen_1_0/design_1_blk_mem_gen_1_0_ooc.xdc]
 set_property used_in_implementation false [get_files -all /home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_blk_mem_gen_2_0/design_1_blk_mem_gen_2_0_ooc.xdc]
 set_property used_in_implementation false [get_files -all /home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_blk_mem_gen_3_0/design_1_blk_mem_gen_3_0_ooc.xdc]
+set_property used_in_synthesis false [get_files -all /home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/ila_v6_2/constraints/ila_impl.xdc]
+set_property used_in_implementation false [get_files -all /home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/ila_v6_2/constraints/ila_impl.xdc]
+set_property used_in_implementation false [get_files -all /home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/ila_v6_2/constraints/ila.xdc]
+set_property used_in_implementation false [get_files -all /home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/design_1_ila_0_0_ooc.xdc]
 set_property used_in_implementation false [get_files -all /home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/design_1_ooc.xdc]
 
 OPTRACE "Adding files" END { }

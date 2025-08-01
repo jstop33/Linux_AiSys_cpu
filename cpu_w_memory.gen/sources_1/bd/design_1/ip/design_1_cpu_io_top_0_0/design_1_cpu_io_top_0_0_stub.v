@@ -2,7 +2,7 @@
 // Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-// Date        : Fri Aug  1 12:58:39 2025
+// Date        : Fri Aug  1 15:52:57 2025
 // Host        : fpgatest running 64-bit Ubuntu 20.04.6 LTS
 // Command     : write_verilog -force -mode synth_stub
 //               /home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_cpu_io_top_0_0/design_1_cpu_io_top_0_0_stub.v
@@ -26,8 +26,9 @@ module design_1_cpu_io_top_0_0(uart_araddr, uart_arready, uart_arvalid,
   d_data_clka, d_data_dina, d_data_douta, d_data_ena, d_data_wea, d_tag_addra, d_tag_clka, 
   d_tag_dina, d_tag_douta, d_tag_ena, d_tag_wea, i_data_addra, i_data_clka, i_data_dina, 
   i_data_douta, i_data_ena, i_data_wea, i_tag_addra, i_tag_clka, i_tag_dina, i_tag_douta, 
-  i_tag_ena, i_tag_wea)
-/* synthesis syn_black_box black_box_pad_pin="uart_araddr[31:0],uart_arready,uart_arvalid,uart_awaddr[31:0],uart_awready,uart_awvalid,uart_bready,uart_bresp[1:0],uart_bvalid,uart_rdata[31:0],uart_rready,uart_rresp[1:0],uart_rvalid,uart_wdata[31:0],uart_wready,uart_wstrb[3:0],uart_wvalid,reset,reset_n,mig_awid[3:0],mig_awaddr[27:0],mig_awlen[7:0],mig_awsize[2:0],mig_awburst[1:0],mig_awlock,mig_awcache[3:0],mig_awprot[2:0],mig_awqos[3:0],mig_awvalid,mig_awready,mig_wdata[63:0],mig_wstrb[7:0],mig_wlast,mig_wvalid,mig_wready,mig_bready,mig_bid[3:0],mig_bresp[1:0],mig_bvalid,mig_arid[3:0],mig_araddr[27:0],mig_arlen[7:0],mig_arsize[2:0],mig_arburst[1:0],mig_arlock,mig_arcache[3:0],mig_arprot[2:0],mig_arvalid,mig_rready,mig_arready,mig_rid[3:0],mig_rdata[63:0],mig_rresp[1:0],mig_rlast,mig_rvalid,d_data_addra[12:0],d_data_dina[63:0],d_data_douta[63:0],d_data_ena,d_tag_addra[12:0],d_tag_dina[11:0],d_tag_douta[11:0],d_tag_ena,d_tag_wea,i_data_addra[12:0],i_data_dina[63:0],i_data_douta[63:0],i_data_ena,i_tag_addra[12:0],i_tag_dina[11:0],i_tag_douta[11:0],i_tag_ena,i_tag_wea" */
+  i_tag_ena, i_tag_wea, p_d_writeM, p_d_readM, p_t_cpu_d_data, p_f_cpu_d_data, p_d_address, 
+  p_hit, p_ls, p_num_q, p_c_d_writeM, p_c_d_readM, cpu_p_f_cpu_d_data, cpu_p_t_cpu_d_data)
+/* synthesis syn_black_box black_box_pad_pin="uart_araddr[31:0],uart_arready,uart_arvalid,uart_awaddr[31:0],uart_awready,uart_awvalid,uart_bready,uart_bresp[1:0],uart_bvalid,uart_rdata[31:0],uart_rready,uart_rresp[1:0],uart_rvalid,uart_wdata[31:0],uart_wready,uart_wstrb[3:0],uart_wvalid,reset,reset_n,mig_awid[3:0],mig_awaddr[27:0],mig_awlen[7:0],mig_awsize[2:0],mig_awburst[1:0],mig_awlock,mig_awcache[3:0],mig_awprot[2:0],mig_awqos[3:0],mig_awvalid,mig_awready,mig_wdata[63:0],mig_wstrb[7:0],mig_wlast,mig_wvalid,mig_wready,mig_bready,mig_bid[3:0],mig_bresp[1:0],mig_bvalid,mig_arid[3:0],mig_araddr[27:0],mig_arlen[7:0],mig_arsize[2:0],mig_arburst[1:0],mig_arlock,mig_arcache[3:0],mig_arprot[2:0],mig_arvalid,mig_rready,mig_arready,mig_rid[3:0],mig_rdata[63:0],mig_rresp[1:0],mig_rlast,mig_rvalid,d_data_addra[12:0],d_data_dina[63:0],d_data_douta[63:0],d_data_ena,d_tag_addra[12:0],d_tag_dina[11:0],d_tag_douta[11:0],d_tag_ena,d_tag_wea,i_data_addra[12:0],i_data_dina[63:0],i_data_douta[63:0],i_data_ena,i_tag_addra[12:0],i_tag_dina[11:0],i_tag_douta[11:0],i_tag_ena,i_tag_wea,p_d_writeM,p_d_readM,p_t_cpu_d_data[63:0],p_f_cpu_d_data[63:0],p_d_address[15:0],p_hit,p_ls[1:0],p_num_q[2:0],p_c_d_writeM,p_c_d_readM,cpu_p_f_cpu_d_data[15:0],cpu_p_t_cpu_d_data[15:0]" */
 /* synthesis syn_force_seq_prim="clk" */
 /* synthesis syn_force_seq_prim="d_data_clka" */
 /* synthesis syn_force_seq_prim="d_data_wea" */
@@ -115,4 +116,16 @@ module design_1_cpu_io_top_0_0(uart_araddr, uart_arready, uart_arvalid,
   input [11:0]i_tag_douta;
   output i_tag_ena;
   output i_tag_wea;
+  output p_d_writeM;
+  output p_d_readM;
+  output [63:0]p_t_cpu_d_data;
+  output [63:0]p_f_cpu_d_data;
+  output [15:0]p_d_address;
+  output p_hit;
+  output [1:0]p_ls;
+  output [2:0]p_num_q;
+  output p_c_d_writeM;
+  output p_c_d_readM;
+  output [15:0]cpu_p_f_cpu_d_data;
+  output [15:0]cpu_p_t_cpu_d_data;
 endmodule

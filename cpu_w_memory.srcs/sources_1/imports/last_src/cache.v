@@ -51,7 +51,10 @@ module cache(
     output [11:0] tag_dina,
     input [11:0] tag_douta,
     output tag_ena,
-    output tag_wea
+    output tag_wea,
+    output p_hit,
+    output [1:0] p_ls,
+    output [2:0] p_num_q
     );
     reg [15:0] addr_store [0:5];
     reg [15:0] data_store [0:5];
@@ -61,7 +64,7 @@ module cache(
     reg dirty [0:3];
     //reg [4*`WORD_SIZE-1:0] data_bank [0:3];
     reg [4*`WORD_SIZE-1:0] data_bank;
-    wire [3:2] idx;
+    wire [1:0] idx;
     wire [11:0] tag;
     wire [1:0] bo;
     reg hit;
@@ -132,6 +135,10 @@ module cache(
     assign tag_dina = tag_bank;
     assign tag_wea = r_tag_wea;
     assign tag_ena = r_tag_ena;
+    
+    assign p_hit = hit;
+    assign p_ls = ls;
+    assign p_num_q = num_q;
     
     // maybe change hit to initial hit only
     

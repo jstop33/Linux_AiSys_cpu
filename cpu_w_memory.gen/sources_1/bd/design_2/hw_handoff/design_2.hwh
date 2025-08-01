@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Fri Aug  1 12:51:57 2025" VIVADOVERSION="2023.2">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Fri Aug  1 15:59:24 2025" VIVADOVERSION="2023.2">
 
   <SYSTEMINFO ARCH="artix7" BOARD="digilentinc.com:arty-a7-100:part0:1.1" DEVICE="7a100t" NAME="design_2" PACKAGE="csg324" SPEEDGRADE="-1"/>
 
@@ -1163,11 +1163,18 @@
             <CONNECTION INSTANCE="External_Ports" PORT="output_valid_0"/>
           </CONNECTIONS>
         </PORT>
+        <PORT DIR="O" NAME="p_c_d_readM" SIGIS="undef"/>
+        <PORT DIR="O" NAME="p_c_d_writeM" SIGIS="undef"/>
+        <PORT DIR="O" LEFT="15" NAME="p_f_cpu_d_data" RIGHT="0" SIGIS="undef"/>
+        <PORT DIR="O" NAME="p_hit" SIGIS="undef"/>
+        <PORT DIR="O" LEFT="1" NAME="p_ls" RIGHT="0" SIGIS="undef"/>
         <PORT DIR="O" LEFT="15" NAME="p_next_inc" RIGHT="0" SIGIS="undef" SIGNAME="cpu_0_p_next_inc">
           <CONNECTIONS>
             <CONNECTION INSTANCE="External_Ports" PORT="p_next_inc_0"/>
           </CONNECTIONS>
         </PORT>
+        <PORT DIR="O" LEFT="2" NAME="p_num_q" RIGHT="0" SIGIS="undef"/>
+        <PORT DIR="O" LEFT="15" NAME="p_t_cpu_d_data" RIGHT="0" SIGIS="undef"/>
       </PORTS>
       <BUSINTERFACES/>
     </MODULE>

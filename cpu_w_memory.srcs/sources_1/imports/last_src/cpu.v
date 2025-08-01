@@ -43,7 +43,7 @@ module cpu(
         output d_tag_ena,
         output d_tag_wea,
         
-        output [12:0] i_data_addra,
+        output [12:0] i_data_addra, 
         output i_data_clka,
         output [63:0] i_data_dina,
         input [63:0] i_data_douta,
@@ -55,7 +55,15 @@ module cpu(
         output [11:0] i_tag_dina,
         input [11:0] i_tag_douta,
         output i_tag_ena,
-        output i_tag_wea
+        output i_tag_wea,
+        output p_hit,
+        output [1:0] p_ls,
+        output [2:0] p_num_q,
+        output p_c_d_writeM ,
+        output p_c_d_readM ,
+        output [15:0] p_f_cpu_d_data,
+        output [15:0] p_t_cpu_d_data
+        
 );
     // Datapath - control Unit
     wire [3:0] opcode;
@@ -93,6 +101,11 @@ module cpu(
     wire c_i_data_valid;
     wire c_d_data_valid;
     wire [1:0] IF_valid;
+    
+    assign p_c_d_writeM = c_d_writeM;
+    assign p_c_d_readM = c_d_readM;
+    assign p_f_cpu_d_data = c_f_cpu_d_data;
+    assign p_t_cpu_d_data = c_t_cpu_d_data;
     
  control_unit Control(
 
@@ -245,6 +258,9 @@ module cpu(
             .tag_dina(d_tag_dina),
             .tag_douta(d_tag_douta),
             .tag_ena(d_tag_ena),
-            .tag_wea(d_tag_wea)
+            .tag_wea(d_tag_wea),
+            .p_hit(p_hit),
+            .p_ls(p_ls),
+            .p_num_q(p_num_q)
         );
 endmodule

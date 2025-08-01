@@ -11,13 +11,13 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="70,437.500 ns"></ZoomStartTime>
-      <ZoomEndTime time="72,732.501 ns"></ZoomEndTime>
-      <Cursor1Time time="76,450.000 ns"></Cursor1Time>
+      <ZoomStartTime time="48,378.020 ns"></ZoomStartTime>
+      <ZoomEndTime time="50,698.021 ns"></ZoomEndTime>
+      <Cursor1Time time="50,250.000 ns"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="193"></NameColumnWidth>
-      <ValueColumnWidth column_width="168"></ValueColumnWidth>
+      <ValueColumnWidth column_width="144"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="57" />
    <wvobject type="logic" fp_name="/cpu_TB/reset_n">
@@ -67,6 +67,10 @@
    <wvobject type="logic" fp_name="/cpu_TB/dut/design_2_i/cpu_0/inst/I_CACHE/f_cpu_Read">
       <obj_property name="ElementShortName">f_cpu_Read</obj_property>
       <obj_property name="ObjectShortName">f_cpu_Read</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/cpu_TB/dut/design_2_i/cpu_0/inst/DP/reset_n">
+      <obj_property name="ElementShortName">reset_n</obj_property>
+      <obj_property name="ObjectShortName">reset_n</obj_property>
    </wvobject>
    <wvobject type="logic" fp_name="/cpu_TB/dut/design_2_i/cpu_0/inst/I_CACHE/t_cpu_data_valid">
       <obj_property name="ElementShortName">t_cpu_data_valid</obj_property>
@@ -120,17 +124,13 @@
       <obj_property name="ElementShortName">IR[15:0]</obj_property>
       <obj_property name="ObjectShortName">IR[15:0]</obj_property>
    </wvobject>
-   <wvobject type="logic" fp_name="/cpu_TB/dut/design_2_i/cpu_0/inst/DP/this_IFflush">
-      <obj_property name="ElementShortName">this_IFflush</obj_property>
-      <obj_property name="ObjectShortName">this_IFflush</obj_property>
+   <wvobject type="logic" fp_name="/cpu_TB/dut/design_2_i/cpu_0/inst/DP/i_ReadM">
+      <obj_property name="ElementShortName">i_ReadM</obj_property>
+      <obj_property name="ObjectShortName">i_ReadM</obj_property>
    </wvobject>
    <wvobject type="logic" fp_name="/cpu_TB/dut/design_2_i/cpu_0/inst/DP/IFflush">
       <obj_property name="ElementShortName">IFflush</obj_property>
       <obj_property name="ObjectShortName">IFflush</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/cpu_TB/dut/design_2_i/cpu_0/inst/DP/next_this_IFflush">
-      <obj_property name="ElementShortName">next_this_IFflush</obj_property>
-      <obj_property name="ObjectShortName">next_this_IFflush</obj_property>
    </wvobject>
    <wvobject type="array" fp_name="/cpu_TB/dut/design_2_i/cpu_0/inst/DP/IF_valid">
       <obj_property name="ElementShortName">IF_valid[1:0]</obj_property>

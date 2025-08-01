@@ -97,7 +97,14 @@ module design_2_cpu_0_0 (
   i_tag_dina,
   i_tag_douta,
   i_tag_ena,
-  i_tag_wea
+  i_tag_wea,
+  p_hit,
+  p_ls,
+  p_num_q,
+  p_c_d_writeM,
+  p_c_d_readM,
+  p_f_cpu_d_data,
+  p_t_cpu_d_data
 );
 
 (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME Clk, FREQ_HZ 100000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN design_2_Clk_0, INSERT_VIP 0" *)
@@ -147,6 +154,13 @@ output wire [11 : 0] i_tag_dina;
 input wire [11 : 0] i_tag_douta;
 output wire i_tag_ena;
 output wire i_tag_wea;
+output wire p_hit;
+output wire [1 : 0] p_ls;
+output wire [2 : 0] p_num_q;
+output wire p_c_d_writeM;
+output wire p_c_d_readM;
+output wire [15 : 0] p_f_cpu_d_data;
+output wire [15 : 0] p_t_cpu_d_data;
 
   cpu inst (
     .Clk(Clk),
@@ -191,6 +205,13 @@ output wire i_tag_wea;
     .i_tag_dina(i_tag_dina),
     .i_tag_douta(i_tag_douta),
     .i_tag_ena(i_tag_ena),
-    .i_tag_wea(i_tag_wea)
+    .i_tag_wea(i_tag_wea),
+    .p_hit(p_hit),
+    .p_ls(p_ls),
+    .p_num_q(p_num_q),
+    .p_c_d_writeM(p_c_d_writeM),
+    .p_c_d_readM(p_c_d_readM),
+    .p_f_cpu_d_data(p_f_cpu_d_data),
+    .p_t_cpu_d_data(p_t_cpu_d_data)
   );
 endmodule
