@@ -3,7 +3,7 @@
 
 `include "opcodes.v"
 
-module cpu(
+module cpu( 
         input Clk, 
         input Reset_N, 
 
@@ -18,7 +18,7 @@ module cpu(
 	// Data memory interface
         output d_readM, 
         output d_writeM, 
-        output [`WORD_SIZE-1:0] d_address, 
+        output [`WORD_SIZE-1:0] d_address,  
         input [4*`WORD_SIZE-1:0] in_d_data, 
         output [4*`WORD_SIZE-1:0] out_d_data, 
         input d_data_valid,

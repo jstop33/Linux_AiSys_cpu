@@ -1,0 +1,9 @@
+Time resolution is 1 ps
+Block Memory Generator module cpu_TB.dut.design_2_i.blk_mem_gen_0.inst.\native_mem_module.blk_mem_gen_v8_4_7_inst  is using a behavioral model for simulation which will not precisely model memory collision behavior.
+Block Memory Generator module cpu_TB.dut.design_2_i.blk_mem_gen_1.inst.\native_mem_module.blk_mem_gen_v8_4_7_inst  is using a behavioral model for simulation which will not precisely model memory collision behavior.
+Block Memory Generator module cpu_TB.dut.design_2_i.blk_mem_gen_2.inst.\native_mem_module.blk_mem_gen_v8_4_7_inst  is using a behavioral model for simulation which will not precisely model memory collision behavior.
+Block Memory Generator module cpu_TB.dut.design_2_i.blk_mem_gen_3.inst.\native_mem_module.blk_mem_gen_v8_4_7_inst  is using a behavioral model for simulation which will not precisely model memory collision behavior.
+Clock #14684
+The testbench is finished. Summarizing...
+All Pass!
+$finish called at time : 1468550 ns : File "/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.srcs/sim_1/imports/last_src/cpu_TB.v" Line 159

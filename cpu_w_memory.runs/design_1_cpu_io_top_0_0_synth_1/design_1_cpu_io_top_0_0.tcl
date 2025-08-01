@@ -70,9 +70,6 @@ proc create_report { reportName command } {
   }
 }
 OPTRACE "design_1_cpu_io_top_0_0_synth_1" START { ROLLUP_AUTO }
-set_param chipscope.maxJobs 5
-set_param xicom.use_bs_reader 1
-set_msg_config -id {Common 17-41} -limit 10000000
 set_msg_config -id {HDL-1065} -limit 10000
 set_msg_config  -id {Place 30-172}  -suppress 
 set_param project.vivado.isBlockSynthRun true

@@ -1,0 +1,12 @@
+#
+# An unexpected error has occurred (11)
+#
+Stack:
+/tools/Xilinx/Vivado/2023.2/tps/lnx64/jre17.0.7_7/lib//server/libjvm.so(+0xd8797f) [0x7f920ecc497f]
+/tools/Xilinx/Vivado/2023.2/tps/lnx64/jre17.0.7_7/lib//server/libjvm.so(JVM_handle_linux_signal+0x24e) [0x7f920ecc546e]
+/lib/x86_64-linux-gnu/libc.so.6(+0x43090) [0x7f924a0f0090]
+/lib/x86_64-linux-gnu/libc.so.6(+0x188915) [0x7f924a235915]
+/tools/Xilinx/Vivado/2023.2/lib/lnx64.o/librdi_filemgmt.so(+0x6295c8) [0x7f9231b085c8]
+/tools/Xilinx/Vivado/2023.2/lib/lnx64.o/librdi_filemgmt.so(HADLEditorAssist::createParseInfoIter(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)+0x1e7) [0x7f9231b0b817]
+/tools/Xilinx/Vivado/2023.2/lib/lnx64.o/librdi_filemgmt.so(Java_ui_data_srcscan_srcscani_EditorAssist_1createParseInfoIter+0x162) [0x7f9231b204e2]
+[0x7f92001b6572]

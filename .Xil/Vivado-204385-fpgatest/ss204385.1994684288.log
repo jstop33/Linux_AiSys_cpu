@@ -1,0 +1,16 @@
+srcscan starts
+INFO: analyzing module design_1 (VERI-9002)
+Listing tops:
+VeriTop library:xil_defaultlib mod:design_1
+END of tops
+/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/sim/design_1.v(14): INFO: compiling module 'design_1_default' (VERI-1018)
+/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/sim/design_1.v(173): WARNING: Module <design_1_axi_uartlite_0_0> not found while processing module instance <axi_uartlite_0> (VERI-1063)
+/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/sim/design_1.v(195): WARNING: Module <design_1_blk_mem_gen_0_0> not found while processing module instance <blk_mem_gen_0> (VERI-1063)
+/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/sim/design_1.v(202): WARNING: Module <design_1_blk_mem_gen_1_0> not found while processing module instance <blk_mem_gen_1> (VERI-1063)
+/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/sim/design_1.v(209): WARNING: Module <design_1_blk_mem_gen_2_0> not found while processing module instance <blk_mem_gen_2> (VERI-1063)
+/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/sim/design_1.v(216): WARNING: Module <design_1_blk_mem_gen_3_0> not found while processing module instance <blk_mem_gen_3> (VERI-1063)
+/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/sim/design_1.v(223): WARNING: Module <design_1_buffer_0_0> not found while processing module instance <buffer_0> (VERI-1063)
+/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/sim/design_1.v(227): WARNING: Module <design_1_clk_wiz_0_1> not found while processing module instance <clk_wiz_0> (VERI-1063)
+/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/sim/design_1.v(231): WARNING: Module <design_1_cpu_io_top_0_0> not found while processing module instance <cpu_io_top_0> (VERI-1063)
+/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/sim/design_1.v(312): WARNING: Module <design_1_mig_7series_0_0> not found while processing module instance <mig_7series_0> (VERI-1063)
+srcscan exits with return value 0

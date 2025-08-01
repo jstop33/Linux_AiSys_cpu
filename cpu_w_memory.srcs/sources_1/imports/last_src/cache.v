@@ -87,8 +87,6 @@ module cache(
     reg [`WORD_SIZE - 1:0]  next_data_store [0:5];
     reg [`WORD_SIZE - 1:0]  next_addr_store [0:5];
     
-    reg block; 
-    reg next_block;
     
     reg [2:0] next_ls; // 0 -> load, 1 -> store, 2 -> idle , 3-> bypass_lw 4-> bypass_sw  
     reg [2:0] ls; // 0 -> load, 1 -> store, 2 -> idle , 3-> bypass_lw 4-> bypass_sw
@@ -102,9 +100,10 @@ module cache(
     reg r_tag_wea;
     reg r_tag_ena;
     
-    parameter LOAD = 3'b000;
-    parameter STORE = 3'b001;
-    parameter IDLE = 3'b010;
+    parameter IDLE = 3'b00;
+    parameter LOAD = 3'b001;
+    parameter STORE = 3'b010;
+    
     parameter BYPASS_LW = 3'b011;
     parameter BYPASS_SW = 3'b100;
     
@@ -207,10 +206,10 @@ module cache(
     always @(*) begin 
     
         next_ls = ls;
-        if (block == 0) begin 
+        if (ls == IDLE) begin 
             next_ls = IDLE;
             if(num_q == 3'd0) begin 
-                if(f_cpu_Read) begin    
+                if(f_cpu_Read) begin 
                     address = f_cpu_address;
                     if(f_cpu_address >= DMA_ADDR_OFFSET || f_cpu_address >= DMA_STAT_OFFSET ) begin 
                         next_ls = BYPASS_LW;
@@ -219,6 +218,9 @@ module cache(
                         next_ls = LOAD;
                     end                  
                 end 
+                else begin
+                    address = 16'b0;
+                end
             end
             else begin 
                 address = addr_store[0];
@@ -237,7 +239,6 @@ module cache(
         next_t_mem_Read = 0;
         next_valid = valid[idx];
         next_r_t_mem_address = {address[15:2],2'b00};
-        next_block = block;
         
         next_data_store[0] = data_store[0];
         next_data_store[1] = data_store[1];
@@ -284,12 +285,11 @@ module cache(
                     next_addr_store[4] = addr_store[5];
                 end
             end
-            next_block = 0;
             next_ls = IDLE; 
         end
        // -> do bypass here
         else if (!hit && (ls != IDLE)) begin 
-            next_block = 1;
+            
             if(ls == BYPASS_SW) begin 
                 next_t_mem_Write = 1;
                 next_t_mem_Read = 0;   
@@ -339,7 +339,6 @@ module cache(
                 if (ls == BYPASS_LW) begin 
                     next_t_mem_Write = 0;
                     next_t_mem_Read = 0;
-                    next_block = 0;  
                     next_ls = IDLE;      
                 end
                 else begin
@@ -347,10 +346,10 @@ module cache(
                     next_valid = 1;
                     next_t_mem_Write = 0;
                     next_t_mem_Read = 0;
-                    if(ls == LOAD) begin 
-                        next_block = 0;     
-                        next_ls = IDLE;              
-                    end
+                    //if(ls == LOAD) begin 
+                      //  next_block = 0;     
+                       // next_ls = IDLE;              
+                    //end
                 end
             end
         end
@@ -375,8 +374,7 @@ module cache(
             dirty[2'b00] <= 0;
             dirty[2'b01] <= 0;
             dirty[2'b10] <= 0;
-            dirty[2'b11] <= 0;  
-            block <= 0;
+            dirty[2'b11] <= 0; 
             num_q <= 3'd0; 
             r_t_mem_Read <=  0;
             r_t_mem_Write <= 0;
@@ -387,8 +385,7 @@ module cache(
                 r_t_mem_Read <= next_t_mem_Read;
                 dirty[idx] <= next_dirty; // 
                 r_mem_data <= next_r_mem_data;
-                valid[idx] <= next_valid;   
-                block <= next_block;
+                valid[idx] <= next_valid; 
                 num_q <= next_num_q;
                 r_t_mem_address <= next_r_t_mem_address;
                 data_store[5] <= next_data_store[5];

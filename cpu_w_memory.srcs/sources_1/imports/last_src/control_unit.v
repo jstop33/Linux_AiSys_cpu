@@ -54,15 +54,13 @@ module control_unit(
 
 always @(*) begin // next stage�� �ʿ��� control signal 
     if(IF_valid == 2'b00) begin 
-        r_RegWrite = 0;
-        r_isWWD = 0;
-        r_d_MemRead = 0;
-        r_d_MemWrite = 0;
-        r_i_ReadM = 1;
-        r_i_WriteM = 0;
-        r_IFflush = 0;
-        r_ctrl_is_halted = 0;
-        r_PCSource = 2'b00;
+       r_RegWrite = 0;
+       r_isWWD = 0;
+       r_d_MemRead = 0;
+       r_d_MemWrite = 0;
+       r_IFflush = 0;
+       r_ctrl_is_halted = 0;
+       r_PCSource = 2'b00;
     end
     else begin    
         if (opcode == 4'd15) begin 

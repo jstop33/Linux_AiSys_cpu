@@ -3,7 +3,7 @@
 // Company: 
 // Engineer: 
 // 
-// Create Date: 07/25/2025 03:34:44 PM
+// Create Date: 07/25/2025 03:34:44 PM 
 // Design Name: 
 // Module Name: cpu_io_top
 // Project Name:  
@@ -11,7 +11,7 @@
 // Tool Versions: 
 // Description: 
 // 
-// Dependencies: 
+// Dependencies:  
 // 
 // Revision:
 // Revision 0.01 - File Created
@@ -21,7 +21,7 @@
 
 
 module cpu_io_top(  
-    output [31:0] uart_araddr,
+    output [31:0] uart_araddr, 
     input uart_arready, 
     output uart_arvalid,
     output [31:0] uart_awaddr,
@@ -38,7 +38,7 @@ module cpu_io_top(
     input uart_wready,
     output [3:0] uart_wstrb, 
     output uart_wvalid,
-    
+     
     input clk,
     input reset,
     output reset_n,
@@ -131,12 +131,12 @@ module cpu_io_top(
 	wire [4*`WORD_SIZE-1:0] t_cpu_d_data;
     wire i_data_valid;
     wire d_data_valid;    
-    wire mem_ready;    
+    wire mem_ready;     
     
 	wire is_halted;				// set if the cpu is halted 
 	wire host_data_valid;
 	wire [`WORD_SIZE-1:0] host_data;   
-	
+	 
 	wire DMA_data_valid;  
 	wire [`WORD_SIZE-1:0] DMA_address; 
 	wire [4*`WORD_SIZE-1:0] DMA_data;  

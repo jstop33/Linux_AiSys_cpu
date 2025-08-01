@@ -183,6 +183,9 @@ module datapath #(parameter WORD_SIZE = 16)(
     
     reg [WORD_SIZE-1:0] ALU_input1;
     reg [WORD_SIZE-1:0] ALU_input2;
+    
+    reg this_IFflush;
+    reg next_this_IFflush;
     ALU alu(
         .A(ALU_input1),
         .B(ALU_input2), 
@@ -225,24 +228,32 @@ module datapath #(parameter WORD_SIZE = 16)(
             r_i_address = pc;
     end
     // MDR ���� �׳� data �־��ֱ⸸ �ϸ� ��. 
-    always @(*) begin // �״�� IR�� �־��ֱ⸸ �ϸ� ��.  
-        next_IR = in_i_data; 
+    always @(*) begin // �״�� IR�� �־��ֱ⸸ �ϸ� ��.
+
         next_IF_valid = 2'b01;
-        if (IFflush) begin 
-            next_IF_valid = 2'b00;
+
+        if(i_data_valid && !this_IFflush) begin 
+            next_IR = in_i_data;            
         end
-        if(!i_data_valid) begin 
+        else begin
             next_IF_valid = 2'b00;
+            next_IR = IR;        
         end
+
     end
     
-    always @(*) begin 
+    always @(*) begin // pc goes forward only if it fetched the right thing
         next_IF_pc = pc + 1;
-        if( !i_data_valid) begin 
+        if( !i_data_valid || this_IFflush) begin 
             next_IF_pc = pc;
         end
     end
-    
+    always @(*) begin 
+        next_this_IFflush = this_IFflush;
+        if(IF_valid != 2'b00 || i_data_valid) begin // i_data_valid -> i_data_valid -> need of update
+            next_this_IFflush = IFflush;
+        end
+    end
     always @(*) begin 
         r_opcode = IR[15:12];
         r_func_code = IR[5:0];
@@ -383,13 +394,15 @@ module datapath #(parameter WORD_SIZE = 16)(
             r_i_ReadM <= 0;
             r_i_WriteM <= 0;
             inc <= 16'b0;
+            this_IFflush <= 0;
        end     
        else begin 
            // IF
-           r_i_ReadM <= 1;        
+           r_i_ReadM <= 1;                  
            if(!is_halted  ) begin
                if(((d_ReadM != 1 )|| (d_data_valid))) begin               
-                   if(!dataStall  && i_data_valid) begin
+                   if(!dataStall) begin
+                       this_IFflush <= next_this_IFflush;
                        pc <= next_pc;                          
                        IF_valid <= next_IF_valid;
                        IR <= next_IR;
