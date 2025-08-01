@@ -2,7 +2,7 @@
 // Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-// Date        : Fri Aug  1 13:54:37 2025
+// Date        : Fri Aug  1 20:29:45 2025
 // Host        : fpgatest running 64-bit Ubuntu 20.04.6 LTS
 // Command     : write_verilog -force -mode synth_stub -rename_top design_1_ila_0_0 -prefix
 //               design_1_ila_0_0_ design_1_ila_0_0_stub.v
@@ -16,33 +16,21 @@
 // Please paste the declaration into a Verilog source file or add the file as an additional source.
 (* X_CORE_INFO = "ila,Vivado 2023.2" *)
 module design_1_ila_0_0(clk, probe0, probe1, probe2, probe3, probe4, probe5, 
-  probe6, probe7, probe8, probe9, probe10, probe11, probe12, probe13, probe14, probe15, probe16, probe17, 
-  probe18, probe19, probe20, probe21, probe22, probe23)
-/* synthesis syn_black_box black_box_pad_pin="probe0[0:0],probe1[0:0],probe2[63:0],probe3[63:0],probe4[15:0],probe5[12:0],probe6[0:0],probe7[63:0],probe8[63:0],probe9[0:0],probe10[0:0],probe11[12:0],probe12[0:0],probe13[11:0],probe14[11:0],probe15[0:0],probe16[0:0],probe17[0:0],probe18[1:0],probe19[2:0],probe20[0:0],probe21[0:0],probe22[15:0],probe23[15:0]" */
+  probe6, probe7, probe8, probe9, probe10, probe11, probe12)
+/* synthesis syn_black_box black_box_pad_pin="probe0[15:0],probe1[63:0],probe2[0:0],probe3[0:0],probe4[15:0],probe5[15:0],probe6[0:0],probe7[0:0],probe8[0:0],probe9[63:0],probe10[11:0],probe11[1:0],probe12[15:0]" */
 /* synthesis syn_force_seq_prim="clk" */;
   input clk /* synthesis syn_isclock = 1 */;
-  input [0:0]probe0;
-  input [0:0]probe1;
-  input [63:0]probe2;
-  input [63:0]probe3;
+  input [15:0]probe0;
+  input [63:0]probe1;
+  input [0:0]probe2;
+  input [0:0]probe3;
   input [15:0]probe4;
-  input [12:0]probe5;
+  input [15:0]probe5;
   input [0:0]probe6;
-  input [63:0]probe7;
-  input [63:0]probe8;
-  input [0:0]probe9;
-  input [0:0]probe10;
-  input [12:0]probe11;
-  input [0:0]probe12;
-  input [11:0]probe13;
-  input [11:0]probe14;
-  input [0:0]probe15;
-  input [0:0]probe16;
-  input [0:0]probe17;
-  input [1:0]probe18;
-  input [2:0]probe19;
-  input [0:0]probe20;
-  input [0:0]probe21;
-  input [15:0]probe22;
-  input [15:0]probe23;
+  input [0:0]probe7;
+  input [0:0]probe8;
+  input [63:0]probe9;
+  input [11:0]probe10;
+  input [1:0]probe11;
+  input [15:0]probe12;
 endmodule

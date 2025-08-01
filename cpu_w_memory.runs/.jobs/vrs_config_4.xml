@@ -1,6 +1,19 @@
 <?xml version="1.0"?>
 <Runs Version="1" Minor="0">
-	<Run Id="impl_1" LaunchDir="/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/impl_1" FlowId="Vivado_Implementation" FromStepId="write_bitstream" ToStepId="write_bitstream"/>
+	<Run Id="design_1_axi_uartlite_0_0_synth_1" LaunchDir="/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/design_1_axi_uartlite_0_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado"/>
+	<Run Id="design_1_blk_mem_gen_0_0_synth_1" LaunchDir="/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/design_1_blk_mem_gen_0_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado"/>
+	<Run Id="design_1_blk_mem_gen_1_0_synth_1" LaunchDir="/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/design_1_blk_mem_gen_1_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado"/>
+	<Run Id="design_1_blk_mem_gen_2_0_synth_1" LaunchDir="/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/design_1_blk_mem_gen_2_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado" IsOrderedIPRun="true">
+		<Parent Id="design_1_blk_mem_gen_0_0_synth_1"/>
+	</Run>
+	<Run Id="design_1_blk_mem_gen_3_0_synth_1" LaunchDir="/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/design_1_blk_mem_gen_3_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado" IsOrderedIPRun="true">
+		<Parent Id="design_1_blk_mem_gen_1_0_synth_1"/>
+	</Run>
+	<Run Id="design_1_buffer_0_0_synth_1" LaunchDir="/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/design_1_buffer_0_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado"/>
+	<Run Id="design_1_clk_wiz_0_1_synth_1" LaunchDir="/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/design_1_clk_wiz_0_1_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado"/>
+	<Run Id="design_1_cpu_io_top_0_0_synth_1" LaunchDir="/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/design_1_cpu_io_top_0_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado"/>
+	<Run Id="design_1_ila_0_0_synth_1" LaunchDir="/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/design_1_ila_0_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado"/>
+	<Run Id="design_1_mig_7series_0_0_synth_1" LaunchDir="/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/design_1_mig_7series_0_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado"/>
 	<Parameters>
 		<Parameter Name="runs.monitorLSFJobs" Val="true" Type="bool"/>
 		<Parameter Name="runs.enableClusterConf" Val="true" Type="bool"/>

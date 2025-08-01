@@ -1,4 +1,7 @@
-Running: xsim.dir/cpu_TB_behav/xsimk -simmode gui -wdb cpu_TB_behav.wdb -simrunnum 0 -socket 35789
+Running: xsim.dir/cpu_TB_behav/xsimk -simmode gui -wdb cpu_TB_behav.wdb -simrunnum 0 -socket 33427
 Design successfully loaded
-Design Loading Memory Usage: 25340 KB (Peak: 25348 KB)
-Design Loading CPU Usage: 50 ms
+Design Loading Memory Usage: 25344 KB (Peak: 25352 KB)
+Design Loading CPU Usage: 20 ms
+Simulation completed
+Simulation Memory Usage: 120472 KB (Peak: 164612 KB)
+Simulation CPU Usage: 130 ms

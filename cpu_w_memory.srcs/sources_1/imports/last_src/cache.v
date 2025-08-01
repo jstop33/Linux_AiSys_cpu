@@ -52,9 +52,12 @@ module cache(
     input [11:0] tag_douta,
     output tag_ena,
     output tag_wea,
-    output p_hit,
-    output [1:0] p_ls,
-    output [2:0] p_num_q
+    
+    output [63:0] p_data_douta_buf,
+    output [11:0] p_tag_douta_buf,
+    
+    output [1:0] p_bo,
+    output [15:0] p_address
     );
     reg [15:0] addr_store [0:5];
     reg [15:0] data_store [0:5];
@@ -90,6 +93,9 @@ module cache(
     reg [`WORD_SIZE - 1:0]  next_data_store [0:5];
     reg [`WORD_SIZE - 1:0]  next_addr_store [0:5];
     
+    reg [63:0] data_douta_buf;
+    reg [11:0] tag_douta_buf;
+    
     
     reg [2:0] next_ls; // 0 -> load, 1 -> store, 2 -> idle , 3-> bypass_lw 4-> bypass_sw  
     reg [2:0] ls; // 0 -> load, 1 -> store, 2 -> idle , 3-> bypass_lw 4-> bypass_sw
@@ -103,6 +109,7 @@ module cache(
     reg r_tag_wea;
     reg r_tag_ena;
     
+
     parameter IDLE = 3'b00;
     parameter LOAD = 3'b001;
     parameter STORE = 3'b010;
@@ -112,6 +119,8 @@ module cache(
     
     parameter DMA_ADDR_OFFSET = 16'h100; 
     parameter DMA_STAT_OFFSET = 16'h120; 
+    reg [`WORD_SIZE - 1:0] stay_address;
+    reg [`WORD_SIZE - 1:0] next_stay_address;
     
     
     assign tag = address [15:4];
@@ -135,16 +144,22 @@ module cache(
     assign tag_dina = tag_bank;
     assign tag_wea = r_tag_wea;
     assign tag_ena = r_tag_ena;
+     
+    assign p_data_douta_buf = data_douta_buf;
+    assign p_tag_douta_buf = tag_douta_buf;
     
-    assign p_hit = hit;
-    assign p_ls = ls;
-    assign p_num_q = num_q;
-    
+    assign p_bo = bo;
+    assign p_address = address;
+
     // maybe change hit to initial hit only
     
     always @(*) begin 
+        data_douta_buf = data_douta;
+        tag_douta_buf = tag_douta;
+    end
+    always @(*) begin 
             if (ls == LOAD || ls == STORE ) begin 
-                hit = (tag_douta == tag) && valid[idx];
+                hit = (tag_douta_buf == tag) && valid[idx];
             end
             else if (ls == BYPASS_SW) begin 
                 hit = t_mem_Write;
@@ -165,10 +180,10 @@ module cache(
             end
             else begin 
                 case (bo)
-                    2'b00: r_cpu_data = data_douta[`WORD_SIZE-1:0];
-                    2'b01: r_cpu_data = data_douta[2*`WORD_SIZE-1:`WORD_SIZE];
-                    2'b10: r_cpu_data = data_douta[3*`WORD_SIZE-1:2*`WORD_SIZE];     
-                    2'b11: r_cpu_data = data_douta[4*`WORD_SIZE-1:3*`WORD_SIZE];                 
+                    2'b00: r_cpu_data = data_douta_buf[`WORD_SIZE-1:0];
+                    2'b01: r_cpu_data = data_douta_buf[2*`WORD_SIZE-1:`WORD_SIZE];
+                    2'b10: r_cpu_data = data_douta_buf[3*`WORD_SIZE-1:2*`WORD_SIZE];     
+                    2'b11: r_cpu_data = data_douta_buf[4*`WORD_SIZE-1:3*`WORD_SIZE];                 
                 endcase
             end           
     end 
@@ -178,12 +193,6 @@ module cache(
        r_tag_ena = 1;
        r_data_ena = 1;
        
-       if(ls == LOAD || ls == STORE) begin 
-          //r_data_ena = 1;
-       end
-       else begin 
-          //r_data_ena = 0;
-       end
        
        r_data_wea = 0;                               
        r_tag_wea = 0;
@@ -203,21 +212,42 @@ module cache(
        if(hit && ls == STORE) begin
           r_data_wea = 1;
           case(bo)                  
-              2'b00: data_bank = {data_douta[4*`WORD_SIZE-1:`WORD_SIZE], data};
-              2'b01: data_bank = {data_douta[4*`WORD_SIZE-1:2*`WORD_SIZE], data, data_douta[`WORD_SIZE-1:0]};
-              2'b10: data_bank = {data_douta[4*`WORD_SIZE-1:3*`WORD_SIZE], data, data_douta[2*`WORD_SIZE-1:0]};
-              2'b11: data_bank = {data, data_douta[3*`WORD_SIZE-1:0]};            
+              2'b00: data_bank = {data_douta_buf[4*`WORD_SIZE-1:`WORD_SIZE], data};    
+              2'b01: data_bank = {data_douta_buf[4*`WORD_SIZE-1:2*`WORD_SIZE], data, data_douta_buf[`WORD_SIZE-1:0]};
+              2'b10: data_bank = {data_douta_buf[4*`WORD_SIZE-1:3*`WORD_SIZE], data, data_douta_buf[2*`WORD_SIZE-1:0]};
+              2'b11: data_bank =  {data, data_douta_buf[3*`WORD_SIZE-1:0]};
            endcase         
        end           
     end
     always @(*) begin 
+        case(ls)
+            IDLE: begin 
+                if(num_q == 3'd0) begin 
+                    address = f_cpu_address;
+                end
+                else begin 
+                    data = data_store[0];
+                    address = addr_store[0];
+                end
+            end
+            LOAD, BYPASS_LW: begin 
+                address = stay_address;
+            end
+            STORE, BYPASS_SW: begin 
+                data = data_store[0];
+                address = stay_address;
+            end        
+        endcase
+    end
+    always @(*) begin 
     
         next_ls = ls;
+        next_stay_address = stay_address;
         if (ls == IDLE) begin 
             next_ls = IDLE;
             if(num_q == 3'd0) begin 
                 if(f_cpu_Read) begin 
-                    address = f_cpu_address;
+                    next_stay_address = f_cpu_address; 
                     if(f_cpu_address >= DMA_ADDR_OFFSET || f_cpu_address >= DMA_STAT_OFFSET ) begin 
                         next_ls = BYPASS_LW;
                     end
@@ -225,13 +255,9 @@ module cache(
                         next_ls = LOAD;
                     end                  
                 end 
-                else begin
-                    address = 16'b0;
-                end
             end
             else begin 
-                address = addr_store[0];
-                data = data_store[0];
+                next_stay_address = addr_store[0];         
                 if(addr_store[0] >= DMA_ADDR_OFFSET || addr_store[0] >= DMA_STAT_OFFSET) begin 
                     next_ls = BYPASS_SW;
                 end
@@ -240,6 +266,13 @@ module cache(
                 end               
             end     
         end   
+        
+        if(ls == STORE) begin 
+        
+        end
+        else if (ls == LOAD) begin 
+        
+        end
         
         next_dirty = dirty[idx];
         next_t_mem_Write = 0;
@@ -306,8 +339,8 @@ module cache(
                 next_t_mem_Read = 1;   
             end
             else if (dirty[idx]) begin 
-                next_r_t_mem_address = {tag_douta,idx,2'b00};
-                next_r_mem_data = data_douta;
+                next_r_t_mem_address = {tag_douta_buf,idx,2'b00};
+                next_r_mem_data = data_douta_buf;
                 next_t_mem_Write = 1;
                 next_dirty = 0; 
                 next_t_mem_Read = 0;               
@@ -409,6 +442,7 @@ module cache(
                 addr_store[1] <= next_addr_store[1];
                 addr_store[0] <= next_addr_store[0];
                 ls <= next_ls;
+                stay_address <= next_stay_address;
         end
     end
 endmodule

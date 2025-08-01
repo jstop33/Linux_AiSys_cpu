@@ -2,7 +2,7 @@
 //Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-//Date        : Fri Aug  1 15:51:22 2025
+//Date        : Fri Aug  1 21:29:11 2025
 //Host        : fpgatest running 64-bit Ubuntu 20.04.6 LTS
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -97,8 +97,6 @@ module design_1
   wire buffer_0_buf_clk2;
   wire clk_0_1;
   wire clk_wiz_0_clk_out1;
-  wire [15:0]cpu_io_top_0_cpu_p_f_cpu_d_data;
-  wire [15:0]cpu_io_top_0_cpu_p_t_cpu_d_data;
   wire [12:0]cpu_io_top_0_d_data_addra;
   wire cpu_io_top_0_d_data_clka;
   wire [63:0]cpu_io_top_0_d_data_dina;
@@ -119,16 +117,19 @@ module design_1
   wire [11:0]cpu_io_top_0_i_tag_dina;
   wire cpu_io_top_0_i_tag_ena;
   wire cpu_io_top_0_i_tag_wea;
-  wire cpu_io_top_0_p_c_d_readM;
-  wire cpu_io_top_0_p_c_d_writeM;
-  wire [15:0]cpu_io_top_0_p_d_address;
-  wire cpu_io_top_0_p_d_readM;
-  wire cpu_io_top_0_p_d_writeM;
-  wire [63:0]cpu_io_top_0_p_f_cpu_d_data;
-  wire cpu_io_top_0_p_hit;
-  wire [1:0]cpu_io_top_0_p_ls;
-  wire [2:0]cpu_io_top_0_p_num_q;
-  wire [63:0]cpu_io_top_0_p_t_cpu_d_data;
+  wire cpu_io_top_0_p_IFflush;
+  wire [15:0]cpu_io_top_0_p_address;
+  wire [1:0]cpu_io_top_0_p_bo;
+  wire [15:0]cpu_io_top_0_p_c_f_cpu_i_data;
+  wire [15:0]cpu_io_top_0_p_c_i_address;
+  wire cpu_io_top_0_p_c_i_data_valid;
+  wire cpu_io_top_0_p_c_i_readM;
+  wire [63:0]cpu_io_top_0_p_data_douta_buf;
+  wire [15:0]cpu_io_top_0_p_i_address;
+  wire cpu_io_top_0_p_i_data_valid;
+  wire cpu_io_top_0_p_i_readM;
+  wire [63:0]cpu_io_top_0_p_t_cpu_i_data;
+  wire [11:0]cpu_io_top_0_p_tag_douta_buf;
   wire [31:0]cpu_io_top_0_uart_ARADDR;
   wire cpu_io_top_0_uart_ARREADY;
   wire cpu_io_top_0_uart_ARVALID;
@@ -242,8 +243,6 @@ module design_1
         .reset(reset_0_1));
   design_1_cpu_io_top_0_0 cpu_io_top_0
        (.clk(mig_7series_0_ui_clk),
-        .cpu_p_f_cpu_d_data(cpu_io_top_0_cpu_p_f_cpu_d_data),
-        .cpu_p_t_cpu_d_data(cpu_io_top_0_cpu_p_t_cpu_d_data),
         .d_data_addra(cpu_io_top_0_d_data_addra),
         .d_data_clka(cpu_io_top_0_d_data_clka),
         .d_data_dina(cpu_io_top_0_d_data_dina),
@@ -304,16 +303,19 @@ module design_1
         .mig_wready(axi_core_mig_0_mig_WREADY),
         .mig_wstrb(axi_core_mig_0_mig_WSTRB),
         .mig_wvalid(axi_core_mig_0_mig_WVALID),
-        .p_c_d_readM(cpu_io_top_0_p_c_d_readM),
-        .p_c_d_writeM(cpu_io_top_0_p_c_d_writeM),
-        .p_d_address(cpu_io_top_0_p_d_address),
-        .p_d_readM(cpu_io_top_0_p_d_readM),
-        .p_d_writeM(cpu_io_top_0_p_d_writeM),
-        .p_f_cpu_d_data(cpu_io_top_0_p_f_cpu_d_data),
-        .p_hit(cpu_io_top_0_p_hit),
-        .p_ls(cpu_io_top_0_p_ls),
-        .p_num_q(cpu_io_top_0_p_num_q),
-        .p_t_cpu_d_data(cpu_io_top_0_p_t_cpu_d_data),
+        .p_IFflush(cpu_io_top_0_p_IFflush),
+        .p_address(cpu_io_top_0_p_address),
+        .p_bo(cpu_io_top_0_p_bo),
+        .p_c_i_address(cpu_io_top_0_p_c_i_address),
+        .p_c_i_data_valid(cpu_io_top_0_p_c_i_data_valid),
+        .p_c_i_readM(cpu_io_top_0_p_c_i_readM),
+        .p_c_t_cpu_i_data(cpu_io_top_0_p_c_f_cpu_i_data),
+        .p_data_douta_buf(cpu_io_top_0_p_data_douta_buf),
+        .p_i_address(cpu_io_top_0_p_i_address),
+        .p_i_data_valid(cpu_io_top_0_p_i_data_valid),
+        .p_i_readM(cpu_io_top_0_p_i_readM),
+        .p_t_cpu_i_data(cpu_io_top_0_p_t_cpu_i_data),
+        .p_tag_douta_buf(cpu_io_top_0_p_tag_douta_buf),
         .reset(mig_7series_0_ui_clk_sync_rst),
         .reset_n(axi_core_mig_0_reset_n),
         .uart_araddr(cpu_io_top_0_uart_ARADDR),
@@ -335,30 +337,19 @@ module design_1
         .uart_wvalid(cpu_io_top_0_uart_WVALID));
   design_1_ila_0_0 ila_0
        (.clk(mig_7series_0_ui_clk),
-        .probe0(cpu_io_top_0_p_d_writeM),
-        .probe1(cpu_io_top_0_p_d_readM),
-        .probe10(cpu_io_top_0_d_data_wea),
-        .probe11(cpu_io_top_0_d_tag_addra),
-        .probe12(cpu_io_top_0_d_tag_clka),
-        .probe13(cpu_io_top_0_d_tag_dina),
-        .probe14(blk_mem_gen_1_douta),
-        .probe15(cpu_io_top_0_d_tag_ena),
-        .probe16(cpu_io_top_0_d_tag_wea),
-        .probe17(cpu_io_top_0_p_hit),
-        .probe18(cpu_io_top_0_p_ls),
-        .probe19(cpu_io_top_0_p_num_q),
-        .probe2(cpu_io_top_0_p_t_cpu_d_data),
-        .probe20(cpu_io_top_0_p_c_d_writeM),
-        .probe21(cpu_io_top_0_p_c_d_readM),
-        .probe22(cpu_io_top_0_cpu_p_f_cpu_d_data),
-        .probe23(cpu_io_top_0_cpu_p_t_cpu_d_data),
-        .probe3(cpu_io_top_0_p_f_cpu_d_data),
-        .probe4(cpu_io_top_0_p_d_address),
-        .probe5(cpu_io_top_0_d_data_addra),
-        .probe6(cpu_io_top_0_d_data_clka),
-        .probe7(cpu_io_top_0_d_data_dina),
-        .probe8(blk_mem_gen_0_douta),
-        .probe9(cpu_io_top_0_d_data_ena));
+        .probe0(cpu_io_top_0_p_i_address),
+        .probe1(cpu_io_top_0_p_t_cpu_i_data),
+        .probe10(cpu_io_top_0_p_tag_douta_buf),
+        .probe11(cpu_io_top_0_p_bo),
+        .probe12(cpu_io_top_0_p_address),
+        .probe2(cpu_io_top_0_p_i_readM),
+        .probe3(cpu_io_top_0_p_i_data_valid),
+        .probe4(cpu_io_top_0_p_c_f_cpu_i_data),
+        .probe5(cpu_io_top_0_p_c_i_address),
+        .probe6(cpu_io_top_0_p_c_i_readM),
+        .probe7(cpu_io_top_0_p_c_i_data_valid),
+        .probe8(cpu_io_top_0_p_IFflush),
+        .probe9(cpu_io_top_0_p_data_douta_buf));
   design_1_mig_7series_0_0 mig_7series_0
        (.aresetn(axi_core_mig_0_reset_n),
         .clk_ref_i(clk_wiz_0_clk_out1),

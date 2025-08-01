@@ -945,52 +945,57 @@
           "i_tag_wea": {
             "direction": "O"
           },
-          "p_d_writeM": {
-            "direction": "O"
-          },
-          "p_d_readM": {
-            "direction": "O"
-          },
-          "p_t_cpu_d_data": {
-            "direction": "O",
-            "left": "63",
-            "right": "0"
-          },
-          "p_f_cpu_d_data": {
-            "direction": "O",
-            "left": "63",
-            "right": "0"
-          },
-          "p_d_address": {
+          "p_i_address": {
             "direction": "O",
             "left": "15",
             "right": "0"
           },
-          "p_hit": {
+          "p_t_cpu_i_data": {
+            "direction": "O",
+            "left": "63",
+            "right": "0"
+          },
+          "p_i_readM": {
             "direction": "O"
           },
-          "p_ls": {
+          "p_i_data_valid": {
+            "direction": "O"
+          },
+          "p_c_t_cpu_i_data": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          },
+          "p_c_i_address": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          },
+          "p_c_i_readM": {
+            "direction": "O"
+          },
+          "p_c_i_data_valid": {
+            "direction": "O"
+          },
+          "p_IFflush": {
+            "direction": "O"
+          },
+          "p_data_douta_buf": {
+            "direction": "O",
+            "left": "63",
+            "right": "0"
+          },
+          "p_tag_douta_buf": {
+            "direction": "O",
+            "left": "11",
+            "right": "0"
+          },
+          "p_bo": {
             "direction": "O",
             "left": "1",
             "right": "0"
           },
-          "p_num_q": {
-            "direction": "O",
-            "left": "2",
-            "right": "0"
-          },
-          "p_c_d_writeM": {
-            "direction": "O"
-          },
-          "p_c_d_readM": {
-            "direction": "O"
-          },
-          "cpu_p_f_cpu_d_data": {
-            "direction": "O",
-            "left": "15",
-            "right": "0"
-          },
-          "cpu_p_t_cpu_d_data": {
+          "p_address": {
             "direction": "O",
             "left": "15",
             "right": "0"
@@ -1052,6 +1057,9 @@
         "xci_path": "ip/design_1_blk_mem_gen_2_0/design_1_blk_mem_gen_2_0.xci",
         "inst_hier_path": "blk_mem_gen_2",
         "parameters": {
+          "Register_PortA_Output_of_Memory_Primitives": {
+            "value": "false"
+          },
           "Write_Width_A": {
             "value": "64"
           },
@@ -1089,45 +1097,18 @@
             "value": "Native"
           },
           "C_NUM_OF_PROBES": {
-            "value": "24"
+            "value": "13"
+          },
+          "C_PROBE10_WIDTH": {
+            "value": "12"
           },
           "C_PROBE11_WIDTH": {
-            "value": "13"
-          },
-          "C_PROBE13_WIDTH": {
-            "value": "12"
-          },
-          "C_PROBE14_WIDTH": {
-            "value": "12"
-          },
-          "C_PROBE18_WIDTH": {
             "value": "2"
           },
-          "C_PROBE19_WIDTH": {
-            "value": "3"
-          },
-          "C_PROBE22_WIDTH": {
+          "C_PROBE12_WIDTH": {
             "value": "16"
           },
-          "C_PROBE23_WIDTH": {
-            "value": "16"
-          },
-          "C_PROBE2_WIDTH": {
-            "value": "64"
-          },
-          "C_PROBE3_WIDTH": {
-            "value": "64"
-          },
-          "C_PROBE4_WIDTH": {
-            "value": "16"
-          },
-          "C_PROBE5_WIDTH": {
-            "value": "13"
-          },
-          "C_PROBE7_WIDTH": {
-            "value": "64"
-          },
-          "C_PROBE8_WIDTH": {
+          "C_PROBE9_WIDTH": {
             "value": "64"
           }
         }
@@ -1170,14 +1151,12 @@
       "blk_mem_gen_0_douta": {
         "ports": [
           "blk_mem_gen_0/douta",
-          "ila_0/probe8",
           "cpu_io_top_0/d_data_douta"
         ]
       },
       "blk_mem_gen_1_douta": {
         "ports": [
           "blk_mem_gen_1/douta",
-          "ila_0/probe14",
           "cpu_io_top_0/d_tag_douta"
         ]
       },
@@ -1217,86 +1196,64 @@
           "mig_7series_0/clk_ref_i"
         ]
       },
-      "cpu_io_top_0_cpu_p_f_cpu_d_data": {
-        "ports": [
-          "cpu_io_top_0/cpu_p_f_cpu_d_data",
-          "ila_0/probe22"
-        ]
-      },
-      "cpu_io_top_0_cpu_p_t_cpu_d_data": {
-        "ports": [
-          "cpu_io_top_0/cpu_p_t_cpu_d_data",
-          "ila_0/probe23"
-        ]
-      },
       "cpu_io_top_0_d_data_addra": {
         "ports": [
           "cpu_io_top_0/d_data_addra",
-          "blk_mem_gen_0/addra",
-          "ila_0/probe5"
+          "blk_mem_gen_0/addra"
         ]
       },
       "cpu_io_top_0_d_data_clka": {
         "ports": [
           "cpu_io_top_0/d_data_clka",
-          "blk_mem_gen_0/clka",
-          "ila_0/probe6"
+          "blk_mem_gen_0/clka"
         ]
       },
       "cpu_io_top_0_d_data_dina": {
         "ports": [
           "cpu_io_top_0/d_data_dina",
-          "blk_mem_gen_0/dina",
-          "ila_0/probe7"
+          "blk_mem_gen_0/dina"
         ]
       },
       "cpu_io_top_0_d_data_ena": {
         "ports": [
           "cpu_io_top_0/d_data_ena",
-          "blk_mem_gen_0/ena",
-          "ila_0/probe9"
+          "blk_mem_gen_0/ena"
         ]
       },
       "cpu_io_top_0_d_data_wea": {
         "ports": [
           "cpu_io_top_0/d_data_wea",
-          "blk_mem_gen_0/wea",
-          "ila_0/probe10"
+          "blk_mem_gen_0/wea"
         ]
       },
       "cpu_io_top_0_d_tag_addra": {
         "ports": [
           "cpu_io_top_0/d_tag_addra",
-          "blk_mem_gen_1/addra",
-          "ila_0/probe11"
+          "blk_mem_gen_1/addra"
         ]
       },
       "cpu_io_top_0_d_tag_clka": {
         "ports": [
           "cpu_io_top_0/d_tag_clka",
-          "blk_mem_gen_1/clka",
-          "ila_0/probe12"
+          "blk_mem_gen_1/clka"
         ]
       },
       "cpu_io_top_0_d_tag_dina": {
         "ports": [
           "cpu_io_top_0/d_tag_dina",
-          "blk_mem_gen_1/dina",
-          "ila_0/probe13"
+          "blk_mem_gen_1/dina"
         ]
       },
       "cpu_io_top_0_d_tag_ena": {
         "ports": [
           "cpu_io_top_0/d_tag_ena",
-          "blk_mem_gen_1/ena",
-          "ila_0/probe15"
+          "blk_mem_gen_1/ena"
         ]
       },
       "cpu_io_top_0_d_tag_wea": {
         "ports": [
           "cpu_io_top_0/d_tag_wea",
-          "blk_mem_gen_1/wea",
-          "ila_0/probe16"
+          "blk_mem_gen_1/wea"
         ]
       },
       "cpu_io_top_0_i_data_addra": {
@@ -1359,64 +1316,82 @@
           "blk_mem_gen_3/wea"
         ]
       },
-      "cpu_io_top_0_p_c_d_readM": {
+      "cpu_io_top_0_p_IFflush": {
         "ports": [
-          "cpu_io_top_0/p_c_d_readM",
-          "ila_0/probe21"
+          "cpu_io_top_0/p_IFflush",
+          "ila_0/probe8"
         ]
       },
-      "cpu_io_top_0_p_c_d_writeM": {
+      "cpu_io_top_0_p_address": {
         "ports": [
-          "cpu_io_top_0/p_c_d_writeM",
-          "ila_0/probe20"
+          "cpu_io_top_0/p_address",
+          "ila_0/probe12"
         ]
       },
-      "cpu_io_top_0_p_d_address": {
+      "cpu_io_top_0_p_bo": {
         "ports": [
-          "cpu_io_top_0/p_d_address",
+          "cpu_io_top_0/p_bo",
+          "ila_0/probe11"
+        ]
+      },
+      "cpu_io_top_0_p_c_f_cpu_i_data": {
+        "ports": [
+          "cpu_io_top_0/p_c_t_cpu_i_data",
           "ila_0/probe4"
         ]
       },
-      "cpu_io_top_0_p_d_readM": {
+      "cpu_io_top_0_p_c_i_address": {
         "ports": [
-          "cpu_io_top_0/p_d_readM",
-          "ila_0/probe1"
+          "cpu_io_top_0/p_c_i_address",
+          "ila_0/probe5"
         ]
       },
-      "cpu_io_top_0_p_d_writeM": {
+      "cpu_io_top_0_p_c_i_data_valid": {
         "ports": [
-          "cpu_io_top_0/p_d_writeM",
+          "cpu_io_top_0/p_c_i_data_valid",
+          "ila_0/probe7"
+        ]
+      },
+      "cpu_io_top_0_p_c_i_readM": {
+        "ports": [
+          "cpu_io_top_0/p_c_i_readM",
+          "ila_0/probe6"
+        ]
+      },
+      "cpu_io_top_0_p_data_douta_buf": {
+        "ports": [
+          "cpu_io_top_0/p_data_douta_buf",
+          "ila_0/probe9"
+        ]
+      },
+      "cpu_io_top_0_p_i_address": {
+        "ports": [
+          "cpu_io_top_0/p_i_address",
           "ila_0/probe0"
         ]
       },
-      "cpu_io_top_0_p_f_cpu_d_data": {
+      "cpu_io_top_0_p_i_data_valid": {
         "ports": [
-          "cpu_io_top_0/p_f_cpu_d_data",
+          "cpu_io_top_0/p_i_data_valid",
           "ila_0/probe3"
         ]
       },
-      "cpu_io_top_0_p_hit": {
+      "cpu_io_top_0_p_i_readM": {
         "ports": [
-          "cpu_io_top_0/p_hit",
-          "ila_0/probe17"
-        ]
-      },
-      "cpu_io_top_0_p_ls": {
-        "ports": [
-          "cpu_io_top_0/p_ls",
-          "ila_0/probe18"
-        ]
-      },
-      "cpu_io_top_0_p_num_q": {
-        "ports": [
-          "cpu_io_top_0/p_num_q",
-          "ila_0/probe19"
-        ]
-      },
-      "cpu_io_top_0_p_t_cpu_d_data": {
-        "ports": [
-          "cpu_io_top_0/p_t_cpu_d_data",
+          "cpu_io_top_0/p_i_readM",
           "ila_0/probe2"
+        ]
+      },
+      "cpu_io_top_0_p_t_cpu_i_data": {
+        "ports": [
+          "cpu_io_top_0/p_t_cpu_i_data",
+          "ila_0/probe1"
+        ]
+      },
+      "cpu_io_top_0_p_tag_douta_buf": {
+        "ports": [
+          "cpu_io_top_0/p_tag_douta_buf",
+          "ila_0/probe10"
         ]
       },
       "mig_7series_0_ui_clk": {

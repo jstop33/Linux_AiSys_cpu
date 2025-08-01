@@ -6,7 +6,7 @@
 module cpu( 
         input Clk, 
         input Reset_N, 
-
+ 
 	// Instruction memory interface
         output i_readM, 
         output i_writeM, 
@@ -56,13 +56,16 @@ module cpu(
         input [11:0] i_tag_douta,
         output i_tag_ena,
         output i_tag_wea,
-        output p_hit,
-        output [1:0] p_ls,
-        output [2:0] p_num_q,
-        output p_c_d_writeM ,
-        output p_c_d_readM ,
-        output [15:0] p_f_cpu_d_data,
-        output [15:0] p_t_cpu_d_data
+        
+        output [15:0] p_c_t_cpu_i_data,
+        output [15:0] p_c_i_address,
+        output p_c_i_readM,
+        output p_c_i_data_valid,
+        output p_IFflush,
+        output [63:0] p_data_douta_buf,
+        output [11:0] p_tag_douta_buf,
+        output [1:0] p_bo,
+        output [15:0] p_address
         
 );
     // Datapath - control Unit
@@ -101,11 +104,13 @@ module cpu(
     wire c_i_data_valid;
     wire c_d_data_valid;
     wire [1:0] IF_valid;
+    wire IFflush;
     
-    assign p_c_d_writeM = c_d_writeM;
-    assign p_c_d_readM = c_d_readM;
-    assign p_f_cpu_d_data = c_f_cpu_d_data;
-    assign p_t_cpu_d_data = c_t_cpu_d_data;
+    assign p_c_t_cpu_i_data = c_t_cpu_i_data;
+    assign p_c_i_address = c_i_address;
+    assign p_c_i_readM = c_i_readM;
+    assign p_c_i_data_valid = c_i_data_valid;
+    assign p_IFflush = IFflush;
     
  control_unit Control(
 
@@ -226,7 +231,11 @@ module cpu(
             .tag_dina(i_tag_dina),
             .tag_douta(i_tag_douta),
             .tag_ena(i_tag_ena),
-            .tag_wea(i_tag_wea)
+            .tag_wea(i_tag_wea),
+            .p_data_douta_buf(p_data_douta_buf),
+            .p_tag_douta_buf(p_tag_douta_buf),
+            .p_bo(p_bo),
+            .p_address(p_address)
         );
     cache 
         D_CACHE(
@@ -258,9 +267,7 @@ module cpu(
             .tag_dina(d_tag_dina),
             .tag_douta(d_tag_douta),
             .tag_ena(d_tag_ena),
-            .tag_wea(d_tag_wea),
-            .p_hit(p_hit),
-            .p_ls(p_ls),
-            .p_num_q(p_num_q)
+            .tag_wea(d_tag_wea)
+            
         );
 endmodule

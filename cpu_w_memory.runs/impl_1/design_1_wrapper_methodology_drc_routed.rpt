@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-| Date         : Fri Aug  1 15:55:43 2025
+| Date         : Fri Aug  1 21:33:11 2025
 | Host         : fpgatest running 64-bit Ubuntu 20.04.6 LTS
 | Command      : report_methodology -file design_1_wrapper_methodology_drc_routed.rpt -pb design_1_wrapper_methodology_drc_routed.pb -rpx design_1_wrapper_methodology_drc_routed.rpx
 | Design       : design_1_wrapper
@@ -23,14 +23,14 @@ Table of Contents
           Floorplan: design_1
       Design limits: <entire design considered>
              Max violations: <unlimited>
-             Violations found: 1487
+             Violations found: 1471
 +-----------+------------------+---------------------------------------------+------------+
 | Rule      | Severity         | Description                                 | Violations |
 +-----------+------------------+---------------------------------------------+------------+
 | TIMING-17 | Critical Warning | Non-clocked sequential cell                 | 1000       |
 | TIMING-27 | Critical Warning | Invalid primary clock on hierarchical pin   | 1          |
 | LUTAR-1   | Warning          | LUT drives async reset alert                | 5          |
-| TIMING-20 | Warning          | Non-clocked latch                           | 463        |
+| TIMING-20 | Warning          | Non-clocked latch                           | 447        |
 | XDCB-5    | Warning          | Runtime inefficient way to find pin objects | 1          |
 | LATCH-1   | Advisory         | Existing latches in the design              | 1          |
 | REQP-1959 | Advisory         | connects_SERDES_RST_driver_not_FF           | 16         |
@@ -6423,985 +6423,905 @@ Related violations: <none>
 
 TIMING-20#267 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[0] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[0]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[0] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[0]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#268 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[10] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[10]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[10] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[10]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#269 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[11] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[11]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[11] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[11]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#270 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[12] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[12]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[12] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[12]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#271 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[13] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[13]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[13] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[13]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#272 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[14] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[14]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[14] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[14]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#273 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[15] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[15]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[15] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[15]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#274 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[1] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[1]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[16] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[16]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#275 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[2] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[2]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[17] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[17]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#276 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[3] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[3]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[18] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[18]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#277 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[4] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[4]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[19] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[19]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#278 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[5] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[5]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[1] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[1]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#279 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[6] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[6]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[20] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[20]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#280 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[7] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[7]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[21] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[21]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#281 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[8] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[8]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[22] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[22]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#282 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[9] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/address_reg[9]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[23] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[23]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#283 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[0] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[0]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[24] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[24]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#284 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[10] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[10]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[25] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[25]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#285 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[11] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[11]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[26] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[26]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#286 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[12] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[12]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[27] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[27]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#287 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[13] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[13]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[28] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[28]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#288 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[14] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[14]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[29] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[29]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#289 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[15] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[15]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[2] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[2]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#290 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[16] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[16]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[30] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[30]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#291 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[17] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[17]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[31] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[31]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#292 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[18] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[18]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[32] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[32]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#293 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[19] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[19]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[33] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[33]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#294 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[1] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[1]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[34] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[34]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#295 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[20] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[20]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[35] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[35]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#296 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[21] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[21]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[36] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[36]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#297 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[22] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[22]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[37] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[37]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#298 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[23] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[23]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[38] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[38]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#299 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[24] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[24]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[39] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[39]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#300 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[25] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[25]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[3] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[3]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#301 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[26] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[26]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[40] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[40]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#302 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[27] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[27]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[41] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[41]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#303 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[28] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[28]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[42] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[42]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#304 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[29] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[29]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[43] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[43]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#305 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[2] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[2]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[44] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[44]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#306 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[30] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[30]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[45] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[45]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#307 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[31] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[31]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[46] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[46]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#308 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[32] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[32]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[47] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[47]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#309 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[33] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[33]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[48] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[48]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#310 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[34] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[34]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[49] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[49]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#311 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[35] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[35]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[4] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[4]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#312 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[36] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[36]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[50] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[50]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#313 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[37] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[37]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[51] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[51]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#314 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[38] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[38]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[52] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[52]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#315 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[39] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[39]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[53] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[53]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#316 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[3] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[3]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[54] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[54]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#317 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[40] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[40]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[55] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[55]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#318 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[41] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[41]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[56] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[56]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#319 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[42] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[42]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[57] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[57]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#320 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[43] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[43]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[58] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[58]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#321 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[44] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[44]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[59] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[59]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#322 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[45] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[45]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[5] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[5]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#323 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[46] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[46]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[60] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[60]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#324 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[47] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[47]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[61] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[61]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#325 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[48] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[48]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[62] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[62]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#326 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[49] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[49]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[63] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[63]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#327 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[4] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[4]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[6] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[6]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#328 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[50] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[50]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[7] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[7]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#329 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[51] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[51]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[8] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[8]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#330 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[52] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[52]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[9] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[9]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#331 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[53] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[53]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][10] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][10]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#332 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[54] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[54]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][11] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][11]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#333 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[55] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[55]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][12] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][12]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#334 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[56] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[56]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][13] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][13]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#335 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[57] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[57]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][14] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][14]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#336 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[58] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[58]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][15] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][15]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#337 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[59] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[59]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][2] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][2]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#338 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[5] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[5]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][3] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][3]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#339 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[60] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[60]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][4] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][4]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#340 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[61] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[61]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][5] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][5]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#341 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[62] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[62]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][6] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][6]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#342 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[63] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[63]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][7] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][7]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#343 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[6] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[6]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][8] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][8]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#344 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[7] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[7]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][9] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][9]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#345 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[8] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[8]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][0] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][0]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#346 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[9] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MAIN_CPU/I_CACHE/data_bank_reg[9]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][10] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][10]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#347 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][10] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][10]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][11] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][11]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#348 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][11] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][11]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][12] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][12]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#349 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][12] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][12]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][13] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][13]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#350 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][13] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][13]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][14] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][14]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#351 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][14] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][14]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][15] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][15]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#352 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][15] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][15]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][16] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][16]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#353 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][2] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][2]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][17] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][17]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#354 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][3] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][3]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][18] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][18]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#355 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][4] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][4]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][19] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][19]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#356 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][5] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][5]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][1] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][1]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#357 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][6] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][6]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][20] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][20]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#358 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][7] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][7]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][21] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][21]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#359 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][8] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][8]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][22] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][22]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#360 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][9] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_addr_reg_reg[57][9]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][23] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][23]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#361 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][0] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][0]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][24] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][24]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#362 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][10] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][10]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][25] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][25]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#363 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][11] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][11]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][26] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][26]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#364 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][12] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][12]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][27] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][27]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#365 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][13] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][13]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][28] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][28]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#366 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][14] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][14]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][29] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][29]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#367 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][15] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][15]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][2] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][2]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#368 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][16] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][16]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][30] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][30]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#369 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][17] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][17]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][31] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][31]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#370 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][18] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][18]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][32] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][32]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#371 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][19] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][19]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][33] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][33]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#372 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][1] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][1]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][34] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][34]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#373 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][20] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][20]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][35] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][35]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#374 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][21] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][21]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][36] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][36]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#375 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][22] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][22]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][37] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][37]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#376 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][23] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][23]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][38] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][38]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#377 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][24] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][24]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][39] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][39]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#378 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][25] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][25]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][3] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][3]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#379 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][26] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][26]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][40] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][40]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#380 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][27] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][27]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][41] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][41]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#381 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][28] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][28]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][42] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][42]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#382 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][29] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][29]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][43] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][43]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#383 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][2] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][2]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][44] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][44]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#384 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][30] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][30]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][45] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][45]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#385 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][31] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][31]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][46] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][46]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#386 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][32] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][32]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][47] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][47]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#387 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][33] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][33]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][48] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][48]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#388 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][34] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][34]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][49] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][49]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#389 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][35] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][35]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][4] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][4]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#390 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][36] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][36]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][50] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][50]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#391 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][37] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][37]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][51] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][51]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#392 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][38] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][38]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][52] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][52]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#393 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][39] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][39]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][53] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][53]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#394 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][3] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][3]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][54] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][54]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#395 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][40] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][40]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][55] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][55]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#396 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][41] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][41]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][56] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][56]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#397 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][42] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][42]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][57] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][57]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#398 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][43] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][43]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][58] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][58]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#399 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][44] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][44]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][59] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][59]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#400 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][45] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][45]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][5] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][5]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#401 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][46] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][46]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][60] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][60]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#402 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][47] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][47]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][61] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][61]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#403 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][48] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][48]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][62] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][62]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#404 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][49] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][49]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][63] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][63]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#405 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][4] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][4]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][6] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][6]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#406 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][50] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][50]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][7] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][7]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#407 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][51] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][51]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][8] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][8]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#408 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][52] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][52]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][9] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][9]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#409 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][53] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][53]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[10] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[10]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#410 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][54] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][54]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[11] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[11]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#411 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][55] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][55]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[12] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[12]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#412 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][56] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][56]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[13] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[13]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#413 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][57] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][57]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[14] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[14]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#414 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][58] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][58]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[15] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[15]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#415 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][59] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][59]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[16] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[16]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#416 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][5] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][5]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[3] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[3]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#417 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][60] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][60]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[4] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[4]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#418 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][61] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][61]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[5] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[5]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#419 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][62] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][62]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[6] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[6]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#420 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][63] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][63]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[7] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[7]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#421 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][6] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][6]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[8] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[8]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#422 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][7] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][7]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[9] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[9]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#423 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][8] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][8]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_arvalid_reg cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_arvalid_reg/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#424 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][9] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/next_x_data_reg_reg[57][9]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_awvalid_reg cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_awvalid_reg/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#425 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[10] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[10]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_bready_reg cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_bready_reg/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#426 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[11] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[11]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_rready_reg cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_rready_reg/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#427 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[12] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[12]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_wvalid_reg cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_wvalid_reg/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#428 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[13] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[13]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][0] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][0]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#429 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[14] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[14]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][10] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][10]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#430 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[15] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[15]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][11] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][11]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#431 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[16] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[16]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][12] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][12]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#432 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[3] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[3]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][13] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][13]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#433 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[4] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[4]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][14] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][14]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#434 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[5] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[5]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][15] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][15]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#435 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[6] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[6]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][1] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][1]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#436 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[7] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[7]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][2] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][2]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#437 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[8] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[8]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][3] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][3]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#438 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[9] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_araddr_reg[9]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][4] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][4]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#439 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_arvalid_reg cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_arvalid_reg/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][5] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][5]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#440 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_awvalid_reg cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_awvalid_reg/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][6] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][6]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#441 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_bready_reg cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_bready_reg/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][7] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][7]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#442 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_rready_reg cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_rready_reg/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][8] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][8]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#443 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_wvalid_reg cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/MEMORY_INTERFACE/r_wvalid_reg/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][9] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][9]/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#444 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][0] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][0]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/r_arvalid_reg cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/r_arvalid_reg/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#445 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][10] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][10]/G is not reached by a timing clock
+The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/r_bready_reg cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/r_bready_reg/G is not reached by a timing clock
 Related violations: <none>
 
 TIMING-20#446 Warning
 Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][11] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][11]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#447 Warning
-Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][12] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][12]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#448 Warning
-Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][13] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][13]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#449 Warning
-Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][14] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][14]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#450 Warning
-Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][15] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][15]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#451 Warning
-Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][1] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][1]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#452 Warning
-Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][2] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][2]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#453 Warning
-Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][3] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][3]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#454 Warning
-Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][4] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][4]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#455 Warning
-Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][5] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][5]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#456 Warning
-Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][6] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][6]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#457 Warning
-Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][7] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][7]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#458 Warning
-Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][8] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][8]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#459 Warning
-Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][9] cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/next_x_data_reg_reg[57][9]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#460 Warning
-Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/r_arvalid_reg cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/r_arvalid_reg/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#461 Warning
-Non-clocked latch  
-The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/r_bready_reg cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/r_bready_reg/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#462 Warning
-Non-clocked latch  
 The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/r_rready_reg cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/r_rready_reg/G is not reached by a timing clock
 Related violations: <none>
 
-TIMING-20#463 Warning
+TIMING-20#447 Warning
 Non-clocked latch  
 The latch design_1_i/cpu_io_top_0/inst/UART_INTERFACE/r_wvalid_reg cannot be properly analyzed as its control pin design_1_i/cpu_io_top_0/inst/UART_INTERFACE/r_wvalid_reg/G is not reached by a timing clock
 Related violations: <none>
@@ -7414,7 +7334,7 @@ Related violations: <none>
 
 LATCH-1#1 Advisory
 Existing latches in the design  
-There are 463 latches found in the design. Inferred latches are often the result of HDL coding mistakes, such as incomplete if or case statements.
+There are 447 latches found in the design. Inferred latches are often the result of HDL coding mistakes, such as incomplete if or case statements.
 Related violations: <none>
 
 REQP-1959#1 Advisory

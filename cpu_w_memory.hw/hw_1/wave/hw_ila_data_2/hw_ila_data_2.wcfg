@@ -9,99 +9,90 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="7"></ZoomStartTime>
-      <ZoomEndTime time="20"></ZoomEndTime>
-      <Cursor1Time time="61"></Cursor1Time>
+      <ZoomStartTime time="0"></ZoomStartTime>
+      <ZoomEndTime time="137"></ZoomEndTime>
+      <Cursor1Time time="98"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="142"></NameColumnWidth>
-      <ValueColumnWidth column_width="66"></ValueColumnWidth>
+      <NameColumnWidth column_width="304"></NameColumnWidth>
+      <ValueColumnWidth column_width="142"></ValueColumnWidth>
    </column_width_setting>
-   <WVObjectSize size="11" />
+   <WVObjectSize size="10" />
    <wave_markers>
    </wave_markers>
-   <wvobject type="array" fp_name="design_1_i/cpu_io_top_0_p_cpu_d_address">
+   <wvobject type="array" fp_name="design_1_i/blk_mem_gen_2_douta">
       <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_cpu_d_address[15:0]</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_cpu_d_address[15:0]</obj_property>
+      <obj_property name="ElementShortName">design_1_i/blk_mem_gen_2_douta[63:0]</obj_property>
+      <obj_property name="ObjectShortName">blk_mem_gen_2_douta[63:0]</obj_property>
       <obj_property name="Radix">HEXRADIX</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>
-   <wvobject type="array" fp_name="design_1_i/cpu_io_top_0_p_cpu_i_address">
+   <wvobject type="array" fp_name="design_1_i/blk_mem_gen_3_douta">
       <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_cpu_i_address[15:0]</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_cpu_i_address[15:0]</obj_property>
+      <obj_property name="ElementShortName">design_1_i/blk_mem_gen_3_douta[11:0]</obj_property>
+      <obj_property name="ObjectShortName">blk_mem_gen_3_douta[11:0]</obj_property>
       <obj_property name="Radix">HEXRADIX</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>
-   <wvobject type="array" fp_name="design_1_i/cpu_io_top_0_p_d_address">
+   <wvobject type="array" fp_name="design_1_i/cpu_io_top_0_i_data_addra">
       <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_d_address[15:0]</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_d_address[15:0]</obj_property>
+      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_i_data_addra[12:0]</obj_property>
+      <obj_property name="ObjectShortName">cpu_io_top_0_i_data_addra[12:0]</obj_property>
       <obj_property name="Radix">HEXRADIX</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>
-   <wvobject type="array" fp_name="design_1_i/cpu_io_top_0_p_d_data">
+   <wvobject type="array" fp_name="design_1_i/cpu_io_top_0_i_data_dina">
       <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_d_data[63:0]</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_d_data[63:0]</obj_property>
+      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_i_data_dina[63:0]</obj_property>
+      <obj_property name="ObjectShortName">cpu_io_top_0_i_data_dina[63:0]</obj_property>
       <obj_property name="Radix">HEXRADIX</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>
-   <wvobject type="logic" fp_name="design_1_i/cpu_io_top_0_p_d_data_valid">
+   <wvobject type="logic" fp_name="design_1_i/cpu_io_top_0_i_data_ena">
       <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_d_data_valid</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_d_data_valid</obj_property>
+      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_i_data_ena</obj_property>
+      <obj_property name="ObjectShortName">cpu_io_top_0_i_data_ena</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>
-   <wvobject type="logic" fp_name="design_1_i/cpu_io_top_0_p_d_readM">
+   <wvobject type="logic" fp_name="design_1_i/cpu_io_top_0_i_data_wea">
       <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_d_readM</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_d_readM</obj_property>
+      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_i_data_wea</obj_property>
+      <obj_property name="ObjectShortName">cpu_io_top_0_i_data_wea</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>
-   <wvobject type="array" fp_name="design_1_i/cpu_io_top_0_p_state">
+   <wvobject type="array" fp_name="design_1_i/cpu_io_top_0_i_tag_addra">
       <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_state[3:0]</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_state[3:0]</obj_property>
+      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_i_tag_addra[12:0]</obj_property>
+      <obj_property name="ObjectShortName">cpu_io_top_0_i_tag_addra[12:0]</obj_property>
       <obj_property name="Radix">HEXRADIX</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>
-   <wvobject type="logic" fp_name="design_1_i/cpu_io_top_0_p_DMA_writing">
+   <wvobject type="array" fp_name="design_1_i/cpu_io_top_0_i_tag_dina">
       <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_DMA_writing</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_DMA_writing</obj_property>
-      <obj_property name="LABELRADIX">true</obj_property>
-      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="design_1_i/cpu_io_top_0_p_d_address">
-      <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_d_address[15:0]</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_d_address[15:0]</obj_property>
+      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_i_tag_dina[11:0]</obj_property>
+      <obj_property name="ObjectShortName">cpu_io_top_0_i_tag_dina[11:0]</obj_property>
       <obj_property name="Radix">HEXRADIX</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>
-   <wvobject type="array" fp_name="design_1_i/cpu_io_top_0_p_flags">
+   <wvobject type="logic" fp_name="design_1_i/cpu_io_top_0_i_tag_ena">
       <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_flags[3:0]</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_flags[3:0]</obj_property>
-      <obj_property name="Radix">BINARYRADIX</obj_property>
+      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_i_tag_ena</obj_property>
+      <obj_property name="ObjectShortName">cpu_io_top_0_i_tag_ena</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>
-   <wvobject type="array" fp_name="design_1_i/cpu_io_top_0_p_offset">
+   <wvobject type="logic" fp_name="design_1_i/cpu_io_top_0_i_tag_wea">
       <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_p_offset[1:0]</obj_property>
-      <obj_property name="ObjectShortName">cpu_io_top_0_p_offset[1:0]</obj_property>
-      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="ElementShortName">design_1_i/cpu_io_top_0_i_tag_wea</obj_property>
+      <obj_property name="ObjectShortName">cpu_io_top_0_i_tag_wea</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>

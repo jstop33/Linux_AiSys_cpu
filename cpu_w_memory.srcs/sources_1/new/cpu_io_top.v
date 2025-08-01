@@ -5,7 +5,7 @@
 // 
 // Create Date: 07/25/2025 03:34:44 PM 
 // Design Name: 
-// Module Name: cpu_io_top
+// Module Name: cpu_io_top 
 // Project Name:  
 // Target Devices: 
 // Tool Versions: 
@@ -114,20 +114,22 @@ module cpu_io_top(
     output [11:0] i_tag_dina,
     input [11:0] i_tag_douta,
     output i_tag_ena,
-    output i_tag_wea, 
+    output i_tag_wea,
     
-    output p_d_writeM,
-    output p_d_readM,
-    output [63:0] p_t_cpu_d_data,
-    output [63:0] p_f_cpu_d_data,
-    output [15:0] p_d_address,
-    output p_hit,
-    output [1:0] p_ls,
-    output [2:0] p_num_q,
-    output p_c_d_writeM ,
-    output p_c_d_readM ,
-    output [15:0] cpu_p_f_cpu_d_data,
-    output [15:0] cpu_p_t_cpu_d_data
+    output [15:0] p_i_address,
+    output [63:0] p_t_cpu_i_data,
+    output p_i_readM,
+    output p_i_data_valid,
+    output [15:0] p_c_t_cpu_i_data,
+    output [15:0] p_c_i_address,
+    output p_c_i_readM,
+    output p_c_i_data_valid,
+    output p_IFflush,
+    
+    output [63:0] p_data_douta_buf,
+    output [11:0] p_tag_douta_buf,
+    output [1:0] p_bo,
+    output [15:0] p_address
         ); 
          
     wire i_readM;  
@@ -157,23 +159,23 @@ module cpu_io_top(
 	wire [`WORD_SIZE-1:0] output_port;  
 	wire output_valid;
 	 
-	wire [15:0] num_inst; 
-    
+	wire [15:0] num_inst;  
+      
     wire [`WORD_SIZE- 1:0] p_next_inc;
-    wire write_commit;
+    wire write_commit;   
     
-    assign p_d_writeM = d_writeM;
-    assign p_d_readM = d_readM;
-    assign p_t_cpu_d_data = t_cpu_d_data;
-    assign p_f_cpu_d_data = f_cpu_d_data;
-    assign p_d_address = p_d_address;
+    assign p_i_address = i_address;
+    assign p_t_cpu_i_data = t_cpu_i_data; 
+    assign p_i_readM = i_readM;
+    assign p_i_data_valid = i_data_valid;
 
     
         
     cpu MAIN_CPU (clk, mem_ready, i_readM, i_writeM, i_address, t_cpu_i_data, f_cpu_i_data, i_data_valid, d_readM, d_writeM, d_address, t_cpu_d_data,f_cpu_d_data, 
 	d_data_valid, num_inst, output_port,output_valid, is_halted,  p_next_inc,d_data_addra,d_data_clka,d_data_dina,d_data_douta,d_data_ena,d_data_wea,
     d_tag_addra,d_tag_clka,d_tag_dina,d_tag_douta,d_tag_ena,d_tag_wea,i_data_addra,i_data_clka, i_data_dina,i_data_douta,i_data_ena,i_data_wea,
-    i_tag_addra,i_tag_clka,i_tag_dina,i_tag_douta,i_tag_ena,i_tag_wea,p_hit, p_num_q, p_c_d_writeM ,p_c_d_readM , cpu_p_f_cpu_d_data,cpu_p_t_cpu_d_data);
+    i_tag_addra,i_tag_clka,i_tag_dina,i_tag_douta,i_tag_ena,i_tag_wea, p_c_t_cpu_i_data, p_c_i_address,p_c_i_readM,
+    p_c_i_data_valid, p_IFflush,p_data_douta_buf,p_tag_douta_buf, p_bo, p_address);
 	
 	axi_core_mig UART_INTERFACE (uart_araddr,uart_arready, uart_arvalid,uart_awaddr,uart_awready,uart_awvalid,uart_bready,uart_bresp,uart_bvalid,uart_rdata,uart_rready,
     uart_rresp,uart_rvalid,uart_wdata,uart_wready,uart_wstrb,uart_wvalid,clk,reset,reset_n, output_port, output_valid, p_next_inc, host_data, host_data_valid

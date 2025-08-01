@@ -205,6 +205,7 @@ module datapath #(parameter WORD_SIZE = 16)(
         .Cout(ALU_Cout_branch),
         .bool(branch)
     );
+    
     reg [1:0] in_addr1;
     reg [1:0] in_addr2;
     reg [1:0] in_addr3;
