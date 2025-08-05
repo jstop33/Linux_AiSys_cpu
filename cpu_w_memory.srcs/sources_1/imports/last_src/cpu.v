@@ -231,11 +231,7 @@ module cpu(
             .tag_dina(i_tag_dina),
             .tag_douta(i_tag_douta),
             .tag_ena(i_tag_ena),
-            .tag_wea(i_tag_wea),
-            .p_data_douta_buf(p_data_douta_buf),
-            .p_tag_douta_buf(p_tag_douta_buf),
-            .p_bo(p_bo),
-            .p_address(p_address)
+            .tag_wea(i_tag_wea)
         );
     cache 
         D_CACHE(

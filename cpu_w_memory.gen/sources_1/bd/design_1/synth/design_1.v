@@ -2,7 +2,7 @@
 //Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-//Date        : Fri Aug  1 21:29:11 2025
+//Date        : Fri Aug  1 21:56:44 2025
 //Host        : fpgatest running 64-bit Ubuntu 20.04.6 LTS
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -10,7 +10,7 @@
 //--------------------------------------------------------------------------------
 `timescale 1 ps / 1 ps
 
-(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=10,numReposBlks=10,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=2,numPkgbdBlks=0,bdsource=USER,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
+(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=9,numReposBlks=9,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=2,numPkgbdBlks=0,bdsource=USER,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
 module design_1
    (clk_0,
     ddr3_sdram_addr,
@@ -117,19 +117,6 @@ module design_1
   wire [11:0]cpu_io_top_0_i_tag_dina;
   wire cpu_io_top_0_i_tag_ena;
   wire cpu_io_top_0_i_tag_wea;
-  wire cpu_io_top_0_p_IFflush;
-  wire [15:0]cpu_io_top_0_p_address;
-  wire [1:0]cpu_io_top_0_p_bo;
-  wire [15:0]cpu_io_top_0_p_c_f_cpu_i_data;
-  wire [15:0]cpu_io_top_0_p_c_i_address;
-  wire cpu_io_top_0_p_c_i_data_valid;
-  wire cpu_io_top_0_p_c_i_readM;
-  wire [63:0]cpu_io_top_0_p_data_douta_buf;
-  wire [15:0]cpu_io_top_0_p_i_address;
-  wire cpu_io_top_0_p_i_data_valid;
-  wire cpu_io_top_0_p_i_readM;
-  wire [63:0]cpu_io_top_0_p_t_cpu_i_data;
-  wire [11:0]cpu_io_top_0_p_tag_douta_buf;
   wire [31:0]cpu_io_top_0_uart_ARADDR;
   wire cpu_io_top_0_uart_ARREADY;
   wire cpu_io_top_0_uart_ARVALID;
@@ -303,19 +290,6 @@ module design_1
         .mig_wready(axi_core_mig_0_mig_WREADY),
         .mig_wstrb(axi_core_mig_0_mig_WSTRB),
         .mig_wvalid(axi_core_mig_0_mig_WVALID),
-        .p_IFflush(cpu_io_top_0_p_IFflush),
-        .p_address(cpu_io_top_0_p_address),
-        .p_bo(cpu_io_top_0_p_bo),
-        .p_c_i_address(cpu_io_top_0_p_c_i_address),
-        .p_c_i_data_valid(cpu_io_top_0_p_c_i_data_valid),
-        .p_c_i_readM(cpu_io_top_0_p_c_i_readM),
-        .p_c_t_cpu_i_data(cpu_io_top_0_p_c_f_cpu_i_data),
-        .p_data_douta_buf(cpu_io_top_0_p_data_douta_buf),
-        .p_i_address(cpu_io_top_0_p_i_address),
-        .p_i_data_valid(cpu_io_top_0_p_i_data_valid),
-        .p_i_readM(cpu_io_top_0_p_i_readM),
-        .p_t_cpu_i_data(cpu_io_top_0_p_t_cpu_i_data),
-        .p_tag_douta_buf(cpu_io_top_0_p_tag_douta_buf),
         .reset(mig_7series_0_ui_clk_sync_rst),
         .reset_n(axi_core_mig_0_reset_n),
         .uart_araddr(cpu_io_top_0_uart_ARADDR),
@@ -335,21 +309,6 @@ module design_1
         .uart_wready(cpu_io_top_0_uart_WREADY),
         .uart_wstrb(cpu_io_top_0_uart_WSTRB),
         .uart_wvalid(cpu_io_top_0_uart_WVALID));
-  design_1_ila_0_0 ila_0
-       (.clk(mig_7series_0_ui_clk),
-        .probe0(cpu_io_top_0_p_i_address),
-        .probe1(cpu_io_top_0_p_t_cpu_i_data),
-        .probe10(cpu_io_top_0_p_tag_douta_buf),
-        .probe11(cpu_io_top_0_p_bo),
-        .probe12(cpu_io_top_0_p_address),
-        .probe2(cpu_io_top_0_p_i_readM),
-        .probe3(cpu_io_top_0_p_i_data_valid),
-        .probe4(cpu_io_top_0_p_c_f_cpu_i_data),
-        .probe5(cpu_io_top_0_p_c_i_address),
-        .probe6(cpu_io_top_0_p_c_i_readM),
-        .probe7(cpu_io_top_0_p_c_i_data_valid),
-        .probe8(cpu_io_top_0_p_IFflush),
-        .probe9(cpu_io_top_0_p_data_douta_buf));
   design_1_mig_7series_0_0 mig_7series_0
        (.aresetn(axi_core_mig_0_reset_n),
         .clk_ref_i(clk_wiz_0_clk_out1),

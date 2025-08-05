@@ -135,20 +135,7 @@ module design_1_cpu_io_top_0_0 (
   i_tag_dina,
   i_tag_douta,
   i_tag_ena,
-  i_tag_wea,
-  p_i_address,
-  p_t_cpu_i_data,
-  p_i_readM,
-  p_i_data_valid,
-  p_c_t_cpu_i_data,
-  p_c_i_address,
-  p_c_i_readM,
-  p_c_i_data_valid,
-  p_IFflush,
-  p_data_douta_buf,
-  p_tag_douta_buf,
-  p_bo,
-  p_address
+  i_tag_wea
 );
 
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 uart ARADDR" *)
@@ -294,19 +281,6 @@ output wire [11 : 0] i_tag_dina;
 input wire [11 : 0] i_tag_douta;
 output wire i_tag_ena;
 output wire i_tag_wea;
-output wire [15 : 0] p_i_address;
-output wire [63 : 0] p_t_cpu_i_data;
-output wire p_i_readM;
-output wire p_i_data_valid;
-output wire [15 : 0] p_c_t_cpu_i_data;
-output wire [15 : 0] p_c_i_address;
-output wire p_c_i_readM;
-output wire p_c_i_data_valid;
-output wire p_IFflush;
-output wire [63 : 0] p_data_douta_buf;
-output wire [11 : 0] p_tag_douta_buf;
-output wire [1 : 0] p_bo;
-output wire [15 : 0] p_address;
 
   cpu_io_top inst (
     .uart_araddr(uart_araddr),
@@ -388,19 +362,6 @@ output wire [15 : 0] p_address;
     .i_tag_dina(i_tag_dina),
     .i_tag_douta(i_tag_douta),
     .i_tag_ena(i_tag_ena),
-    .i_tag_wea(i_tag_wea),
-    .p_i_address(p_i_address),
-    .p_t_cpu_i_data(p_t_cpu_i_data),
-    .p_i_readM(p_i_readM),
-    .p_i_data_valid(p_i_data_valid),
-    .p_c_t_cpu_i_data(p_c_t_cpu_i_data),
-    .p_c_i_address(p_c_i_address),
-    .p_c_i_readM(p_c_i_readM),
-    .p_c_i_data_valid(p_c_i_data_valid),
-    .p_IFflush(p_IFflush),
-    .p_data_douta_buf(p_data_douta_buf),
-    .p_tag_douta_buf(p_tag_douta_buf),
-    .p_bo(p_bo),
-    .p_address(p_address)
+    .i_tag_wea(i_tag_wea)
   );
 endmodule

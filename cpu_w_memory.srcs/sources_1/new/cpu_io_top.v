@@ -114,22 +114,7 @@ module cpu_io_top(
     output [11:0] i_tag_dina,
     input [11:0] i_tag_douta,
     output i_tag_ena,
-    output i_tag_wea,
-    
-    output [15:0] p_i_address,
-    output [63:0] p_t_cpu_i_data,
-    output p_i_readM,
-    output p_i_data_valid,
-    output [15:0] p_c_t_cpu_i_data,
-    output [15:0] p_c_i_address,
-    output p_c_i_readM,
-    output p_c_i_data_valid,
-    output p_IFflush,
-    
-    output [63:0] p_data_douta_buf,
-    output [11:0] p_tag_douta_buf,
-    output [1:0] p_bo,
-    output [15:0] p_address
+    output i_tag_wea
         ); 
          
     wire i_readM;  
@@ -174,8 +159,7 @@ module cpu_io_top(
     cpu MAIN_CPU (clk, mem_ready, i_readM, i_writeM, i_address, t_cpu_i_data, f_cpu_i_data, i_data_valid, d_readM, d_writeM, d_address, t_cpu_d_data,f_cpu_d_data, 
 	d_data_valid, num_inst, output_port,output_valid, is_halted,  p_next_inc,d_data_addra,d_data_clka,d_data_dina,d_data_douta,d_data_ena,d_data_wea,
     d_tag_addra,d_tag_clka,d_tag_dina,d_tag_douta,d_tag_ena,d_tag_wea,i_data_addra,i_data_clka, i_data_dina,i_data_douta,i_data_ena,i_data_wea,
-    i_tag_addra,i_tag_clka,i_tag_dina,i_tag_douta,i_tag_ena,i_tag_wea, p_c_t_cpu_i_data, p_c_i_address,p_c_i_readM,
-    p_c_i_data_valid, p_IFflush,p_data_douta_buf,p_tag_douta_buf, p_bo, p_address);
+    i_tag_addra,i_tag_clka,i_tag_dina,i_tag_douta,i_tag_ena,i_tag_wea);
 	
 	axi_core_mig UART_INTERFACE (uart_araddr,uart_arready, uart_arvalid,uart_awaddr,uart_awready,uart_awvalid,uart_bready,uart_bresp,uart_bvalid,uart_rdata,uart_rready,
     uart_rresp,uart_rvalid,uart_wdata,uart_wready,uart_wstrb,uart_wvalid,clk,reset,reset_n, output_port, output_valid, p_next_inc, host_data, host_data_valid

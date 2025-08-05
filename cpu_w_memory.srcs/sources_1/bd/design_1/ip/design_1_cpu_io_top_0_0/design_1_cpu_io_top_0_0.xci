@@ -115,20 +115,7 @@
         "i_tag_dina": [ { "direction": "out", "size_left": "11", "size_right": "0" } ],
         "i_tag_douta": [ { "direction": "in", "size_left": "11", "size_right": "0" } ],
         "i_tag_ena": [ { "direction": "out" } ],
-        "i_tag_wea": [ { "direction": "out" } ],
-        "p_i_address": [ { "direction": "out", "size_left": "15", "size_right": "0" } ],
-        "p_t_cpu_i_data": [ { "direction": "out", "size_left": "63", "size_right": "0" } ],
-        "p_i_readM": [ { "direction": "out" } ],
-        "p_i_data_valid": [ { "direction": "out" } ],
-        "p_c_t_cpu_i_data": [ { "direction": "out", "size_left": "15", "size_right": "0" } ],
-        "p_c_i_address": [ { "direction": "out", "size_left": "15", "size_right": "0" } ],
-        "p_c_i_readM": [ { "direction": "out" } ],
-        "p_c_i_data_valid": [ { "direction": "out" } ],
-        "p_IFflush": [ { "direction": "out" } ],
-        "p_data_douta_buf": [ { "direction": "out", "size_left": "63", "size_right": "0" } ],
-        "p_tag_douta_buf": [ { "direction": "out", "size_left": "11", "size_right": "0" } ],
-        "p_bo": [ { "direction": "out", "size_left": "1", "size_right": "0" } ],
-        "p_address": [ { "direction": "out", "size_left": "15", "size_right": "0" } ]
+        "i_tag_wea": [ { "direction": "out" } ]
       },
       "interfaces": {
         "mig": {

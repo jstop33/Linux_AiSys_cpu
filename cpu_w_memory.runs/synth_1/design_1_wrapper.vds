@@ -3,8 +3,8 @@
 # SW Build 4029153 on Fri Oct 13 20:13:54 MDT 2023
 # IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
 # SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
-# Start of session at: Fri Aug  1 21:31:10 2025
-# Process ID: 81329
+# Start of session at: Fri Aug  1 21:59:19 2025
+# Process ID: 140354
 # Current directory: /home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1
 # Command line: vivado -log design_1_wrapper.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_wrapper.tcl
 # Log file: /home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/design_1_wrapper.vds
@@ -27,66 +27,61 @@ INFO: [Designutils 20-5440] No compile time benefit to using incremental synthes
 INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 81368
+INFO: [Synth 8-7075] Helper process launched with PID 140423
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2142.066 ; gain = 402.715 ; free physical = 7815 ; free virtual = 11678
+Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2124.211 ; gain = 402.715 ; free physical = 8564 ; free virtual = 11531
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-6157] synthesizing module 'design_1_wrapper' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v:13]
 INFO: [Synth 8-6157] synthesizing module 'design_1' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:13]
-INFO: [Synth 8-6157] synthesizing module 'design_1_axi_uartlite_0_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-81329-fpgatest/realtime/design_1_axi_uartlite_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_axi_uartlite_0_0' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-81329-fpgatest/realtime/design_1_axi_uartlite_0_0_stub.v:6]
-WARNING: [Synth 8-7071] port 'interrupt' of module 'design_1_axi_uartlite_0_0' is unconnected for instance 'axi_uartlite_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:186]
-WARNING: [Synth 8-7023] instance 'axi_uartlite_0' of module 'design_1_axi_uartlite_0_0' has 22 connections declared, but only 21 given [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:186]
-INFO: [Synth 8-6157] synthesizing module 'design_1_blk_mem_gen_0_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-81329-fpgatest/realtime/design_1_blk_mem_gen_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_blk_mem_gen_0_0' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-81329-fpgatest/realtime/design_1_blk_mem_gen_0_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'design_1_blk_mem_gen_1_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-81329-fpgatest/realtime/design_1_blk_mem_gen_1_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_blk_mem_gen_1_0' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-81329-fpgatest/realtime/design_1_blk_mem_gen_1_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'design_1_blk_mem_gen_2_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-81329-fpgatest/realtime/design_1_blk_mem_gen_2_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_blk_mem_gen_2_0' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-81329-fpgatest/realtime/design_1_blk_mem_gen_2_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'design_1_blk_mem_gen_3_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-81329-fpgatest/realtime/design_1_blk_mem_gen_3_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_blk_mem_gen_3_0' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-81329-fpgatest/realtime/design_1_blk_mem_gen_3_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'design_1_buffer_0_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-81329-fpgatest/realtime/design_1_buffer_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_buffer_0_0' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-81329-fpgatest/realtime/design_1_buffer_0_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'design_1_clk_wiz_0_1' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-81329-fpgatest/realtime/design_1_clk_wiz_0_1_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_clk_wiz_0_1' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-81329-fpgatest/realtime/design_1_clk_wiz_0_1_stub.v:6]
-WARNING: [Synth 8-7071] port 'locked' of module 'design_1_clk_wiz_0_1' is unconnected for instance 'clk_wiz_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:240]
-WARNING: [Synth 8-7023] instance 'clk_wiz_0' of module 'design_1_clk_wiz_0_1' has 4 connections declared, but only 3 given [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:240]
-INFO: [Synth 8-6157] synthesizing module 'design_1_cpu_io_top_0_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-81329-fpgatest/realtime/design_1_cpu_io_top_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_cpu_io_top_0_0' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-81329-fpgatest/realtime/design_1_cpu_io_top_0_0_stub.v:6]
-WARNING: [Synth 8-4446] all outputs are unconnected for this instance and logic may be removed [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:338]
-INFO: [Synth 8-6157] synthesizing module 'design_1_ila_0_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-81329-fpgatest/realtime/design_1_ila_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_ila_0_0' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-81329-fpgatest/realtime/design_1_ila_0_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'design_1_mig_7series_0_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-81329-fpgatest/realtime/design_1_mig_7series_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_mig_7series_0_0' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-81329-fpgatest/realtime/design_1_mig_7series_0_0_stub.v:6]
-WARNING: [Synth 8-7071] port 'ui_addn_clk_0' of module 'design_1_mig_7series_0_0' is unconnected for instance 'mig_7series_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:353]
-WARNING: [Synth 8-7071] port 'ui_addn_clk_1' of module 'design_1_mig_7series_0_0' is unconnected for instance 'mig_7series_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:353]
-WARNING: [Synth 8-7071] port 'ui_addn_clk_2' of module 'design_1_mig_7series_0_0' is unconnected for instance 'mig_7series_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:353]
-WARNING: [Synth 8-7071] port 'ui_addn_clk_3' of module 'design_1_mig_7series_0_0' is unconnected for instance 'mig_7series_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:353]
-WARNING: [Synth 8-7071] port 'ui_addn_clk_4' of module 'design_1_mig_7series_0_0' is unconnected for instance 'mig_7series_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:353]
-WARNING: [Synth 8-7071] port 'mmcm_locked' of module 'design_1_mig_7series_0_0' is unconnected for instance 'mig_7series_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:353]
-WARNING: [Synth 8-7071] port 'app_sr_active' of module 'design_1_mig_7series_0_0' is unconnected for instance 'mig_7series_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:353]
-WARNING: [Synth 8-7071] port 'app_ref_ack' of module 'design_1_mig_7series_0_0' is unconnected for instance 'mig_7series_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:353]
-WARNING: [Synth 8-7071] port 'app_zq_ack' of module 'design_1_mig_7series_0_0' is unconnected for instance 'mig_7series_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:353]
-WARNING: [Synth 8-7071] port 'init_calib_complete' of module 'design_1_mig_7series_0_0' is unconnected for instance 'mig_7series_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:353]
-WARNING: [Synth 8-7071] port 'device_temp' of module 'design_1_mig_7series_0_0' is unconnected for instance 'mig_7series_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:353]
-WARNING: [Synth 8-7023] instance 'mig_7series_0' of module 'design_1_mig_7series_0_0' has 69 connections declared, but only 58 given [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:353]
+INFO: [Synth 8-6157] synthesizing module 'design_1_axi_uartlite_0_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-140354-fpgatest/realtime/design_1_axi_uartlite_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_axi_uartlite_0_0' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-140354-fpgatest/realtime/design_1_axi_uartlite_0_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'interrupt' of module 'design_1_axi_uartlite_0_0' is unconnected for instance 'axi_uartlite_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:173]
+WARNING: [Synth 8-7023] instance 'axi_uartlite_0' of module 'design_1_axi_uartlite_0_0' has 22 connections declared, but only 21 given [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:173]
+INFO: [Synth 8-6157] synthesizing module 'design_1_blk_mem_gen_0_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-140354-fpgatest/realtime/design_1_blk_mem_gen_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_blk_mem_gen_0_0' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-140354-fpgatest/realtime/design_1_blk_mem_gen_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'design_1_blk_mem_gen_1_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-140354-fpgatest/realtime/design_1_blk_mem_gen_1_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_blk_mem_gen_1_0' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-140354-fpgatest/realtime/design_1_blk_mem_gen_1_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'design_1_blk_mem_gen_2_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-140354-fpgatest/realtime/design_1_blk_mem_gen_2_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_blk_mem_gen_2_0' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-140354-fpgatest/realtime/design_1_blk_mem_gen_2_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'design_1_blk_mem_gen_3_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-140354-fpgatest/realtime/design_1_blk_mem_gen_3_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_blk_mem_gen_3_0' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-140354-fpgatest/realtime/design_1_blk_mem_gen_3_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'design_1_buffer_0_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-140354-fpgatest/realtime/design_1_buffer_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_buffer_0_0' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-140354-fpgatest/realtime/design_1_buffer_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'design_1_clk_wiz_0_1' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-140354-fpgatest/realtime/design_1_clk_wiz_0_1_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_clk_wiz_0_1' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-140354-fpgatest/realtime/design_1_clk_wiz_0_1_stub.v:6]
+WARNING: [Synth 8-7071] port 'locked' of module 'design_1_clk_wiz_0_1' is unconnected for instance 'clk_wiz_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:227]
+WARNING: [Synth 8-7023] instance 'clk_wiz_0' of module 'design_1_clk_wiz_0_1' has 4 connections declared, but only 3 given [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:227]
+INFO: [Synth 8-6157] synthesizing module 'design_1_cpu_io_top_0_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-140354-fpgatest/realtime/design_1_cpu_io_top_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_cpu_io_top_0_0' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-140354-fpgatest/realtime/design_1_cpu_io_top_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'design_1_mig_7series_0_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-140354-fpgatest/realtime/design_1_mig_7series_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_mig_7series_0_0' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/.Xil/Vivado-140354-fpgatest/realtime/design_1_mig_7series_0_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'ui_addn_clk_0' of module 'design_1_mig_7series_0_0' is unconnected for instance 'mig_7series_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:312]
+WARNING: [Synth 8-7071] port 'ui_addn_clk_1' of module 'design_1_mig_7series_0_0' is unconnected for instance 'mig_7series_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:312]
+WARNING: [Synth 8-7071] port 'ui_addn_clk_2' of module 'design_1_mig_7series_0_0' is unconnected for instance 'mig_7series_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:312]
+WARNING: [Synth 8-7071] port 'ui_addn_clk_3' of module 'design_1_mig_7series_0_0' is unconnected for instance 'mig_7series_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:312]
+WARNING: [Synth 8-7071] port 'ui_addn_clk_4' of module 'design_1_mig_7series_0_0' is unconnected for instance 'mig_7series_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:312]
+WARNING: [Synth 8-7071] port 'mmcm_locked' of module 'design_1_mig_7series_0_0' is unconnected for instance 'mig_7series_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:312]
+WARNING: [Synth 8-7071] port 'app_sr_active' of module 'design_1_mig_7series_0_0' is unconnected for instance 'mig_7series_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:312]
+WARNING: [Synth 8-7071] port 'app_ref_ack' of module 'design_1_mig_7series_0_0' is unconnected for instance 'mig_7series_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:312]
+WARNING: [Synth 8-7071] port 'app_zq_ack' of module 'design_1_mig_7series_0_0' is unconnected for instance 'mig_7series_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:312]
+WARNING: [Synth 8-7071] port 'init_calib_complete' of module 'design_1_mig_7series_0_0' is unconnected for instance 'mig_7series_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:312]
+WARNING: [Synth 8-7071] port 'device_temp' of module 'design_1_mig_7series_0_0' is unconnected for instance 'mig_7series_0' [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:312]
+WARNING: [Synth 8-7023] instance 'mig_7series_0' of module 'design_1_mig_7series_0_0' has 69 connections declared, but only 58 given [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:312]
 INFO: [Synth 8-6155] done synthesizing module 'design_1' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:13]
 INFO: [Synth 8-6155] done synthesizing module 'design_1_wrapper' (0#1) [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v:13]
-INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'cpu_io_top_0'. This will prevent further optimization [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:244]
-INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'ila_0'. This will prevent further optimization [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/synth/design_1.v:338]
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2231.004 ; gain = 491.652 ; free physical = 7710 ; free virtual = 11576
+Finished RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2212.148 ; gain = 490.652 ; free physical = 8461 ; free virtual = 11429
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2242.879 ; gain = 503.527 ; free physical = 7708 ; free virtual = 11574
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2221.055 ; gain = 499.559 ; free physical = 8459 ; free virtual = 11427
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2242.879 ; gain = 503.527 ; free physical = 7708 ; free virtual = 11574
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2221.055 ; gain = 499.559 ; free physical = 8459 ; free virtual = 11427
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2242.879 ; gain = 0.000 ; free physical = 7708 ; free virtual = 11574
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2221.055 ; gain = 0.000 ; free physical = 8459 ; free virtual = 11427
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
@@ -109,8 +104,6 @@ Parsing XDC File [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memor
 Finished Parsing XDC File [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_blk_mem_gen_2_0/design_1_blk_mem_gen_2_0/design_1_blk_mem_gen_0_0_in_context.xdc] for cell 'design_1_i/blk_mem_gen_2'
 Parsing XDC File [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_blk_mem_gen_3_0/design_1_blk_mem_gen_3_0/design_1_blk_mem_gen_1_0_in_context.xdc] for cell 'design_1_i/blk_mem_gen_3'
 Finished Parsing XDC File [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_blk_mem_gen_3_0/design_1_blk_mem_gen_3_0/design_1_blk_mem_gen_1_0_in_context.xdc] for cell 'design_1_i/blk_mem_gen_3'
-Parsing XDC File [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/design_1_ila_0_0/design_1_ila_0_0_in_context.xdc] for cell 'design_1_i/ila_0'
-Finished Parsing XDC File [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.gen/sources_1/bd/design_1/ip/design_1_ila_0_0/design_1_ila_0_0/design_1_ila_0_0_in_context.xdc] for cell 'design_1_i/ila_0'
 Parsing XDC File [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.srcs/constrs_1/new/cpu.xdc]
 Finished Parsing XDC File [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.srcs/constrs_1/new/cpu.xdc]
 INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.srcs/constrs_1/new/cpu.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/design_1_wrapper_propImpl.xdc].
@@ -119,22 +112,22 @@ Parsing XDC File [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memor
 Finished Parsing XDC File [/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/dont_touch.xdc]
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2315.816 ; gain = 0.000 ; free physical = 7701 ; free virtual = 11568
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2293.992 ; gain = 0.000 ; free physical = 8454 ; free virtual = 11421
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2315.852 ; gain = 0.000 ; free physical = 7700 ; free virtual = 11567
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2294.027 ; gain = 0.000 ; free physical = 8446 ; free virtual = 11416
 INFO: [Designutils 20-5440] No compile time benefit to using incremental synthesis; A full resynthesis will be run
 INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2315.852 ; gain = 576.500 ; free physical = 7710 ; free virtual = 11577
+Finished Constraint Validation : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2294.027 ; gain = 572.531 ; free physical = 8359 ; free virtual = 11342
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7a100tcsg324-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2315.852 ; gain = 576.500 ; free physical = 7710 ; free virtual = 11577
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2294.027 ; gain = 572.531 ; free physical = 8359 ; free virtual = 11342
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
@@ -245,12 +238,11 @@ Applied set_property KEEP_HIERARCHY = SOFT for design_1_i/blk_mem_gen_0. (constr
 Applied set_property KEEP_HIERARCHY = SOFT for design_1_i/blk_mem_gen_1. (constraint file  auto generated constraint).
 Applied set_property KEEP_HIERARCHY = SOFT for design_1_i/blk_mem_gen_2. (constraint file  auto generated constraint).
 Applied set_property KEEP_HIERARCHY = SOFT for design_1_i/blk_mem_gen_3. (constraint file  auto generated constraint).
-Applied set_property KEEP_HIERARCHY = SOFT for design_1_i/ila_0. (constraint file  auto generated constraint).
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2315.852 ; gain = 576.500 ; free physical = 7710 ; free virtual = 11577
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2294.027 ; gain = 572.531 ; free physical = 8304 ; free virtual = 11287
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2315.852 ; gain = 576.500 ; free physical = 7709 ; free virtual = 11577
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2294.027 ; gain = 572.531 ; free physical = 8290 ; free virtual = 11274
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
@@ -273,25 +265,25 @@ Start Cross Boundary and Area Optimization
 ---------------------------------------------------------------------------------
 WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 2315.852 ; gain = 576.500 ; free physical = 7706 ; free virtual = 11578
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 2294.027 ; gain = 572.531 ; free physical = 8243 ; free virtual = 11231
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 2315.852 ; gain = 576.500 ; free physical = 7711 ; free virtual = 11585
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 2294.027 ; gain = 572.531 ; free physical = 8259 ; free virtual = 11247
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 2315.852 ; gain = 576.500 ; free physical = 7711 ; free virtual = 11585
+Finished Timing Optimization : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 2294.027 ; gain = 572.531 ; free physical = 8259 ; free virtual = 11247
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 2315.852 ; gain = 576.500 ; free physical = 7711 ; free virtual = 11585
+Finished Technology Mapping : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 2294.027 ; gain = 572.531 ; free physical = 8259 ; free virtual = 11247
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -309,37 +301,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2315.852 ; gain = 576.500 ; free physical = 7711 ; free virtual = 11585
+Finished IO Insertion : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 2294.027 ; gain = 572.531 ; free physical = 8274 ; free virtual = 11262
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2315.852 ; gain = 576.500 ; free physical = 7711 ; free virtual = 11585
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 2294.027 ; gain = 572.531 ; free physical = 8274 ; free virtual = 11262
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2315.852 ; gain = 576.500 ; free physical = 7711 ; free virtual = 11585
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 2294.027 ; gain = 572.531 ; free physical = 8274 ; free virtual = 11262
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2315.852 ; gain = 576.500 ; free physical = 7711 ; free virtual = 11585
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 2294.027 ; gain = 572.531 ; free physical = 8274 ; free virtual = 11262
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2315.852 ; gain = 576.500 ; free physical = 7711 ; free virtual = 11585
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 2294.027 ; gain = 572.531 ; free physical = 8274 ; free virtual = 11262
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2315.852 ; gain = 576.500 ; free physical = 7711 ; free virtual = 11585
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 2294.027 ; gain = 572.531 ; free physical = 8274 ; free virtual = 11262
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -357,8 +349,7 @@ Report BlackBoxes:
 |6     |design_1_buffer_0_0       |         1|
 |7     |design_1_clk_wiz_0_1      |         1|
 |8     |design_1_cpu_io_top_0_0   |         1|
-|9     |design_1_ila_0_0          |         1|
-|10    |design_1_mig_7series_0_0  |         1|
+|9     |design_1_mig_7series_0_0  |         1|
 +------+--------------------------+----------+
 
 Report Cell Usage: 
@@ -373,33 +364,32 @@ Report Cell Usage:
 |6     |design_1_buffer_0       |     1|
 |7     |design_1_clk_wiz_0      |     1|
 |8     |design_1_cpu_io_top_0   |     1|
-|9     |design_1_ila_0          |     1|
-|10    |design_1_mig_7series_0  |     1|
-|11    |IBUF                    |     3|
-|12    |OBUF                    |     1|
+|9     |design_1_mig_7series_0  |     1|
+|10    |IBUF                    |     3|
+|11    |OBUF                    |     1|
 +------+------------------------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2315.852 ; gain = 576.500 ; free physical = 7711 ; free virtual = 11585
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 2294.027 ; gain = 572.531 ; free physical = 8274 ; free virtual = 11262
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 1 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 2315.852 ; gain = 503.527 ; free physical = 7711 ; free virtual = 11584
-Synthesis Optimization Complete : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2315.852 ; gain = 576.500 ; free physical = 7711 ; free virtual = 11584
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 2294.027 ; gain = 499.559 ; free physical = 8274 ; free virtual = 11262
+Synthesis Optimization Complete : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2294.027 ; gain = 572.531 ; free physical = 8274 ; free virtual = 11262
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2315.852 ; gain = 0.000 ; free physical = 7986 ; free virtual = 11860
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2294.027 ; gain = 0.000 ; free physical = 8512 ; free virtual = 11500
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2315.852 ; gain = 0.000 ; free physical = 7997 ; free virtual = 11871
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2294.027 ; gain = 0.000 ; free physical = 8559 ; free virtual = 11548
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Synth Design complete | Checksum: 27046d93
+Synth Design complete | Checksum: 3902c317
 INFO: [Common 17-83] Releasing license: Synthesis
-48 Infos, 18 Warnings, 0 Critical Warnings and 0 Errors encountered.
+44 Infos, 17 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:14 ; elapsed = 00:00:13 . Memory (MB): peak = 2315.852 ; gain = 914.539 ; free physical = 7997 ; free virtual = 11871
-INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 1999.863; main = 1686.759; forked = 406.698
-INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3276.402; main = 2283.805; forked = 992.598
-Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2315.852 ; gain = 0.000 ; free physical = 7997 ; free virtual = 11871
+synth_design: Time (s): cpu = 00:00:14 ; elapsed = 00:00:12 . Memory (MB): peak = 2294.027 ; gain = 913.508 ; free physical = 8559 ; free virtual = 11547
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 1979.596; main = 1663.184; forked = 409.009
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3256.578; main = 2261.980; forked = 994.598
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2294.027 ; gain = 0.000 ; free physical = 8559 ; free virtual = 11547
 INFO: [Common 17-1381] The checkpoint '/home/jstop33/Desktop/vivado_projects/cpu_w_memory/cpu_w_memory.runs/synth_1/design_1_wrapper.dcp' has been generated.
 INFO: [runtcl-4] Executing : report_utilization -file design_1_wrapper_utilization_synth.rpt -pb design_1_wrapper_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Fri Aug  1 21:31:30 2025...
+INFO: [Common 17-206] Exiting Vivado at Fri Aug  1 21:59:38 2025...

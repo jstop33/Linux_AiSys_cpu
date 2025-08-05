@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-| Date         : Fri Aug  1 21:30:45 2025
+| Date         : Fri Aug  1 21:58:10 2025
 | Host         : fpgatest running 64-bit Ubuntu 20.04.6 LTS
 | Command      : report_utilization -file design_1_cpu_io_top_0_0_utilization_synth.rpt -pb design_1_cpu_io_top_0_0_utilization_synth.pb
 | Design       : design_1_cpu_io_top_0_0
@@ -31,8 +31,8 @@ Table of Contents
 +-------------------------+-------+-------+------------+-----------+-------+
 |        Site Type        |  Used | Fixed | Prohibited | Available | Util% |
 +-------------------------+-------+-------+------------+-----------+-------+
-| Slice LUTs*             | 14984 |     0 |          0 |     63400 | 23.63 |
-|   LUT as Logic          | 14984 |     0 |          0 |     63400 | 23.63 |
+| Slice LUTs*             | 14985 |     0 |          0 |     63400 | 23.64 |
+|   LUT as Logic          | 14985 |     0 |          0 |     63400 | 23.64 |
 |   LUT as Memory         |     0 |     0 |          0 |     19000 |  0.00 |
 | Slice Registers         |  7633 |     0 |          0 |    126800 |  6.02 |
 |   Register as Flip Flop |  7186 |     0 |          0 |    126800 |  5.67 |
@@ -148,11 +148,11 @@ Warning! LUT value is adjusted to account for LUT combining.
 +----------+------+---------------------+
 | Ref Name | Used | Functional Category |
 +----------+------+---------------------+
-| LUT6     | 9865 |                 LUT |
+| LUT6     | 9867 |                 LUT |
 | FDRE     | 7185 |        Flop & Latch |
 | LUT5     | 2631 |                 LUT |
-| LUT3     | 1842 |                 LUT |
-| LUT4     | 1433 |                 LUT |
+| LUT3     | 1843 |                 LUT |
+| LUT4     | 1432 |                 LUT |
 | LDCE     |  447 |        Flop & Latch |
 | LUT2     |  343 |                 LUT |
 | MUXF7    |  334 |               MuxFx |

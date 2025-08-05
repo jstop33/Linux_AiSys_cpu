@@ -19,8 +19,7 @@
       "blk_mem_gen_0": "",
       "blk_mem_gen_1": "",
       "blk_mem_gen_2": "",
-      "blk_mem_gen_3": "",
-      "ila_0": ""
+      "blk_mem_gen_3": ""
     },
     "interface_ports": {
       "ddr3_sdram": {
@@ -944,61 +943,6 @@
           },
           "i_tag_wea": {
             "direction": "O"
-          },
-          "p_i_address": {
-            "direction": "O",
-            "left": "15",
-            "right": "0"
-          },
-          "p_t_cpu_i_data": {
-            "direction": "O",
-            "left": "63",
-            "right": "0"
-          },
-          "p_i_readM": {
-            "direction": "O"
-          },
-          "p_i_data_valid": {
-            "direction": "O"
-          },
-          "p_c_t_cpu_i_data": {
-            "direction": "O",
-            "left": "15",
-            "right": "0"
-          },
-          "p_c_i_address": {
-            "direction": "O",
-            "left": "15",
-            "right": "0"
-          },
-          "p_c_i_readM": {
-            "direction": "O"
-          },
-          "p_c_i_data_valid": {
-            "direction": "O"
-          },
-          "p_IFflush": {
-            "direction": "O"
-          },
-          "p_data_douta_buf": {
-            "direction": "O",
-            "left": "63",
-            "right": "0"
-          },
-          "p_tag_douta_buf": {
-            "direction": "O",
-            "left": "11",
-            "right": "0"
-          },
-          "p_bo": {
-            "direction": "O",
-            "left": "1",
-            "right": "0"
-          },
-          "p_address": {
-            "direction": "O",
-            "left": "15",
-            "right": "0"
           }
         },
         "addressing": {
@@ -1083,33 +1027,6 @@
           },
           "use_bram_block": {
             "value": "Stand_Alone"
-          }
-        }
-      },
-      "ila_0": {
-        "vlnv": "xilinx.com:ip:ila:6.2",
-        "ip_revision": "14",
-        "xci_name": "design_1_ila_0_0",
-        "xci_path": "ip/design_1_ila_0_0/design_1_ila_0_0.xci",
-        "inst_hier_path": "ila_0",
-        "parameters": {
-          "C_MONITOR_TYPE": {
-            "value": "Native"
-          },
-          "C_NUM_OF_PROBES": {
-            "value": "13"
-          },
-          "C_PROBE10_WIDTH": {
-            "value": "12"
-          },
-          "C_PROBE11_WIDTH": {
-            "value": "2"
-          },
-          "C_PROBE12_WIDTH": {
-            "value": "16"
-          },
-          "C_PROBE9_WIDTH": {
-            "value": "64"
           }
         }
       }
@@ -1316,89 +1233,10 @@
           "blk_mem_gen_3/wea"
         ]
       },
-      "cpu_io_top_0_p_IFflush": {
-        "ports": [
-          "cpu_io_top_0/p_IFflush",
-          "ila_0/probe8"
-        ]
-      },
-      "cpu_io_top_0_p_address": {
-        "ports": [
-          "cpu_io_top_0/p_address",
-          "ila_0/probe12"
-        ]
-      },
-      "cpu_io_top_0_p_bo": {
-        "ports": [
-          "cpu_io_top_0/p_bo",
-          "ila_0/probe11"
-        ]
-      },
-      "cpu_io_top_0_p_c_f_cpu_i_data": {
-        "ports": [
-          "cpu_io_top_0/p_c_t_cpu_i_data",
-          "ila_0/probe4"
-        ]
-      },
-      "cpu_io_top_0_p_c_i_address": {
-        "ports": [
-          "cpu_io_top_0/p_c_i_address",
-          "ila_0/probe5"
-        ]
-      },
-      "cpu_io_top_0_p_c_i_data_valid": {
-        "ports": [
-          "cpu_io_top_0/p_c_i_data_valid",
-          "ila_0/probe7"
-        ]
-      },
-      "cpu_io_top_0_p_c_i_readM": {
-        "ports": [
-          "cpu_io_top_0/p_c_i_readM",
-          "ila_0/probe6"
-        ]
-      },
-      "cpu_io_top_0_p_data_douta_buf": {
-        "ports": [
-          "cpu_io_top_0/p_data_douta_buf",
-          "ila_0/probe9"
-        ]
-      },
-      "cpu_io_top_0_p_i_address": {
-        "ports": [
-          "cpu_io_top_0/p_i_address",
-          "ila_0/probe0"
-        ]
-      },
-      "cpu_io_top_0_p_i_data_valid": {
-        "ports": [
-          "cpu_io_top_0/p_i_data_valid",
-          "ila_0/probe3"
-        ]
-      },
-      "cpu_io_top_0_p_i_readM": {
-        "ports": [
-          "cpu_io_top_0/p_i_readM",
-          "ila_0/probe2"
-        ]
-      },
-      "cpu_io_top_0_p_t_cpu_i_data": {
-        "ports": [
-          "cpu_io_top_0/p_t_cpu_i_data",
-          "ila_0/probe1"
-        ]
-      },
-      "cpu_io_top_0_p_tag_douta_buf": {
-        "ports": [
-          "cpu_io_top_0/p_tag_douta_buf",
-          "ila_0/probe10"
-        ]
-      },
       "mig_7series_0_ui_clk": {
         "ports": [
           "mig_7series_0/ui_clk",
           "axi_uartlite_0/s_axi_aclk",
-          "ila_0/clk",
           "cpu_io_top_0/clk"
         ]
       },
