@@ -244,6 +244,6 @@
     <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2023"/>
     <Step Id="synth_design"/>
   </Strategy>
-  <BlockFileSet Type="BlockSrcs" Name="design_1_mig_7series_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="design_1_cpu_io_top_0_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="design_1_mig_7series_0_0"/>
 </GenRun>
